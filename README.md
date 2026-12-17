@@ -6,7 +6,7 @@
 **After payment: https://beli7393.github.io/resonance-play/thank-you.html**
 **Free 1-page quick start: https://beli7393.github.io/resonance-play/quick-start.pdf**
 
-Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. The live page has the game overview, the three packs ($9 CREW, $15 ARCHITECT, $25 BROADCAST), two free demos, the launch-list signup and the order path. The Learn to Play page shows the goal, real cards and a 3-step turn example in one phone screen, with a link to the free quick-start sheet. The quick-start sheet (1 page, A4) teaches setup and the first turn and points to the free demos, the paid packs and the launch list; the home demo section and the Learn to Play page both link to it.
+Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. The live page has the game overview, the three packs ($9 CREW, $15 ARCHITECT, $25 BROADCAST), two free demos, the launch-list signup and the order path. The Learn to Play page shows the goal, real cards and a 3-step turn example in one phone screen, with a link to the free quick-start sheet. The quick-start sheet (1 page, A4) teaches setup and the first turn and points to the free demos, the paid packs and the launch list; the home demo section and the Learn to Play page both link to it. The launch-list signup has an optional second checkbox for the free 4-email welcome series; the stored signup records the choice and time, and no welcome email is sent yet.
 
 ## Orders and payment
 
@@ -15,6 +15,7 @@ Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sol
 - **After paying:** reply to the order email with your payment reference (the receipt number in your payment email, or the email address you used to pay) and your tier (CREW $9, ARCHITECT $15 or BROADCAST $25). The same step is on `thank-you.html`.
 - **What Dave sends:** the matching prebuilt ZIP by email after payment, usually within 24 hours. With a Stripe link, Stripe shows Dave the buyer's email and amount (and keeps `client_reference_id=resonance-crew` / `resonance-architect` / `resonance-broadcast` / `resonance-support` on the Checkout Session/payment in the Dashboard); the buyer's reply confirms the payment reference and tier. With a PayPal link, Dave gets the payer email and amount from PayPal and the buyer's reply confirms the reference and tier.
 - **Stripe account setup (for Dave):** set the Payment Link's After payment redirect to `https://beli7393.github.io/resonance-play/thank-you.html`, and turn on successful-payment emails in **Personal details → Communication preferences** (`https://dashboard.stripe.com/settings/user`). New Stripe accounts get one email after the first payment only.
+- **Signup form:** the home page signup posts to sendm8. The email field joins the launch list (one message when the campaign opens + one reminder before it closes). An optional second checkbox opts in to the free 4-email welcome series; the stored signup records `launch_list`, `welcome_opt_in`, `welcome_consent` and `welcome_consent_at_utc`. No welcome email is sent yet.
 
 This public repository holds only the public site files, the two free demo PDFs and the free quick-start sheet:
 

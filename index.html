@@ -49,6 +49,9 @@
   Signup form: posts to sendm8 (free, no account, 200 signups a month) and
   emails each signup to belisarius7393@gmail.com. The form alias fsbq01e14g
   was confirmed once by email. Submissions arrive from notify@sendm8.com.
+  Each signup stores launch_list=yes, welcome_opt_in=yes/no, welcome_consent
+  and welcome_consent_at_utc (UTC ISO time) for the optional 4-email welcome
+  series. No welcome email is sent yet.
 
   Checkout: set PAYMENT_URL to ONE checkout link (Stripe Payment Link with
   "Customers choose what to pay", or a PayPal link with a buyer-entered
@@ -396,7 +399,7 @@
         <p class="kicker">Launch list</p>
         <h2>Get told when it launches</h2>
         <p>Leave your email and I will send one message when the Gamefound campaign opens, plus one reminder before it closes.
-          No newsletter, no spam. Nothing is charged now.</p>
+          You can also tick the optional box for the free 4-email welcome series. No newsletter, no spam. Nothing is charged now.</p>
         <p class="where">Prefer email? Write to
           <a id="contact-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20launch%20list">belisarius7393@gmail.com</a>
           with the subject “Resonance launch list”.</p>
@@ -404,10 +407,15 @@
       <form id="signup-form" class="signup-form" action="https://sendm8.com/f/fsbq01e14g" method="POST" novalidate>
         <label for="email">Email address</label>
         <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" aria-describedby="signup-note">
+        <label class="consent" for="welcome-optin">
+          <input id="welcome-optin" name="welcome_opt_in" type="checkbox" value="yes">
+          <span>Also send me the free 4-email Resonance welcome series (optional). I can reply “remove” at any time.</span>
+        </label>
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="launch_list" value="yes">
         <input type="hidden" name="_subject" value="Resonance launch list signup">
         <button type="submit" id="signup-button">Keep me posted</button>
-        <small id="signup-note" role="status" aria-live="polite">I will only use your email for Resonance launch news.</small>
+        <small id="signup-note" role="status" aria-live="polite">Your email is used only for Resonance updates: one launch message and one reminder, plus the 4 welcome emails only if you tick the box. No newsletter, no spam. Reply “remove” to delete your address.</small>
       </form>
     </div>
   </div>
@@ -581,6 +589,7 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
   // Signup form (sendm8 JSON endpoint).
   var form = document.getElementById("signup-form");
   var input = document.getElementById("email");
+  var welcome = document.getElementById("welcome-optin");
   var note = document.getElementById("signup-note");
   var button = document.getElementById("signup-button");
   var honey = form ? form.querySelector('input[name="_gotcha"]') : null;
@@ -598,7 +607,7 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
     a.href = mailto("Resonance launch list");
     a.textContent = CONTACT_EMAIL;
     note.appendChild(a);
-    note.appendChild(document.createTextNode(" with your email address instead."));
+    note.appendChild(document.createTextNode(" with your email address and say if you want the 4 welcome emails instead."));
     note.classList.add("error");
   }
 
@@ -615,9 +624,14 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
     form.setAttribute("aria-busy", "true");
     setNote("Sending...", false);
 
+    var welcomeYes = !!(welcome && welcome.checked);
     var payload = {
       email: email,
-      _subject: "Resonance launch list signup"
+      _subject: "Resonance launch list signup",
+      launch_list: "yes",
+      welcome_opt_in: welcomeYes ? "yes" : "no",
+      welcome_consent: welcomeYes ? "Yes: free 4-email Resonance welcome series (optional; reply remove to stop)" : "No",
+      welcome_consent_at_utc: new Date().toISOString()
     };
     var controller = window.AbortController ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
@@ -633,7 +647,8 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
         if (timer) clearTimeout(timer);
         if (data && data.ok === true) {
           form.reset();
-          setNote("You are on the list. Watch your inbox for the launch email.", false);
+          if (welcomeYes) setNote("You are on the list and signed up for the 4 welcome emails. Watch your inbox.", false);
+          else setNote("You are on the list. Watch your inbox for the launch email.", false);
         } else {
           fallback();
         }

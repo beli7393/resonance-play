@@ -422,6 +422,10 @@ h2 { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(30
 .signup-panel .where a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .signup-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
 .signup-form label { display: block; width: 100%; font-size: 14px; font-weight: 600; color: #D6EFEA; margin-bottom: -2px; }
+.signup-form label.consent { display: flex; align-items: flex-start; gap: 10px; width: 100%; margin: 2px 0 0; font-size: 13.5px; font-weight: 500; line-height: 1.45; color: #D6EFEA; cursor: pointer; }
+.signup-form label.consent input[type=checkbox] { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+.signup-form label.consent input[type=checkbox]:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.signup-form label.consent span { padding-top: 1px; }
 .signup-form input[type=email] { flex: 1 1 220px; min-width: 0; padding: 15px 16px; font-size: 16px; border-radius: 12px; border: 2px solid transparent; background: #fff; color: var(--ink); font-family: inherit; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
 .signup-form input[type=email]::placeholder { color: #7A8699; }
 .signup-form input[type=email]:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 4px rgba(242, 184, 75, .25); }
