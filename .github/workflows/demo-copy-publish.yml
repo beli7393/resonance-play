@@ -1,0 +1,31 @@
+name: Publish demo copy fix
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1797507151.9d24925ade4943f2/wwAPGDohzMYf/demo-bundle2.zip" -o /tmp/demo_bundle2.zip
+          unzip -o /tmp/demo_bundle2.zip -d .
+          echo "c6879db0bc05c423c7c679dc07f9411075de9bba19ca2521282db5ac6a2f9de6  play.html" | sha256sum -c -
+      - name: Commit files
+        run: |
+          set -euo pipefail
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add play.html
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Clarify ARCHITECT cards and blank templates before play"
+          git push
