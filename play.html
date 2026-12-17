@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play the free Resonance solo demo — 60 seconds, one crew</title>
+<meta name="description" content="Try the Resonance solo mode in your browser. Seven guided turns with real cards, one crew, goal 70 Harmony. Free, no signup to play, about 60 seconds.">
+<link rel="canonical" href="https://beli7393.github.io/resonance-play/play.html">
+<meta name="theme-color" content="#070D1D">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resonance">
+<meta property="og:title" content="Play the free Resonance solo demo in 60 seconds">
+<meta property="og:description" content="Seven guided turns with real cards. One crew, goal 70 Harmony. Free in your browser. No signup to play.">
+<meta property="og:url" content="https://beli7393.github.io/resonance-play/play.html">
+<meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Resonance: cooperative sci-fi deck-builder. Try the free solo demo in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play the free Resonance solo demo in 60 seconds">
+<meta name="twitter:description" content="Seven guided turns with real cards. One crew, goal 70 Harmony. Free in your browser.">
+<meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+/* Play page: free guided solo demo. Page-specific styles sit here so the
+   shared site.css stays focused on home, Learn, preview and thank-you. */
+.play-page { background: var(--paper); }
+.play-page .top { position: sticky; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Hero */
+.play-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--ink); color: #fff; padding: 40px 0 44px;
+}
+.play-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background:
+    radial-gradient(55% 80% at 90% 0%, rgba(115, 80, 232, .38), transparent 62%),
+    radial-gradient(45% 70% at 2% 100%, rgba(196, 61, 142, .24), transparent 65%),
+    radial-gradient(45% 60% at 40% 0%, rgba(43, 103, 224, .26), transparent 70%);
+}
+.play-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; opacity: .5;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), transparent 92%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), transparent 92%);
+}
+.play-orbit { position: absolute; right: -150px; top: -170px; width: 660px; height: 660px; z-index: -1; opacity: .85; pointer-events: none; }
+.play-orbit .ring { transform-origin: 330px 330px; transform-box: view-box; animation: spin 90s linear infinite; }
+.play-orbit .ring-rev { animation-direction: reverse; animation-duration: 120s; }
+.play-hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: center; }
+.play-hero .eyebrow { margin: 0 0 14px; padding: 6px 12px; font-size: 12.5px; }
+.play-hero h1 {
+  font-family: "Unbounded", sans-serif; font-weight: 900;
+  font-size: clamp(34px, 5.2vw, 68px); line-height: .94; letter-spacing: -.045em;
+  margin: 0; color: #fff;
+  text-shadow: .035em .035em 0 rgba(43, 103, 224, .55), .07em .07em 0 rgba(196, 61, 142, .32);
+}
+.play-hero h1 span { display: block; color: var(--gold); text-shadow: .035em .035em 0 rgba(196, 61, 142, .35); }
+.play-hero .lead { max-width: 600px; margin: 14px 0 0; color: #D8E1F2; font-size: clamp(15px, 1.55vw, 18px); line-height: 1.55; }
+.play-hero .lead strong { color: var(--gold); }
+.play-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 16px 0 0; }
+.play-facts li {
+  display: inline-flex; align-items: baseline; gap: 5px; padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px;
+  background: rgba(255, 255, 255, .05); color: #DCE4F5; font-size: 12px; font-weight: 600; line-height: 1.3;
+}
+.play-facts strong { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11px; color: var(--gold); }
+.play-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.play-hero-actions .btn { min-height: 46px; padding: 11px 20px; font-size: 15px; }
+.play-hero-note { margin: 8px 0 0; font-size: 12px; color: #9FB0C7; }
+
+.play-art { display: flex; align-items: center; justify-content: center; min-height: 250px; }
+.play-fan { position: relative; width: 100%; max-width: 360px; height: 236px; }
+.play-fan .pf-card {
+  position: absolute; left: 50%; top: 50%; width: 150px; height: auto; min-height: 0;
+  padding: 11px 11px 12px; box-shadow: 0 20px 36px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .14);
+  animation: card-in .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+.play-fan .pf-a { transform: translate(-50%, -50%) translate(-92px, 8px) rotate(-12deg); z-index: 1; opacity: .96; }
+.play-fan .pf-b { transform: translate(-50%, -50%) translate(0px, -14px) rotate(-1deg); z-index: 2; animation-delay: .08s; }
+.play-fan .pf-c { transform: translate(-50%, -50%) translate(92px, 12px) rotate(12deg); z-index: 3; animation-delay: .16s; }
+.play-fan .pf-card h4 { font-size: 13px; }
+.play-fan .pf-card .card-eff { font-size: 11px; }
+
+/* Game section */
+.play-section { padding: 26px 0 40px; background: var(--paper); }
+.demo-shell {
+  position: relative; overflow: hidden; background: var(--paper-2);
+  border: 2px solid var(--ink); border-radius: 24px; box-shadow: 8px 8px 0 var(--ink);
+}
+.shell-top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: 13px 20px; background: #0B1428; color: #fff;
+}
+.shell-round {
+  display: inline-flex; align-items: baseline; gap: 5px; flex: none;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9FB0C7;
+}
+.shell-round strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -.02em; color: var(--gold); line-height: 1; }
+.shell-round span:last-child { color: #9FB0C7; font-size: 12px; letter-spacing: .04em; }
+.shell-crew { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; flex: 1 1 260px; min-width: 0; font-size: 12.5px; line-height: 1.4; color: #C8D3E6; }
+.crew-tag {
+  flex: none; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 9px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink); background: var(--mint); border-radius: 999px; padding: 4px 8px; line-height: 1.1;
+}
+.shell-crew strong { color: #fff; }
+.shell-restart {
+  flex: none; min-height: 40px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .06);
+  color: #fff; font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 12.5px; cursor: pointer;
+}
+.shell-restart:hover { background: rgba(255, 255, 255, .14); }
+.shell-restart:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.hud {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .8fr); gap: 18px;
+  padding: 13px 20px 16px; background: #0E1933; color: #fff; border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.hud-stat { min-width: 0; }
+.hud-label {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: #AFC0D8; line-height: 1.3;
+}
+.hud-label span { font-weight: 600; letter-spacing: .04em; color: #7F93AF; text-transform: none; font-size: 11px; }
+.hud-value { display: flex; align-items: baseline; gap: 4px; margin-top: 2px; }
+.hud-value strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(20px, 2.2vw, 27px); line-height: 1.05; letter-spacing: -.03em; }
+.hud-value em { font-style: normal; font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 12.5px; color: #AFC0D8; }
+.hud-harmony .hud-value strong { color: var(--gold); }
+.hud-dissonance .hud-value strong { color: #FF8FB0; }
+.hud-signal .hud-value strong { color: var(--mint); }
+.hud-note { margin: 6px 0 0; font-size: 11px; line-height: 1.3; color: #8FA3BF; }
+.meter { height: 9px; margin-top: 7px; border-radius: 999px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--gold-2), var(--gold)); transition: width .35s ease; }
+.pips { display: flex; gap: 3px; margin-top: 8px; height: 8px; }
+.pips i { flex: 1 1 0; min-width: 0; height: 100%; border-radius: 999px; background: rgba(255, 255, 255, .14); transition: background .2s ease; }
+.pips i.is-on { background: #FF8FB0; }
+.pips.is-danger i.is-on { background: #FF5C8A; }
+.hud-dissonance.is-danger .hud-value strong { color: #FF5C8A; }
+
+.flow {
+  list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px;
+  margin: 0; padding: 14px 20px 0; background: var(--paper-2);
+}
+.flow li {
+  display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0;
+  padding: 7px 5px; border: 1.5px solid rgba(7, 13, 29, .18); border-radius: 999px;
+  background: #fff; color: #536176; font-size: 12px; font-weight: 700; line-height: 1.15; white-space: nowrap;
+}
+.flow li span {
+  width: 20px; height: 20px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--paper-3); color: var(--ink);
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 9.5px; line-height: 1;
+}
+.flow li.is-current { background: var(--ink); border-color: var(--ink); color: #fff; }
+.flow li.is-current span { background: var(--gold); color: var(--ink); }
+.flow li.is-done { background: rgba(14, 142, 130, .09); border-color: rgba(14, 142, 130, .4); color: var(--teal-d); }
+.flow li.is-done span { background: var(--teal); color: #fff; }
+.flow li.is-next { border-style: dashed; border-color: var(--gold-2); color: #7A4E00; background: #FFF9EA; }
+
+.turn-area { padding: 14px 20px 20px; }
+.phase-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+.phase-num {
+  width: 30px; height: 30px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--ink); color: var(--gold);
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 12px; line-height: 1;
+}
+.phase-title { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.12; letter-spacing: -.025em; margin: 2px 0 0; color: var(--ink); }
+.phase-desc { margin: 5px 0 0; font-size: 14px; line-height: 1.48; color: #3E4A60; }
+.phase-desc strong { color: var(--ink); }
+
+.attune-panel { margin-bottom: 14px; }
+.attune-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.attune-btn {
+  --acc: var(--teal);
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  width: 100%; min-width: 0; min-height: 92px; padding: 12px 13px 12px;
+  text-align: left; cursor: pointer; color: var(--ink); background: #fff;
+  border: 2px solid var(--ink); border-radius: 15px; box-shadow: 4px 4px 0 var(--acc);
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, opacity .16s ease;
+}
+.attune-btn::before { content: ""; position: absolute; left: 13px; right: 13px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--acc); }
+.attune-btn--signal { --acc: var(--teal); }
+.attune-btn--harmony { --acc: var(--gold-2); }
+.attune-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--acc); }
+.attune-btn:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--acc); }
+.attune-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.attune-btn:disabled { cursor: default; }
+.attune-btn.is-dimmed { opacity: .55; }
+.attune-btn.is-chosen { background: #F2FBF8; border-color: var(--ink); box-shadow: 4px 4px 0 var(--acc); }
+.attune-btn.is-chosen::after { content: "CHOSEN"; position: absolute; right: 10px; top: 10px; font-size: 9px; font-weight: 800; letter-spacing: .08em; color: var(--teal-d); }
+.attune-btn--harmony.is-chosen::after { color: #7A4E00; }
+.attune-btn.is-wrong { animation: nudge .28s ease 2; }
+.attune-badge {
+  display: inline-block; margin-bottom: 2px; padding: 3px 7px; border-radius: 999px;
+  background: var(--ink); color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; line-height: 1.15;
+}
+.attune-btn--harmony .attune-badge { color: var(--ink); background: var(--gold); }
+.attune-title { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(14px, 1.45vw, 16px); line-height: 1.15; letter-spacing: -.02em; }
+.attune-gain { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11.5px; line-height: 1.2; color: var(--teal-d); }
+.attune-btn--harmony .attune-gain { color: #7A4E00; }
+.attune-desc { font-size: 11.5px; line-height: 1.35; color: #4C586A; margin-top: 2px; }
+.coach {
+  margin: 10px 0 0; padding: 9px 12px; border-radius: 0 10px 10px 0;
+  background: rgba(43, 103, 224, .09); border-left: 4px solid var(--blue);
+  font-size: 13px; line-height: 1.45; color: #2B3A55;
+}
+.coach.is-warn { background: rgba(242, 184, 75, .22); border-left-color: var(--gold-2); color: #5A3D00; }
+.coach.is-good { background: rgba(14, 142, 130, .1); border-left-color: var(--teal); color: #0A4C46; }
+
+.zone { min-width: 0; margin-top: 14px; }
+.zone-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+.zone-head h3 { margin: 0; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 15px; line-height: 1.2; letter-spacing: -.015em; color: var(--ink); }
+.zone-chip {
+  display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--paper-3);
+  font-size: 10.5px; font-weight: 700; letter-spacing: .02em; color: #4C586A; line-height: 1.3;
+}
+.zone-chip.is-target { background: var(--gold); color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.card {
+  --band-color: var(--blue); --band-ink: var(--blue-d);
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  padding: 11px 10px 11px; overflow: hidden; background: #fff; color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 14px;
+  box-shadow: 3px 3px 0 rgba(7, 13, 29, .16);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease;
+}
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--band-color); }
+.card--l { --band-color: var(--blue); --band-ink: var(--blue-d); }
+.card--m { --band-color: var(--violet); --band-ink: #4B2DB8; }
+.card--h { --band-color: var(--magenta); --band-ink: #9A2C6E; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 24px; padding-top: 1px; margin-bottom: 4px; }
+.card-band { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--band-ink); line-height: 1.1; }
+.card-cost {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px;
+  border-radius: 999px; background: var(--ink); color: #fff; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 11px; line-height: 1;
+}
+.card-cost.is-free { background: var(--paper-3); color: #435066; font-family: "Instrument Sans", sans-serif; font-weight: 800; font-size: 8.5px; letter-spacing: .06em; }
+.card h4 { margin: 0 0 4px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 13px; line-height: 1.18; letter-spacing: -.02em; color: var(--ink); overflow-wrap: anywhere; }
+.card-eff { margin: 0; font-size: 11.5px; line-height: 1.36; color: #3E4A60; }
+.card-eff strong { color: var(--band-ink); font-weight: 700; }
+.card.is-target { border-color: var(--gold-2); background: #FFFCF3; box-shadow: 0 0 0 3px rgba(242, 184, 75, .35), 3px 3px 0 var(--ink); }
+.card.is-dim { opacity: .5; }
+.card.is-bought { opacity: .22; filter: grayscale(1); }
+
+.zone-action { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
+.zone-hint { margin: 0; flex: 1 1 240px; min-width: 0; font-size: 13px; line-height: 1.45; color: #3E4A60; }
+.zone-hint strong { color: var(--ink); }
+.btn-game { flex: none; min-height: 46px; padding: 11px 20px; font-size: 15px; }
+.btn-game:disabled { opacity: .48; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--blue); }
+.btn-game:not(:disabled):focus-visible, .btn-outline:focus-visible, .btn-primary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.hand-done {
+  padding: 11px 13px; border-radius: 12px; border: 1.5px dashed rgba(7, 13, 29, .3);
+  background: #fff; font-size: 13.5px; line-height: 1.45; color: #3E4A60;
+}
+.hand-done strong { color: var(--ink); }
+.buy-area { padding: 11px 12px; border-radius: 13px; background: rgba(242, 184, 75, .2); border: 1.5px solid var(--gold-2); }
+.buy-area .zone-hint { color: #4A3A16; }
+
+.log-panel { margin-top: 14px; padding: 12px 13px 10px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+.log-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+.log-head h3 { margin: 0; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 14px; line-height: 1.2; letter-spacing: -.015em; }
+.log-total { font-size: 12px; font-weight: 700; color: var(--teal-d); }
+.play-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.play-log li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; align-items: baseline;
+  padding: 7px 9px; border-radius: 10px; background: var(--paper-2); border-left: 4px solid var(--band-color, var(--ink));
+}
+.play-log li.l { --band-color: var(--blue); }
+.play-log li.m { --band-color: var(--violet); }
+.play-log li.h { --band-color: var(--magenta); }
+.log-card { font-weight: 700; font-size: 13px; color: var(--ink); line-height: 1.3; }
+.log-gain { justify-self: end; text-align: right; font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--ink); white-space: nowrap; }
+.log-gain .g-har { color: #7A4E00; }
+.log-gain .g-sig { color: var(--teal-d); }
+.log-why { grid-column: 1 / -1; font-size: 11.5px; line-height: 1.35; color: #536176; }
+.log-why em { font-style: normal; font-weight: 700; color: var(--band-ink, #3E4A60); }
+.log-note { margin: 9px 0 0; font-size: 11.5px; line-height: 1.4; color: #5A677C; }
+
+/* Result */
+.result-panel { padding: 20px 20px 22px; }
+.result-main { border-bottom: 1.5px solid var(--line); padding-bottom: 16px; }
+.result-main .kicker { margin-bottom: 8px; }
+.result-main h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1; margin: 0 0 10px; }
+.result-main h2:focus { outline: none; }
+.result-lead { margin: 0; font-size: 16px; line-height: 1.55; color: #3E4A60; max-width: 720px; }
+.result-lead strong { color: var(--ink); }
+.result-score-row { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); gap: 14px; margin-top: 16px; align-items: stretch; }
+.score-card {
+  background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 18px;
+  padding: 15px 18px 14px; box-shadow: 5px 5px 0 var(--gold);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.score-label { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #AFC0D8; }
+.score-line { display: flex; align-items: baseline; gap: 5px; margin: 2px 0; }
+.score-line strong { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: clamp(42px, 6vw, 60px); line-height: .95; letter-spacing: -.04em; color: var(--gold); }
+.score-line span { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 15px; color: #DCE4F5; }
+.score-card p { margin: 2px 0 0; font-size: 12px; line-height: 1.35; color: #C8D3E6; }
+.result-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.result-stats div { background: #fff; border: 1.5px solid var(--ink); border-radius: 13px; padding: 9px 11px; min-width: 0; }
+.result-stats dt { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5A677C; line-height: 1.3; }
+.result-stats dd { margin: 2px 0 0; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 17px; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.result-final { margin: 12px 0 0; font-size: 13.5px; font-weight: 700; color: var(--teal-d); }
+.result-note { margin: 5px 0 0; font-size: 12.5px; line-height: 1.45; color: #5A677C; }
+.result-cta-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 14px; margin-top: 16px; align-items: start; }
+.end-box { background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 16px 16px 15px; box-shadow: 4px 4px 0 var(--ink); min-width: 0; }
+.end-box--signup { border-top: 6px solid var(--teal); }
+.end-box--packs { border-top: 6px solid var(--gold-2); }
+.end-box .kicker { margin-bottom: 6px; font-size: 12px; }
+.end-box h3 { margin: 0 0 6px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 20px; line-height: 1.12; letter-spacing: -.025em; color: var(--ink); }
+.end-box > p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: #3E4A60; }
+.end-form { display: flex; flex-direction: column; gap: 7px; margin: 0; }
+.end-form label { font-size: 12px; font-weight: 700; color: var(--ink); }
+.end-form-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.end-form input[type=email] {
+  flex: 1 1 180px; min-width: 0; min-height: 46px; padding: 11px 12px;
+  font-size: 16px; font-family: inherit; color: var(--ink); background: var(--paper-2);
+  border: 2px solid var(--ink); border-radius: 11px;
+}
+.end-form input[type=email]::placeholder { color: #6F7C90; }
+.end-form input[type=email]:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(43, 103, 224, .22); }
+.end-form button {
+  flex: 1 1 170px; min-height: 46px; padding: 11px 16px; cursor: pointer;
+  border-radius: 11px; border: 2px solid var(--ink); background: var(--ink); color: #fff;
+  font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 14.5px; line-height: 1.15;
+  transition: background .16s ease, transform .16s ease;
+}
+.end-form button:hover:not(:disabled) { background: var(--blue-d); transform: translateY(-1px); }
+.end-form button:disabled { opacity: .62; cursor: wait; }
+.end-form small { display: block; font-size: 11.5px; line-height: 1.42; color: #536176; }
+.end-form small.error { color: #8E2435; font-weight: 700; }
+.end-form small a { color: var(--blue-d); font-weight: 700; }
+.end-form .hp { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+.end-fine { margin: 9px 0 0 !important; font-size: 11.5px !important; color: #5A677C !important; }
+.end-fine a, .end-more a { color: var(--blue-d); font-weight: 600; }
+.pack-prices { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 11px; padding: 0; }
+.pack-prices li { display: inline-flex; align-items: baseline; gap: 5px; padding: 5px 9px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--ink); }
+.pack-prices strong { font-family: "Unbounded", sans-serif; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
+.end-box--packs .btn { width: 100%; min-height: 46px; padding: 11px 14px; font-size: 14px; box-shadow: 4px 4px 0 var(--gold-2); }
+.end-more { margin: 10px 0 0 !important; font-size: 12px !important; line-height: 1.5 !important; color: #536176 !important; }
+.result-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-top: 14px; }
+.result-foot .btn { min-height: 42px; padding: 9px 16px; font-size: 13.5px; }
+.result-foot p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #536176; }
+.result-foot a { color: var(--blue-d); font-weight: 600; }
+
+/* Rules recap */
+.rules-recap { padding: 16px 0 48px; background: var(--paper); }
+.recap-head { max-width: 820px; margin-bottom: 18px; }
+.recap-head .kicker { margin-bottom: 8px; }
+.recap-head h2 { font-size: clamp(26px, 3.6vw, 40px); margin-bottom: 10px; }
+.recap-head p:last-child { margin: 0; font-size: 14.5px; line-height: 1.55; color: #3E4A60; }
+.recap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.recap-card {
+  --acc: var(--blue);
+  background: var(--paper-2); border: 2px solid var(--ink); border-radius: 17px;
+  padding: 14px 15px 13px; box-shadow: 4px 4px 0 var(--acc); min-width: 0;
+}
+.recap-card:nth-child(1) { --acc: var(--gold-2); }
+.recap-card:nth-child(2) { --acc: var(--teal); }
+.recap-card:nth-child(3) { --acc: var(--violet); }
+.recap-card:nth-child(4) { --acc: var(--magenta); }
+.recap-num { display: inline-block; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .06em; color: var(--blue-d); margin-bottom: 4px; }
+.recap-card h3 { margin: 0 0 5px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 16px; line-height: 1.18; letter-spacing: -.02em; color: var(--ink); }
+.recap-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #3E4A60; }
+.recap-card strong { color: var(--ink); }
+.recap-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid var(--line); }
+.recap-foot p { margin: 0; font-size: 13px; line-height: 1.45; color: #3E4A60; }
+.recap-foot p strong { color: var(--ink); }
+.recap-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; font-weight: 600; }
+.recap-links a { color: var(--blue-d); text-decoration: underline; text-underline-offset: 3px; }
+.recap-links a:hover { color: var(--ink); }
+.play-footer { padding: 28px 0 34px; }
+
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .play-hero .wrap { grid-template-columns: 1fr; gap: 0; }
+  .play-art { display: none; }
+  .play-orbit { right: -210px; top: -120px; }
+  .result-cta-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .play-hero { padding: 22px 0 24px; }
+  .play-hero .eyebrow { font-size: 11px; padding: 5px 10px; margin-bottom: 10px; }
+  .play-hero h1 { font-size: clamp(31px, 9.6vw, 40px); }
+  .play-hero .lead { font-size: 14.5px; line-height: 1.48; margin-top: 10px; }
+  .play-facts { gap: 5px; margin-top: 12px; }
+  .play-facts li { padding: 4px 8px; font-size: 11px; }
+  .play-facts strong { font-size: 10px; }
+  .play-hero-actions { margin-top: 13px; flex-direction: column; align-items: stretch; }
+  .play-hero-actions .btn { width: 100%; min-height: 44px; padding: 10px 16px; font-size: 14px; }
+  .play-hero-note { font-size: 11px; text-align: center; }
+  .play-section { padding: 16px 0 26px; }
+  .demo-shell { border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); }
+  .shell-top { padding: 11px 13px; gap: 7px 10px; }
+  .shell-round strong { font-size: 17px; }
+  .shell-crew { flex-basis: 100%; order: 3; font-size: 12px; }
+  .shell-restart { margin-left: auto; min-height: 38px; padding: 0 11px; font-size: 12px; }
+  .hud { padding: 11px 13px 13px; gap: 9px; }
+  .hud-label { font-size: 9.5px; letter-spacing: .08em; }
+  .hud-label span { font-size: 10px; }
+  .hud-value strong { font-size: 20px; }
+  .hud-value em { font-size: 11px; }
+  .hud-note { font-size: 10px; }
+  .pips { gap: 2px; height: 7px; margin-top: 7px; }
+  .meter { height: 8px; margin-top: 6px; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 11px 13px 0; }
+  .flow li { padding: 6px 5px; font-size: 11.5px; gap: 6px; justify-content: flex-start; }
+  .flow li span { width: 19px; height: 19px; font-size: 9px; }
+  .turn-area { padding: 12px 13px 15px; }
+  .phase-head { gap: 8px; margin-bottom: 10px; }
+  .phase-num { width: 26px; height: 26px; font-size: 10.5px; }
+  .phase-title { font-size: 18px; }
+  .phase-desc { font-size: 13px; line-height: 1.44; }
+  .attune-grid { gap: 8px; }
+  .attune-btn { padding: 10px 10px 10px; min-height: 0; border-radius: 13px; box-shadow: 3px 3px 0 var(--acc); }
+  .attune-btn::before { left: 10px; right: 10px; }
+  .attune-title { font-size: 13.5px; }
+  .attune-gain { font-size: 10.5px; }
+  .attune-desc { font-size: 10.8px; line-height: 1.32; }
+  .attune-badge { font-size: 8px; padding: 2px 5px; }
+  .coach { font-size: 12px; padding: 8px 10px; margin-top: 8px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .card { padding: 9px 8px 9px; border-radius: 12px; box-shadow: 2px 2px 0 rgba(7, 13, 29, .16); }
+  .card h4 { font-size: 12px; }
+  .card-eff { font-size: 10.8px; line-height: 1.32; }
+  .card-head { min-height: 22px; margin-bottom: 3px; }
+  .card-band { font-size: 8.5px; letter-spacing: .06em; }
+  .card-cost { min-width: 22px; height: 22px; font-size: 10px; }
+  .card-cost.is-free { font-size: 8px; }
+  .zone-head { margin-bottom: 6px; }
+  .zone-head h3 { font-size: 14px; }
+  .zone-chip { font-size: 10px; padding: 2px 7px; }
+  .zone-action { gap: 8px; margin-top: 8px; }
+  .zone-hint { flex-basis: 100%; font-size: 12.5px; }
+  .btn-game { width: 100%; min-height: 46px; font-size: 14.5px; padding: 10px 14px; }
+  .buy-area { padding: 9px 10px; }
+  .log-panel { padding: 10px 10px 9px; margin-top: 11px; }
+  .log-head h3 { font-size: 13px; }
+  .log-total { font-size: 11px; }
+  .play-log li { padding: 6px 8px; }
+  .log-card { font-size: 12px; }
+  .log-gain { font-size: 11px; }
+  .log-why { font-size: 10.8px; }
+  .log-note { font-size: 10.5px; }
+  .result-panel { padding: 15px 13px 16px; }
+  .result-main { padding-bottom: 13px; }
+  .result-main h2 { font-size: 28px; }
+  .result-lead { font-size: 14px; line-height: 1.48; }
+  .result-score-row { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+  .score-card { padding: 12px 14px; border-radius: 15px; box-shadow: 4px 4px 0 var(--gold); }
+  .score-line strong { font-size: 44px; }
+  .result-stats div { padding: 8px 9px; border-radius: 11px; }
+  .result-stats dt { font-size: 9.5px; }
+  .result-stats dd { font-size: 15px; }
+  .end-box { padding: 13px 12px 13px; border-radius: 15px; box-shadow: 3px 3px 0 var(--ink); }
+  .end-box h3 { font-size: 18px; }
+  .end-box > p { font-size: 13px; }
+  .end-form button { flex-basis: 100%; }
+  .result-foot { margin-top: 12px; }
+  .result-foot .btn { width: 100%; }
+  .result-foot p { font-size: 12px; }
+  .rules-recap { padding: 8px 0 32px; }
+  .recap-head { margin-bottom: 13px; }
+  .recap-head h2 { font-size: 26px; }
+  .recap-head p:last-child { font-size: 13px; }
+  .recap-grid { grid-template-columns: 1fr; gap: 9px; }
+  .recap-card { padding: 11px 12px 11px; border-radius: 14px; box-shadow: 3px 3px 0 var(--acc); }
+  .recap-card h3 { font-size: 15px; }
+  .recap-card p { font-size: 13px; line-height: 1.46; }
+  .recap-foot { margin-top: 12px; padding-top: 10px; }
+  .recap-foot p { font-size: 12px; }
+  .recap-links { font-size: 12.5px; gap: 5px 12px; }
+  .play-footer { padding: 22px 0 28px; }
+}
+@media (max-width: 380px) {
+  .play-hero .wrap, .play-section .wrap, .rules-recap .wrap, .play-page .top .wrap { padding-left: 12px; padding-right: 12px; }
+  .play-hero h1 { font-size: 30px; }
+  .play-facts li { font-size: 10.5px; padding: 4px 7px; }
+  .shell-top { padding: 10px 11px; }
+  .hud { padding: 10px 11px 12px; gap: 8px; }
+  .hud-value strong { font-size: 18px; }
+  .hud-note { font-size: 9.5px; }
+  .flow { padding: 10px 11px 0; }
+  .turn-area { padding: 11px 11px 13px; }
+  .attune-grid { gap: 6px; }
+  .attune-btn { padding: 9px 8px 9px; }
+  .attune-title { font-size: 12.5px; }
+  .attune-desc { font-size: 10.2px; }
+  .cards { gap: 6px; }
+  .card { padding: 8px 7px 8px; }
+  .card h4 { font-size: 11.5px; }
+  .card-eff { font-size: 10.2px; }
+  .result-panel { padding: 13px 11px 14px; }
+  .result-main h2 { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-orbit .ring { animation: none !important; }
+  .play-fan .pf-card { animation: none !important; }
+  .attune-btn.is-wrong { animation: none !important; }
+  .meter i, .pips i { transition: none !important; }
+}
+</style>
+</head>
+<body class="play-page">
+<a class="skip" href="#game">Skip to the demo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#F2B84B" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="#7350E8" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="5" fill="#2B67E0"/>
+        <circle cx="20" cy="20" r="1.8" fill="#fff"/>
+        <circle cx="20" cy="3" r="2" fill="#F2B84B"/>
+      </svg>
+      <span class="brand-text">RESONANCE<small>Solo demo</small></span>
+    </a>
+    <nav aria-label="Site">
+      <a class="nav-link" href="index.html">Main page</a>
+      <a class="nav-link" href="learn.html">Learn to play</a>
+      <a class="nav-link" href="index.html#tiers">Packs &amp; buy</a>
+      <a class="nav-cta" href="index.html#signup">Launch list</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="index.html">Main page</a>
+          <a href="learn.html">Learn to play</a>
+          <a href="index.html#tiers">Packs &amp; buy</a>
+          <a href="index.html#signup">Launch list</a>
+          <a class="mm-cta" href="index.html#signup">Join the launch list</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="play-hero">
+  <svg class="play-orbit" viewBox="0 0 660 660" aria-hidden="true">
+    <g class="ring">
+      <circle cx="330" cy="330" r="300" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+      <circle cx="330" cy="330" r="250" fill="none" stroke="#F2B84B" stroke-width="1.5" stroke-dasharray="3 11" opacity=".55"/>
+      <circle cx="330" cy="330" r="195" fill="none" stroke="#7350E8" stroke-width="1.5" opacity=".5"/>
+      <circle cx="330" cy="330" r="140" fill="none" stroke="#2B67E0" stroke-width="1.5" opacity=".55"/>
+      <circle cx="330" cy="330" r="85" fill="none" stroke="#C43D8E" stroke-width="1.5" opacity=".6"/>
+      <circle cx="330" cy="30" r="4" fill="#F2B84B"/>
+      <circle cx="580" cy="330" r="3.5" fill="#7350E8"/>
+      <circle cx="330" cy="580" r="3.5" fill="#C43D8E"/>
+      <circle cx="190" cy="330" r="3" fill="#2B67E0"/>
+    </g>
+    <g class="ring ring-rev">
+      <circle cx="330" cy="330" r="275" fill="none" stroke="rgba(99,230,210,.22)" stroke-width="1" stroke-dasharray="2 15"/>
+      <circle cx="330" cy="55" r="3" fill="#63E6D2"/>
+      <circle cx="560" cy="460" r="3" fill="#F2B84B"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="play-hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Free solo demo · 7 guided turns · about 60 seconds</p>
+      <h1>ONE CREW. <span>ONE WATCH.</span></h1>
+      <p class="lead">Play the <strong>Resonance</strong> solo mode in your browser. Take one Helmsman crew, use real cards, and reach <strong>70 Harmony</strong> before Dissonance reaches 9. No signup to play.</p>
+      <ul class="play-facts" aria-label="Demo facts">
+        <li><strong>7</strong> guided turns</li>
+        <li><strong>1</strong> crew</li>
+        <li><strong>70</strong> Harmony goal</li>
+        <li><strong>9</strong> Dissonance limit</li>
+      </ul>
+      <div class="play-hero-actions">
+        <a class="btn btn-primary" href="#game">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          Start the demo
+        </a>
+        <a class="btn btn-ghost" href="index.html#tiers">See the paid packs — from $9</a>
+      </div>
+      <p class="play-hero-note">Guided example with fixed draws. Every card and rule is from the base game.</p>
+    </div>
+    <div class="play-art" aria-hidden="true">
+      <div class="play-fan">
+        <div class="card card--l pf-card pf-a">
+          <div class="card-head"><span class="card-band">LOW</span><span class="card-cost is-free">FREE</span></div>
+          <h4>Pulse</h4>
+          <p class="card-eff">+1 Signal</p>
+        </div>
+        <div class="card card--m pf-card pf-b">
+          <div class="card-head"><span class="card-band">MID</span><span class="card-cost">4</span></div>
+          <h4>Calm Waters</h4>
+          <p class="card-eff">+1 Harmony · Draw 2 cards</p>
+        </div>
+        <div class="card card--h pf-card pf-c">
+          <div class="card-head"><span class="card-band">HIGH</span><span class="card-cost">7</span></div>
+          <h4>Final Note</h4>
+          <p class="card-eff">+6 Harmony · <strong>Chain:</strong> +2 Harmony</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="play-section" id="game" aria-label="Free solo demo">
+  <div class="wrap">
+    <div class="demo-shell" id="demo-shell">
+      <div class="shell-top">
+        <div class="shell-round" aria-label="Round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
+        <div class="shell-crew"><span class="crew-tag">Crew · Helmsman</span><span><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
+        <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
+      </div>
+
+      <div class="hud" role="group" aria-label="Game status">
+        <div class="hud-stat hud-harmony">
+          <div class="hud-label">Harmony <span>goal 70</span></div>
+          <div class="hud-value"><strong id="hud-harmony">0</strong><em>/ 70</em></div>
+          <div class="meter" id="harmony-meter" role="progressbar" aria-label="Harmony" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0"><i id="harmony-fill"></i></div>
+        </div>
+        <div class="hud-stat hud-dissonance" id="hud-dissonance-box">
+          <div class="hud-label">Dissonance <span>limit 9</span></div>
+          <div class="hud-value"><strong id="hud-dissonance">0</strong><em>/ 9</em></div>
+          <div class="pips" id="dissonance-pips" role="progressbar" aria-label="Dissonance" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="hud-stat hud-signal">
+          <div class="hud-label">Signal <span>this turn</span></div>
+          <div class="hud-value"><strong id="hud-signal">0</strong></div>
+          <p class="hud-note">Earn it, then spend it at the Array.</p>
+        </div>
+      </div>
+
+      <ol class="flow" id="turn-steps" aria-label="Turn steps">
+        <li data-step="attune" class="is-current"><span>1</span>Attune</li>
+        <li data-step="play"><span>2</span>Play cards</li>
+        <li data-step="buy"><span>3</span>Buy</li>
+        <li data-step="end"><span>4</span>End round</li>
+      </ol>
+
+      <div id="game-live">
+        <div class="turn-area">
+          <div class="phase-head">
+            <span class="phase-num" id="phase-num" aria-hidden="true">1</span>
+            <div>
+              <h2 class="phase-title" id="phase-title">Round 1: Attune</h2>
+              <p class="phase-desc" id="phase-desc">Read your hand and the Array. Then choose Attune Signal or Attune Harmony.</p>
+            </div>
+          </div>
+
+          <div class="attune-panel" id="attune-panel">
+            <div class="attune-grid" id="attune-grid">
+              <button class="attune-btn attune-btn--signal" id="attune-signal" type="button" aria-describedby="coach">
+                <span class="attune-badge" id="badge-signal" hidden>Guided pick</span>
+                <span class="attune-title">Attune Signal</span>
+                <span class="attune-gain">+1 Signal</span>
+                <span class="attune-desc">The first card you play gives +1 Signal. Spend it at the Array.</span>
+              </button>
+              <button class="attune-btn attune-btn--harmony" id="attune-harmony" type="button" aria-describedby="coach">
+                <span class="attune-badge" id="badge-harmony" hidden>For the finish</span>
+                <span class="attune-title">Attune Harmony</span>
+                <span class="attune-gain">+1 Harmony</span>
+                <span class="attune-desc">The first card you play gives +1 Harmony. Push toward 70.</span>
+              </button>
+            </div>
+            <p class="coach" id="coach" role="status" aria-live="polite" hidden></p>
+          </div>
+
+          <section class="zone" id="hand-zone" aria-labelledby="hand-title">
+            <div class="zone-head">
+              <h3 id="hand-title">Your hand</h3>
+              <span class="zone-chip" id="hand-count">4 cards</span>
+            </div>
+            <div class="cards cards--hand" id="hand-cards"></div>
+            <div class="hand-done" id="hand-done" hidden></div>
+            <div class="zone-action" id="play-area">
+              <p class="zone-hint" id="play-hint">Choose Attune first. You may look at your hand and the Array before you choose.</p>
+              <button class="btn btn-primary btn-game" id="play-btn" type="button" disabled>Play hand</button>
+            </div>
+          </section>
+
+          <section class="zone" id="array-zone" aria-labelledby="array-title">
+            <div class="zone-head">
+              <h3 id="array-title">The Array</h3>
+              <span class="zone-chip" id="array-chip">4 face-up station cards</span>
+            </div>
+            <div class="cards cards--array" id="array-cards"></div>
+            <div class="zone-action buy-area" id="buy-area" hidden>
+              <p class="zone-hint" id="buy-note"></p>
+              <button class="btn btn-primary btn-game" id="buy-btn" type="button"></button>
+            </div>
+          </section>
+
+          <section class="log-panel" id="log-panel" aria-labelledby="log-title" hidden>
+            <div class="log-head">
+              <h3 id="log-title">This turn, card by card</h3>
+              <span class="log-total" id="log-total"></span>
+            </div>
+            <ol class="play-log" id="play-log"></ol>
+            <p class="log-note">Resonance: +1 Harmony when the band is already open. Chain: the card's extra effect when the band is already open. Afterburner: +1 Signal on your first Low card each turn. Attune does not trigger Resonance or Chain.</p>
+          </section>
+        </div>
+        <p class="sr-only" id="status-live" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="result-panel" id="result-panel" hidden aria-labelledby="result-title">
+        <div class="result-main">
+          <p class="kicker">Demo complete · Solo win</p>
+          <h2 id="result-title" tabindex="-1">You held the line.</h2>
+          <p class="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
+          <div class="result-score-row">
+            <div class="score-card">
+              <span class="score-label">Final score</span>
+              <div class="score-line"><strong id="res-score">3</strong><span>/ 9</span></div>
+              <p id="res-score-calc">9 − 6 Dissonance = 3</p>
+            </div>
+            <dl class="result-stats">
+              <div><dt>Harmony</dt><dd id="res-harmony">70 / 70</dd></div>
+              <div><dt>Dissonance at win</dt><dd id="res-dissonance">6 / 9</dd></div>
+              <div><dt>Rounds</dt><dd id="res-rounds">7</dd></div>
+              <div><dt>Station cards bought</dt><dd id="res-buys">6</dd></div>
+            </dl>
+          </div>
+          <p class="result-final" id="res-final">Final turn: 9 cards played for +26 Harmony.</p>
+          <p class="result-note">This was a guided example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards — and the same 70 Harmony goal.</p>
+        </div>
+
+        <div class="result-cta-grid">
+          <div class="end-box end-box--signup">
+            <p class="kicker">Launch list</p>
+            <h3>Want the full game?</h3>
+            <p>Join the launch list. I will send one message when the Gamefound campaign opens, plus one reminder before it closes.</p>
+            <form id="demo-signup-form" class="end-form" action="https://sendm8.com/f/fsbq01e14g" method="POST" novalidate>
+              <label for="demo-email">Email address</label>
+              <div class="end-form-row">
+                <input id="demo-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" aria-describedby="demo-signup-note">
+                <button type="submit" id="demo-signup-btn">Join the launch list</button>
+              </div>
+              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="launch_list" value="yes">
+              <input type="hidden" name="_subject" value="Resonance launch list signup">
+              <input type="hidden" name="welcome_opt_in" value="no">
+              <input type="hidden" name="welcome_consent" value="No">
+              <small id="demo-signup-note" role="status" aria-live="polite">Your email is used only for Resonance launch updates: one message when the campaign opens and one reminder before it closes. No newsletter, no spam. Nothing is charged now. Reply “remove” to delete your address.</small>
+            </form>
+            <p class="end-fine">No charge now. <a href="index.html#signup">Open the full signup form</a> if you also want the optional 4-email welcome series.</p>
+          </div>
+          <div class="end-box end-box--packs">
+            <p class="kicker">Paid packs</p>
+            <h3>Print the full game</h3>
+            <p>Digital print-and-play PDFs in A4 and US Letter, Colour and Low-ink. The CREW pack has the full 17-page (A4) rulebook with solo mode.</p>
+            <ul class="pack-prices">
+              <li><strong>CREW</strong> $9</li>
+              <li><strong>ARCHITECT</strong> $15</li>
+              <li><strong>BROADCAST</strong> $25</li>
+            </ul>
+            <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the paid packs — from $9</a>
+            <p class="end-more"><a href="preview.html">Look inside the PDFs</a> · <a href="learn.html">Learn to play in 60 seconds</a> · <a href="Resonance_First_Signal_Starter_Pack.pdf" download>Free print demo (PDF)</a></p>
+          </div>
+        </div>
+
+        <div class="result-foot">
+          <button class="btn btn-outline btn-sm" id="replay-btn" type="button">Play the demo again</button>
+          <p><a href="quick-start.pdf" download>Free quick-start sheet (1 page PDF)</a> · <a href="index.html">Back to the main page</a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="rules-recap" aria-labelledby="recap-title">
+  <div class="wrap">
+    <div class="recap-head">
+      <p class="kicker">The real solo rules</p>
+      <h2 id="recap-title">What you just played</h2>
+      <p><strong>Solo setup:</strong> one crew, its 12-card deck, four Array slots, goal 70 Harmony and Dissonance limit 9. No extra cards. This demo uses the one-crew solo mode from the base rulebook. All cards are real base-game cards; the hands and Array draws are fixed for a 7-turn example, while the full game shuffles and deals at random.</p>
+    </div>
+    <div class="recap-grid">
+      <article class="recap-card">
+        <span class="recap-num">01</span>
+        <h3>Goal and clock</h3>
+        <p><strong>One crew, 70 Harmony.</strong> Win at once when Harmony reaches 70, at any point in your turn. Dissonance starts on 0. At the end of every round it moves up 1. When it reaches 9, the wave hits and you lose.</p>
+      </article>
+      <article class="recap-card">
+        <span class="recap-num">02</span>
+        <h3>Attune each turn</h3>
+        <p>At the start of your turn, choose <strong>Signal</strong> or <strong>Harmony</strong>. The first card you play this turn gives <strong>+1 Signal</strong> or <strong>+1 Harmony</strong>. Attune is a bonus, not a card effect: it does not trigger Resonance or Chain.</p>
+      </article>
+      <article class="recap-card">
+        <span class="recap-num">03</span>
+        <h3>Resonance and Chain</h3>
+        <p>When you play a card, if you already played a card of the <strong>same band</strong> this turn, it gives <strong>+1 Harmony</strong> from Resonance and also gets its <strong>Chain</strong> bonus if it has one. Low is blue, Mid is violet, High is pink.</p>
+      </article>
+      <article class="recap-card">
+        <span class="recap-num">04</span>
+        <h3>Buy, end, score</h3>
+        <p>Spend <strong>Signal</strong> on station cards in the <strong>Array</strong>. Bought cards go to your discard pile, not your hand. Unspent Signal is lost when your turn ends. End your turn: discard your hand and played cards, then draw 4. <strong>Score:</strong> 9 minus the Dissonance marker when you win.</p>
+      </article>
+    </div>
+    <div class="recap-foot">
+      <p><strong>Helmsman Afterburner:</strong> Once per turn, when you play a Low-band card, gain +1 Signal.</p>
+      <div class="recap-links">
+        <a href="index.html#tiers">See the paid packs — from $9</a>
+        <a href="index.html#signup">Join the launch list</a>
+        <a href="quick-start.pdf" download>Free quick-start PDF</a>
+        <a href="learn.html">Learn to play in 60 seconds</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="play-footer">
+  <div class="wrap">
+    <div><strong>Resonance: Base Game</strong> · digital print-and-play. Solo mode: one crew, 70 Harmony, Attune each turn.<br>
+      Guided browser demo with fixed draws; rules and cards match the base game.</div>
+    <div><a href="index.html">Main page</a> · <a href="learn.html">Learn to play</a> · <a href="preview.html">Look inside</a> · <a href="index.html#tiers">Packs &amp; buy</a> · <a href="index.html#signup">Launch list</a></div>
+  </div>
+</footer>
+
+<script id="demo-data" type="application/json">{"goal":70,"limit":9,"crew":"H","score_base":9,"crew_ability":"Once per turn, when you play a Low-band card, gain +1 Signal.","crew_name":"Helmsman","crew_ability_name":"Afterburner","array_start":["S19","S12","S07","S36"],"station_refills":["S14","S32","S17","S33","S06","S05"],"cards":{"B01":{"code":"B01","name":"Pulse","band":"L","cost":null,"kind":"basic","sig":1,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"B02":{"code":"B02","name":"Tune","band":"H","cost":null,"kind":"basic","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"H1":{"code":"H1","name":"Thruster Burn","band":"L","cost":null,"kind":"crew","sig":2,"har":0,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0},"H2":{"code":"H2","name":"Slingshot","band":"L","cost":null,"kind":"crew","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S19":{"code":"S19","name":"Calm Waters","band":"M","cost":4,"kind":"station","sig":0,"har":1,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S12":{"code":"S12","name":"Master Clock","band":"L","cost":6,"kind":"station","sig":4,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S07":{"code":"S07","name":"Low Tide","band":"L","cost":4,"kind":"station","sig":1,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S36":{"code":"S36","name":"Final Note","band":"H","cost":7,"kind":"station","sig":0,"har":6,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0},"S14":{"code":"S14","name":"Filter Hum","band":"M","cost":3,"kind":"station","sig":0,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S32":{"code":"S32","name":"Harmonic Loom","band":"H","cost":5,"kind":"station","sig":1,"har":3,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S17":{"code":"S17","name":"Tide Reader","band":"M","cost":4,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S33":{"code":"S33","name":"Vault Key","band":"H","cost":5,"kind":"station","sig":0,"har":4,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S06":{"code":"S06","name":"Pulse Foundry","band":"L","cost":4,"kind":"station","sig":4,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S05":{"code":"S05","name":"Low Hum","band":"L","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0}},"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Pulse and Afterburner can make 4 Signal — enough for Calm Waters. Attune Signal.","wrong":"Harmony is useful later. This guided line needs Signal now: two Pulses with Attune and Afterburner make 4 Signal to buy Calm Waters.","hand":["B01","B02","B02","B01"],"draw_queue":[],"play_order":["B01","B02","B02","B01"],"buy":{"slot":0,"card":"S19"},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile. Then end the round: Dissonance moves up 1."},{"round":2,"attune":"signal","attune_any":false,"tip":"Slingshot with Attune and Afterburner starts you at 3 Signal. The later Pulse makes 4 — enough for Low Tide.","wrong":"Harmony would add 1 Harmony, but Low Tide costs 4 Signal. Pick Attune Signal for this guided line.","hand":["H2","B02","B02","B01"],"draw_queue":[],"play_order":["H2","B02","B02","B01"],"buy":{"slot":2,"card":"S07"},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 8 Signal — enough for Final Note (cost 7).","wrong":"This guided line picks Attune Signal for 8 Signal. Attune Harmony would also afford Final Note (7 Signal), but the guided line follows the Signal plan.","hand":["H2","H1","B01","H1"],"draw_queue":[],"play_order":["H2","H1","H1","B01"],"buy":{"slot":3,"card":"S36"},"buy_hint":"Spend 7 Signal on Final Note. It goes to your discard pile. Keep 1 unused Signal? It is lost at the end of your turn."},{"round":4,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards. Attune Signal gives 1 Signal on the first card, and Afterburner adds 1 later. You need 4 Signal for Tide Reader.","wrong":"Tide Reader costs 4 Signal. Calm Waters gives 0 Signal, so Attune Signal is needed here.","hand":["S19","B02","S36","B01"],"draw_queue":["B02","B01"],"play_order":["S19","B02","S36","B01","B02","B01"],"buy":{"slot":3,"card":"S17"},"buy_hint":"Spend 4 Signal on Tide Reader. It draws a card when you play it. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Pulse and Thruster Burn make 5 Signal with Attune and Afterburner — enough for Vault Key (+4 Harmony).","wrong":"Vault Key costs 5 Signal. Attune Signal this turn so you can buy it.","hand":["B01","H1","B02","B02"],"draw_queue":[],"play_order":["B01","H1","B02","B02"],"buy":{"slot":3,"card":"S33"},"buy_hint":"Spend 5 Signal on Vault Key. It goes to your discard pile. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 7 Signal — enough for Master Clock (cost 6).","wrong":"This guided line picks Attune Signal for 7 Signal. Attune Harmony would give 6 Signal and still afford Master Clock (cost 6).","hand":["H1","H2","B01","H2"],"draw_queue":[],"play_order":["H2","H1","B01","H2"],"buy":{"slot":1,"card":"S12"},"buy_hint":"Spend 6 Signal on Master Clock. It goes to your discard pile. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 44 Harmony. The cards in your hand and deck can finish the job. Attune Harmony to add +1 Harmony to the first card. Attune Signal also works.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["S07","S17","S33","B01"],"draw_queue":["S12","S36","B02","S19","B01","H1"],"play_order":["S07","S17","S12","S19","H1","S33","S36","B01","B02","B01"],"buy":null,"buy_hint":""}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  var CONTACT_EMAIL = "belisarius7393@gmail.com";
+  var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, className, text) {
+    var n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function setCoach(text, kind) {
+    var c = $("coach");
+    if (!c) return;
+    if (!text) { c.hidden = true; c.textContent = ""; c.className = "coach"; return; }
+    c.hidden = false;
+    c.textContent = text;
+    c.className = "coach" + (kind ? " is-" + kind : "");
+  }
+  function announce(text) {
+    var live = $("status-live");
+    if (live) live.textContent = text;
+  }
+
+  var data;
+  try {
+    data = JSON.parse($("demo-data").textContent);
+  } catch (e) {
+    return;
+  }
+
+  var BAND = { L: "LOW", M: "MID", H: "HIGH" };
+  var BAND_NAME = { L: "Low", M: "Mid", H: "High" };
+  var state = {};
+
+  function card(code) { return data.cards[code]; }
+  function attuneLabel(choice) { return choice === "signal" ? "Signal" : "Harmony"; }
+  function drawPhrase(n) { return "Draw " + n + (n === 1 ? " card" : " cards"); }
+
+  function effectHTML(c) {
+    var parts = [];
+    if (c.sig) parts.push("+" + c.sig + " Signal");
+    if (c.har) parts.push("+" + c.har + " Harmony");
+    if (c.draw) parts.push(drawPhrase(c.draw));
+    if (c.damp) parts.push("Move Dissonance back " + c.damp);
+    var chain = [];
+    if (c.csig) chain.push("+" + c.csig + " Signal");
+    if (c.char) chain.push("+" + c.char + " Harmony");
+    if (c.cdraw) chain.push(drawPhrase(c.cdraw));
+    if (c.cdamp) chain.push("Move Dissonance back " + c.cdamp);
+    var base = parts.join(" · ");
+    if (chain.length) {
+      var ch = "Chain: " + chain.join(" · ");
+      return (base ? base + " · " : "") + "<strong>" + ch + "</strong>";
+    }
+    return base || "No effect";
+  }
+
+  function cardNode(code, opts) {
+    opts = opts || {};
+    var c = card(code);
+    var art = el("article", "card card--" + c.band.toLowerCase());
+    if (opts.target) art.classList.add("is-target");
+    if (opts.dim) art.classList.add("is-dim");
+    var head = el("div", "card-head");
+    head.appendChild(el("span", "card-band", BAND[c.band]));
+    var cost = el("span", "card-cost" + (c.cost === null || c.cost === undefined ? " is-free" : ""));
+    if (c.cost === null || c.cost === undefined) {
+      cost.textContent = "FREE";
+      cost.setAttribute("aria-label", "No Signal cost");
+    } else {
+      var num = document.createTextNode(String(c.cost));
+      cost.appendChild(num);
+      cost.appendChild(el("span", "sr-only", " Signal cost"));
+    }
+    head.appendChild(cost);
+    art.appendChild(head);
+    art.appendChild(el("h4", "", c.name));
+    var eff = el("p", "card-eff");
+    eff.innerHTML = effectHTML(c);
+    art.appendChild(eff);
+    return art;
+  }
+
+  function updateHUD() {
+    $("hud-round").textContent = String(state.round + 1);
+    $("hud-harmony").textContent = String(state.harmony);
+    var meter = $("harmony-meter");
+    meter.setAttribute("aria-valuenow", String(state.harmony));
+    $("harmony-fill").style.width = Math.min(100, (state.harmony / data.goal) * 100).toFixed(1) + "%";
+    $("hud-dissonance").textContent = String(state.dissonance);
+    var pips = $("dissonance-pips");
+    pips.setAttribute("aria-valuenow", String(state.dissonance));
+    pips.setAttribute("aria-valuetext", state.dissonance + " of " + data.limit);
+    var dots = pips.querySelectorAll("i");
+    for (var i = 0; i < dots.length; i++) {
+      if (i < state.dissonance) dots[i].classList.add("is-on");
+      else dots[i].classList.remove("is-on");
+    }
+    var danger = state.dissonance >= data.limit - 2;
+    pips.classList.toggle("is-danger", danger);
+    $("hud-dissonance-box").classList.toggle("is-danger", danger);
+    $("hud-signal").textContent = String(state.signal);
+  }
+
+  function updateFlow() {
+    var phase = state.phase;
+    var map = { attune: 0, play: 1, buy: 2 };
+    var items = $("turn-steps").querySelectorAll("li");
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.remove("is-current", "is-done", "is-next");
+    }
+    if (phase === "result") {
+      for (var r = 0; r < items.length; r++) items[r].classList.add("is-done");
+      return;
+    }
+    var cur = map[phase];
+    items[cur].classList.add("is-current");
+    for (var d = 0; d < cur; d++) items[d].classList.add("is-done");
+    if (phase === "buy") items[3].classList.add("is-next");
+  }
+
+  function renderPhase() {
+    var t = state.turn;
+    var phase = state.phase;
+    var attunePanel = $("attune-panel");
+    var handCards = $("hand-cards");
+    var handDone = $("hand-done");
+    var playArea = $("play-area");
+    var playBtn = $("play-btn");
+    var buyArea = $("buy-area");
+    var logPanel = $("log-panel");
+    var attSignal = $("attune-signal");
+    var attHarmony = $("attune-harmony");
+
+    updateFlow();
+    updateHUD();
+
+    if (phase === "attune") {
+      $("phase-num").textContent = "1";
+      $("phase-title").textContent = "Round " + (state.round + 1) + ": Attune";
+      $("phase-desc").textContent = t.tip;
+      attunePanel.hidden = false;
+      attunePanel.classList.remove("is-locked");
+      handCards.hidden = false;
+      handDone.hidden = true;
+      playArea.hidden = false;
+      playBtn.disabled = true;
+      $("play-hint").textContent = "Choose Attune first. You may look at your hand and the Array before you choose.";
+      buyArea.hidden = true;
+      logPanel.hidden = true;
+      renderHand();
+      renderAttuneButtons();
+    } else if (phase === "play") {
+      $("phase-num").textContent = "2";
+      $("phase-title").textContent = "Play your hand";
+      $("phase-desc").textContent = "The hand plays in a guided order. Resonance and Chain trigger when a band is already open; Afterburner adds +1 Signal on your first Low card.";
+      attunePanel.hidden = false;
+      attunePanel.classList.add("is-locked");
+      handCards.hidden = false;
+      handDone.hidden = true;
+      playArea.hidden = false;
+      playBtn.disabled = false;
+      $("play-hint").textContent = "Play all cards in the guided order. Every gain is shown below the Array.";
+      buyArea.hidden = true;
+      logPanel.hidden = true;
+      renderHand();
+      renderAttuneButtons();
+    } else if (phase === "buy") {
+      $("phase-num").textContent = "3";
+      $("phase-title").textContent = "Buy, then end the round";
+      $("phase-desc").textContent = t.buy_hint;
+      attunePanel.hidden = true;
+      handCards.hidden = true;
+      handDone.hidden = false;
+      playArea.hidden = true;
+      buyArea.hidden = false;
+      logPanel.hidden = false;
+      renderHandDone();
+      renderBuy();
+      renderLog();
+    }
+    renderArray();
+  }
+
+  function renderAttuneButtons() {
+    var t = state.turn;
+    var sig = $("attune-signal");
+    var har = $("attune-harmony");
+    var locked = state.phase !== "attune";
+    var chosen = state.attune;
+    sig.disabled = locked;
+    har.disabled = locked;
+    sig.classList.toggle("is-chosen", chosen === "signal");
+    har.classList.toggle("is-chosen", chosen === "harmony");
+    sig.classList.toggle("is-dimmed", locked && chosen !== "signal");
+    har.classList.toggle("is-dimmed", locked && chosen !== "harmony");
+    var bs = $("badge-signal");
+    var bh = $("badge-harmony");
+    bs.hidden = true; bh.hidden = true;
+    if (t.attune_any) {
+      bs.hidden = false; bs.textContent = "Also wins";
+      bh.hidden = false; bh.textContent = "For the finish";
+    } else if (t.attune === "signal") {
+      bs.hidden = false; bs.textContent = "Guided pick";
+    } else {
+      bh.hidden = false; bh.textContent = "Guided pick";
+    }
+  }
+
+  function renderHand() {
+    var wrap = $("hand-cards");
+    wrap.innerHTML = "";
+    var hand = state.phase === "play" ? state.initialHand : state.hand;
+    for (var i = 0; i < hand.length; i++) wrap.appendChild(cardNode(hand[i]));
+    $("hand-count").textContent = hand.length + (hand.length === 1 ? " card" : " cards");
+  }
+
+  function renderHandDone() {
+    var total = state.events.reduce(function (a, e) { return { sig: a.sig + e.sig, har: a.har + e.har }; }, { sig: 0, har: 0 });
+    var box = $("hand-done");
+    box.innerHTML = "";
+    box.appendChild(el("strong", "", "Hand played: " + state.events.length + (state.events.length === 1 ? " card" : " cards") + " played."));
+    box.appendChild(document.createTextNode(" This turn: +" + total.har + " Harmony"));
+    if (total.sig) box.appendChild(document.createTextNode(" and +" + total.sig + " Signal."));
+    else box.appendChild(document.createTextNode("."));
+    box.appendChild(document.createTextNode(" Signal is spent at the Array now; unspent Signal is lost when the turn ends."));
+  }
+
+  function renderArray() {
+    var wrap = $("array-cards");
+    wrap.innerHTML = "";
+    var targetSlot = state.turn && state.turn.buy ? state.turn.buy.slot : -1;
+    for (var i = 0; i < state.array.length; i++) {
+      var isTarget = i === targetSlot;
+      var dim = state.phase === "buy" && !isTarget;
+      wrap.appendChild(cardNode(state.array[i], { target: isTarget, dim: dim }));
+    }
+    var chip = $("array-chip");
+    if (targetSlot >= 0 && state.array[targetSlot]) {
+      var tc = card(state.array[targetSlot]);
+      chip.textContent = "Guided buy: " + tc.name + " (" + tc.cost + " Signal)";
+      chip.classList.add("is-target");
+    } else {
+      chip.textContent = "4 face-up station cards";
+      chip.classList.remove("is-target");
+    }
+  }
+
+  function renderBuy() {
+    var t = state.turn;
+    if (!t.buy) { $("buy-area").hidden = true; return; }
+    var c = card(state.array[t.buy.slot]);
+    $("buy-note").innerHTML = "";
+    $("buy-note").appendChild(document.createTextNode("Buy "));
+    $("buy-note").appendChild(el("strong", "", c.name));
+    $("buy-note").appendChild(document.createTextNode(" for " + c.cost + " Signal. It goes to your discard pile, not your hand. Then the round ends: Dissonance moves from " + state.dissonance + " to " + (state.dissonance + 1) + "."));
+    $("buy-btn").textContent = "Buy " + c.name + " — " + c.cost + " Signal · end round";
+  }
+
+  function renderLog() {
+    var list = $("play-log");
+    list.innerHTML = "";
+    var totSig = 0, totHar = 0;
+    for (var i = 0; i < state.events.length; i++) {
+      var e = state.events[i];
+      var c = card(e.code);
+      totSig += e.sig; totHar += e.har;
+      var li = el("li", c.band.toLowerCase());
+      li.appendChild(el("span", "log-card", c.name));
+      var gain = el("span", "log-gain");
+      if (e.sig) gain.appendChild(el("span", "g-sig", "+" + e.sig + " Signal"));
+      if (e.sig && e.har) gain.appendChild(document.createTextNode(" · "));
+      if (e.har) gain.appendChild(el("span", "g-har", "+" + e.har + " Harmony"));
+      li.appendChild(gain);
+      var why = el("span", "log-why");
+      if (e.reasons.length) {
+        why.textContent = e.reasons.join(" · ");
+      } else {
+        why.textContent = "Base card effect";
+      }
+      li.appendChild(why);
+      list.appendChild(li);
+    }
+    $("log-total").textContent = "This turn: +" + totHar + " Harmony · +" + totSig + " Signal";
+  }
+
+  function startRound() {
+    var t = data.turns[state.round];
+    state.turn = t;
+    state.phase = "attune";
+    state.attune = null;
+    state.signal = 0;
+    state.events = [];
+    state.initialHand = t.hand.slice();
+    state.hand = t.hand.slice();
+    state.drawQueue = t.draw_queue.slice();
+  }
+
+  function renderAll() {
+    $("game-live").hidden = false;
+    $("result-panel").hidden = true;
+    renderPhase();
+    $("restart-top").hidden = false;
+  }
+
+  function chooseAttune(choice) {
+    if (state.phase !== "attune") return;
+    var t = state.turn;
+    var btn = choice === "signal" ? $("attune-signal") : $("attune-harmony");
+    if (!t.attune_any && choice !== t.attune) {
+      setCoach(t.wrong, "warn");
+      btn.classList.remove("is-wrong");
+      void btn.offsetWidth;
+      btn.classList.add("is-wrong");
+      announce(t.wrong);
+      return;
+    }
+    state.attune = choice;
+    state.phase = "play";
+    var label = attuneLabel(choice);
+    setCoach("Attuned to " + label + ". The first card you play this turn gives +1 " + label + ". Attune does not trigger Resonance or Chain.", "good");
+    renderAll();
+    announce("Attuned to " + label + ". Play your hand.");
+    $("play-btn").focus({ preventScroll: true });
+  }
+
+  function playHand() {
+    if (state.phase !== "play") return;
+    var t = state.turn;
+    var hand = state.hand.slice();
+    var draws = state.drawQueue.slice();
+    var bands = {};
+    var first = true;
+    var afterburnerUsed = false;
+    var signal = 0, turnHar = 0;
+    var events = [];
+    var win = false;
+
+    for (var i = 0; i < t.play_order.length; i++) {
+      var code = t.play_order[i];
+      var c = card(code);
+      var idx = hand.indexOf(code);
+      if (idx === -1) continue;
+      hand.splice(idx, 1);
+      var chained = (bands[c.band] || 0) > 0;
+      var sig = c.sig + (chained ? c.csig : 0);
+      var har = c.har + (chained ? c.char : 0);
+      var reasons = [];
+      if (chained) {
+        har += 1;
+        reasons.push("Resonance +1 Harmony");
+        if (c.char || c.csig || c.cdraw || c.cdamp) {
+          var ch = [];
+          if (c.char) ch.push("+" + c.char + " Harmony");
+          if (c.csig) ch.push("+" + c.csig + " Signal");
+          if (c.cdraw) ch.push(drawPhrase(c.cdraw));
+          if (c.cdamp) ch.push("Dissonance back " + c.cdamp);
+          reasons.push("Chain " + ch.join(", "));
+        }
+      }
+      if (first) {
+        first = false;
+        if (state.attune === "signal") { sig += 1; reasons.unshift("Attune +1 Signal"); }
+        else { har += 1; reasons.unshift("Attune +1 Harmony"); }
+      }
+      if (c.band === "L" && !afterburnerUsed) {
+        afterburnerUsed = true;
+        sig += 1;
+        reasons.push("Afterburner +1 Signal");
+      }
+      var drawN = c.draw + (chained ? c.cdraw : 0);
+      if (drawN) {
+        var drawnNames = [];
+        for (var d = 0; d < drawN; d++) {
+          if (draws.length) {
+            var dcode = draws.shift();
+            hand.push(dcode);
+            drawnNames.push(card(dcode).name);
+          }
+        }
+        reasons.push(drawPhrase(drawN) + (drawnNames.length ? " (" + drawnNames.join(", ") + ")" : ""));
+      }
+      var damp = c.damp + (chained ? c.cdamp : 0);
+      if (damp) {
+        state.dissonance = Math.max(0, state.dissonance - damp);
+        reasons.push("Dissonance back " + damp);
+      }
+      signal += sig;
+      turnHar += har;
+      state.harmony += har;
+      bands[c.band] = (bands[c.band] || 0) + 1;
+      events.push({ code: code, sig: sig, har: har, chained: chained, reasons: reasons });
+      if (state.harmony >= data.goal) { win = true; break; }
+    }
+
+    state.signal = signal;
+    state.events = events;
+    state.finalTurnHarmony = turnHar;
+    state.hand = hand;
+
+    if (win) {
+      finishDemo();
+      return;
+    }
+
+    state.phase = "buy";
+    renderAll();
+    $("array-cards").querySelectorAll(".card").forEach(function (n) { n.classList.toggle("is-bought", false); });
+    renderArray();
+    var brief = "Hand played: +" + events.reduce(function (a, e) { return a + e.har; }, 0) + " Harmony, +" + signal + " Signal.";
+    var tBuy = t.buy ? card(state.array[t.buy.slot]) : null;
+    if (tBuy) brief += " Buy " + tBuy.name + " for " + tBuy.cost + " Signal.";
+    announce(brief);
+    var buyBtn = $("buy-btn");
+    if (buyBtn) buyBtn.focus();
+  }
+
+  function buyAndEndRound() {
+    if (state.phase !== "buy") return;
+    var t = state.turn;
+    var boughtName = "";
+    var spent = 0;
+    if (t.buy) {
+      var c = card(state.array[t.buy.slot]);
+      if (!c || c.cost > state.signal) return;
+      boughtName = c.name;
+      spent = c.cost;
+      state.signal -= spent;
+      state.bought += 1;
+      // Bought card goes to the discard pile; the empty Array slot refills.
+      if (state.refills.length) state.array[t.buy.slot] = state.refills.shift();
+      else state.array[t.buy.slot] = null;
+    }
+    var oldD = state.dissonance;
+    state.dissonance = Math.min(data.limit, state.dissonance + 1);
+    state.round += 1;
+    if (state.round >= data.turns.length) {
+      // The guided line wins on the last turn. Guard for safety.
+      state.harmony = Math.max(state.harmony, data.goal);
+      finishDemo();
+      return;
+    }
+    startRound();
+    renderAll();
+    var note = "Round " + (state.round) + " done: ";
+    if (boughtName) note += boughtName + " went to your discard pile for " + spent + " Signal. ";
+    note += "Dissonance moved from " + oldD + " to " + state.dissonance + ".";
+    setCoach(note, "");
+    announce("Round " + (state.round + 1) + ". Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". " + state.turn.tip);
+    var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
+    if (recommended) recommended.focus();
+  }
+
+  function scrollGameToTop() {
+    var game = $("game");
+    if (!game || !game.scrollIntoView) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    game.scrollIntoView({ block: "start" });
+    root.style.scrollBehavior = prev;
+  }
+
+  function finishDemo() {
+    state.phase = "result";
+    var rounds = state.round + 1;
+    var score = data.score_base - state.dissonance;
+    state.win = { harmony: state.harmony, dissonance: state.dissonance, score: score, rounds: rounds };
+    $("game-live").hidden = true;
+    $("result-panel").hidden = false;
+    updateFlow();
+    updateHUD();
+    $("res-harmony-lead").textContent = String(state.harmony);
+    $("res-rounds-lead").textContent = String(rounds);
+    $("res-score").textContent = String(score);
+    $("res-score-calc").textContent = data.score_base + " − " + state.dissonance + " Dissonance = " + score;
+    $("res-harmony").textContent = state.harmony + " / " + data.goal;
+    $("res-dissonance").textContent = state.dissonance + " / " + data.limit;
+    $("res-rounds").textContent = String(rounds);
+    $("res-buys").textContent = String(state.bought);
+    $("res-final").textContent = "Final turn: " + state.events.length + " cards played for +" + state.finalTurnHarmony + " Harmony. Harmony reached " + state.harmony + " and the demo ended at once.";
+    announce("You win. Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9.");
+    var title = $("result-title");
+    if (title) title.focus({ preventScroll: true });
+    scrollGameToTop();
+  }
+
+  function resetDemo(opts) {
+    opts = opts || {};
+    state = {
+      round: 0,
+      harmony: 0,
+      dissonance: 0,
+      signal: 0,
+      array: data.array_start.slice(),
+      refills: data.station_refills.slice(),
+      bought: 0,
+      events: [],
+      phase: "attune",
+      attune: null,
+      turn: null,
+      hand: [],
+      initialHand: [],
+      drawQueue: [],
+      win: null
+    };
+    // Reset the demo signup note if the form exists.
+    var note = $("demo-signup-note");
+    if (note) {
+      note.classList.remove("error");
+      note.textContent = "Your email is used only for Resonance launch updates: one message when the campaign opens and one reminder before it closes. No newsletter, no spam. Nothing is charged now. Reply “remove” to delete your address.";
+    }
+    var form = $("demo-signup-form");
+    if (form) form.reset();
+    setCoach("", "");
+    startRound();
+    renderAll();
+    var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
+    if (opts.focus && recommended) {
+      recommended.focus({ preventScroll: true });
+      scrollGameToTop();
+    }
+  }
+
+  // Play interactions
+  $("attune-signal").addEventListener("click", function () { chooseAttune("signal"); });
+  $("attune-harmony").addEventListener("click", function () { chooseAttune("harmony"); });
+  $("play-btn").addEventListener("click", playHand);
+  $("buy-btn").addEventListener("click", buyAndEndRound);
+  $("restart-top").addEventListener("click", function () { resetDemo({ focus: true }); });
+  $("replay-btn").addEventListener("click", function () { resetDemo({ focus: true }); });
+
+  // Demo launch-list signup (same sendm8 form and fields as the home page, launch-list only).
+  var signupForm = $("demo-signup-form");
+  var signupInput = $("demo-email");
+  var signupNote = $("demo-signup-note");
+  var signupButton = $("demo-signup-btn");
+  var honey = signupForm ? signupForm.querySelector('input[name="_gotcha"]') : null;
+  if (signupForm && signupInput && signupNote && signupButton) {
+    signupForm.action = SIGNUP_ENDPOINT;
+    var setSignupNote = function (text, isError) {
+      signupNote.textContent = text;
+      if (isError) signupNote.classList.add("error"); else signupNote.classList.remove("error");
+    };
+    var signupFallback = function () {
+      signupNote.textContent = "Signup did not go through. Write to ";
+      var a = document.createElement("a");
+      a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Resonance launch list");
+      a.textContent = CONTACT_EMAIL;
+      signupNote.appendChild(a);
+      signupNote.appendChild(document.createTextNode(" with your email address."));
+      signupNote.classList.add("error");
+    };
+    signupForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var email = (signupInput.value || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+        setSignupNote("Please enter a valid email address first.", true);
+        signupInput.focus();
+        return;
+      }
+      if (honey && honey.value) return;
+      signupButton.disabled = true;
+      signupForm.setAttribute("aria-busy", "true");
+      setSignupNote("Sending...", false);
+      var payload = {
+        email: email,
+        _subject: "Resonance launch list signup",
+        launch_list: "yes",
+        welcome_opt_in: "no",
+        welcome_consent: "No",
+        welcome_consent_at_utc: new Date().toISOString()
+      };
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+      fetch(SIGNUP_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (resp) {
+          if (timer) clearTimeout(timer);
+          if (resp && resp.ok === true) {
+            signupForm.reset();
+            setSignupNote("You are on the list. Watch your inbox for the launch email.", false);
+          } else {
+            signupFallback();
+          }
+        })
+        .catch(function () {
+          if (timer) clearTimeout(timer);
+          signupFallback();
+        })
+        .then(function () {
+          signupButton.disabled = false;
+          signupForm.removeAttribute("aria-busy");
+        });
+    });
+  }
+
+  // Mobile menu: close after choosing a link, on outside click or Escape.
+  (function () {
+    var menus = document.querySelectorAll(".mobile-menu");
+    if (!menus.length) return;
+    function closeAll(except) {
+      for (var i = 0; i < menus.length; i++) {
+        if (menus[i] !== except) menus[i].open = false;
+      }
+    }
+    for (var i = 0; i < menus.length; i++) {
+      menus[i].addEventListener("toggle", function () {
+        if (this.open) closeAll(this);
+      });
+    }
+    document.addEventListener("click", function (ev) {
+      for (var i = 0; i < menus.length; i++) {
+        if (menus[i].open && !menus[i].contains(ev.target)) menus[i].open = false;
+      }
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeAll(null);
+    });
+    var links = document.querySelectorAll(".mobile-menu-panel a");
+    for (var j = 0; j < links.length; j++) {
+      links[j].addEventListener("click", function () {
+        var d = this.closest ? this.closest("details") : null;
+        if (d) d.open = false;
+      });
+    }
+  })();
+
+  resetDemo({ focus: false });
+})();
+</script>
+</body>
+</html>

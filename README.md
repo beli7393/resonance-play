@@ -1,12 +1,13 @@
 # Resonance — print-and-play
 
 **Live site: https://beli7393.github.io/resonance-play/**
+**Play the free 60-second solo demo: https://beli7393.github.io/resonance-play/play.html**
 **Learn to play in 60 seconds: https://beli7393.github.io/resonance-play/learn.html**
 **Look inside the PDFs: https://beli7393.github.io/resonance-play/preview.html**
 **After payment: https://beli7393.github.io/resonance-play/thank-you.html**
 **Free 1-page quick start: https://beli7393.github.io/resonance-play/quick-start.pdf**
 
-Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. The base rulebook includes a one-page one-crew solo mode (70 Harmony, Attune each turn, existing cards only). The live page has the game overview, the three packs ($9 CREW, $15 ARCHITECT, $25 BROADCAST), two free demos, the launch-list signup and the order path. The Learn to Play page shows the goal, real cards and a 3-step turn example in one phone screen, with a link to the free quick-start sheet. The quick-start sheet (1 page, A4) teaches setup and the first turn, includes the solo line, and points to the free demos, the paid packs and the launch list; the home demo section and the Learn to Play page both link to it. The launch-list signup has an optional second checkbox for the free 4-email welcome series; the stored signup records the choice and time, and no welcome email is sent yet.
+Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. The base rulebook includes a one-page one-crew solo mode (70 Harmony, Attune each turn, existing cards only). The live page has the game overview, the three packs ($9 CREW, $15 ARCHITECT, $25 BROADCAST), two free demos, the launch-list signup and the order path. The free browser solo demo (`play.html`) teaches the one-crew solo mode in 7 guided turns (about 60 seconds) with real Helmsman cards, a score at the end, a launch-list signup and a link to the paid packs; no signup is needed to play. The Learn to Play page shows the goal, real cards and a 3-step turn example in one phone screen, with a link to the browser demo and the free quick-start sheet. The quick-start sheet (1 page, A4) teaches setup and the first turn, includes the solo line, and points to the free demos, the paid packs and the launch list; the home demo section and the Learn to Play page both link to it. The launch-list signup has an optional second checkbox for the free 4-email welcome series; the stored signup records the choice and time, and no welcome email is sent yet.
 
 ## Orders and payment
 
@@ -15,22 +16,23 @@ Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sol
 - **After paying:** reply to the order email with your payment reference (the receipt number in your payment email, or the email address you used to pay) and your tier (CREW $9, ARCHITECT $15 or BROADCAST $25). The same step is on `thank-you.html`.
 - **What Dave sends:** the matching prebuilt ZIP by email after payment, usually within 24 hours. With a Stripe link, Stripe shows Dave the buyer's email and amount (and keeps `client_reference_id=resonance-crew` / `resonance-architect` / `resonance-broadcast` / `resonance-support` on the Checkout Session/payment in the Dashboard); the buyer's reply confirms the payment reference and tier. With a PayPal link, Dave gets the payer email and amount from PayPal and the buyer's reply confirms the reference and tier.
 - **Stripe account setup (for Dave):** set the Payment Link's After payment redirect to `https://beli7393.github.io/resonance-play/thank-you.html`, and turn on successful-payment emails in **Personal details → Communication preferences** (`https://dashboard.stripe.com/settings/user`). New Stripe accounts get one email after the first payment only.
-- **Signup form:** the home page signup posts to sendm8. The email field joins the launch list (one message when the campaign opens + one reminder before it closes). An optional second checkbox opts in to the free 4-email welcome series; the stored signup records `launch_list`, `welcome_opt_in`, `welcome_consent` and `welcome_consent_at_utc`. No welcome email is sent yet.
+- **Signup form:** the home page signup posts to sendm8. The email field joins the launch list (one message when the campaign opens + one reminder before it closes). An optional second checkbox opts in to the free 4-email welcome series; the stored signup records `launch_list`, `welcome_opt_in`, `welcome_consent` and `welcome_consent_at_utc`. No welcome email is sent yet. The demo end screen posts to the same sendm8 form for the launch list only (`welcome_opt_in=no`, `welcome_consent=No`).
 
 This public repository holds only the public site files, the two free demo PDFs and the free quick-start sheet:
 
 - `index.html` — the sales page (with `og:image` and description meta tags for shared links)
+- `play.html` — free 60-second browser solo demo: 7 guided turns with real Helmsman cards, score, launch-list signup and paid-pack link; fits a 360 px phone screen
 - `learn.html` — short Learn to Play page: goal, real card images and a 3-step turn example; fits one phone screen
 - `preview.html` — "Look inside" page: real rendered pages from the finished PDFs
 - `thank-you.html` — after-payment step: asks the buyer to reply to the order email with their payment reference and tier
-- `site.css` — shared styles (self-hosted fonts, responsive layout, motion); `learn.html` and `thank-you.html` add small inline blocks
+- `site.css` — shared styles (self-hosted fonts, responsive layout, motion); `play.html`, `learn.html` and `thank-you.html` add small inline blocks
 - `fonts/` — Unbounded and Instrument Sans (SIL OFL 1.1) plus licence files
 - `art/` — six card images rendered from the free First Signal demo PDF: four for the home-page hero, plus Pulse and Tune for the Learn to Play page
 - `resonance-og-1200x630.jpg` — 1200 × 630 link-preview image set as the home page `og:image` and `twitter:image`
 - `preview-cover.jpg` — 1200 × 630 link-preview image used by the preview page
 - `previews/` — four preview JPEGs used by `preview.html`
 - `robots.txt` — search-engine rules
-- `sitemap.xml` — lists the home page, preview page and Learn to Play page
+- `sitemap.xml` — lists the home page, preview page, Learn to Play page and browser demo
 - `quick-start.pdf` — free one-page quick-start sheet (A4): goal, setup, first turn, bands, solo line, free demos, paid packs and launch list
 - `Resonance_First_Signal_Starter_Pack.pdf` — free First Signal demo (5 pages, A4)
 - `Resonance_DeepSky_Starter_Pack.pdf` — free Deep Sky demo (6 pages, A4)
