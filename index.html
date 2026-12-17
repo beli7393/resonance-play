@@ -69,6 +69,16 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
         Free demo
       </a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="#game">The game</a>
+          <a href="#tiers">Tiers &amp; buy</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+          <a class="mm-cta" href="#demo">Free demo</a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -105,7 +115,7 @@
           Tune the station, build <strong>Harmony</strong>, and seal the Vault before the wave hits. You win or lose together.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#demo">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 7v10l9-5-9-5Z"/></svg>
             Try the free demo
           </a>
           <a class="btn btn-ghost" href="#tiers">Buy the full game — from $9</a>
@@ -127,10 +137,10 @@
           <path d="M20 280 C 70 220, 110 220, 150 280 S 230 340, 280 280 S 370 220, 420 280 S 500 340, 540 280" fill="none" stroke="rgba(99,230,210,.45)" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <div class="card-fan">
-          <img class="c-crew" src="art/card-crew.webp" width="745" height="1041" alt="Crew card: Vesper Station turn summary and Harmony goals." decoding="async">
-          <img class="c-low" src="art/card-signal-drum.webp" width="745" height="1041" alt="Signal Drum card: Low band, +2 Signal." decoding="async">
-          <img class="c-mid" src="art/card-echo-chamber.webp" width="745" height="1040" alt="Echo Chamber card: Mid band, +1 Harmony and draw 1 card." decoding="async">
-          <img class="c-high" src="art/card-phase-tuner.webp" width="745" height="1041" alt="Phase Tuner card: High band, +2 Harmony." decoding="async">
+          <img class="c-crew" src="art/card-crew.webp" width="420" height="587" alt="Crew card: Vesper Station turn summary and Harmony goals." decoding="async">
+          <img class="c-low" src="art/card-signal-drum.webp" width="420" height="587" alt="Signal Drum card: Low band, +2 Signal." decoding="async">
+          <img class="c-mid" src="art/card-echo-chamber.webp" width="420" height="586" alt="Echo Chamber card: Mid band, +1 Harmony and draw 1 card." decoding="async">
+          <img class="c-high" src="art/card-phase-tuner.webp" width="420" height="587" alt="Phase Tuner card: High band, +2 Harmony." decoding="async">
         </div>
         <div class="art-caption"><span class="bands" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i><i style="background:var(--magenta)"></i></span>Real cards from the free demo</div>
       </div>
@@ -171,7 +181,7 @@
         <p class="sub">Resonance is a complete card game delivered as print-ready PDFs: a 90-face card deck, four vault tile sheets,
           four crew boards, tokens, a quick reference card and a full rulebook. Every page is vector artwork — no photos, no bitmaps —
           so it stays sharp at any size and prints cleanly on a home printer.</p>
-        <div class="stats" aria-label="Game facts">
+        <div class="stats" role="group" aria-label="Game facts">
           <div class="stat"><strong>34</strong><span>sheets of paper</span></div>
           <div class="stat"><strong>90</strong><span>card faces</span></div>
           <div class="stat"><strong>4</strong><span>crews</span></div>
@@ -639,6 +649,38 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
     fan.style.setProperty("--ry", "0deg");
     fan.style.setProperty("--rx", "0deg");
   });
+})();
+
+/* Mobile menu: close after choosing a link, on outside click or Escape. */
+(function () {
+  "use strict";
+  var menus = document.querySelectorAll(".mobile-menu");
+  if (!menus.length) return;
+  function closeAll(except) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i] !== except) menus[i].open = false;
+    }
+  }
+  for (var i = 0; i < menus.length; i++) {
+    menus[i].addEventListener("toggle", function () {
+      if (this.open) closeAll(this);
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i].open && !menus[i].contains(ev.target)) menus[i].open = false;
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeAll(null);
+  });
+  var links = document.querySelectorAll(".mobile-menu-panel a");
+  for (var j = 0; j < links.length; j++) {
+    links[j].addEventListener("click", function () {
+      var d = this.closest ? this.closest("details") : null;
+      if (d) d.open = false;
+    });
+  }
 })();
 </script>
 </body>
