@@ -2,14 +2,23 @@
 
 **Live site: https://beli7393.github.io/resonance-play/**
 **Look inside the PDFs: https://beli7393.github.io/resonance-play/preview.html**
+**After payment: https://beli7393.github.io/resonance-play/thank-you.html**
 
 Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. The live page has the game overview, the three packs ($9 CREW, $15 ARCHITECT, $25 BROADCAST), two free demos, the launch-list signup and the order path.
+
+## Orders and payment
+
+- **Order:** press **Buy** on a tier. With `PAYMENT_URL` empty, the button opens the order box and the buyer emails **belisarius7393@gmail.com** with the tier in the subject. With `PAYMENT_URL` set, the button opens the checkout link (one Stripe Payment Link with "Customers choose what to pay", or a PayPal link where the buyer enters the amount).
+- **Order email:** **belisarius7393@gmail.com** — orders, payment references and support all go to this inbox.
+- **After paying:** reply to the order email with your payment reference (the receipt number in your payment email, or the email address you used to pay) and your tier (CREW $9, ARCHITECT $15 or BROADCAST $25). The same step is on `thank-you.html`.
+- **What Dave sends:** the matching prebuilt ZIP by email after payment, usually within 24 hours. With a Stripe link, Dave gets the buyer's email, amount and `client_reference_id=resonance-crew` / `resonance-architect` / `resonance-broadcast` / `resonance-support`; the buyer's reply confirms the payment reference and tier. With a PayPal link, Dave gets the payer email and amount from PayPal and the buyer's reply confirms the reference and tier.
 
 This public repository holds only the public site files and the two free demo PDFs:
 
 - `index.html` — the sales page
 - `preview.html` — "Look inside" page: real rendered pages from the finished PDFs
-- `site.css` — shared styles for both pages (self-hosted fonts, responsive layout, motion)
+- `thank-you.html` — after-payment step: asks the buyer to reply to the order email with their payment reference and tier
+- `site.css` — shared styles (self-hosted fonts, responsive layout, motion); `thank-you.html` uses a small inline block for its panel
 - `fonts/` — Unbounded and Instrument Sans (SIL OFL 1.1) plus licence files
 - `art/` — four card images rendered from the free First Signal demo PDF for the home-page hero
 - `preview-cover.jpg` — 1200 × 630 link-preview image used by the page metadata
@@ -20,4 +29,4 @@ This public repository holds only the public site files and the two free demo PD
 - `Resonance_DeepSky_Starter_Pack.pdf` — free Deep Sky demo (6 pages, A4)
 - `files/.gitkeep` — empty placeholder; no paid files are stored here
 
-Paid files are not in this repository. The site is served by GitHub Pages from `main` (root folder).
+Paid files are not in this repository. The site is served by GitHub Pages from `main` (root folder). Checkout is order-by-email until `PAYMENT_URL` in `index.html` is set to a checkout link.
