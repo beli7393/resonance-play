@@ -1,0 +1,26 @@
+name: publish-solo
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-solo.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/solo_site.zip "https://tmpfiles.org/dl/1797497871.18ab84f1db4e3dd5/wsA8GAU7kKju/solo_site.zip"
+          echo "40672b514e1691c9d962ddc3496eb00a98235cba6a710281a8a56bd6847f6425  /tmp/solo_site.zip" | sha256sum -c -
+          unzip -o /tmp/solo_site.zip -d .
+          sha256sum index.html learn.html quick-start.pdf README.md
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html learn.html quick-start.pdf README.md
+          git commit -m "Add solo mode to home, Learn page, quick-start sheet and README"
+          git push
