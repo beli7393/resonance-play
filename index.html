@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resonance — a cooperative sci-fi deck-builder, print-and-play</title>
+<title>Resonance: a cooperative sci-fi deck-builder, print-and-play</title>
 <meta name="description" content="Resonance is a cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. Play the free 60-second solo demo in your browser, try the PDF demo, or buy a pack from $9.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/">
 <meta name="theme-color" content="#070D1D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonance">
-<meta property="og:title" content="Resonance — a cooperative sci-fi deck-builder, print-and-play">
+<meta property="og:title" content="Resonance: a cooperative sci-fi deck-builder, print-and-play">
 <meta property="og:description" content="Cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. Free 60-second browser solo demo, free PDF demo, full game from $9.">
 <meta property="og:url" content="https://beli7393.github.io/resonance-play/">
 <meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Resonance: cooperative sci-fi deck-builder. Real cards from the free First Signal demo, free 5-page demo, full game from $9.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Resonance — a cooperative sci-fi deck-builder, print-and-play">
+<meta name="twitter:title" content="Resonance: a cooperative sci-fi deck-builder, print-and-play">
 <meta name="twitter:description" content="Cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. Free 60-second browser solo demo, free PDF demo, full game from $9.">
 <meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
 <meta name="twitter:image:alt" content="Resonance: cooperative sci-fi deck-builder with real cards from the free demo.">
@@ -29,8 +29,16 @@
 <style>
 /* Home-only helpers: hero Learn link and tighter nav on narrow desktops. */
 .hero .meta { flex-wrap: wrap; row-gap: 4px; }
-.hero .meta .hero-learn { color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.hero .meta .hero-learn { color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; margin: -11px 0; }
 .hero .meta .hero-learn:hover { color: #FFD27A; }
+.order-info a, .demo-panel .more a, .signup-panel .where a, .signup-form small a { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; }
+.signup-form label.consent { position: relative; }
+.signup-form label.consent input[type=checkbox] { position: absolute; left: 0; top: -10px; width: 44px; height: 44px; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.signup-form label.consent .consent-box { flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 5px; border: 2px solid var(--gold); background: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.signup-form label.consent .consent-box::after { content: ""; width: 11px; height: 6px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+.signup-form label.consent input[type=checkbox]:checked + .consent-box { background: var(--gold); }
+.signup-form label.consent input[type=checkbox]:checked + .consent-box::after { opacity: 1; }
+.signup-form label.consent input[type=checkbox]:focus-visible + .consent-box { outline: 3px solid var(--gold); outline-offset: 3px; }
 .game-intro .solo-line { margin-top: 10px; font-size: 16px; color: var(--ink); }
 @media (min-width: 901px) and (max-width: 1120px) {
   .top nav { gap: 14px; }
@@ -420,7 +428,7 @@ footer strong { color: var(--gold); }
 }
 </style>
 <!--
-  Resonance — one-page sales page.
+  Resonance: one-page sales page.
   Live at https://beli7393.github.io/resonance-play/ (published from public/).
   site/index.html is the project copy and uses ../public/ asset paths.
   Self-contained: works at any folder or sub-path; all links are relative.
@@ -543,7 +551,7 @@ footer strong { color: var(--gold); }
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 7v10l9-5-9-5Z"/></svg>
             Play the 60-second demo
           </a>
-          <a class="btn btn-ghost" href="#tiers">Buy the full game — from $9</a>
+          <a class="btn btn-ghost" href="#tiers">Buy the full game from $9</a>
         </div>
         <p class="meta"><span>No box. No shipping. Get the PDFs.</span> <a class="hero-learn" href="#demo">Free PDF demo →</a> <a class="hero-learn" href="learn.html">Learn to play →</a></p>
       </div>
@@ -604,9 +612,9 @@ footer strong { color: var(--gold); }
         <p class="kicker">The game</p>
         <h2>A real game in 35 sheets of paper</h2>
                   <p class="sub">Resonance is a complete card game delivered as print-ready PDFs: a 90-face card deck, four vault tile sheets,
-          four crew boards, tokens, a quick reference card and a full rulebook. Every page is vector artwork — no photos, no bitmaps —
+          four crew boards, tokens, a quick reference card and a full rulebook. Every page is vector artwork: no photos, no bitmaps,
           so it stays sharp at any size and prints cleanly on a home printer.</p>
-          <p class="sub solo-line"><strong>Solo mode:</strong> one crew, 70 Harmony, and one small Attune choice each turn — no extra cards to print.</p>
+          <p class="sub solo-line"><strong>Solo mode:</strong> one crew, 70 Harmony, and one small Attune choice each turn: no extra cards to print.</p>
         <div class="stats" role="group" aria-label="Game facts">
           <div class="stat"><strong>35</strong><span>sheets of paper</span></div>
           <div class="stat"><strong>90</strong><span>card faces</span></div>
@@ -632,7 +640,7 @@ footer strong { color: var(--gold); }
         <article class="loop-item">
           <div class="loop-num">04</div>
           <h3>Reach the goal</h3>
-          <p>Reach 120 Harmony (2 players), 180 (3 players) or 240 (4 players) — or 70 in solo mode — before Dissonance reaches 9. Four crews, each with its own deck and tricks.</p>
+          <p>Reach 120 Harmony (2 players), 180 (3 players) or 240 (4 players), or 70 in solo mode, before Dissonance reaches 9. Four crews, each with its own deck and tricks.</p>
         </article>
       </div>
     </div>
@@ -645,7 +653,7 @@ footer strong { color: var(--gold); }
       <p class="kicker">Tiers &amp; buy</p>
       <h2>Three tiers, one download each</h2>
       <p class="sub">Every tier is digital: PDF files, A4 and US Letter, in a Colour version and a Low-ink version. Prices in USD.
-        Press <strong>Buy</strong> on a tier to order. The Gamefound campaign is not live yet — join the launch list below for news.</p>
+        Press <strong>Buy</strong> on a tier to order. The Gamefound campaign is not live yet: join the launch list below for news.</p>
     </div>
     <div class="tiers">
       <article class="tier tier--crew">
@@ -657,14 +665,14 @@ footer strong { color: var(--gold); }
         <div class="tier-body">
           <p class="who">The complete base game. Pick this if you just want to print and play.</p>
           <ul>
-            <li><strong>Full rulebook</strong> — 17 pages (A4) or 18 (US Letter), with solo mode and a full example of play</li>
+            <li><strong>Full rulebook</strong>: 17 pages (A4) or 18 (US Letter), with solo mode and a full example of play</li>
             <li><strong>90 card faces</strong> on 10 sheets (A4) or 15 (US Letter): 36 station cards, 4 crews × 2 crew cards, Pulse and Tune, 6 write-in blanks</li>
-            <li><strong>4 vault tile sheets</strong> — Vault Core, Array ×2, Bands, Wave Tracker, Station Deck and Goal strip</li>
+            <li><strong>4 vault tile sheets</strong>: Vault Core, Array ×2, Bands, Wave Tracker, Station Deck and Goal strip</li>
             <li><strong>4 crew boards</strong>, tokens sheet and quick reference cards</li>
             <li>A4 + US Letter · Colour + Low-ink · personal print licence</li>
           </ul>
           <div class="note">Print as often as you like for your own table. No shipping, no box.</div>
-          <a class="btn btn-primary buy-btn" data-tier="crew" data-name="CREW" data-amount="9" href="#order-info">Buy CREW — $9</a>
+          <a class="btn btn-primary buy-btn" data-tier="crew" data-name="CREW" data-amount="9" href="#order-info">Buy CREW: $9</a>
         </div>
       </article>
 
@@ -678,14 +686,14 @@ footer strong { color: var(--gold); }
           <p class="who">Everything in CREW, plus the tools to design your own cards, crews and tiles.</p>
           <ul>
             <li><strong>Everything in CREW</strong></li>
-            <li><strong>Card template pack</strong> — 24 blank card frames at 63 × 88 mm with crop marks, in Colour and Low-ink</li>
-            <li><strong>Editable SVG files</strong> — 6 frames that open in Inkscape (free): station, crew, basic, Vault Core, Array, generic tile</li>
-            <li><strong>Vault tile templates</strong> — a longer Harmony track, a longer Dissonance track and empty Array slots</li>
-            <li><strong>Make Your Own Station guide</strong> — 8–10 pages: the point budget that built the base set, wording rules, crew design, playtest checklist</li>
+            <li><strong>Card template pack</strong>: 24 blank card frames at 63 × 88 mm with crop marks, in Colour and Low-ink</li>
+            <li><strong>Editable SVG files</strong>: 6 frames that open in Inkscape (free): station, crew, basic, Vault Core, Array, generic tile</li>
+            <li><strong>Vault tile templates</strong>: a longer Harmony track, a longer Dissonance track and empty Array slots</li>
+            <li><strong>Make Your Own Station guide</strong>: 8–10 pages: the point budget that built the base set, wording rules, crew design, playtest checklist</li>
             <li>Plain PNG card background · personal print licence · your creations stay yours</li>
           </ul>
           <div class="note">The same point budget that scores all 36 base cards within about 1 point.</div>
-          <a class="btn btn-primary buy-btn" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="#order-info">Buy ARCHITECT — $15</a>
+          <a class="btn btn-primary buy-btn" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="#order-info">Buy ARCHITECT: $15</a>
         </div>
       </article>
 
@@ -699,23 +707,23 @@ footer strong { color: var(--gold); }
           <p class="who">Everything in ARCHITECT, plus the expansion and printing for your club or group.</p>
           <ul>
             <li><strong>Everything in ARCHITECT</strong></li>
-            <li><strong>Deep Sky expansion</strong> — a complete print-and-play set: 12-page rulebook with 3 scenario sheets, 18 new station cards, 2 new crews + crew boards, 4 tile sheets, tokens — 22 pages on A4 (24 on US Letter), Colour and Low-ink</li>
-            <li><strong>Designer's notes</strong> — how the game works under the hood, the card-cost maths, the balance simulation, crew changes and house rules (5 pages)</li>
-            <li><strong>Group print licence</strong> — print for your regular group or club (up to 12 players) and free library sessions</li>
+            <li><strong>Deep Sky expansion</strong>: a complete print-and-play set: 12-page rulebook with 3 scenario sheets, 18 new station cards, 2 new crews + crew boards, 4 tile sheets, tokens, 22 pages on A4 (24 on US Letter), Colour and Low-ink</li>
+            <li><strong>Designer's notes</strong>: how the game works under the hood, the card-cost maths, the balance simulation, crew changes and house rules (5 pages)</li>
+            <li><strong>Group print licence</strong>: print for your regular group or club (up to 12 players) and free library sessions</li>
           </ul>
           <div class="note">Every file in this tier is written, built and checked. The Deep Sky scenarios are first drafts and have not been playtested at a table.</div>
-          <a class="btn btn-primary buy-btn" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="#order-info">Buy BROADCAST — $25</a>
+          <a class="btn btn-primary buy-btn" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="#order-info">Buy BROADCAST: $25</a>
         </div>
       </article>
     </div>
 
     <div id="order-info" class="order-info">
-      <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount — $9 CREW, $15 ARCHITECT or $25 BROADCAST — and the email address where you want your files. <strong>After you pay:</strong> reply to the order email at <a href="mailto:belisarius7393@gmail.com?subject=Resonance%20payment%20reference">belisarius7393@gmail.com</a> with your payment reference and tier. I email the PDFs after payment, usually within 24 hours.</p>
+      <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount ($9 CREW, $15 ARCHITECT or $25 BROADCAST) and the email address where you want your files. <strong>After you pay:</strong> reply to the order email at <a href="mailto:belisarius7393@gmail.com?subject=Resonance%20payment%20reference">belisarius7393@gmail.com</a> with your payment reference and tier. I email the PDFs after payment, usually within 24 hours.</p>
       <p id="pay-email"><strong>Order by email for now.</strong> Press <em>Buy</em> on a tier, or use the links below, to email your order to <a id="order-email-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order">belisarius7393@gmail.com</a>. I will reply with a PayPal or card payment link, then email your PDFs after payment, usually within 24 hours. <strong>After you pay:</strong> reply to the order email with your payment reference and tier so I can match it and send your files.</p>
       <p id="order-links" class="order-links">Email an order:
-        <a class="order-mail" data-tier="crew" data-name="CREW" data-amount="9" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20CREW%20(%249)">CREW — $9</a> ·
-        <a class="order-mail" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20ARCHITECT%20(%2415)">ARCHITECT — $15</a> ·
-        <a class="order-mail" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20BROADCAST%20(%2425)">BROADCAST — $25</a>
+        <a class="order-mail" data-tier="crew" data-name="CREW" data-amount="9" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20CREW%20(%249)">CREW: $9</a> ·
+        <a class="order-mail" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20ARCHITECT%20(%2415)">ARCHITECT: $15</a> ·
+        <a class="order-mail" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20BROADCAST%20(%2425)">BROADCAST: $25</a>
       </p>
       <p class="support">Not ready to buy? <a id="support-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20support">Support the project</a> with any amount. The free demos below are always free.</p>
       <p class="after-pay"><strong>Already paid?</strong> <a href="thank-you.html">Open the thank-you page</a> to see what to send to <a href="mailto:belisarius7393@gmail.com?subject=Resonance%20payment%20reference">belisarius7393@gmail.com</a>.</p>
@@ -752,7 +760,7 @@ footer strong { color: var(--gold); }
       </svg>
       <div class="demo-copy">
         <p class="kicker">Free demo</p>
-        <h2>Try it first: play solo in your browser, or print First Signal — free</h2>
+        <h2>Try it first: play solo in your browser, or print First Signal: free</h2>
         <p>Play the <strong>60-second browser demo</strong>: 7 guided turns with real cards teach the one-crew solo mode. Pick <strong>CREW or ARCHITECT</strong>, then share your score and square result image. No signup to play. Or print the complete five-page First Signal game for 10–15 minutes: one page of rules, 9 station cards, two crew sheets and a Vault tile sheet.</p>
         <div class="demo-actions">
           <a class="btn btn-primary" href="play.html">
@@ -766,7 +774,7 @@ footer strong { color: var(--gold); }
         </div>
         <p class="more"><a href="preview.html">See the preview pages (demo pages and sample cards) →</a><br><a href="quick-start.pdf" download>Free quick-start sheet: your first turn on one page (PDF) →</a></p>
         <div class="demo-deepsky">
-          <p><strong>Deep Sky demo — free.</strong> Try one Deep Sky scenario, The Quiet Drift:
+          <p><strong>Deep Sky demo: free.</strong> Try one Deep Sky scenario, The Quiet Drift:
             one page of rules, 2 crew starter sheets, 9 Deep Sky station cards and 2 tile sheets (6 pages, A4).
             Goals 150 / 225 / 300 Harmony, Dissonance limit 12.</p>
           <div class="demo-actions">
@@ -868,7 +876,8 @@ footer strong { color: var(--gold); }
         <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" aria-describedby="signup-note">
         <label class="consent" for="welcome-optin">
           <input id="welcome-optin" name="welcome_opt_in" type="checkbox" value="yes">
-          <span>Also send me the free 4-email Resonance welcome series (optional). I can reply “remove” at any time.</span>
+          <span class="consent-box" aria-hidden="true"></span>
+          <span class="consent-text">Also send me the free 4-email Resonance welcome series (optional). I can reply “remove” at any time.</span>
         </label>
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="launch_list" value="yes">
@@ -898,7 +907,7 @@ footer strong { color: var(--gold); }
       </details>
       <details>
         <summary>What exactly do I get in the base game?</summary>
-        <p>Full rulebook, 90 card faces, 4 vault tile sheets, 4 crew boards, a tokens sheet and quick reference cards —
+        <p>Full rulebook, 90 card faces, 4 vault tile sheets, 4 crew boards, a tokens sheet and quick reference cards,
           each in A4 and US Letter, and in a Colour and a Low-ink version.</p>
       </details>
       <details>
@@ -1174,6 +1183,15 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
       if (d) d.open = false;
     });
   }
+})();
+
+/* Offline reload: cache the home and play pages after first load. */
+(function () {
+  "use strict";
+  if (!("serviceWorker" in navigator)) return;
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
 })();
 </script>
 </body>
