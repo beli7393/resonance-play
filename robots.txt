@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beli7393.github.io/resonance-play/sitemap.xml
