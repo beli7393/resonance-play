@@ -1,0 +1,42 @@
+name: publish-site-files
+on:
+  push:
+    paths:
+      - .assemble/GO
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify site files
+        run: |
+          set -euo pipefail
+          mkdir -p _dl files
+          get() {
+            page=$1
+            out=$2
+            dl=$(curl -fsSL -A Mozilla/5.0 --retry 3 --retry-delay 2 $page | grep -oE 'https://tmpfiles[.]org/dl/[A-Za-z0-9._/-]+' | head -1)
+            test ${#dl} -gt 0
+            curl -fsSL -A Mozilla/5.0 --retry 3 --retry-delay 2 -o $out $dl
+          }
+          get https://tmpfiles.org/wRA8GOAtHJPE/resonance_first_signal_starter_pack.pdf _dl/first_signal.pdf
+          get https://tmpfiles.org/wuAxGIAOHxqM/resonance_deepsky_starter_pack.pdf _dl/deepsky.pdf
+          get https://tmpfiles.org/w6AXGTAXTsne/resonance-site-index.zip _dl/index.zip
+          echo '8893e26258c0c46d60dea723014d27379b73839a51bf6a0524dd58b344f043b2  _dl/first_signal.pdf' | sha256sum -c -
+          echo '6ec25dee3c6ac33998e8783415a3100acc9bc150805341e12ac9db51b9b35d42  _dl/deepsky.pdf' | sha256sum -c -
+          unzip -q -o _dl/index.zip -d _dl
+          echo 'ec1ebcf5bfd06658a89f68d945e2c58322d8d8ff540f7a6c1e7256c621e7c28e  _dl/index.html' | sha256sum -c -
+          cp _dl/index.html index.html
+          cp _dl/first_signal.pdf Resonance_First_Signal_Starter_Pack.pdf
+          cp _dl/deepsky.pdf Resonance_DeepSky_Starter_Pack.pdf
+          touch files/.gitkeep
+          rm -rf _dl
+      - name: Commit site files
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add index.html Resonance_First_Signal_Starter_Pack.pdf Resonance_DeepSky_Starter_Pack.pdf files/.gitkeep
+          git commit -m 'Publish Resonance print-and-play site files'
+          git push
