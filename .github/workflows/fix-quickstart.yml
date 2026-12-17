@@ -1,0 +1,28 @@
+name: fix quick start wording
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch, verify and copy
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://tmpfiles.org/dl/1797495897.13c7134032b628cc/wCAgGVMVXqTp/qs_update.zip' -o /tmp/qs_update.zip
+          echo '685977b647df3b2216fdb88891247defd86c6dfb362ea758b7570bca54991c3c  /tmp/qs_update.zip' | sha256sum -c -
+          rm -rf /tmp/qs && mkdir -p /tmp/qs
+          unzip -q /tmp/qs_update.zip -d /tmp/qs
+          cp /tmp/qs/quick-start.pdf ./quick-start.pdf
+          echo '34d248943ac035726474811d96371ce22283853a7955f903ee667dd00a1c437d  quick-start.pdf' | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name 'beli7393'
+          git config user.email 'belisarius7393@gmail.com'
+          git add quick-start.pdf
+          if git diff --cached --quiet; then echo 'no changes'; else git commit -m 'Clarify quick-start sheet: every PDF has A4/Letter and colour/low-ink versions'; git push; fi
