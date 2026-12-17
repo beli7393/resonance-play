@@ -1,0 +1,34 @@
+name: publish quick start
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch, verify and copy
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://tmpfiles.org/dl/1797494662.d49e0a8fb853a8b8/w7A1GFnsOCry/public_update.zip' -o /tmp/public_update.zip
+          echo 'd9b8a705732707980b0897d9ce76dfdf9ef998662921d9d0a2d5049075ea9b90  /tmp/public_update.zip' | sha256sum -c -
+          rm -rf /tmp/pub && mkdir -p /tmp/pub
+          unzip -q /tmp/public_update.zip -d /tmp/pub
+          cp /tmp/pub/index.html ./index.html
+          cp /tmp/pub/learn.html ./learn.html
+          cp /tmp/pub/quick-start.pdf ./quick-start.pdf
+          cp /tmp/pub/README.md ./README.md
+          echo '511cc6487883e4b066708823deba5a00db71de408bf31a8747d0a378427604b1  index.html' | sha256sum -c -
+          echo 'dd84885db308d9931720c56c5778fc0c554c042df691dead27919378c765fda3  learn.html' | sha256sum -c -
+          echo '3c2f2a84cdaa6cca33054bc863867b1377645a5531bfe8f54710c199581431e1  quick-start.pdf' | sha256sum -c -
+          echo 'a6abbc9e7982e555c4368e3e46ae0a61d54be69d81f10601e5203f1e9fb7e058  README.md' | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name 'beli7393'
+          git config user.email 'belisarius7393@gmail.com'
+          git add index.html learn.html quick-start.pdf README.md
+          if git diff --cached --quiet; then echo 'no changes'; else git commit -m 'Add free one-page quick-start sheet and link it from home and Learn pages'; git push; fi
