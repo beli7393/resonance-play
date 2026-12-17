@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Play the free Resonance solo demo — 60 seconds, one crew</title>
-<meta name="description" content="Try the Resonance solo mode in your browser. Seven guided turns with real cards, one crew, goal 70 Harmony. Free, no signup to play, about 60 seconds.">
+<title>Play the free Resonance solo demo — 60 seconds, CREW or ARCHITECT</title>
+<meta name="description" content="Try the Resonance solo mode in your browser. Pick CREW or ARCHITECT. Seven guided turns with real cards, one crew, goal 70 Harmony. Free, no signup to play, shareable result.">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/play.html">
 <meta name="theme-color" content="#070D1D">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonance">
-<meta property="og:title" content="Play the free Resonance solo demo in 60 seconds">
-<meta property="og:description" content="Seven guided turns with real cards. One crew, goal 70 Harmony. Free in your browser. No signup to play.">
+<meta property="og:title" content="Play the free Resonance solo demo in 60 seconds — CREW or ARCHITECT">
+<meta property="og:description" content="Pick CREW or ARCHITECT. Seven guided turns with real cards, goal 70 Harmony, and a shareable result. Free in your browser. No signup to play.">
 <meta property="og:url" content="https://beli7393.github.io/resonance-play/play.html">
 <meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Resonance: cooperative sci-fi deck-builder. Try the free solo demo in your browser.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Play the free Resonance solo demo in 60 seconds">
-<meta name="twitter:description" content="Seven guided turns with real cards. One crew, goal 70 Harmony. Free in your browser.">
+<meta name="twitter:description" content="Pick CREW or ARCHITECT. Seven guided turns with real cards. Goal 70 Harmony. Free in your browser.">
 <meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -354,6 +354,58 @@
 .result-foot p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #536176; }
 .result-foot a { color: var(--blue-d); font-weight: 600; }
 
+/* Family picker */
+.family-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 12px 20px 0; background: var(--paper-2);
+}
+.family-bar-label {
+  flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: #536176;
+}
+.family-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; flex: 1 1 300px; min-width: 0; }
+.family-btn {
+  --acc: var(--teal);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  min-width: 0; min-height: 50px; padding: 8px 12px; cursor: pointer;
+  text-align: left; color: var(--ink); background: #fff;
+  border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--acc);
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease;
+}
+.family-btn#pick-architect { --acc: var(--gold-2); }
+.family-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--acc); }
+.family-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--acc); }
+.family-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.family-btn.is-active { background: var(--ink); color: #fff; }
+.family-name {
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 12.5px;
+  line-height: 1.15; letter-spacing: -.01em; color: var(--ink);
+}
+.family-btn.is-active .family-name { color: var(--gold); }
+.family-sub { font-size: 10.8px; line-height: 1.3; color: #536176; overflow-wrap: anywhere; }
+.family-btn.is-active .family-sub { color: #DCE4F5; }
+
+/* Share result */
+.share-box {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px;
+  align-items: center; margin-top: 14px; padding: 13px 14px;
+  background: #fff; border: 2px solid var(--ink); border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--mint);
+}
+.share-copy { min-width: 0; }
+.share-box .kicker { margin: 0 0 4px; font-size: 11px; }
+.share-line { margin: 0 0 9px; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; user-select: text; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-actions .btn { min-height: 42px; padding: 9px 13px; font-size: 13px; text-align: center; justify-content: center; }
+.share-feedback { display: block; margin-top: 7px; font-size: 11.5px; line-height: 1.4; color: #536176; }
+.share-feedback.is-ok { color: var(--teal-d); font-weight: 700; }
+.share-preview-wrap { flex: none; }
+.share-preview {
+  display: block; width: 190px; max-width: 100%; height: auto; aspect-ratio: 1 / 1;
+  border: 2px solid var(--ink); border-radius: 14px; background: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink); object-fit: cover;
+}
+
 /* Rules recap */
 .rules-recap { padding: 16px 0 48px; background: var(--paper); }
 .recap-head { max-width: 820px; margin-bottom: 18px; }
@@ -484,6 +536,15 @@
   .recap-foot p { font-size: 12px; }
   .recap-links { font-size: 12.5px; gap: 5px 12px; }
   .play-footer { padding: 22px 0 28px; }
+  .family-bar { padding: 10px 13px 0; }
+  .family-options { gap: 6px; }
+  .family-btn { padding: 7px 8px; min-height: 46px; border-radius: 10px; box-shadow: 2px 2px 0 var(--acc); }
+  .family-name { font-size: 11.5px; }
+  .family-sub { font-size: 9.8px; }
+  .share-box { grid-template-columns: 1fr; padding: 11px 10px; box-shadow: 3px 3px 0 var(--mint); }
+  .share-actions .btn { flex: 1 1 130px; min-height: 42px; padding: 8px 10px; font-size: 12.5px; }
+  .share-actions #share-img-btn { flex-basis: 100%; }
+  .share-preview { width: 220px; margin: 2px auto 0; }
 }
 @media (max-width: 380px) {
   .play-hero .wrap, .play-section .wrap, .rules-recap .wrap, .play-page .top .wrap { padding-left: 12px; padding-right: 12px; }
@@ -570,12 +631,12 @@
   </svg>
   <div class="wrap">
     <div class="play-hero-copy">
-      <p class="eyebrow"><span class="dot"></span>Free solo demo · 7 guided turns · about 60 seconds</p>
-      <h1>ONE CREW. <span>ONE WATCH.</span></h1>
-      <p class="lead">Play the <strong>Resonance</strong> solo mode in your browser. Take one Helmsman crew, use real cards, and reach <strong>70 Harmony</strong> before Dissonance reaches 9. No signup to play.</p>
+      <p class="eyebrow"><span class="dot"></span>Free solo demo · 7 guided turns · CREW or ARCHITECT</p>
+      <h1>TWO FAMILIES. <span>ONE WATCH.</span></h1>
+      <p class="lead">Play the <strong>Resonance</strong> solo mode in your browser in about 60 seconds. Pick <strong>CREW</strong> (Helmsman) or <strong>ARCHITECT</strong> (Astronomer), use real cards, and reach <strong>70 Harmony</strong> before Dissonance reaches 9. No signup to play.</p>
       <ul class="play-facts" aria-label="Demo facts">
         <li><strong>7</strong> guided turns</li>
-        <li><strong>1</strong> crew</li>
+        <li><strong>2</strong> families</li>
         <li><strong>70</strong> Harmony goal</li>
         <li><strong>9</strong> Dissonance limit</li>
       </ul>
@@ -586,7 +647,7 @@
         </a>
         <a class="btn btn-ghost" href="index.html#tiers">See the paid packs — from $9</a>
       </div>
-      <p class="play-hero-note">Guided example with fixed draws. Every card and rule is from the base game.</p>
+      <p class="play-hero-note">Two guided paths with fixed draws. CREW uses Helmsman cards; ARCHITECT uses real Astronomer cards.</p>
     </div>
     <div class="play-art" aria-hidden="true">
       <div class="play-fan">
@@ -615,8 +676,22 @@
     <div class="demo-shell" id="demo-shell">
       <div class="shell-top">
         <div class="shell-round" aria-label="Round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
-        <div class="shell-crew"><span class="crew-tag">Crew · Helmsman</span><span><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
+        <div class="shell-crew"><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
         <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
+      </div>
+
+      <div class="family-bar" id="family-picker" role="group" aria-label="Choose family">
+        <span class="family-bar-label">Choose family</span>
+        <div class="family-options">
+          <button class="family-btn is-active" id="pick-crew" type="button" data-family="crew" aria-pressed="true">
+            <span class="family-name">CREW</span>
+            <span class="family-sub">Helmsman · Afterburner</span>
+          </button>
+          <button class="family-btn" id="pick-architect" type="button" data-family="architect" aria-pressed="false">
+            <span class="family-name">ARCHITECT</span>
+            <span class="family-sub">Astronomer · Align</span>
+          </button>
+        </div>
       </div>
 
       <div class="hud" role="group" aria-label="Game status">
@@ -703,7 +778,7 @@
               <span class="log-total" id="log-total"></span>
             </div>
             <ol class="play-log" id="play-log"></ol>
-            <p class="log-note">Resonance: +1 Harmony when the band is already open. Chain: the card's extra effect when the band is already open. Afterburner: +1 Signal on your first Low card each turn. Attune does not trigger Resonance or Chain.</p>
+            <p class="log-note">Resonance: +1 Harmony when the band is already open. Chain: the card's extra effect when the band is already open. <span id="log-ability-text">Afterburner: +1 Signal on your first Low card each turn.</span> Attune does not trigger Resonance or Chain.</p>
           </section>
         </div>
         <p class="sr-only" id="status-live" role="status" aria-live="polite"></p>
@@ -713,7 +788,7 @@
         <div class="result-main">
           <p class="kicker">Demo complete · Solo win</p>
           <h2 id="result-title" tabindex="-1">You held the line.</h2>
-          <p class="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
+          <p class="result-lead" id="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
           <div class="result-score-row">
             <div class="score-card">
               <span class="score-label">Final score</span>
@@ -728,7 +803,23 @@
             </dl>
           </div>
           <p class="result-final" id="res-final">Final turn: 9 cards played for +26 Harmony.</p>
-          <p class="result-note">This was a guided example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards — and the same 70 Harmony goal.</p>
+          <div class="share-box" id="share-box">
+            <div class="share-copy">
+              <p class="kicker">Share your result</p>
+              <p class="share-line" id="share-line">I scored 3/9 in the Resonance free solo demo as Helmsman (CREW): 70 Harmony, 6 Dissonance, 7 rounds.</p>
+              <div class="share-actions">
+                <button class="btn btn-primary btn-sm" id="share-copy-btn" type="button">Copy result</button>
+                <button class="btn btn-outline btn-sm" id="share-btn" type="button">Share result</button>
+                <a class="btn btn-outline btn-sm" id="share-img-btn" href="#" download="resonance-solo-result.png">Download square image</a>
+              </div>
+              <small class="share-feedback" id="share-feedback" role="status" aria-live="polite">Copy the line or save the 1080 × 1080 PNG. No signup needed.</small>
+            </div>
+            <div class="share-preview-wrap">
+              <img class="share-preview" id="share-preview" width="1080" height="1080" alt="Shareable square result image for the Resonance free solo demo.">
+            </div>
+            <canvas id="share-canvas" width="1080" height="1080" hidden aria-hidden="true"></canvas>
+          </div>
+          <p class="result-note" id="res-note">This was a guided example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards — and the same 70 Harmony goal.</p>
         </div>
 
         <div class="result-cta-grid">
@@ -779,7 +870,7 @@
     <div class="recap-head">
       <p class="kicker">The real solo rules</p>
       <h2 id="recap-title">What you just played</h2>
-      <p><strong>Solo setup:</strong> one crew, its 12-card deck, four Array slots, goal 70 Harmony and Dissonance limit 9. No extra cards. This demo uses the one-crew solo mode from the base rulebook. All cards are real base-game cards; the hands and Array draws are fixed for a 7-turn example, while the full game shuffles and deals at random.</p>
+      <p><strong>Solo setup:</strong> one crew, its 12-card deck, four Array slots, goal 70 Harmony and Dissonance limit 9. No extra cards. This demo uses the one-crew solo mode from the base rulebook. Pick <strong>CREW</strong> (Helmsman) or <strong>ARCHITECT</strong> (Astronomer, using real Astronomer cards from the ARCHITECT pack). All cards are real base-game cards; the hands and Array draws are fixed for a 7-turn example on each path, while the full game shuffles and deals at random.</p>
     </div>
     <div class="recap-grid">
       <article class="recap-card">
@@ -804,7 +895,7 @@
       </article>
     </div>
     <div class="recap-foot">
-      <p><strong>Helmsman Afterburner:</strong> Once per turn, when you play a Low-band card, gain +1 Signal.</p>
+      <p id="recap-ability"><strong>Helmsman Afterburner:</strong> Once per turn, when you play a Low-band card, gain +1 Signal.</p>
       <div class="recap-links">
         <a href="index.html#tiers">See the paid packs — from $9</a>
         <a href="index.html#signup">Join the launch list</a>
@@ -824,7 +915,7 @@
   </div>
 </footer>
 
-<script id="demo-data" type="application/json">{"goal":70,"limit":9,"crew":"H","score_base":9,"crew_ability":"Once per turn, when you play a Low-band card, gain +1 Signal.","crew_name":"Helmsman","crew_ability_name":"Afterburner","array_start":["S19","S12","S07","S36"],"station_refills":["S14","S32","S17","S33","S06","S05"],"cards":{"B01":{"code":"B01","name":"Pulse","band":"L","cost":null,"kind":"basic","sig":1,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"B02":{"code":"B02","name":"Tune","band":"H","cost":null,"kind":"basic","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"H1":{"code":"H1","name":"Thruster Burn","band":"L","cost":null,"kind":"crew","sig":2,"har":0,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0},"H2":{"code":"H2","name":"Slingshot","band":"L","cost":null,"kind":"crew","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S19":{"code":"S19","name":"Calm Waters","band":"M","cost":4,"kind":"station","sig":0,"har":1,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S12":{"code":"S12","name":"Master Clock","band":"L","cost":6,"kind":"station","sig":4,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S07":{"code":"S07","name":"Low Tide","band":"L","cost":4,"kind":"station","sig":1,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S36":{"code":"S36","name":"Final Note","band":"H","cost":7,"kind":"station","sig":0,"har":6,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0},"S14":{"code":"S14","name":"Filter Hum","band":"M","cost":3,"kind":"station","sig":0,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S32":{"code":"S32","name":"Harmonic Loom","band":"H","cost":5,"kind":"station","sig":1,"har":3,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S17":{"code":"S17","name":"Tide Reader","band":"M","cost":4,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S33":{"code":"S33","name":"Vault Key","band":"H","cost":5,"kind":"station","sig":0,"har":4,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S06":{"code":"S06","name":"Pulse Foundry","band":"L","cost":4,"kind":"station","sig":4,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S05":{"code":"S05","name":"Low Hum","band":"L","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0}},"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Pulse and Afterburner can make 4 Signal — enough for Calm Waters. Attune Signal.","wrong":"Harmony is useful later. This guided line needs Signal now: two Pulses with Attune and Afterburner make 4 Signal to buy Calm Waters.","hand":["B01","B02","B02","B01"],"draw_queue":[],"play_order":["B01","B02","B02","B01"],"buy":{"slot":0,"card":"S19"},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile. Then end the round: Dissonance moves up 1."},{"round":2,"attune":"signal","attune_any":false,"tip":"Slingshot with Attune and Afterburner starts you at 3 Signal. The later Pulse makes 4 — enough for Low Tide.","wrong":"Harmony would add 1 Harmony, but Low Tide costs 4 Signal. Pick Attune Signal for this guided line.","hand":["H2","B02","B02","B01"],"draw_queue":[],"play_order":["H2","B02","B02","B01"],"buy":{"slot":2,"card":"S07"},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 8 Signal — enough for Final Note (cost 7).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would also afford Final Note, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H2","H1","B01","H1"],"draw_queue":[],"play_order":["H2","H1","H1","B01"],"buy":{"slot":3,"card":"S36"},"buy_hint":"Spend 7 Signal on Final Note. It goes to your discard pile. Keep 1 unused Signal? It is lost at the end of your turn."},{"round":4,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards. Attune Signal gives 1 Signal on the first card, and Afterburner adds 1 later. You need 4 Signal for Tide Reader.","wrong":"Tide Reader costs 4 Signal. Calm Waters gives 0 Signal, so Attune Signal is needed here.","hand":["S19","B02","S36","B01"],"draw_queue":["B02","B01"],"play_order":["S19","B02","S36","B01","B02","B01"],"buy":{"slot":3,"card":"S17"},"buy_hint":"Spend 4 Signal on Tide Reader. It draws a card when you play it. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Pulse and Thruster Burn make 5 Signal with Attune and Afterburner — enough for Vault Key (+4 Harmony).","wrong":"Vault Key costs 5 Signal. Attune Signal this turn so you can buy it.","hand":["B01","H1","B02","B02"],"draw_queue":[],"play_order":["B01","H1","B02","B02"],"buy":{"slot":3,"card":"S33"},"buy_hint":"Spend 5 Signal on Vault Key. It goes to your discard pile. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 7 Signal — enough for Master Clock (cost 6).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would still afford Master Clock, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H1","H2","B01","H2"],"draw_queue":[],"play_order":["H2","H1","B01","H2"],"buy":{"slot":1,"card":"S12"},"buy_hint":"Spend 6 Signal on Master Clock. It goes to your discard pile. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 44 Harmony. The cards in your hand and deck can finish the job. Attune Harmony to add +1 Harmony to the first card. Attune Signal also works.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["S07","S17","S33","B01"],"draw_queue":["S12","S36","B02","S19","B01","H1"],"play_order":["S07","S17","S12","S19","H1","S33","S36","B01","B02","B01"],"buy":null,"buy_hint":""}]}</script>
+<script id="demo-data" type="application/json">{"goal":70,"limit":9,"score_base":9,"cards":{"A1":{"code":"A1","name":"Star Chart","band":"M","cost":null,"kind":"crew","sig":0,"har":1,"draw":1,"damp":0,"csig":1,"char":0,"cdraw":0,"cdamp":0},"A2":{"code":"A2","name":"Long Gaze","band":"M","cost":null,"kind":"crew","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0},"B01":{"code":"B01","name":"Pulse","band":"L","cost":null,"kind":"basic","sig":1,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"B02":{"code":"B02","name":"Tune","band":"H","cost":null,"kind":"basic","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"H1":{"code":"H1","name":"Thruster Burn","band":"L","cost":null,"kind":"crew","sig":2,"har":0,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0},"H2":{"code":"H2","name":"Slingshot","band":"L","cost":null,"kind":"crew","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S03":{"code":"S03","name":"Brass Section","band":"L","cost":2,"kind":"station","sig":1,"har":0,"draw":0,"damp":0,"csig":2,"char":0,"cdraw":0,"cdamp":0},"S05":{"code":"S05","name":"Low Hum","band":"L","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0},"S06":{"code":"S06","name":"Pulse Foundry","band":"L","cost":4,"kind":"station","sig":4,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S07":{"code":"S07","name":"Low Tide","band":"L","cost":4,"kind":"station","sig":1,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S09":{"code":"S09","name":"Drum Circle","band":"L","cost":5,"kind":"station","sig":2,"har":2,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S11":{"code":"S11","name":"Beacon Array","band":"L","cost":5,"kind":"station","sig":3,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S12":{"code":"S12","name":"Master Clock","band":"L","cost":6,"kind":"station","sig":4,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S13":{"code":"S13","name":"Echo Chamber","band":"M","cost":3,"kind":"station","sig":0,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S14":{"code":"S14","name":"Filter Hum","band":"M","cost":3,"kind":"station","sig":0,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S15":{"code":"S15","name":"Phase Bridge","band":"M","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":1,"cdamp":0},"S17":{"code":"S17","name":"Tide Reader","band":"M","cost":4,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S19":{"code":"S19","name":"Calm Waters","band":"M","cost":4,"kind":"station","sig":0,"har":1,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S22":{"code":"S22","name":"Broadcaster","band":"M","cost":5,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":1,"cdamp":0},"S32":{"code":"S32","name":"Harmonic Loom","band":"H","cost":5,"kind":"station","sig":1,"har":3,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S33":{"code":"S33","name":"Vault Key","band":"H","cost":5,"kind":"station","sig":0,"har":4,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S34":{"code":"S34","name":"Perfect Chord","band":"H","cost":6,"kind":"station","sig":0,"har":3,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S36":{"code":"S36","name":"Final Note","band":"H","cost":7,"kind":"station","sig":0,"har":6,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0}},"families":{"crew":{"key":"crew","label":"CREW","pack":"CREW Pack","price":"$9","crew":"H","crew_name":"Helmsman","crew_ability_name":"Afterburner","crew_ability":"Once per turn, when you play a Low-band card, gain +1 Signal.","ability_type":"afterburner","ability_band":"L","ability_gain":"Signal","ability_band_word":"Low","result_title":"You held the line.","result_note":"This was a guided CREW example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards — and the same 70 Harmony goal.","array_start":["S19","S12","S07","S36"],"station_refills":["S14","S32","S17","S33","S06","S05"],"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Pulse and Afterburner can make 4 Signal — enough for Calm Waters. Attune Signal.","wrong":"Harmony is useful later. This guided line needs Signal now: two Pulses with Attune and Afterburner make 4 Signal to buy Calm Waters.","hand":["B01","B02","B02","B01"],"draw_queue":[],"play_order":["B01","B02","B02","B01"],"buy":{"slot":0,"card":"S19"},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile. Then end the round: Dissonance moves up 1."},{"round":2,"attune":"signal","attune_any":false,"tip":"Slingshot with Attune and Afterburner starts you at 3 Signal. The later Pulse makes 4 — enough for Low Tide.","wrong":"Harmony would add 1 Harmony, but Low Tide costs 4 Signal. Pick Attune Signal for this guided line.","hand":["H2","B02","B02","B01"],"draw_queue":[],"play_order":["H2","B02","B02","B01"],"buy":{"slot":2,"card":"S07"},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 8 Signal — enough for Final Note (cost 7).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would also afford Final Note, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H2","H1","B01","H1"],"draw_queue":[],"play_order":["H2","H1","H1","B01"],"buy":{"slot":3,"card":"S36"},"buy_hint":"Spend 7 Signal on Final Note. It goes to your discard pile. Keep 1 unused Signal? It is lost at the end of your turn."},{"round":4,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards. Attune Signal gives 1 Signal on the first card, and Afterburner adds 1 later. You need 4 Signal for Tide Reader.","wrong":"Tide Reader costs 4 Signal. Calm Waters gives 0 Signal, so Attune Signal is needed here.","hand":["S19","B02","S36","B01"],"draw_queue":["B02","B01"],"play_order":["S19","B02","S36","B01","B02","B01"],"buy":{"slot":3,"card":"S17"},"buy_hint":"Spend 4 Signal on Tide Reader. It draws a card when you play it. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Pulse and Thruster Burn make 5 Signal with Attune and Afterburner — enough for Vault Key (+4 Harmony).","wrong":"Vault Key costs 5 Signal. Attune Signal this turn so you can buy it.","hand":["B01","H1","B02","B02"],"draw_queue":[],"play_order":["B01","H1","B02","B02"],"buy":{"slot":3,"card":"S33"},"buy_hint":"Spend 5 Signal on Vault Key. It goes to your discard pile. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 7 Signal — enough for Master Clock (cost 6).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would still afford Master Clock, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H1","H2","B01","H2"],"draw_queue":[],"play_order":["H2","H1","B01","H2"],"buy":{"slot":1,"card":"S12"},"buy_hint":"Spend 6 Signal on Master Clock. It goes to your discard pile. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 44 Harmony. The cards in your hand and deck can finish the job. Attune Harmony to add +1 Harmony to the first card. Attune Signal also works.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["S07","S17","S33","B01"],"draw_queue":["S12","S36","B02","S19","B01","H1"],"play_order":["S07","S17","S12","S19","H1","S33","S36","B01","B02","B01"],"buy":null,"buy_hint":""}]},"architect":{"key":"architect","label":"ARCHITECT","pack":"ARCHITECT Pack","price":"$15","crew":"A","crew_name":"Astronomer","crew_ability_name":"Align","crew_ability":"Once per turn, when you play a Mid-band card, gain +1 Harmony.","ability_type":"align","ability_band":"M","ability_gain":"Harmony","ability_band_word":"Mid","result_title":"You read the wave.","result_note":"This was a guided ARCHITECT path with fixed draws, using real Astronomer cards from the ARCHITECT pack. ARCHITECT adds blank card and tile templates plus the Make Your Own Station guide to the full card set. The full solo mode also adds Dampeners and 36 station cards — with the same 70 Harmony goal.","array_start":["S34","S14","S03","S19"],"station_refills":["S09","S07","S11","S22","S13","S15"],"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Two Pulses with Attune Signal make 4 Signal — enough for Calm Waters. Star Chart also draws a card and turns on Align.","wrong":"Calm Waters costs 4 Signal. Attune Signal makes 4 Signal; Attune Harmony makes only 3. Pick Attune Signal.","hand":["A2","B01","B01","A1"],"draw_queue":["B02"],"play_order":["B01","B01","A2","A1","B02"],"buy":{"slot":3,"card":"S19","cost":4},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile and draws 2 cards when you play it later. Then end the round."},{"round":2,"attune":"signal","attune_any":false,"tip":"Attune Signal gives 2 Signal from Pulse. Star Chart draws Long Gaze and turns on Align; Brass Section costs 2.","wrong":"Brass Section costs 2 Signal. Attune Signal makes 2 Signal; Attune Harmony makes only 1. Pick Attune Signal.","hand":["A1","B01","B02","B02"],"draw_queue":["A2"],"play_order":["B01","B02","B02","A1","A2"],"buy":{"slot":2,"card":"S03","cost":2},"buy_hint":"Spend 2 Signal on Brass Section. It gains +2 Signal when its Low band is already open. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Brass Section adds +2 Signal on a Chain. With Attune Signal, this hand makes 6 Signal — enough for Perfect Chord.","wrong":"Perfect Chord costs 6 Signal. Attune Signal makes 6 Signal; Attune Harmony makes only 5. Pick Attune Signal.","hand":["B02","B01","B01","S03"],"draw_queue":[],"play_order":["B01","S03","B02","B01"],"buy":{"slot":0,"card":"S34","cost":6},"buy_hint":"Spend 6 Signal on Perfect Chord. It goes to your discard pile and draws 2 cards when you play it. Then end the round."},{"round":4,"attune":"signal","attune_any":false,"tip":"Star Chart adds +1 Signal on a Chain. With Attune Signal, this hand makes 4 Signal — enough for Low Tide.","wrong":"Low Tide costs 4 Signal. Attune Signal makes 4 Signal; Attune Harmony makes only 3. Pick Attune Signal.","hand":["A1","B01","B01","A1"],"draw_queue":["B02","B02"],"play_order":["B01","B01","A1","A1","B02","B02"],"buy":{"slot":2,"card":"S07","cost":4},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards and adds +1 Signal with Attune. This hand makes 3 Signal — enough for Filter Hum.","wrong":"Filter Hum costs 3 Signal. Attune Signal makes 3 Signal; Attune Harmony makes only 2. Pick Attune Signal.","hand":["A2","S19","B02","A2"],"draw_queue":["B01","A1","B02"],"play_order":["S19","A2","A2","A1","B02","B01","B02"],"buy":{"slot":1,"card":"S14","cost":3},"buy_hint":"Spend 3 Signal on Filter Hum. It draws 2 cards when you play it. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Attune Signal on Tune gives 1 Signal. This hand makes 7 Signal — enough for Beacon Array (cost 5).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would still afford Beacon Array, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["A1","B02","B02","B01"],"draw_queue":["S34","B01","S07","S03"],"play_order":["B02","B02","B01","A1","S34","S07","S03","B01"],"buy":{"slot":0,"card":"S11","cost":5},"buy_hint":"Spend 5 Signal on Beacon Array. It draws a card when you play it. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 51 Harmony. Calm Waters, Beacon Array and Perfect Chord draw through the deck to the finish. Attune Harmony adds +1 Harmony to the first card; Attune Signal also wins.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["B01","S19","S11","A2"],"draw_queue":["B01","B02","S34","S14","B02","A1","A1","A2","B02"],"play_order":["S19","S11","S34","S14","A2","A1","A1","A2","B01","B01","B02","B02","B02"],"buy":null,"buy_hint":""}]}}}</script>
 <script>
 (function () {
   "use strict";
@@ -861,9 +952,40 @@
 
   var BAND = { L: "LOW", M: "MID", H: "HIGH" };
   var BAND_NAME = { L: "Low", M: "Mid", H: "High" };
+  var SHARE_URL = "https://beli7393.github.io/resonance-play/play.html";
+  var familyKey = "crew";
   var state = {};
 
+  function currentFamily() { return data.families[familyKey]; }
   function card(code) { return data.cards[code]; }
+
+  function applyFamilyCopy() {
+    var fam = currentFamily();
+    $("crew-tag").textContent = fam.label + " · " + fam.crew_name;
+    var abil = $("crew-ability-text");
+    abil.innerHTML = "";
+    abil.appendChild(el("strong", "", fam.crew_ability_name + ":"));
+    abil.appendChild(document.createTextNode(" " + fam.crew_ability));
+    var logAbility = $("log-ability-text");
+    if (logAbility) logAbility.textContent = fam.crew_ability_name + ": +1 " + fam.ability_gain + " on your first " + fam.ability_band_word + " card each turn.";
+    var recap = $("recap-ability");
+    if (recap) {
+      recap.innerHTML = "";
+      recap.appendChild(el("strong", "", fam.crew_name + " " + fam.crew_ability_name + ":"));
+      recap.appendChild(document.createTextNode(" " + fam.crew_ability));
+    }
+    var pickCrew = $("pick-crew"), pickArch = $("pick-architect");
+    if (pickCrew) {
+      pickCrew.classList.toggle("is-active", familyKey === "crew");
+      pickCrew.setAttribute("aria-pressed", familyKey === "crew" ? "true" : "false");
+    }
+    if (pickArch) {
+      pickArch.classList.toggle("is-active", familyKey === "architect");
+      pickArch.setAttribute("aria-pressed", familyKey === "architect" ? "true" : "false");
+    }
+    var note = $("res-note");
+    if (note) note.textContent = fam.result_note;
+  }
   function attuneLabel(choice) { return choice === "signal" ? "Signal" : "Harmony"; }
   function drawPhrase(n) { return "Draw " + n + (n === 1 ? " card" : " cards"); }
 
@@ -984,7 +1106,8 @@
     } else if (phase === "play") {
       $("phase-num").textContent = "2";
       $("phase-title").textContent = "Play your hand";
-      $("phase-desc").textContent = "The hand plays in a guided order. Resonance and Chain trigger when a band is already open; Afterburner adds +1 Signal on your first Low card.";
+      var pfam = currentFamily();
+      $("phase-desc").textContent = "The hand plays in a guided order. Resonance and Chain trigger when a band is already open; " + pfam.crew_ability_name + " adds +1 " + pfam.ability_gain + " on your first " + pfam.ability_band_word + " card.";
       attunePanel.hidden = false;
       attunePanel.classList.add("is-locked");
       handCards.hidden = false;
@@ -1116,7 +1239,7 @@
   }
 
   function startRound() {
-    var t = data.turns[state.round];
+    var t = currentFamily().turns[state.round];
     state.turn = t;
     state.phase = "attune";
     state.attune = null;
@@ -1158,11 +1281,12 @@
   function playHand() {
     if (state.phase !== "play") return;
     var t = state.turn;
+    var fam = currentFamily();
     var hand = state.hand.slice();
     var draws = state.drawQueue.slice();
     var bands = {};
     var first = true;
-    var afterburnerUsed = false;
+    var abilityUsed = false;
     var signal = 0, turnHar = 0;
     var events = [];
     var win = false;
@@ -1194,10 +1318,15 @@
         if (state.attune === "signal") { sig += 1; reasons.unshift("Attune +1 Signal"); }
         else { har += 1; reasons.unshift("Attune +1 Harmony"); }
       }
-      if (c.band === "L" && !afterburnerUsed) {
-        afterburnerUsed = true;
-        sig += 1;
-        reasons.push("Afterburner +1 Signal");
+      if (c.band === fam.ability_band && !abilityUsed) {
+        abilityUsed = true;
+        if (fam.ability_gain === "Signal") {
+          sig += 1;
+          reasons.push(fam.crew_ability_name + " +1 Signal");
+        } else {
+          har += 1;
+          reasons.push(fam.crew_ability_name + " +1 Harmony");
+        }
       }
       var drawN = c.draw + (chained ? c.cdraw : 0);
       if (drawN) {
@@ -1265,7 +1394,7 @@
     var oldD = state.dissonance;
     state.dissonance = Math.min(data.limit, state.dissonance + 1);
     state.round += 1;
-    if (state.round >= data.turns.length) {
+    if (state.round >= currentFamily().turns.length) {
       // The guided line wins on the last turn. Guard for safety.
       state.harmony = Math.max(state.harmony, data.goal);
       finishDemo();
@@ -1292,8 +1421,252 @@
     root.style.scrollBehavior = prev;
   }
 
+  function shareLineText() {
+    if (!state.win) return "";
+    var fam = currentFamily();
+    return "I scored " + state.win.score + "/9 in the Resonance free solo demo as " + fam.crew_name + " (" + fam.label + "): " + state.win.harmony + " Harmony, " + state.win.dissonance + " Dissonance, " + state.win.rounds + " rounds.";
+  }
+
+  function setShareFeedback(text, ok) {
+    var fb = $("share-feedback");
+    if (!fb) return;
+    fb.textContent = text;
+    fb.classList.toggle("is-ok", !!ok);
+  }
+
+  function legacyCopyText(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyShareText() {
+    var full = shareLineText() + "\n" + SHARE_URL;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(function () {
+        setShareFeedback("Copied the result and link.", true);
+      }, function () {
+        var ok = legacyCopyText(full);
+        setShareFeedback(ok ? "Copied the result and link." : "Select the result line and copy it.", ok);
+      });
+    } else {
+      var ok = legacyCopyText(full);
+      setShareFeedback(ok ? "Copied the result and link." : "Select the result line and copy it.", ok);
+    }
+  }
+
+  function shareResult() {
+    var fam = currentFamily();
+    var text = shareLineText();
+    if (navigator.share) {
+      navigator.share({ title: "Resonance solo demo — " + fam.label, text: text, url: SHARE_URL })
+        .then(function () { setShareFeedback("Shared.", true); })
+        .catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyShareText();
+        });
+    } else {
+      copyShareText();
+    }
+  }
+
+  function canvasRoundRect(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    var words = text.split(" ");
+    var line = "";
+    var lines = [];
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = words[i];
+        if (maxLines && lines.length >= maxLines) break;
+      } else {
+        line = test;
+      }
+    }
+    if (line && (!maxLines || lines.length < maxLines)) lines.push(line);
+    for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], x, y + j * lineHeight);
+    return lines.length;
+  }
+
+  function renderShareImage() {
+    var canvas = $("share-canvas");
+    if (!canvas || !canvas.getContext || !state.win) return;
+    var ctx = canvas.getContext("2d");
+    var fam = currentFamily();
+    var W = 1080, H = 1080;
+    var score = String(state.win.score);
+
+    ctx.fillStyle = "#070D1D";
+    ctx.fillRect(0, 0, W, H);
+    function glow(cx, cy, r, col) {
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, col);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+    glow(880, 90, 560, "rgba(115,80,232,.58)");
+    glow(80, 900, 520, "rgba(43,103,224,.5)");
+    glow(800, 1040, 460, "rgba(196,61,142,.36)");
+
+    ctx.strokeStyle = "rgba(255,255,255,.055)";
+    ctx.lineWidth = 1;
+    for (var gx = 0; gx <= W; gx += 72) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (var gy = 0; gy <= H; gy += 72) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    var rings = [
+      [820, 512, 430, "rgba(196,61,142,.4)"],
+      [820, 512, 350, "rgba(43,103,224,.55)"],
+      [820, 512, 270, "rgba(115,80,232,.68)"],
+      [820, 512, 190, "rgba(242,184,75,.78)"]
+    ];
+    for (var ri = 0; ri < rings.length; ri++) {
+      ctx.beginPath();
+      ctx.arc(rings[ri][0], rings[ri][1], rings[ri][2], 0, Math.PI * 2);
+      ctx.strokeStyle = rings[ri][3];
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    // Logo mark.
+    function markRing(cx, cy, r, col, w) {
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke();
+    }
+    markRing(84, 78, 27, "#F2B84B", 7);
+    markRing(84, 78, 17, "#7350E8", 7);
+    ctx.beginPath(); ctx.arc(84, 78, 7, 0, Math.PI * 2); ctx.fillStyle = "#2B67E0"; ctx.fill();
+    ctx.beginPath(); ctx.arc(84, 78, 3, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#fff";
+    ctx.font = '900 38px Unbounded, "Instrument Sans", sans-serif';
+    ctx.fillText("RESONANCE", 128, 84);
+    ctx.fillStyle = "#63E6D2";
+    ctx.font = '700 18px "Instrument Sans", sans-serif';
+    ctx.fillText("FREE 60-SECOND SOLO DEMO", 128, 112);
+
+    // Family pill.
+    var pillText = fam.label + " · " + fam.crew_name.toUpperCase();
+    ctx.font = '800 22px "Instrument Sans", sans-serif';
+    var pillW = ctx.measureText(pillText).width + 42;
+    canvasRoundRect(ctx, 64, 172, pillW, 50, 25);
+    ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#F2B84B";
+    ctx.fillText(pillText, 85, 205);
+
+    // Result title.
+    var titleSize = 58;
+    ctx.font = '900 ' + titleSize + 'px Unbounded, "Instrument Sans", sans-serif';
+    while (ctx.measureText(fam.result_title).width > 940 && titleSize > 32) {
+      titleSize -= 2;
+      ctx.font = '900 ' + titleSize + 'px Unbounded, "Instrument Sans", sans-serif';
+    }
+    ctx.fillStyle = "#fff";
+    ctx.fillText(fam.result_title, 64, 312);
+
+    // Score.
+    ctx.font = '900 210px Unbounded, "Instrument Sans", sans-serif';
+    ctx.fillStyle = "#F2B84B";
+    ctx.fillText(score, 60, 528);
+    var scoreW = ctx.measureText(score).width;
+    ctx.font = '800 58px Unbounded, "Instrument Sans", sans-serif';
+    ctx.fillStyle = "#DCE4F5";
+    ctx.fillText("/ 9", 60 + scoreW + 20, 505);
+    ctx.font = '700 20px "Instrument Sans", sans-serif';
+    ctx.fillStyle = "#9FB0C7";
+    ctx.fillText("FINAL SCORE", 68, 570);
+
+    // Stat tiles.
+    var stats = [
+      ["HARMONY", state.win.harmony + " / 70"],
+      ["DISSONANCE", state.win.dissonance + " / 9"],
+      ["ROUNDS", String(state.win.rounds)]
+    ];
+    for (var si = 0; si < stats.length; si++) {
+      var sx = 64 + si * 326;
+      canvasRoundRect(ctx, sx, 620, 300, 112, 20);
+      ctx.fillStyle = "#F5EFE2"; ctx.fill();
+      ctx.strokeStyle = "#070D1D"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = "#536176";
+      ctx.font = '700 17px "Instrument Sans", sans-serif';
+      ctx.fillText(stats[si][0], sx + 22, 662);
+      ctx.fillStyle = "#070D1D";
+      ctx.font = '900 34px Unbounded, "Instrument Sans", sans-serif';
+      var valSize = 34;
+      while (ctx.measureText(stats[si][1]).width > 256 && valSize > 20) {
+        valSize -= 2;
+        ctx.font = '900 ' + valSize + 'px Unbounded, "Instrument Sans", sans-serif';
+      }
+      ctx.fillText(stats[si][1], sx + 22, 710);
+    }
+
+    // Ability line.
+    ctx.fillStyle = "#D8E1F2";
+    ctx.font = '600 22px "Instrument Sans", sans-serif';
+    wrapCanvasText(ctx, fam.crew_ability_name + ": " + fam.crew_ability, 66, 786, 920, 30, 2);
+
+    // CTA panel.
+    canvasRoundRect(ctx, 64, 862, 952, 152, 26);
+    ctx.fillStyle = "#F5EFE2"; ctx.fill();
+    ctx.strokeStyle = "#070D1D"; ctx.lineWidth = 5; ctx.stroke();
+    ctx.fillStyle = "#070D1D";
+    ctx.font = '900 32px Unbounded, "Instrument Sans", sans-serif';
+    ctx.fillText("PLAY THE FREE DEMO", 94, 920);
+    ctx.fillStyle = "#1E48A8";
+    ctx.font = '700 26px "Instrument Sans", sans-serif';
+    ctx.fillText("beli7393.github.io/resonance-play/play.html", 94, 962);
+    ctx.fillStyle = "#536176";
+    ctx.font = '600 20px "Instrument Sans", sans-serif';
+    ctx.fillText("CREW or ARCHITECT · No signup to play", 94, 996);
+
+    var url = canvas.toDataURL("image/png");
+    var preview = $("share-preview");
+    if (preview) {
+      preview.src = url;
+      preview.alt = "Shareable result image: " + shareLineText();
+    }
+    var dl = $("share-img-btn");
+    if (dl) {
+      dl.href = url;
+      dl.download = "resonance-solo-" + fam.key + "-" + state.win.score + "-of-9.png";
+    }
+  }
+
   function finishDemo() {
     state.phase = "result";
+    var fam = currentFamily();
     var rounds = state.round + 1;
     var score = data.score_base - state.dissonance;
     state.win = { harmony: state.harmony, dissonance: state.dissonance, score: score, rounds: rounds };
@@ -1301,8 +1674,8 @@
     $("result-panel").hidden = false;
     updateFlow();
     updateHUD();
-    $("res-harmony-lead").textContent = String(state.harmony);
-    $("res-rounds-lead").textContent = String(rounds);
+    $("result-title").textContent = fam.result_title;
+    $("result-lead").innerHTML = "Harmony reached <strong id=\"res-harmony-lead\">" + state.harmony + "</strong> on round <strong id=\"res-rounds-lead\">" + rounds + "</strong>, before Dissonance reached " + data.limit + ". In solo mode, " + data.goal + " Harmony wins at once.";
     $("res-score").textContent = String(score);
     $("res-score-calc").textContent = data.score_base + " − " + state.dissonance + " Dissonance = " + score;
     $("res-harmony").textContent = state.harmony + " / " + data.goal;
@@ -1310,7 +1683,14 @@
     $("res-rounds").textContent = String(rounds);
     $("res-buys").textContent = String(state.bought);
     $("res-final").textContent = "Final turn: " + state.events.length + " cards played for +" + state.finalTurnHarmony + " Harmony. Harmony reached " + state.harmony + " and the demo ended at once.";
-    announce("You win. Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9.");
+    $("res-note").textContent = fam.result_note;
+    $("share-line").textContent = shareLineText();
+    setShareFeedback("Copy the line or save the 1080 × 1080 PNG. No signup needed.", false);
+    renderShareImage();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { if (state.phase === "result") renderShareImage(); });
+    }
+    announce("You win as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9.");
     var title = $("result-title");
     if (title) title.focus({ preventScroll: true });
     scrollGameToTop();
@@ -1318,13 +1698,14 @@
 
   function resetDemo(opts) {
     opts = opts || {};
+    var fam = currentFamily();
     state = {
       round: 0,
       harmony: 0,
       dissonance: 0,
       signal: 0,
-      array: data.array_start.slice(),
-      refills: data.station_refills.slice(),
+      array: fam.array_start.slice(),
+      refills: fam.station_refills.slice(),
       bought: 0,
       events: [],
       phase: "attune",
@@ -1353,6 +1734,25 @@
     }
   }
 
+  function selectFamily(key, opts) {
+    if (!data.families[key]) return;
+    if (key === familyKey) {
+      if (opts && opts.focus) {
+        var cur = $("pick-" + key);
+        if (cur) cur.focus({ preventScroll: true });
+      }
+      return;
+    }
+    familyKey = key;
+    applyFamilyCopy();
+    resetDemo({ focus: false });
+    var fam = currentFamily();
+    setCoach("", "");
+    announce(fam.label + " path loaded: " + fam.crew_name + ". " + fam.crew_ability_name + " ready.");
+    var pick = $("pick-" + key);
+    if (pick && opts && opts.focus) pick.focus({ preventScroll: true });
+  }
+
   // Play interactions
   $("attune-signal").addEventListener("click", function () { chooseAttune("signal"); });
   $("attune-harmony").addEventListener("click", function () { chooseAttune("harmony"); });
@@ -1360,6 +1760,14 @@
   $("buy-btn").addEventListener("click", buyAndEndRound);
   $("restart-top").addEventListener("click", function () { resetDemo({ focus: true }); });
   $("replay-btn").addEventListener("click", function () { resetDemo({ focus: true }); });
+  var pickCrewBtn = $("pick-crew");
+  if (pickCrewBtn) pickCrewBtn.addEventListener("click", function () { selectFamily("crew", { focus: true }); });
+  var pickArchBtn = $("pick-architect");
+  if (pickArchBtn) pickArchBtn.addEventListener("click", function () { selectFamily("architect", { focus: true }); });
+  var shareCopyBtn = $("share-copy-btn");
+  if (shareCopyBtn) shareCopyBtn.addEventListener("click", copyShareText);
+  var shareBtn = $("share-btn");
+  if (shareBtn) shareBtn.addEventListener("click", shareResult);
 
   // Demo launch-list signup (same sendm8 form and fields as the home page, launch-list only).
   var signupForm = $("demo-signup-form");
@@ -1462,6 +1870,7 @@
     }
   })();
 
+  applyFamilyCopy();
   resetDemo({ focus: false });
 })();
 </script>
