@@ -80,7 +80,7 @@ button, input { font: inherit; }
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
 .brand {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
   color: #fff; text-decoration: none;
   font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 18px;
   letter-spacing: .01em; line-height: 1;
@@ -100,13 +100,42 @@ button, input { font: inherit; }
 .top nav a.nav-link:hover { color: #fff; }
 .top nav a.nav-link:hover::after { transform: scaleX(1); }
 .top nav a.nav-cta {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
   background: var(--gold); color: var(--ink); font-weight: 700; font-size: 14px;
   padding: 10px 16px; border-radius: 999px; border: 2px solid var(--gold);
   transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
 }
 .top nav a.nav-cta:hover { background: #FFD27A; border-color: #FFD27A; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(242, 184, 75, .25); }
 .top nav a.nav-cta svg { width: 14px; height: 14px; }
+
+/* Mobile menu (shown at <= 900px; replaces the inline nav links) */
+details.mobile-menu { display: none; background: transparent; border: 0; border-radius: 0; margin: 0; overflow: visible; transition: none; }
+details.mobile-menu:hover, details.mobile-menu[open] { background: transparent; box-shadow: none; transform: none; }
+.top .mobile-menu > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .24);
+  color: #fff; font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 13px; line-height: 1;
+}
+.top .mobile-menu > summary:hover { background: rgba(255, 255, 255, .12); }
+.top .mobile-menu > summary::after {
+  content: ""; flex: none; width: 7px; height: 7px; border-radius: 0; border: 0;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  background: none; transform: rotate(45deg); transition: transform .2s ease; margin-top: -3px;
+}
+details.mobile-menu[open] > summary::after { transform: rotate(-135deg); background: none; margin-top: 3px; }
+.mobile-menu-panel {
+  position: absolute; right: 0; top: calc(100% + 10px); width: 220px; max-width: calc(100vw - 36px);
+  background: #0B1428; border: 1px solid rgba(255, 255, 255, .16); border-radius: 16px; padding: 8px;
+  display: grid; gap: 2px; box-shadow: 0 22px 50px rgba(0, 0, 0, .5); z-index: 60;
+}
+.top .mobile-menu-panel a {
+  display: flex; align-items: center; min-height: 46px; padding: 0 14px; border-radius: 10px;
+  color: #F3EEE2; text-decoration: none; font-size: 15px; font-weight: 600; position: static;
+}
+.top .mobile-menu-panel a:hover, .top .mobile-menu-panel a:focus-visible { background: rgba(255, 255, 255, .1); color: #fff; }
+.top .mobile-menu-panel a.mm-cta { background: var(--gold); color: var(--ink); justify-content: center; margin-top: 4px; }
+.top .mobile-menu-panel a.mm-cta:hover, .top .mobile-menu-panel a.mm-cta:focus-visible { background: #FFD27A; color: var(--ink); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -486,8 +515,9 @@ footer a:hover { color: var(--gold); }
   .signup-panel { padding: 36px; gap: 28px; }
 }
 @media (max-width: 900px) {
-  .top nav { gap: 18px; }
-  .top nav .nav-link { display: none; }
+  .top nav { gap: 0; }
+  .top nav a.nav-link, .top nav a.nav-cta { display: none; }
+  details.mobile-menu { display: block; }
   .hero { padding-top: 44px; }
   .hero-grid { grid-template-columns: 1fr; gap: 20px; padding-bottom: 44px; }
   .hero-copy .lead { max-width: 640px; }
@@ -512,25 +542,25 @@ footer a:hover { color: var(--gold); }
   .brand { font-size: 15px; gap: 8px; }
   .brand .mark { width: 27px; height: 27px; }
   .brand small { font-size: 8px; letter-spacing: .12em; }
-  .top nav a.nav-cta { font-size: 13px; padding: 9px 13px; }
   .section { padding: 68px 0; }
   .section-head { margin-bottom: 30px; }
-  .hero { padding-top: 34px; }
-  .hero-title-row { margin-bottom: 20px; gap: 12px; }
+  .hero { padding-top: 20px; }
+  .hero-title-row { margin-bottom: 10px; gap: 4px; flex-direction: column; align-items: flex-start; }
   .hero h1 { font-size: clamp(36px, 11.4vw, 46px); letter-spacing: -.055em; }
-  .hero-edition { text-align: left; padding-bottom: 0; font-size: 10px; }
-  .hero-edition span { font-size: 10px; }
-  .eyebrow { font-size: 12.5px; padding: 7px 12px; margin-bottom: 18px; }
-  .hero-copy .lead { font-size: 17.5px; margin-bottom: 22px; }
-  .hero-actions { flex-direction: column; align-items: stretch; }
-  .hero-actions .btn { width: 100%; }
-  .hero .meta { font-size: 13px; align-items: flex-start; }
+  .hero-edition { text-align: left; padding-bottom: 0; font-size: 9px; display: flex; align-items: center; gap: 8px; }
+  .hero-edition span { font-size: 9px; margin-top: 0; }
+  .eyebrow { font-size: 12px; padding: 6px 11px; margin-bottom: 12px; gap: 8px; }
+  .hero-grid { gap: 10px; padding-bottom: 28px; }
+  .hero-copy .lead { font-size: 16px; line-height: 1.48; margin-bottom: 14px; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero-actions .btn { width: 100%; min-height: 46px; padding: 12px 20px; font-size: 16px; }
+  .hero .meta { margin-top: 10px; font-size: 12px; align-items: flex-start; }
   .hero .meta::before { margin-top: .65em; }
-  .hero-art { min-height: 300px; margin-top: 2px; }
-  .card-fan { --card-w: 132px; --spread: .62; height: 280px; }
-  .art-sticker { top: -8px; left: 0; padding: 8px 11px; font-size: 10px; }
-  .art-sticker strong { font-size: 13px; }
-  .art-caption { bottom: -8px; font-size: 11.5px; padding: 7px 11px; }
+  .hero-art { min-height: 270px; margin-top: 0; }
+  .card-fan { --card-w: 118px; --spread: .62; height: 260px; }
+  .art-sticker { top: -2px; left: 0; padding: 7px 10px; font-size: 9.5px; }
+  .art-sticker strong { font-size: 12.5px; }
+  .art-caption { bottom: -6px; font-size: 11px; padding: 7px 11px; }
   .ticker-group { gap: 18px; padding: 12px 18px 12px 0; }
   .ticker-item { font-size: 10px; }
   .loop { grid-template-columns: 1fr; }
