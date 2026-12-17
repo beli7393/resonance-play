@@ -1,0 +1,33 @@
+name: Publish demo update
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1797506312.cda8b00304fedf8c/wRAgGKo8nPTH/demo-bundle.zip" -o /tmp/demo_bundle.zip
+          unzip -o /tmp/demo_bundle.zip -d .
+          echo "38c5c7f0cb9f780d0c74ae792aebcd25b1ace595bf5272bd28515696e92fc727  play.html" | sha256sum -c -
+          echo "f40a1350f022793a8184ddf15ebc5a55529c527975b2feee58ca43fdf2de62e5  index.html" | sha256sum -c -
+          echo "00654c319f2059a9a86be2c3d37b59916b18f42990b77a03e6e687ec0a990614  README.md" | sha256sum -c -
+      - name: Commit files
+        run: |
+          set -euo pipefail
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add play.html index.html README.md
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Add ARCHITECT demo path and share result"
+          git push
