@@ -153,6 +153,286 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-waves { animation: none !important; }
 }
+
+/* Cover-art section pass. Decoration only: no copy or facts change. */
+.cover-waves {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: .5;
+}
+#game .kicker, #how .kicker, #faq .kicker {
+  gap: 8px; padding: 6px 13px; border-radius: 999px; margin-bottom: 14px;
+  background: var(--ink); color: var(--gold); border: 1px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(7, 13, 29, .14); line-height: 1.2;
+}
+#tiers .kicker, .demo-panel .kicker, .signup-panel .kicker {
+  gap: 8px; padding: 6px 13px; border-radius: 999px; margin: 0 0 14px;
+  color: #BFE9E2; background: rgba(99, 230, 210, .08); border: 1px solid rgba(99, 230, 210, .28);
+  font-size: 13.5px; line-height: 1.2;
+}
+#game .kicker::before, #how .kicker::before, #faq .kicker::before,
+#tiers .kicker::before, .demo-panel .kicker::before, .signup-panel .kicker::before {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+}
+#game .game-intro h2::after, .section-head h2::after, .demo-panel h2::after, .signup-panel h2::after {
+  content: ""; display: block; width: 88px; height: 5px; margin-top: 16px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+}
+#game h2, #how h2, #faq h2 { text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12); }
+#tiers h2 { text-shadow: .03em .03em 0 rgba(58, 120, 242, .5), .06em .06em 0 rgba(196, 61, 142, .32); }
+.demo-panel h2 { text-shadow: .03em .03em 0 rgba(58, 120, 242, .55), .06em .06em 0 rgba(196, 61, 142, .34); }
+.signup-panel h2 { text-shadow: .03em .03em 0 rgba(7, 13, 29, .35), .06em .06em 0 rgba(196, 61, 142, .22); }
+
+/* Section backdrops: soft halos, orbit arcs and star specks */
+#game.section-paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(46% 42% at 100% 0%, rgba(115, 80, 232, .10), transparent 70%),
+    radial-gradient(40% 38% at 0% 100%, rgba(43, 103, 224, .08), transparent 72%),
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 44px, rgba(43, 103, 224, .06) 44px 45px),
+    radial-gradient(circle at 22% 18%, rgba(7, 13, 29, .10) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 68% 62%, rgba(196, 61, 142, .12) 0 1.3px, transparent 1.8px);
+  background-size: auto, auto, auto, 170px 160px, 240px 210px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+#demo.section-paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(42% 44% at 0% 0%, rgba(242, 184, 75, .16), transparent 72%),
+    radial-gradient(40% 42% at 100% 100%, rgba(14, 142, 130, .08), transparent 72%),
+    radial-gradient(circle at 14% 30%, rgba(7, 13, 29, .09) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 82% 12%, rgba(196, 61, 142, .12) 0 1.2px, transparent 1.7px);
+  background-size: auto, auto, 210px 190px, 260px 230px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+#how.section-paper-alt {
+  background-color: var(--paper-2);
+  background-image:
+    radial-gradient(44% 42% at 100% 8%, rgba(196, 61, 142, .08), transparent 72%),
+    radial-gradient(42% 44% at 0% 96%, rgba(115, 80, 232, .08), transparent 72%),
+    repeating-radial-gradient(circle at 0% 100%, transparent 0 46px, rgba(115, 80, 232, .055) 46px 47px),
+    radial-gradient(circle at 30% 24%, rgba(7, 13, 29, .09) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 76% 70%, rgba(43, 103, 224, .12) 0 1.2px, transparent 1.7px);
+  background-size: auto, auto, auto, 190px 170px, 250px 220px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+#faq.section-paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(40% 40% at 100% 0%, rgba(43, 103, 224, .09), transparent 72%),
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 40px, rgba(196, 61, 142, .055) 40px 41px),
+    radial-gradient(circle at 16% 20%, rgba(7, 13, 29, .09) 0 1px, transparent 1.6px);
+  background-size: auto, auto, 200px 180px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.tiers-section::before {
+  background:
+    radial-gradient(52% 60% at 88% 0%, rgba(115, 80, 232, .36), transparent 65%),
+    radial-gradient(44% 55% at 4% 100%, rgba(196, 61, 142, .24), transparent 65%),
+    radial-gradient(38% 46% at 0% 0%, rgba(43, 103, 224, .2), transparent 70%),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0 54px, rgba(255, 255, 255, .045) 54px 55px),
+    radial-gradient(circle at 16% 22%, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 12%, rgba(99, 230, 210, .6) 0 1px, transparent 1.5px);
+  background-size: auto, auto, auto, auto, 260px 220px, 310px 270px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+.signup-section {
+  background-image:
+    radial-gradient(42% 60% at 8% 0%, rgba(242, 184, 75, .18), transparent 65%),
+    radial-gradient(50% 65% at 95% 100%, rgba(43, 103, 224, .26), transparent 65%),
+    radial-gradient(30% 40% at 55% 100%, rgba(196, 61, 142, .16), transparent 70%),
+    radial-gradient(circle at 16% 24%, rgba(255, 255, 255, .6) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 74% 14%, rgba(99, 230, 210, .55) 0 1px, transparent 1.5px);
+  background-size: auto, auto, auto, 260px 220px, 320px 280px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+.signup-section::before {
+  background:
+    repeating-radial-gradient(circle at 86% 12%, transparent 0 60px, rgba(255, 255, 255, .04) 60px 61px),
+    radial-gradient(45% 60% at 8% 0%, rgba(242, 184, 75, .16), transparent 65%),
+    radial-gradient(50% 65% at 95% 100%, rgba(43, 103, 224, .22), transparent 65%);
+  background-repeat: no-repeat;
+}
+
+/* Game: HUD-style stats and tinted loop cards */
+#game .stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin-top: 28px; padding: 16px 18px 15px;
+  background:
+    radial-gradient(80% 130% at 100% 0%, rgba(115, 80, 232, .35), transparent 62%),
+    #0B1428;
+  border: 2px solid var(--ink); border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--gold), 0 16px 32px -20px rgba(7, 13, 29, .5);
+}
+#game .stat { min-width: 0; padding-left: 12px; border-left: 2px solid var(--accent, var(--blue)); }
+#game .stat:nth-child(1) { --accent: var(--blue); }
+#game .stat:nth-child(2) { --accent: var(--violet); }
+#game .stat:nth-child(3) { --accent: var(--magenta); }
+#game .stat:first-child { padding-left: 0; border-left: 0; }
+#game .stat strong { color: var(--gold); }
+#game .stat span { color: #C8D3E6; }
+#game .loop-item {
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--accent-soft, rgba(43, 103, 224, .14)), transparent 58%),
+    linear-gradient(180deg, #FFFDF8 0%, var(--paper-2) 100%);
+  box-shadow: 5px 5px 0 var(--accent), 0 18px 30px -22px rgba(7, 13, 29, .5);
+}
+#game .loop-item:nth-child(1) { --accent-soft: rgba(43, 103, 224, .16); }
+#game .loop-item:nth-child(2) { --accent-soft: rgba(115, 80, 232, .16); }
+#game .loop-item:nth-child(3) { --accent-soft: rgba(196, 61, 142, .15); }
+#game .loop-item:nth-child(4) { --accent-soft: rgba(242, 184, 75, .24); }
+#game .loop-item:hover { box-shadow: 9px 9px 0 var(--accent), 0 24px 36px -22px rgba(7, 13, 29, .45); }
+#game .loop-num {
+  padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; line-height: 1.2;
+  background: var(--accent); color: #fff; box-shadow: 0 2px 0 rgba(7, 13, 29, .2);
+}
+#game .loop-item:nth-child(4) .loop-num { color: var(--ink); }
+#game .loop-num::after { display: none; }
+
+/* Tiers: cover headers, glow and console order box */
+.tier {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .10), 0 20px 40px rgba(0, 0, 0, .28), 0 0 44px -18px var(--accent);
+}
+.tier:hover {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 28px 50px rgba(0, 0, 0, .38), 0 0 60px -14px var(--accent);
+}
+.tier-top {
+  background-color: var(--accent);
+  background-image:
+    radial-gradient(90% 120% at 100% 0%, rgba(255, 255, 255, .28), transparent 55%),
+    radial-gradient(80% 100% at 0% 100%, rgba(7, 13, 29, .28), transparent 62%),
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, .7) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 74% 70%, rgba(255, 255, 255, .45) 0 1px, transparent 1.5px);
+  background-size: auto, auto, 140px 120px, 190px 160px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+.tier-top::after { box-shadow: 0 0 0 26px rgba(255, 255, 255, .05), 0 0 0 56px rgba(255, 255, 255, .035); }
+.tier .tag { background: rgba(7, 13, 29, .34); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.tier .price { text-shadow: .035em .035em 0 rgba(7, 13, 29, .28); }
+.tier .buy-btn { box-shadow: 4px 4px 0 var(--accent), 0 0 22px rgba(242, 184, 75, .2); }
+.tier .buy-btn:hover { box-shadow: 7px 7px 0 var(--accent), 0 0 30px rgba(242, 184, 75, .32); }
+.order-info {
+  background:
+    radial-gradient(70% 140% at 100% 0%, rgba(115, 80, 232, .28), transparent 62%),
+    radial-gradient(55% 120% at 0% 100%, rgba(43, 103, 224, .2), transparent 65%),
+    #0E1933;
+  box-shadow: 0 18px 38px -18px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+/* Demo panel: waves, starfield, orbit ring and holo frame */
+.demo-panel {
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: 0 24px 60px rgba(7, 13, 29, .24), 0 0 80px -34px rgba(115, 80, 232, .55), inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+.demo-panel::before {
+  z-index: 0;
+  background:
+    radial-gradient(50% 70% at 95% 10%, rgba(115, 80, 232, .36), transparent 65%),
+    radial-gradient(45% 60% at 0% 100%, rgba(43, 103, 224, .28), transparent 65%),
+    radial-gradient(38% 56% at 78% 100%, rgba(242, 184, 75, .14), transparent 68%),
+    radial-gradient(circle at 16% 22%, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 64% 12%, rgba(99, 230, 210, .55) 0 1px, transparent 1.5px);
+  background-size: auto, auto, auto, 250px 210px, 300px 260px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+.demo-panel::after {
+  content: ""; position: absolute; right: -130px; top: -150px; width: 400px; height: 400px; z-index: 0;
+  border-radius: 50%; pointer-events: none; border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 0 0 44px rgba(255, 255, 255, .028), 0 0 0 96px rgba(255, 255, 255, .02);
+}
+.demo-panel .demo-waves {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .25) 0, #000 55%, #000 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .25) 0, #000 55%, #000 100%);
+  animation: hero-wave-drift 18s ease-in-out infinite alternate;
+}
+.demo-panel .demo-copy, .demo-panel .demo-visual { z-index: 2; }
+.demo-visual { isolation: isolate; }
+.demo-visual::before {
+  content: ""; position: absolute; left: 50%; top: 50%; z-index: -1;
+  width: 70%; height: 74%; transform: translate(-50%, -50%) rotate(6deg);
+  border-radius: 24px; pointer-events: none;
+  background: linear-gradient(145deg, rgba(99, 230, 210, .2), rgba(255, 255, 255, .03) 38%, rgba(242, 184, 75, .16) 66%, rgba(196, 61, 142, .24));
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .3), 0 0 44px rgba(115, 80, 232, .2);
+}
+.demo-sheet { box-shadow: 0 24px 50px rgba(0, 0, 0, .42), 0 0 46px -8px rgba(242, 184, 75, .3); }
+.demo-ticket { box-shadow: 0 14px 32px rgba(0, 0, 0, .34), 0 0 34px rgba(242, 184, 75, .22); }
+.demo-panel .btn-primary { box-shadow: 4px 4px 0 var(--blue), 0 0 30px rgba(242, 184, 75, .22); }
+.demo-panel .btn-primary:hover { box-shadow: 7px 7px 0 var(--violet), 0 0 40px rgba(242, 184, 75, .34); }
+
+/* How it works: glowing step markers and guide strip */
+#how .steps::before { opacity: .75; }
+#how .step-num {
+  background: var(--ink); color: #fff; border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--accent), 0 0 0 5px rgba(255, 255, 255, .7), 0 0 24px -4px var(--accent);
+}
+#how .how-note {
+  padding: 14px 18px; background: rgba(255, 255, 255, .62); border: 1px solid var(--line);
+  border-left: 5px solid var(--gold); border-radius: 0 14px 14px 0; max-width: 860px;
+}
+
+/* Signup panel: waves, stars, ring glow and button halo */
+.signup-panel {
+  border-color: rgba(255, 255, 255, .2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .32), 0 0 70px -30px rgba(99, 230, 210, .4), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.signup-panel::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(circle at 14% 22%, rgba(255, 255, 255, .6) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 12%, rgba(242, 184, 75, .65) 0 1px, transparent 1.5px),
+    radial-gradient(44% 60% at 4% 100%, rgba(43, 103, 224, .26), transparent 65%);
+  background-size: 240px 200px, 300px 250px, auto;
+  background-repeat: repeat, repeat, no-repeat;
+}
+.signup-panel::after { z-index: 0; box-shadow: 0 0 0 34px rgba(255, 255, 255, .03), 0 0 0 80px rgba(255, 255, 255, .02); }
+.signup-panel > .signup-waves { z-index: 1; opacity: .45; animation: hero-wave-drift 20s ease-in-out infinite alternate; }
+.signup-panel .signup-copy, .signup-panel .signup-form { z-index: 2; }
+.signup-form button { box-shadow: 3px 3px 0 rgba(7, 13, 29, .35), 0 0 26px rgba(242, 184, 75, .2); }
+.signup-form button:hover { box-shadow: 5px 5px 0 rgba(7, 13, 29, .35), 0 0 34px rgba(242, 184, 75, .32); }
+
+/* FAQ: accent rails and colored open state */
+#faq details { --acc: var(--blue); position: relative; background: var(--paper-2); }
+#faq details:nth-child(4n+1) { --acc: var(--blue); }
+#faq details:nth-child(4n+2) { --acc: var(--violet); }
+#faq details:nth-child(4n+3) { --acc: var(--magenta); }
+#faq details:nth-child(4n+4) { --acc: var(--gold-2); }
+#faq details::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: var(--acc); pointer-events: none;
+}
+#faq details:hover { background: #fff; box-shadow: 5px 5px 0 var(--acc); }
+#faq details[open] { background: linear-gradient(180deg, #fff 0%, #FFFCF5 100%); box-shadow: 5px 5px 0 var(--acc); }
+
+/* Footer */
+footer {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(55% 150% at 10% 0%, rgba(115, 80, 232, .24), transparent 65%),
+    radial-gradient(55% 150% at 92% 100%, rgba(196, 61, 142, .16), transparent 65%),
+    radial-gradient(circle at 14% 34%, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 78% 62%, rgba(99, 230, 210, .5) 0 1px, transparent 1.5px);
+  background-size: auto, auto, 200px 160px, 280px 220px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+footer strong { color: var(--gold); }
+
+@media (max-width: 640px) {
+  #game .stats { padding: 13px 12px 12px; gap: 8px; }
+  #game .stat { padding-left: 8px; }
+  #game .stat strong { font-size: 28px; }
+  #game .stat span { font-size: 11.5px; }
+  #game .loop-num { margin-bottom: 12px; }
+  #game .game-intro h2::after, .section-head h2::after, .demo-panel h2::after, .signup-panel h2::after { width: 66px; height: 4px; margin-top: 12px; }
+  #game .kicker, #how .kicker, #faq .kicker, #tiers .kicker, .demo-panel .kicker, .signup-panel .kicker { padding: 5px 11px; font-size: 12.5px; margin-bottom: 11px; }
+  .demo-panel .kicker, .signup-panel .kicker { font-size: 12px; }
+  .demo-visual::before { width: 82%; height: 44%; top: 24%; border-radius: 18px; transform: translate(-50%, -50%) rotate(4deg); }
+  #how .how-note { padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-waves, .signup-waves { animation: none !important; }
+}
 </style>
 <!--
   Resonance — one-page sales page.
@@ -461,6 +741,30 @@
 <section id="demo" class="section section-paper">
   <div class="wrap">
     <div class="demo-panel">
+      <svg class="cover-waves demo-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="dw-warm" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+            <stop offset=".22" stop-color="#63E6D2" stop-opacity=".5"/>
+            <stop offset=".5" stop-color="#F2B84B" stop-opacity=".85"/>
+            <stop offset=".78" stop-color="#C43D8E" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#C43D8E" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="dw-cool" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#2B67E0" stop-opacity="0"/>
+            <stop offset=".25" stop-color="#2B67E0" stop-opacity=".65"/>
+            <stop offset=".55" stop-color="#7350E8" stop-opacity=".65"/>
+            <stop offset=".82" stop-color="#63E6D2" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#63E6D2" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <path d="M-120 588 C 40 556, 180 498, 320 510 S 560 608, 720 594 S 980 470, 1120 486 S 1380 568, 1560 518" stroke="url(#dw-warm)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 634 C 80 572, 200 560, 360 590 S 600 660, 760 628 S 1020 530, 1180 548 S 1400 620, 1560 596" stroke="url(#dw-cool)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 552 C 60 520, 200 460, 360 468 S 600 560, 780 548 S 1040 430, 1180 452 S 1420 520, 1560 488" stroke="url(#dw-warm)" stroke-width="1.3" opacity=".6" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 662 C 100 622, 240 602, 420 632 S 680 702, 860 664 S 1100 578, 1260 594 S 1460 656, 1560 638" stroke="url(#dw-cool)" stroke-width="1.4" opacity=".5" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
       <div class="demo-copy">
         <p class="kicker">Free demo</p>
         <h2>Try it first: play solo in your browser, or print First Signal — free</h2>
@@ -542,6 +846,29 @@
 <section id="signup" class="signup-section">
   <div class="wrap">
     <div class="signup-panel">
+      <svg class="cover-waves signup-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sw-warm" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+            <stop offset=".22" stop-color="#63E6D2" stop-opacity=".5"/>
+            <stop offset=".5" stop-color="#F2B84B" stop-opacity=".9"/>
+            <stop offset=".78" stop-color="#C43D8E" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#C43D8E" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="sw-cool" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+            <stop offset=".3" stop-color="#63E6D2" stop-opacity=".65"/>
+            <stop offset=".62" stop-color="#2B67E0" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#2B67E0" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <path d="M-120 588 C 40 556, 180 498, 320 510 S 560 608, 720 594 S 980 470, 1120 486 S 1380 568, 1560 518" stroke="url(#sw-warm)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 634 C 80 572, 200 560, 360 590 S 600 660, 760 628 S 1020 530, 1180 548 S 1400 620, 1560 596" stroke="url(#sw-cool)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 552 C 60 520, 200 460, 360 468 S 600 560, 780 548 S 1040 430, 1180 452 S 1420 520, 1560 488" stroke="url(#sw-warm)" stroke-width="1.3" opacity=".6" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 662 C 100 622, 240 602, 420 632 S 680 702, 860 664 S 1100 578, 1260 594 S 1480 656, 1560 638" stroke="url(#sw-cool)" stroke-width="1.4" opacity=".5" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
       <div class="signup-copy">
         <p class="kicker">Launch list</p>
         <h2>Get told when it launches</h2>
