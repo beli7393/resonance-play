@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn to Play Resonance in 60 seconds — print-and-play deck-builder</title>
+<meta name="description" content="Learn Resonance in under a minute: the goal, the three bands and a 3-step turn example with real cards from the free First Signal demo.">
+<link rel="canonical" href="https://beli7393.github.io/resonance-play/learn.html">
+<meta name="theme-color" content="#070D1D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resonance">
+<meta property="og:title" content="Learn to Play Resonance in 60 seconds">
+<meta property="og:description" content="The goal, the three bands and a 3-step turn example with real cards from the free Resonance demo.">
+<meta property="og:url" content="https://beli7393.github.io/resonance-play/learn.html">
+<meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Resonance: cooperative sci-fi deck-builder. Real cards from the free First Signal demo, free 5-page demo, full game from $9.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn to Play Resonance in 60 seconds">
+<meta name="twitter:description" content="The goal, the three bands and a 3-step turn example with real cards from the free Resonance demo.">
+<meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<meta name="twitter:image:alt" content="Resonance: cooperative sci-fi deck-builder with real cards from the free demo.">
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+/* Styles used only by the short Learn to Play page. It is built to fit one
+   phone screen (390 x 844) without scrolling. */
+.learn-page { background: var(--paper); }
+.learn-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--ink); color: #fff; padding: 26px 0 22px;
+}
+.learn-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background:
+    radial-gradient(55% 80% at 92% 0%, rgba(115, 80, 232, .36), transparent 62%),
+    radial-gradient(45% 70% at 2% 100%, rgba(196, 61, 142, .24), transparent 65%),
+    radial-gradient(45% 60% at 42% 0%, rgba(43, 103, 224, .26), transparent 70%);
+}
+.learn-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; opacity: .5;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), transparent 90%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), transparent 90%);
+}
+.learn-hero .wrap { position: relative; z-index: 1; }
+.learn-hero .eyebrow { margin: 0 0 10px; padding: 5px 11px; font-size: 11.5px; }
+.learn-hero h1 {
+  font-family: "Unbounded", sans-serif; font-weight: 900;
+  font-size: clamp(27px, 4.3vw, 46px); line-height: 1; letter-spacing: -.04em;
+  margin: 0; color: #fff;
+  text-shadow: .035em .035em 0 rgba(43, 103, 224, .55), .07em .07em 0 rgba(196, 61, 142, .32);
+}
+.learn-hero .lead { font-size: clamp(13.5px, 1.35vw, 17px); line-height: 1.45; color: #D8E1F2; margin: 8px 0 0; max-width: 780px; }
+
+.learn-body { padding: 14px 0 18px; }
+.learn-goal {
+  display: flex; flex-wrap: wrap; gap: 3px 12px; align-items: baseline;
+  background: var(--paper-2); border: 2px solid var(--ink); border-radius: 14px;
+  padding: 9px 14px; box-shadow: 4px 4px 0 var(--gold); margin-bottom: 12px;
+}
+.learn-goal .kicker { margin: 0; font-size: 12px; flex: none; }
+.learn-goal p:last-child { margin: 0; font-size: 14px; line-height: 1.42; color: #3E4A60; }
+.learn-goal strong { color: var(--ink); }
+
+.learn-steps {
+  list-style: none; margin: 0 0 10px; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+}
+.learn-step {
+  background: var(--paper-2); border: 2px solid var(--ink); border-radius: 16px;
+  padding: 10px 8px 12px; box-shadow: 4px 4px 0 var(--ink);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.learn-step-top { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.learn-num {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff;
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 11px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.learn-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--blue-d); background: rgba(43, 103, 224, .1); border-radius: 999px; padding: 4px 8px; line-height: 1.2;
+}
+.learn-step:nth-child(2) .learn-tag { color: #5B3BC4; background: rgba(115, 80, 232, .11); }
+.learn-step:nth-child(3) .learn-tag { color: #A02C71; background: rgba(196, 61, 142, .11); }
+.learn-step figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.learn-step img {
+  display: block; width: clamp(76px, 24vw, 150px); height: auto;
+  border-radius: 8px; box-shadow: 0 8px 18px rgba(7, 13, 29, .28), 0 0 0 1px rgba(7, 13, 29, .12);
+}
+.learn-step figcaption { margin-top: 7px; font-size: 12.5px; line-height: 1.34; color: #3E4A60; }
+.learn-step figcaption strong { color: var(--ink); }
+.learn-step figcaption span { display: block; }
+
+.learn-sum {
+  margin: 0 0 10px; font-size: 13.5px; line-height: 1.42; color: #3E4A60;
+  background: rgba(242, 184, 75, .18); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; padding: 7px 12px;
+}
+.learn-sum strong { color: var(--ink); }
+
+.learn-array {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 10px;
+  background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 12px;
+}
+.learn-array-cards { display: flex; flex: none; align-items: center; }
+.learn-array-cards img {
+  width: clamp(46px, 11vw, 66px); height: auto; border-radius: 5px; display: block;
+  box-shadow: 0 4px 10px rgba(7, 13, 29, .22), 0 0 0 1px rgba(7, 13, 29, .12);
+}
+.learn-array-cards img + img { margin-left: -11px; }
+.learn-array p { margin: 0; font-size: 12.5px; line-height: 1.4; color: #3E4A60; }
+.learn-array strong { color: var(--ink); }
+
+.learn-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.learn-actions .btn { min-height: 44px; padding: 10px 18px; font-size: 14.5px; }
+
+.learn-footer { padding: 12px 0 14px !important; }
+.learn-footer .wrap { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 11.5px; line-height: 1.5; }
+
+@media (min-width: 700px) {
+  .learn-hero { padding: 40px 0 32px; }
+  .learn-body { padding: 22px 0 26px; }
+  .learn-goal { padding: 12px 18px; margin-bottom: 16px; }
+  .learn-goal p:last-child { font-size: 15px; }
+  .learn-steps { gap: 16px; margin-bottom: 14px; }
+  .learn-step { padding: 14px 12px 14px; border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); }
+  .learn-step-top { margin-bottom: 10px; }
+  .learn-tag { font-size: 11.5px; padding: 4px 10px; }
+  .learn-step figcaption { font-size: 14px; margin-top: 9px; }
+  .learn-sum { font-size: 15px; padding: 10px 16px; margin-bottom: 14px; }
+  .learn-array { gap: 16px; padding: 10px 16px; margin-bottom: 14px; }
+  .learn-array-cards img + img { margin-left: -6px; }
+  .learn-array p { font-size: 14.5px; }
+  .learn-actions .btn { font-size: 15px; min-height: 46px; padding: 11px 20px; }
+  .learn-footer .wrap { font-size: 12.5px; }
+}
+@media (max-width: 640px) {
+  .learn-hero { padding: 16px 0 15px; }
+  .learn-hero h1 { font-size: clamp(25px, 7.5vw, 31px); }
+  .learn-body { padding: 12px 0 12px; }
+  .learn-goal { padding: 8px 11px; margin-bottom: 10px; }
+  .learn-goal p:last-child { font-size: 12.8px; line-height: 1.36; }
+  .learn-steps { gap: 7px; margin-bottom: 8px; }
+  .learn-step { padding: 8px 5px 9px; border-radius: 13px; box-shadow: 3px 3px 0 var(--ink); }
+  .learn-step-top { gap: 4px; margin-bottom: 6px; }
+  .learn-num { width: 19px; height: 19px; font-size: 10px; }
+  .learn-tag { font-size: 9px; padding: 3px 6px; letter-spacing: .02em; }
+  .learn-step img { width: clamp(68px, 20.5vw, 86px); border-radius: 6px; }
+  .learn-step figcaption { font-size: 11px; line-height: 1.28; margin-top: 6px; }
+  .learn-sum { font-size: 12px; line-height: 1.35; padding: 6px 9px; margin-bottom: 8px; }
+  .learn-array { gap: 8px; padding: 6px 9px; margin-bottom: 8px; border-radius: 11px; }
+  .learn-array-cards img { width: clamp(40px, 10.5vw, 50px); }
+  .learn-array-cards img + img { margin-left: -10px; }
+  .learn-array p { font-size: 11px; line-height: 1.32; }
+  .learn-actions { gap: 7px; }
+  .learn-actions .btn { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 8px 8px; font-size: 11.8px; gap: 5px; white-space: normal; }
+  .learn-footer { padding: 9px 0 10px !important; }
+  .learn-footer .wrap { font-size: 10.5px; gap: 4px 10px; }
+}
+</style>
+</head>
+<body class="learn-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#F2B84B" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="#7350E8" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="5" fill="#2B67E0"/>
+        <circle cx="20" cy="20" r="1.8" fill="#fff"/>
+        <circle cx="20" cy="3" r="2" fill="#F2B84B"/>
+      </svg>
+      <span class="brand-text">RESONANCE<small>Learn to play</small></span>
+    </a>
+    <nav aria-label="Learn to play">
+      <a class="nav-link" href="index.html">Main page</a>
+      <a class="nav-link" href="index.html#tiers">Tiers &amp; buy</a>
+      <a class="nav-cta" href="Resonance_First_Signal_Starter_Pack.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+        Free demo
+      </a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="index.html">Main page</a>
+          <a href="index.html#tiers">Tiers &amp; buy</a>
+          <a href="index.html#demo">Free demos</a>
+          <a class="mm-cta" href="Resonance_First_Signal_Starter_Pack.pdf">Free demo PDF</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="learn-hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span>Learn to play · under 60 seconds</p>
+    <h1>HOW RESONANCE WORKS</h1>
+    <p class="lead">A cooperative sci-fi deck-builder for 1–4 players. Build Harmony together before the dissonance wave hits.</p>
+  </div>
+</section>
+
+<section class="learn-body" aria-label="Learn to play">
+  <div class="wrap">
+    <div class="learn-goal">
+      <p class="kicker">The goal</p>
+      <p><strong>Reach the crew goal in Harmony before the wave hits.</strong> All players share one Harmony total. You win or lose together.</p>
+    </div>
+
+    <ol class="learn-steps" aria-label="A 3-step turn example">
+      <li class="learn-step">
+        <div class="learn-step-top"><span class="learn-num">1</span><span class="learn-tag">Play Low</span></div>
+        <figure>
+          <img src="art/card-pulse.webp" width="420" height="587" alt="Pulse card, Low band: +1 Signal." decoding="async">
+          <figcaption><strong>Pulse</strong> (Low)<span>+1 Signal.</span></figcaption>
+        </figure>
+      </li>
+      <li class="learn-step">
+        <div class="learn-step-top"><span class="learn-num">2</span><span class="learn-tag">Play High</span></div>
+        <figure>
+          <img src="art/card-tune.webp" width="420" height="587" alt="Tune card, High band: +1 Harmony." decoding="async">
+          <figcaption><strong>Tune</strong> (High)<span>+1 Harmony.</span></figcaption>
+        </figure>
+      </li>
+      <li class="learn-step">
+        <div class="learn-step-top"><span class="learn-num">3</span><span class="learn-tag">Match High</span></div>
+        <figure>
+          <img src="art/card-tune.webp" width="420" height="587" alt="Tune card again: matching the High band adds +1 Resonance." decoding="async">
+          <figcaption><strong>Tune again</strong><span>+1 Harmony + 1 Resonance.</span></figcaption>
+        </figure>
+      </li>
+    </ol>
+
+    <p class="learn-sum"><strong>This turn: +1 Signal and +3 Harmony.</strong> Match a band already played this turn for +1 Harmony (Resonance).</p>
+
+    <div class="learn-array">
+      <div class="learn-array-cards" aria-hidden="true">
+        <img src="art/card-signal-drum.webp" width="420" height="587" alt="" loading="lazy" decoding="async">
+        <img src="art/card-echo-chamber.webp" width="420" height="586" alt="" loading="lazy" decoding="async">
+        <img src="art/card-phase-tuner.webp" width="420" height="587" alt="" loading="lazy" decoding="async">
+      </div>
+      <p><strong>Spend Signal on Array stations.</strong> They join your deck. At end of turn, discard and draw 4.</p>
+    </div>
+
+    <div class="learn-actions">
+      <a class="btn btn-primary btn-sm" href="Resonance_First_Signal_Starter_Pack.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+        Free 5-page demo (PDF)
+      </a>
+      <a class="btn btn-outline btn-sm" href="index.html#tiers">See packs — from $9</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="learn-footer">
+  <div class="wrap">
+    <div><strong>Resonance: Base Game</strong> · digital print-and-play</div>
+    <div><a href="index.html">Main page</a> · <a href="preview.html">Look inside</a> · <a href="index.html#faq">FAQ</a></div>
+  </div>
+</footer>
+<script>
+/* Mobile menu: close after choosing a link, on outside click or Escape. */
+(function () {
+  "use strict";
+  var menus = document.querySelectorAll(".mobile-menu");
+  if (!menus.length) return;
+  function closeAll(except) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i] !== except) menus[i].open = false;
+    }
+  }
+  for (var i = 0; i < menus.length; i++) {
+    menus[i].addEventListener("toggle", function () {
+      if (this.open) closeAll(this);
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i].open && !menus[i].contains(ev.target)) menus[i].open = false;
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeAll(null);
+  });
+  var links = document.querySelectorAll(".mobile-menu-panel a");
+  for (var j = 0; j < links.length; j++) {
+    links[j].addEventListener("click", function () {
+      var d = this.closest ? this.closest("details") : null;
+      if (d) d.open = false;
+    });
+  }
+})();
+</script>
+</body>
+</html>
