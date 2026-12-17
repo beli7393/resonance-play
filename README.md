@@ -4,8 +4,9 @@
 **Learn to play in 60 seconds: https://beli7393.github.io/resonance-play/learn.html**
 **Look inside the PDFs: https://beli7393.github.io/resonance-play/preview.html**
 **After payment: https://beli7393.github.io/resonance-play/thank-you.html**
+**Free 1-page quick start: https://beli7393.github.io/resonance-play/quick-start.pdf**
 
-Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. The live page has the game overview, the three packs ($9 CREW, $15 ARCHITECT, $25 BROADCAST), two free demos, the launch-list signup and the order path. The Learn to Play page shows the goal, real cards and a 3-step turn example in one phone screen.
+Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. The live page has the game overview, the three packs ($9 CREW, $15 ARCHITECT, $25 BROADCAST), two free demos, the launch-list signup and the order path. The Learn to Play page shows the goal, real cards and a 3-step turn example in one phone screen, with a link to the free quick-start sheet. The quick-start sheet (1 page, A4) teaches setup and the first turn and points to the free demos, the paid packs and the launch list; the home demo section and the Learn to Play page both link to it.
 
 ## Orders and payment
 
@@ -15,7 +16,7 @@ Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sol
 - **What Dave sends:** the matching prebuilt ZIP by email after payment, usually within 24 hours. With a Stripe link, Stripe shows Dave the buyer's email and amount (and keeps `client_reference_id=resonance-crew` / `resonance-architect` / `resonance-broadcast` / `resonance-support` on the Checkout Session/payment in the Dashboard); the buyer's reply confirms the payment reference and tier. With a PayPal link, Dave gets the payer email and amount from PayPal and the buyer's reply confirms the reference and tier.
 - **Stripe account setup (for Dave):** set the Payment Link's After payment redirect to `https://beli7393.github.io/resonance-play/thank-you.html`, and turn on successful-payment emails in **Personal details → Communication preferences** (`https://dashboard.stripe.com/settings/user`). New Stripe accounts get one email after the first payment only.
 
-This public repository holds only the public site files and the two free demo PDFs:
+This public repository holds only the public site files, the two free demo PDFs and the free quick-start sheet:
 
 - `index.html` — the sales page (with `og:image` and description meta tags for shared links)
 - `learn.html` — short Learn to Play page: goal, real card images and a 3-step turn example; fits one phone screen
@@ -29,6 +30,7 @@ This public repository holds only the public site files and the two free demo PD
 - `previews/` — four preview JPEGs used by `preview.html`
 - `robots.txt` — search-engine rules
 - `sitemap.xml` — lists the home page, preview page and Learn to Play page
+- `quick-start.pdf` — free one-page quick-start sheet (A4): goal, setup, first turn, bands, free demos, paid packs and launch list
 - `Resonance_First_Signal_Starter_Pack.pdf` — free First Signal demo (5 pages, A4)
 - `Resonance_DeepSky_Starter_Pack.pdf` — free Deep Sky demo (6 pages, A4)
 - `files/.gitkeep` — empty placeholder; no paid files are stored here
