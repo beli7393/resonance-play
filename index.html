@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonance — a cooperative sci-fi deck-builder, print-and-play</title>
+<meta name="description" content="Resonance is a cooperative deck-building game for 1–4 players, delivered as print-ready PDFs. Print at home. Try the free demo, or buy a pack from $9.">
+<!--
+  Resonance — one-page sales page.
+  Live at https://beli7393.github.io/resonance-play/ (published from public/).
+  site/index.html is the project copy and uses ../pack/ demo links.
+  Self-contained: works at any folder or sub-path; all links are relative.
+  No external requests on load; no tracking; no paid files on this page.
+
+  Signup form: posts to sendm8 (free, no account, 200 signups a month) and
+  emails each signup to belisarius7393@gmail.com. The form alias fsbq01e14g
+  was confirmed once by email. Submissions arrive from notify@sendm8.com.
+
+  Checkout: set PAYMENT_URL to ONE checkout link (Stripe Payment Link with
+  "Customers choose what to pay", or a PayPal link) to turn on card/PayPal
+  buying. Empty = Buy buttons scroll to the order-by-email box.
+  Never put paid files in public/.
+-->
+<style>
+  :root{
+    --ink:#0F1B30; --ink-2:#1B2A3F; --paper:#F7F3EA; --paper-2:#FBF8F1; --line:#D9D1C0;
+    --teal:#0E8E82; --teal-d:#0A6B62; --gold:#B07A12; --gold-l:#E0B257;
+    --coral:#C2445C; --violet:#6A52D9; --low:#2B67E0; --mid:#7350E8; --high:#C43D8E;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Barlow","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5}
+  h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;line-height:1.05;margin:0}
+  a{color:var(--teal-d)}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7FD1FF;outline-offset:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .top{background:var(--ink);color:#fff;padding:14px 0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;letter-spacing:.14em}
+  .brand span{color:var(--gold-l)}
+  .top nav a{color:#D6DEEA;text-decoration:none;margin-left:18px;font-size:15px}
+  .top nav a:hover{color:#fff}
+  .hero{background:var(--ink);color:#fff;padding:54px 0 60px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--low),var(--mid),var(--high))}
+  .hero .kicker{font-size:13px;letter-spacing:.16em;color:#8FD3CA;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+  .hero h1{font-size:clamp(52px,9vw,104px);font-weight:800;letter-spacing:.03em}
+  .hero h1 small{display:block;font-size:clamp(22px,3.2vw,34px);color:var(--gold-l);letter-spacing:.12em;margin-top:6px}
+  .hero p.lead{font-size:clamp(19px,2.2vw,23px);max-width:720px;margin:18px 0 26px;color:#DCE4EF}
+  .cta{display:inline-block;background:var(--gold-l);color:var(--ink);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:8px;font-size:18px;border:2px solid var(--gold-l)}
+  .cta:hover{background:#fff;border-color:#fff}
+  .cta.ghost{background:transparent;color:#fff;border-color:#4E6588;margin-left:10px}
+  .cta.ghost:hover{border-color:#fff}
+  .meta{margin-top:14px;font-size:14px;color:#9FB0C7}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section.alt{background:var(--paper-2)}
+  h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .sub{color:#4C586A;max-width:720px;margin:12px 0 28px;font-size:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card h3{font-size:22px;margin-bottom:8px;letter-spacing:.03em}
+  .card p{margin:0 0 8px;color:#3A4759}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-bottom:12px}
+  .step p{font-size:16px}
+  /* tiers */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .tier{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:24px;display:flex;flex-direction:column;position:relative}
+  .tier h3{font-size:26px;letter-spacing:.04em;text-transform:uppercase}
+  .tier .price{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:56px;font-weight:800;line-height:1;margin:8px 0 2px}
+  .tier .price small{font-size:16px;font-weight:600;color:#5A677C;letter-spacing:.04em}
+  .tier .who{color:#4C586A;font-size:15px;margin:6px 0 14px;min-height:44px}
+  .tier ul{margin:0 0 16px;padding-left:20px;font-size:15.5px}
+  .tier li{margin-bottom:7px}
+  .tier .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:99px;margin-bottom:8px;align-self:flex-start}
+  .t-crew{border-color:var(--low)} .t-crew .tag{background:#E4EBFB;color:#1E48A8}
+  .t-arch{border-color:var(--teal);box-shadow:0 8px 24px rgba(15,27,48,.10)} .t-arch .tag{background:#E0F2EF;color:var(--teal-d)}
+  .t-broad{border-color:var(--high)} .t-broad .tag{background:#F8E6F1;color:#9A2C6E}
+  .tier .note{font-size:13.5px;color:#5A677C;margin-top:auto;border-top:1px dashed var(--line);padding-top:12px}
+  .tier .buy-btn{display:block;text-align:center;margin-top:14px;padding:12px 16px;font-size:17px}
+  .tier.dev{background:#FDFBF6}
+  .badge-dev{display:inline-block;background:#FBEFD4;color:#7A5200;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.04em}
+  .order-info{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:18px 20px;font-size:16px}
+  .order-info p{margin:0 0 10px}
+  .order-info p:last-child{margin-bottom:0}
+  .order-info strong{color:var(--ink)}
+  .order-info .order-links a{font-weight:700;white-space:nowrap}
+  .order-info .support{font-size:15px;color:#4C586A}
+  .order-info .support a{font-weight:600}
+  /* demo */
+  .demo{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;background:var(--ink);color:#fff;border-radius:16px;padding:30px;border:1px solid #2C3E5A}
+  .demo h3{font-size:32px;letter-spacing:.03em;margin-bottom:10px}
+  .demo p{color:#D3DCEA;margin:0 0 14px}
+  .demo .box{background:#162540;border:1px solid #2C3E5A;border-radius:12px;padding:18px}
+  .demo .box strong{display:block;font-size:18px;margin-bottom:4px}
+  .demo .box span{font-size:14px;color:#9FB0C7}
+  /* signup */
+  .signup{background:var(--teal-d);color:#fff;border-radius:16px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+  .signup h2{color:#fff}
+  .signup p{color:#D6EFEA;margin:10px 0 0}
+  .signup form{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+  .signup .where{font-size:14.5px;margin-top:12px;opacity:.9}
+  .signup .where a{color:#8FD3CA}
+  .signup label{font-size:14px;display:block;width:100%;color:#D6EFEA;margin-bottom:-4px}
+  .signup input[type=email]{flex:1;min-width:200px;padding:13px 14px;font-size:16px;border-radius:8px;border:0;font-family:inherit}
+  .signup button{padding:13px 22px;font-size:16px;font-weight:700;border-radius:8px;border:0;background:var(--gold-l);color:var(--ink);cursor:pointer;font-family:inherit}
+  .signup button:hover{background:#fff}
+  .signup button:disabled{opacity:.65;cursor:wait}
+  .signup small{display:block;width:100%;font-size:13px;color:#B7E0D8;margin-top:4px}
+  .signup small.error{color:#FFE9A8;font-weight:600}
+  .signup small a{color:#fff}
+  .signup .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+  summary{font-weight:600;cursor:pointer;font-size:17px}
+  details p{margin:8px 0 2px;color:#3A4759}
+  footer{padding:34px 0 44px;color:#5A677C;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .bands{display:inline-flex;gap:6px;vertical-align:middle;margin-left:6px}
+  .bands i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  @media (max-width:880px){
+    .grid3,.grid4,.tiers,.demo,.signup{grid-template-columns:1fr}
+    .grid3{gap:14px}
+    .hero{padding:38px 0 44px}
+    .cta.ghost{margin:10px 0 0}
+  }
+  @media (max-width:640px){
+    section{padding:44px 0}
+    .brand{font-size:22px;letter-spacing:.1em}
+    .top nav{display:flex;flex-wrap:wrap;gap:2px 14px}
+    .top nav a{margin-left:0;font-size:14px}
+    .hero h1{font-size:clamp(34px,11vw,104px)}
+    .hero h1 small{font-size:clamp(18px,5.4vw,28px);letter-spacing:.08em}
+    .hero .cta{display:block;text-align:center}
+    .hero .cta.ghost{margin:10px 0 0}
+    .demo{padding:22px}
+    .signup{padding:24px 20px}
+    .tier{padding:20px}
+    .order-info{padding:16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">RESONANCE<span>:</span> BASE GAME</div>
+    <nav aria-label="Page sections">
+      <a href="#game">The game</a>
+      <a href="#tiers">Tiers &amp; buy</a>
+      <a href="#demo">Free demo</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Cooperative deck-building · 1–4 players · 45–60 minutes (estimate) · Digital print-and-play</div>
+    <h1>RESONANCE<small>BASE GAME · PRINT-AND-PLAY PDFs</small></h1>
+    <p class="lead">You are the crew of Vesper Station. A dissonance wave is coming across the deep sky.
+      Tune the station, build <strong>Harmony</strong>, and seal the Vault before the wave hits. You win or lose together.</p>
+    <a class="cta" href="#demo">Try the free demo</a>
+    <a class="cta ghost" href="#tiers">Buy the full game — from $9</a>
+    <div class="meta">No box. No shipping. Get the PDFs, print at home, play tonight.</div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="wrap">
+    <h2>A real game in 34 sheets of paper</h2>
+    <p class="sub">Resonance is a complete card game delivered as print-ready PDFs: a 90-face card deck, four vault tile sheets,
+      four crew boards, tokens, a quick reference card and a full rulebook. Every page is vector artwork — no photos, no bitmaps —
+      so it stays sharp at any size and prints cleanly on a home printer.</p>
+    <div class="grid4">
+      <div class="card step">
+        <div class="num">1</div>
+        <h3>Build Harmony</h3>
+        <p>Each turn you play cards in the Low, Mid and High bands. Matching a band you already played this turn sets off <strong>Resonance</strong> for bonus Harmony.</p>
+      </div>
+      <div class="card step">
+        <div class="num">2</div>
+        <h3>Spend Signal</h3>
+        <p>Low cards make Signal. Spend it on station cards from the Array and add them to your deck. Bought cards come round again and again.</p>
+      </div>
+      <div class="card step">
+        <div class="num">3</div>
+        <h3>Hold the wave back</h3>
+        <p>Dissonance is the clock: it rises at the end of every round. Dampener cards push it back, but each one costs a turn's worth of Signal.</p>
+      </div>
+      <div class="card step">
+        <div class="num">4</div>
+        <h3>Reach the goal</h3>
+        <p>Reach 120 Harmony (1–2 players), 180 (3 players) or 240 (4 players) before Dissonance reaches 9. Four crews, each with its own deck and tricks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tiers" class="alt">
+  <div class="wrap">
+    <h2>Three tiers, one download each</h2>
+    <p class="sub">Every tier is digital: PDF files, A4 and US Letter, in a Colour version and a Low-ink version. Prices in USD.
+      Press <strong>Buy</strong> on a tier to order. The Gamefound campaign is not live yet — join the launch list below for news.</p>
+    <div class="tiers">
+      <article class="tier t-crew">
+        <span class="tag">CREW · $9</span>
+        <h3>Crew Pack</h3>
+        <div class="price">$9 <small>USD</small></div>
+        <p class="who">The complete base game. Pick this if you just want to print and play.</p>
+        <ul>
+          <li><strong>Full rulebook</strong> — 16 pages (A4) or 17 (US Letter), with a full example of play</li>
+          <li><strong>90 card faces</strong> on 10 sheets (A4) or 15 (US Letter): 36 station cards, 4 crews × 2 crew cards, Pulse and Tune, 6 write-in blanks</li>
+          <li><strong>4 vault tile sheets</strong> — Vault Core, Array slots, Bands mat, Station Deck, Wave Tracker</li>
+          <li><strong>4 crew boards</strong>, tokens sheet and quick reference cards</li>
+          <li>A4 + US Letter · Colour + Low-ink · personal print licence</li>
+        </ul>
+        <div class="note">Print as often as you like for your own table. No shipping, no box.</div>
+        <a class="cta buy-btn" data-tier="crew" data-name="CREW" data-amount="9" href="#order-info">Buy CREW — $9</a>
+      </article>
+
+      <article class="tier t-arch">
+        <span class="tag">ARCHITECT · $15</span>
+        <h3>Architect Pack</h3>
+        <div class="price">$15 <small>USD</small></div>
+        <p class="who">Everything in CREW, plus the tools to design your own cards, crews and tiles.</p>
+        <ul>
+          <li><strong>Everything in CREW</strong></li>
+          <li><strong>Card template pack</strong> — 24 blank card frames at 63 × 88 mm with crop marks, in Colour and Low-ink</li>
+          <li><strong>Editable SVG files</strong> — 6 frames that open in Inkscape (free): station, crew, basic, Vault Core, Array, generic tile</li>
+          <li><strong>Vault tile templates</strong> — a longer Harmony track, a longer Dissonance track and empty Array slots</li>
+          <li><strong>Make Your Own Station guide</strong> — 8–10 pages: the point budget that built the base set, wording rules, crew design, playtest checklist</li>
+          <li>Plain PNG card background · personal print licence · your creations stay yours</li>
+        </ul>
+        <div class="note">The same point budget that scores all 36 base cards within about 1 point.</div>
+        <a class="cta buy-btn" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="#order-info">Buy ARCHITECT — $15</a>
+      </article>
+
+      <article class="tier t-broad">
+        <span class="tag">BROADCAST · $25</span>
+        <h3>Broadcast Pack</h3>
+        <div class="price">$25 <small>USD</small></div>
+        <p class="who">Everything in ARCHITECT, plus the expansion and printing for your club or group.</p>
+        <ul>
+          <li><strong>Everything in ARCHITECT</strong></li>
+          <li><strong>Deep Sky expansion</strong> — a complete print-and-play set: 12-page rulebook with 3 scenario sheets, 18 new station cards, 2 new crews + crew boards, 4 tile sheets, tokens — 22 pages on A4 (24 on US Letter), Colour and Low-ink</li>
+          <li><strong>Designer's notes</strong> — how the game works under the hood, the card-cost maths, the balance simulation, crew changes and house rules (5 pages)</li>
+          <li><strong>Group print licence</strong> — print for your regular group or club (up to 12 players) and free library sessions</li>
+        </ul>
+        <div class="note">Every file in this tier is written, built and checked. Exact page counts and file sizes are in the manifest.</div>
+        <a class="cta buy-btn" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="#order-info">Buy BROADCAST — $25</a>
+      </article>
+    </div>
+
+    <div id="order-info" class="order-info">
+      <p id="pay-online" hidden><strong>Card and PayPal checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount — $9 CREW, $15 ARCHITECT or $25 BROADCAST — and the email address where you want your files. I email the PDFs after payment, usually within 24 hours.</p>
+      <p id="pay-email"><strong>Order by email for now.</strong> Press <em>Buy</em> on a tier, or use the links below, to email your order to <a id="order-email-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order">belisarius7393@gmail.com</a>. I will reply with a PayPal or card payment link, then email your PDFs after payment, usually within 24 hours.</p>
+      <p id="order-links" class="order-links">Email an order:
+        <a class="order-mail" data-tier="crew" data-name="CREW" data-amount="9" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20CREW%20(%249)">CREW — $9</a> ·
+        <a class="order-mail" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20ARCHITECT%20(%2415)">ARCHITECT — $15</a> ·
+        <a class="order-mail" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20BROADCAST%20(%2425)">BROADCAST — $25</a>
+      </p>
+      <p class="support">Not ready to buy? <a id="support-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20support">Support the project</a> with any amount. The free demos below are always free.</p>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="demo">
+      <div>
+        <h3>Try it first: Resonance: First Signal — free</h3>
+        <p>A complete five-page game that teaches the same core ideas in 10–15 minutes: one page of rules, 9 station cards,
+          two crew sheets and a Vault tile sheet. Print it, play it, decide.</p>
+        <p><a class="cta" href="Resonance_First_Signal_Starter_Pack.pdf" download>Download the free demo (PDF)</a></p>
+        <p style="margin-top:18px"><strong>Deep Sky demo — free.</strong> Try one Deep Sky scenario, The Quiet Drift:
+          one page of rules, 2 crew starter sheets, 9 Deep Sky station cards and 2 tile sheets (6 pages, A4).
+          Goals 150 / 225 / 300 Harmony, Dissonance limit 12.</p>
+        <p><a class="cta ghost" href="Resonance_DeepSky_Starter_Pack.pdf" download>Download the Deep Sky demo (PDF)</a></p>
+      </div>
+      <div class="box">
+        <strong>5 pages · A4 · PDF</strong>
+        <span>1–4 players · 10–15 minutes · goals 58 / 87 / 116 Harmony · print at 100% (actual size)<br><br>
+        Everything else you need: paper, scissors, a pencil and a few coins or beads as Signal tokens.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <h2>How digital print-and-play works</h2>
+    <p class="sub">Buy the PDFs, print at home and play. There is nothing to ship and no box to wait for.</p>
+    <div class="grid4">
+      <div class="card step">
+        <div class="num">1</div>
+        <h3>Get the files</h3>
+        <p>After payment I email the PDFs to the address you paid with, usually within 24 hours. The base game is six files: rulebook, cards, tiles, crew boards, tokens, quick reference. Pick A4 or US Letter, Colour or Low-ink.</p>
+      </div>
+      <div class="card step">
+        <div class="num">2</div>
+        <h3>Print</h3>
+        <p>Plain paper for the rulebook, 160–250 gsm card stock for cards and tiles. Set your printer to <strong>Actual size (100%)</strong> and single-sided.</p>
+      </div>
+      <div class="card step">
+        <div class="num">3</div>
+        <h3>Cut</h3>
+        <p>Every sheet has crop marks and numbered footers. A steel ruler and a craft knife are enough. Cards are 63 × 88 mm, the standard sleeve size.</p>
+      </div>
+      <div class="card step">
+        <div class="num">4</div>
+        <h3>Play</h3>
+        <p>One copy costs about $8–25 to print at home, according to our estimate. Sleeves are optional. Reprint any lost card from its sheet.</p>
+      </div>
+    </div>
+    <p class="sub" style="font-size:15px;margin-top:22px">A buyer's printing guide comes with every tier: paper and card stock, printer settings, cutting,
+      cost estimate, storage and reprints.</p>
+  </div>
+</section>
+
+<section id="signup">
+  <div class="wrap">
+    <div class="signup">
+      <div>
+        <h2>Get told when it launches</h2>
+        <p>Leave your email and I will send one message when the Gamefound campaign opens, plus one reminder before it closes.
+          No newsletter, no spam. Nothing is charged now.</p>
+        <p class="where">Prefer email? Write to
+          <a id="contact-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20launch%20list">belisarius7393@gmail.com</a>
+          with the subject “Resonance launch list”.</p>
+      </div>
+      <form id="signup-form" action="https://sendm8.com/f/fsbq01e14g" method="POST" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" aria-describedby="signup-note">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="Resonance launch list signup">
+        <button type="submit" id="signup-button">Keep me posted</button>
+        <small id="signup-note" role="status" aria-live="polite">I will only use your email for Resonance launch news.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div style="max-width:820px">
+      <details open>
+        <summary>How do I buy, and when do I get the files?</summary>
+        <p>Press <strong>Buy</strong> on a tier. When card and PayPal checkout is open, the button takes you to the payment page; if it is not open yet, the page gives you a ready-made email order and I reply with a PayPal or card payment link. After payment, your PDFs are sent to the email you used, usually within 24 hours. The free demos download at once.</p>
+      </details>
+      <details>
+        <summary>Is this a physical boxed game?</summary>
+        <p>No. Resonance is digital print-and-play: you get PDF files, print them at home or at a print shop, and play.
+          There is no box, no miniatures and no shipping.</p>
+      </details>
+      <details>
+        <summary>What exactly do I get in the base game?</summary>
+        <p>Full rulebook, 90 card faces, 4 vault tile sheets, 4 crew boards, a tokens sheet and quick reference cards —
+          each in A4 and US Letter, and in a Colour and a Low-ink version.</p>
+      </details>
+      <details>
+        <summary>What do I need to print it?</summary>
+        <p>A home printer, plain paper for the rulebook, card stock (160–250 gsm) for cards and tiles, scissors or a craft knife,
+          and a ruler. Sleeves and a cutting mat are optional.</p>
+      </details>
+      <details>
+        <summary>How much does printing cost?</summary>
+        <p>Our estimate for one copy on A4 in colour is about $8–25 including paper, ink and sleeves; the Low-ink files use less ink.
+          A print shop costs more. Prices vary by country and printer.</p>
+      </details>
+      <details>
+        <summary>Can I print for my club or library?</summary>
+        <p>Yes, with the BROADCAST tier ($25): it includes a group print licence for up to 12 players and for free library or
+          community sessions. The $9 and $15 tiers are for your own table.</p>
+      </details>
+      <details>
+        <summary>Can I design my own cards?</summary>
+        <p>Yes. The ARCHITECT and BROADCAST tiers include blank card and tile templates, editable SVG files for Inkscape and a
+          guide with the point budget that built the base set. Your own creations stay yours.</p>
+      </details>
+      <details>
+        <summary>Are the Deep Sky expansion and designer's notes finished?</summary>
+        <p>Yes. Deep Sky is a complete print-and-play expansion for the BROADCAST tier: 2 new crews (Listener and Voyager),
+          18 new station cards, 4 tile sheets, 3 scenario sheets, tokens and a 12-page rulebook on A4 (13 on US Letter),
+          in Colour and Low-ink. The Designer's Notes are a 5-page file. Both are built and checked.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Resonance: Base Game · digital print-and-play.<br>
+      Personal print licence on the base game. Group print licence on BROADCAST. Deep Sky expansion and Designer's Notes included in BROADCAST.</div>
+    <div>Free tools only: Python, ReportLab, Barlow fonts (SIL OFL 1.1).
+      <span class="bands"><i style="background:var(--low)"></i><i style="background:var(--mid)"></i><i style="background:var(--high)"></i></span></div>
+  </div>
+</footer>
+
+<script>
+/* ---------------------------------------------------------------------------
+   Resonance page script. One config block below; no external scripts load
+   with the page.
+
+   CONTACT_EMAIL  The public contact address. Used for the "write to" line
+                  and the order-by-email links. Signups go to the same inbox
+                  through the sendm8 form below.
+
+   PAYMENT_URL    ONE checkout link turns on card/PayPal buying.
+                  Recommended: a Stripe Payment Link with "Customers choose
+                  what to pay" (Stripe Dashboard -> Payment Links -> New ->
+                  Customers choose what to pay). A PayPal payment link works
+                  too. Stripe links get ?client_reference_id=resonance-<tier>.
+                  Leave empty to show the order-by-email path instead.
+
+   Signup form    Posts JSON to SIGNUP_ENDPOINT (sendm8, free, no account,
+                  200 signups a month). The form was confirmed once by email;
+                  each signup arrives at belisarius7393@gmail.com from
+                  notify@sendm8.com with subject "Resonance launch list signup".
+                  To change the receiving address, confirm a new sendm8 form
+                  and update SIGNUP_ENDPOINT and the form action together.
+--------------------------------------------------------------------------- */
+var CONTACT_EMAIL = "belisarius7393@gmail.com";
+var PAYMENT_URL = "";
+var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
+
+(function () {
+  "use strict";
+
+  function mailto(subject, body) {
+    var url = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject);
+    if (body) url += "&body=" + encodeURIComponent(body);
+    return url;
+  }
+
+  // Keep every email link on the page in sync with CONTACT_EMAIL.
+  var contactLink = document.getElementById("contact-link");
+  if (contactLink) {
+    contactLink.textContent = CONTACT_EMAIL;
+    contactLink.href = mailto("Resonance launch list");
+  }
+  var orderEmailLink = document.getElementById("order-email-link");
+  if (orderEmailLink) {
+    orderEmailLink.textContent = CONTACT_EMAIL;
+    orderEmailLink.href = mailto("Resonance order");
+  }
+  var orderMails = document.querySelectorAll(".order-mail");
+  for (var i = 0; i < orderMails.length; i++) {
+    var m = orderMails[i];
+    m.href = mailto("Resonance order - " + m.getAttribute("data-name") + " ($" + m.getAttribute("data-amount") + ")",
+      "I would like to buy the " + m.getAttribute("data-name") + " pack ($" + m.getAttribute("data-amount") + " USD). Please send me a PayPal or card payment link, then the PDF files.");
+  }
+
+  // Paid-download and support path.
+  var buyButtons = document.querySelectorAll(".buy-btn");
+  var supportLink = document.getElementById("support-link");
+  var payOnline = document.getElementById("pay-online");
+  var payEmail = document.getElementById("pay-email");
+  var orderLinks = document.getElementById("order-links");
+  var hasPayment = !!PAYMENT_URL;
+
+  function checkoutHref(tier) {
+    try {
+      var u = new URL(PAYMENT_URL);
+      if (/(^|\.)stripe\.com$/i.test(u.hostname)) {
+        u.searchParams.set("client_reference_id", "resonance-" + tier);
+      }
+      return u.toString();
+    } catch (e) {
+      return PAYMENT_URL;
+    }
+  }
+
+  for (var j = 0; j < buyButtons.length; j++) {
+    var b = buyButtons[j];
+    if (hasPayment) {
+      b.href = checkoutHref(b.getAttribute("data-tier") || "tier");
+      b.target = "_blank";
+      b.rel = "noopener";
+    } else {
+      b.href = "#order-info";
+    }
+  }
+  if (supportLink) {
+    supportLink.href = hasPayment ? checkoutHref("support") : mailto("Resonance support");
+  }
+  if (hasPayment) {
+    if (payOnline) payOnline.hidden = false;
+    if (payEmail) payEmail.hidden = true;
+    if (orderLinks) orderLinks.hidden = true;
+  } else {
+    if (payOnline) payOnline.hidden = true;
+    if (payEmail) payEmail.hidden = false;
+    if (orderLinks) orderLinks.hidden = false;
+  }
+
+  // Signup form (sendm8 JSON endpoint).
+  var form = document.getElementById("signup-form");
+  var input = document.getElementById("email");
+  var note = document.getElementById("signup-note");
+  var button = document.getElementById("signup-button");
+  var honey = form ? form.querySelector('input[name="_gotcha"]') : null;
+  if (!form || !input || !note || !button) return;
+
+  form.action = SIGNUP_ENDPOINT;
+
+  function setNote(text, isError) {
+    note.textContent = text;
+    if (isError) note.classList.add("error"); else note.classList.remove("error");
+  }
+  function fallback() {
+    note.textContent = "Signup did not go through. Write to ";
+    var a = document.createElement("a");
+    a.href = mailto("Resonance launch list");
+    a.textContent = CONTACT_EMAIL;
+    note.appendChild(a);
+    note.appendChild(document.createTextNode(" with your email address instead."));
+    note.classList.add("error");
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var email = (input.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      setNote("Please enter a valid email address first.", true);
+      input.focus();
+      return;
+    }
+    if (honey && honey.value) return; // bot: ignore silently
+    button.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    setNote("Sending...", false);
+
+    var payload = {
+      email: email,
+      _subject: "Resonance launch list signup"
+    };
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
+    fetch(SIGNUP_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (timer) clearTimeout(timer);
+        if (data && data.ok === true) {
+          form.reset();
+          setNote("You are on the list. Watch your inbox for the launch email.", false);
+        } else {
+          fallback();
+        }
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        fallback();
+      })
+      .then(function () {
+        button.disabled = false;
+        form.removeAttribute("aria-busy");
+      });
+  });
+})();
+</script>
+</body>
+</html>
