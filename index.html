@@ -284,14 +284,15 @@
     </div>
 
     <div id="order-info" class="order-info">
-      <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount — $9 CREW, $15 ARCHITECT or $25 BROADCAST — and the email address where you want your files. I email the PDFs after payment, usually within 24 hours.</p>
-      <p id="pay-email"><strong>Order by email for now.</strong> Press <em>Buy</em> on a tier, or use the links below, to email your order to <a id="order-email-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order">belisarius7393@gmail.com</a>. I will reply with a PayPal or card payment link, then email your PDFs after payment, usually within 24 hours.</p>
+      <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount — $9 CREW, $15 ARCHITECT or $25 BROADCAST — and the email address where you want your files. <strong>After you pay:</strong> reply to the order email at <a href="mailto:belisarius7393@gmail.com?subject=Resonance%20payment%20reference">belisarius7393@gmail.com</a> with your payment reference and tier. I email the PDFs after payment, usually within 24 hours.</p>
+      <p id="pay-email"><strong>Order by email for now.</strong> Press <em>Buy</em> on a tier, or use the links below, to email your order to <a id="order-email-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order">belisarius7393@gmail.com</a>. I will reply with a PayPal or card payment link, then email your PDFs after payment, usually within 24 hours. <strong>After you pay:</strong> reply to the order email with your payment reference and tier so I can match it and send your files.</p>
       <p id="order-links" class="order-links">Email an order:
         <a class="order-mail" data-tier="crew" data-name="CREW" data-amount="9" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20CREW%20(%249)">CREW — $9</a> ·
         <a class="order-mail" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20ARCHITECT%20(%2415)">ARCHITECT — $15</a> ·
         <a class="order-mail" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20BROADCAST%20(%2425)">BROADCAST — $25</a>
       </p>
       <p class="support">Not ready to buy? <a id="support-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20support">Support the project</a> with any amount. The free demos below are always free.</p>
+      <p class="after-pay"><strong>Already paid?</strong> <a href="thank-you.html">Open the thank-you page</a> to see what to send to <a href="mailto:belisarius7393@gmail.com?subject=Resonance%20payment%20reference">belisarius7393@gmail.com</a>.</p>
     </div>
   </div>
 </section>
@@ -476,6 +477,10 @@
                   PayPal payment link must let the buyer enter the amount (no
                   preset amount). Stripe links get
                   ?client_reference_id=resonance-<tier>.
+                  In the Stripe link's After payment settings, choose
+                  Redirect to your website and enter
+                  https://beli7393.github.io/resonance-play/thank-you.html
+                  so the buyer sees the payment-reference step.
                   Leave empty to show the order-by-email path instead.
 
    Signup form    Posts JSON to SIGNUP_ENDPOINT (sendm8, free, no account,
