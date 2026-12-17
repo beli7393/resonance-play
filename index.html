@@ -18,8 +18,9 @@
   was confirmed once by email. Submissions arrive from notify@sendm8.com.
 
   Checkout: set PAYMENT_URL to ONE checkout link (Stripe Payment Link with
-  "Customers choose what to pay", or a PayPal link) to turn on card/PayPal
-  buying. Empty = Buy buttons scroll to the order-by-email box.
+  "Customers choose what to pay", or a PayPal link with a buyer-entered
+  amount) to turn on online checkout. Empty = Buy buttons scroll to the
+  order-by-email box.
   Never put paid files in public/.
 -->
 <style>
@@ -56,7 +57,6 @@
   section.alt{background:var(--paper-2)}
   h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
   .sub{color:#4C586A;max-width:720px;margin:12px 0 28px;font-size:18px}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
   .card h3{font-size:22px;margin-bottom:8px;letter-spacing:.03em}
@@ -78,8 +78,6 @@
   .t-broad{border-color:var(--high)} .t-broad .tag{background:#F8E6F1;color:#9A2C6E}
   .tier .note{font-size:13.5px;color:#5A677C;margin-top:auto;border-top:1px dashed var(--line);padding-top:12px}
   .tier .buy-btn{display:block;text-align:center;margin-top:14px;padding:12px 16px;font-size:17px}
-  .tier.dev{background:#FDFBF6}
-  .badge-dev{display:inline-block;background:#FBEFD4;color:#7A5200;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.04em}
   .order-info{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:18px 20px;font-size:16px}
   .order-info p{margin:0 0 10px}
   .order-info p:last-child{margin-bottom:0}
@@ -99,14 +97,14 @@
   .signup h2{color:#fff}
   .signup p{color:#D6EFEA;margin:10px 0 0}
   .signup form{display:flex;gap:10px;flex-wrap:wrap;position:relative}
-  .signup .where{font-size:14.5px;margin-top:12px;opacity:.9}
-  .signup .where a{color:#8FD3CA}
+  .signup .where{font-size:14.5px;margin-top:12px}
+  .signup .where a{color:#fff}
   .signup label{font-size:14px;display:block;width:100%;color:#D6EFEA;margin-bottom:-4px}
   .signup input[type=email]{flex:1;min-width:200px;padding:13px 14px;font-size:16px;border-radius:8px;border:0;font-family:inherit}
   .signup button{padding:13px 22px;font-size:16px;font-weight:700;border-radius:8px;border:0;background:var(--gold-l);color:var(--ink);cursor:pointer;font-family:inherit}
   .signup button:hover{background:#fff}
   .signup button:disabled{opacity:.65;cursor:wait}
-  .signup small{display:block;width:100%;font-size:13px;color:#B7E0D8;margin-top:4px}
+  .signup small{display:block;width:100%;font-size:13px;color:#D6EFEA;margin-top:4px}
   .signup small.error{color:#FFE9A8;font-weight:600}
   .signup small a{color:#fff}
   .signup .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
@@ -119,8 +117,7 @@
   .bands{display:inline-flex;gap:6px;vertical-align:middle;margin-left:6px}
   .bands i{width:10px;height:10px;border-radius:50%;display:inline-block}
   @media (max-width:880px){
-    .grid3,.grid4,.tiers,.demo,.signup{grid-template-columns:1fr}
-    .grid3{gap:14px}
+    .grid4,.tiers,.demo,.signup{grid-template-columns:1fr}
     .hero{padding:38px 0 44px}
     .cta.ghost{margin:10px 0 0}
   }
@@ -212,7 +209,7 @@
         <ul>
           <li><strong>Full rulebook</strong> — 16 pages (A4) or 17 (US Letter), with a full example of play</li>
           <li><strong>90 card faces</strong> on 10 sheets (A4) or 15 (US Letter): 36 station cards, 4 crews × 2 crew cards, Pulse and Tune, 6 write-in blanks</li>
-          <li><strong>4 vault tile sheets</strong> — Vault Core, Array slots, Bands mat, Station Deck, Wave Tracker</li>
+          <li><strong>4 vault tile sheets</strong> — Vault Core, Array ×2, Bands, Wave Tracker, Station Deck and Goal strip</li>
           <li><strong>4 crew boards</strong>, tokens sheet and quick reference cards</li>
           <li>A4 + US Letter · Colour + Low-ink · personal print licence</li>
         </ul>
@@ -248,13 +245,13 @@
           <li><strong>Designer's notes</strong> — how the game works under the hood, the card-cost maths, the balance simulation, crew changes and house rules (5 pages)</li>
           <li><strong>Group print licence</strong> — print for your regular group or club (up to 12 players) and free library sessions</li>
         </ul>
-        <div class="note">Every file in this tier is written, built and checked. Exact page counts and file sizes are in the manifest.</div>
+        <div class="note">Every file in this tier is written, built and checked. The Deep Sky scenarios are first drafts and have not been playtested at a table.</div>
         <a class="cta buy-btn" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="#order-info">Buy BROADCAST — $25</a>
       </article>
     </div>
 
     <div id="order-info" class="order-info">
-      <p id="pay-online" hidden><strong>Card and PayPal checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount — $9 CREW, $15 ARCHITECT or $25 BROADCAST — and the email address where you want your files. I email the PDFs after payment, usually within 24 hours.</p>
+      <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount — $9 CREW, $15 ARCHITECT or $25 BROADCAST — and the email address where you want your files. I email the PDFs after payment, usually within 24 hours.</p>
       <p id="pay-email"><strong>Order by email for now.</strong> Press <em>Buy</em> on a tier, or use the links below, to email your order to <a id="order-email-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order">belisarius7393@gmail.com</a>. I will reply with a PayPal or card payment link, then email your PDFs after payment, usually within 24 hours.</p>
       <p id="order-links" class="order-links">Email an order:
         <a class="order-mail" data-tier="crew" data-name="CREW" data-amount="9" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20CREW%20(%249)">CREW — $9</a> ·
@@ -296,7 +293,7 @@
       <div class="card step">
         <div class="num">1</div>
         <h3>Get the files</h3>
-        <p>After payment I email the PDFs to the address you paid with, usually within 24 hours. The base game is six files: rulebook, cards, tiles, crew boards, tokens, quick reference. Pick A4 or US Letter, Colour or Low-ink.</p>
+        <p>After payment I email the PDFs to the address you paid with, usually within 24 hours. The base game has six components: rulebook, cards, tiles, crew boards, tokens, quick reference. Pick A4 or US Letter, Colour or Low-ink.</p>
       </div>
       <div class="card step">
         <div class="num">2</div>
@@ -348,7 +345,7 @@
     <div style="max-width:820px">
       <details open>
         <summary>How do I buy, and when do I get the files?</summary>
-        <p>Press <strong>Buy</strong> on a tier. When card and PayPal checkout is open, the button takes you to the payment page; if it is not open yet, the page gives you a ready-made email order and I reply with a PayPal or card payment link. After payment, your PDFs are sent to the email you used, usually within 24 hours. The free demos download at once.</p>
+        <p>Press <strong>Buy</strong> on a tier. When online checkout is open, the button takes you to the payment page; if it is not open yet, the page gives you a ready-made email order and I reply with a PayPal or card payment link. After payment, your PDFs are sent to the email you used, usually within 24 hours. The free demos download at once.</p>
       </details>
       <details>
         <summary>Is this a physical boxed game?</summary>
@@ -384,7 +381,7 @@
         <summary>Are the Deep Sky expansion and designer's notes finished?</summary>
         <p>Yes. Deep Sky is a complete print-and-play expansion for the BROADCAST tier: 2 new crews (Listener and Voyager),
           18 new station cards, 4 tile sheets, 3 scenario sheets, tokens and a 12-page rulebook on A4 (13 on US Letter),
-          in Colour and Low-ink. The Designer's Notes are a 5-page file. Both are built and checked.</p>
+          in Colour and Low-ink. The Designer's Notes are a 5-page file. Both are built and checked. The three Deep Sky scenarios are first drafts and have not been playtested at a table.</p>
       </details>
     </div>
   </div>
@@ -408,11 +405,13 @@
                   and the order-by-email links. Signups go to the same inbox
                   through the sendm8 form below.
 
-   PAYMENT_URL    ONE checkout link turns on card/PayPal buying.
-                  Recommended: a Stripe Payment Link with "Customers choose
-                  what to pay" (Stripe Dashboard -> Payment Links -> New ->
-                  Customers choose what to pay). A PayPal payment link works
-                  too. Stripe links get ?client_reference_id=resonance-<tier>.
+   PAYMENT_URL    ONE checkout link turns on online checkout. One link is
+                  either Stripe or PayPal. Recommended: a Stripe Payment Link
+                  with "Customers choose what to pay" (Stripe Dashboard ->
+                  Payment Links -> New -> Customers choose what to pay). A
+                  PayPal payment link must let the buyer enter the amount (no
+                  preset amount). Stripe links get
+                  ?client_reference_id=resonance-<tier>.
                   Leave empty to show the order-by-email path instead.
 
    Signup form    Posts JSON to SIGNUP_ENDPOINT (sendm8, free, no account,
