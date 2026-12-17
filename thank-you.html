@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thank you — send your payment reference | Resonance</title>
+<title>Thank you: send your payment reference | Resonance</title>
 <meta name="description" content="After paying for a Resonance print-and-play pack, reply to the order email with your payment reference and tier so your PDFs can be sent.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/thank-you.html">
@@ -29,6 +29,108 @@
 @media (max-width: 640px) {
   .thanks-panel { padding: 24px 20px; box-shadow: 5px 5px 0 var(--ink); }
   .thanks-panel p, .thanks-list { font-size: 16px; }
+}
+
+/* Cover-art pass. Decoration only: no words, facts, links or layout change. */
+.thanks-hero-waves {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none; opacity: .55;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
+  animation: thanks-wave-drift 18s ease-in-out infinite alternate;
+}
+@keyframes thanks-wave-drift {
+  from { transform: translate3d(-12px, 0, 0); }
+  to { transform: translate3d(12px, 0, 0); }
+}
+.preview-hero::after {
+  opacity: .7;
+  background-image:
+    radial-gradient(circle at 16% 24%, rgba(255, 255, 255, .75) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 66% 16%, rgba(255, 255, 255, .6) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 42% 70%, rgba(99, 230, 210, .65) 0 1.3px, transparent 1.8px),
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 220px 190px, 310px 260px, 270px 230px, 64px 64px, 64px 64px;
+  background-position: 0 0, 30px 40px, 0 0, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
+}
+.preview-hero h1 {
+  text-shadow:
+    0 .022em 0 #3A78F2,
+    0 .044em 0 #7350E8,
+    0 .066em 0 #C43D8E,
+    0 .095em .078em rgba(1, 4, 12, .8),
+    0 0 .4em rgba(99, 230, 210, .16);
+}
+.preview-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
+.section.section-paper {
+  position: relative; background-color: var(--paper);
+  background-image:
+    radial-gradient(46% 42% at 100% 0%, rgba(115, 80, 232, .10), transparent 70%),
+    radial-gradient(40% 38% at 0% 100%, rgba(43, 103, 224, .08), transparent 72%),
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 44px, rgba(43, 103, 224, .06) 44px 45px),
+    radial-gradient(circle at 22% 18%, rgba(7, 13, 29, .10) 0 1px, transparent 1.6px);
+  background-size: auto, auto, auto, 170px 160px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+.thanks-panel {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(242, 184, 75, .16), transparent 55%),
+    linear-gradient(180deg, #FFFDF8 0%, var(--paper-2) 100%);
+  box-shadow: 8px 8px 0 var(--ink), 0 24px 48px -28px rgba(7, 13, 29, .55), 0 0 60px -30px rgba(115, 80, 232, .45);
+}
+.thanks-panel::before {
+  content: ""; position: absolute; right: -110px; top: -130px; width: 320px; height: 320px; z-index: 0;
+  border-radius: 50%; pointer-events: none; border: 1px solid rgba(7, 13, 29, .12);
+  box-shadow: 0 0 0 38px rgba(7, 13, 29, .03);
+}
+.thanks-panel > :not(.thanks-panel-waves) { position: relative; z-index: 1; }
+.thanks-panel-waves {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+  pointer-events: none; opacity: .24;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .2) 0, #000 55%, #000 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .2) 0, #000 55%, #000 100%);
+  animation: thanks-wave-drift 18s ease-in-out infinite alternate;
+}
+.thanks-panel .kicker {
+  gap: 8px; padding: 6px 13px; border-radius: 999px; margin: 0 0 14px;
+  background: var(--ink); color: var(--gold); border: 1px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(7, 13, 29, .14); font-size: 13px; line-height: 1.2;
+}
+.thanks-panel .kicker::before {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+}
+.thanks-panel h2 {
+  text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12);
+}
+.thanks-panel h2::after {
+  content: ""; display: block; width: 88px; height: 5px; margin-top: 14px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+}
+.thanks-list li:nth-child(1)::marker { color: var(--blue); font-weight: 700; }
+.thanks-list li:nth-child(2)::marker { color: var(--violet); font-weight: 700; }
+.thanks-panel .btn-primary { box-shadow: 4px 4px 0 var(--blue), 0 0 28px rgba(242, 184, 75, .22); }
+.thanks-panel .btn-primary:hover { box-shadow: 7px 7px 0 var(--violet), 0 0 38px rgba(242, 184, 75, .34); }
+footer {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(55% 150% at 10% 0%, rgba(115, 80, 232, .24), transparent 65%),
+    radial-gradient(55% 150% at 92% 100%, rgba(196, 61, 142, .16), transparent 65%),
+    radial-gradient(circle at 14% 34%, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px);
+  background-size: auto, auto, 200px 160px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+footer strong { color: var(--gold); }
+@media (max-width: 640px) {
+  .thanks-panel { box-shadow: 5px 5px 0 var(--ink), 0 18px 36px -24px rgba(7, 13, 29, .5); }
+  .thanks-panel h2::after { width: 66px; height: 4px; margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thanks-hero-waves, .thanks-panel-waves { animation: none !important; }
 }
 </style>
 </head>
@@ -70,6 +172,30 @@
 
 <main id="main">
 <section class="preview-hero">
+  <svg class="thanks-hero-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="thw-warm" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+        <stop offset=".22" stop-color="#63E6D2" stop-opacity=".5"/>
+        <stop offset=".5" stop-color="#F2B84B" stop-opacity=".85"/>
+        <stop offset=".78" stop-color="#C43D8E" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#C43D8E" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="thw-cool" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2B67E0" stop-opacity="0"/>
+        <stop offset=".25" stop-color="#2B67E0" stop-opacity=".65"/>
+        <stop offset=".55" stop-color="#7350E8" stop-opacity=".65"/>
+        <stop offset=".82" stop-color="#63E6D2" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#63E6D2" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-120 588 C 40 556, 180 498, 320 510 S 560 608, 720 594 S 980 470, 1120 486 S 1380 568, 1560 518" stroke="url(#thw-warm)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+      <path d="M-120 634 C 80 572, 200 560, 360 590 S 600 660, 760 628 S 1020 530, 1180 548 S 1400 620, 1560 596" stroke="url(#thw-cool)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+      <path d="M-120 552 C 60 520, 200 460, 360 468 S 600 560, 780 548 S 1040 430, 1180 452 S 1420 520, 1560 488" stroke="url(#thw-warm)" stroke-width="1.3" opacity=".6" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+      <path d="M-120 662 C 100 622, 240 602, 420 632 S 680 702, 860 664 S 1100 578, 1260 594 S 1460 656, 1560 638" stroke="url(#thw-cool)" stroke-width="1.4" opacity=".5" vector-effect="non-scaling-stroke"/>
+    </g>
+  </svg>
   <div class="wrap">
     <p class="eyebrow"><span class="dot"></span>After payment · Resonance print-and-play</p>
     <h1>THANK YOU</h1>
@@ -80,14 +206,37 @@
 <section class="section section-paper">
   <div class="wrap">
     <div class="thanks-panel">
+      <svg class="thanks-panel-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="tpw-warm" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+            <stop offset=".22" stop-color="#63E6D2" stop-opacity=".5"/>
+            <stop offset=".5" stop-color="#F2B84B" stop-opacity=".9"/>
+            <stop offset=".78" stop-color="#C43D8E" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#C43D8E" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="tpw-cool" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+            <stop offset=".3" stop-color="#63E6D2" stop-opacity=".65"/>
+            <stop offset=".62" stop-color="#2B67E0" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#2B67E0" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <path d="M-120 588 C 40 556, 180 498, 320 510 S 560 608, 720 594 S 980 470, 1120 486 S 1380 568, 1560 518" stroke="url(#tpw-warm)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 634 C 80 572, 200 560, 360 590 S 600 660, 760 628 S 1020 530, 1180 548 S 1400 620, 1560 596" stroke="url(#tpw-cool)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 552 C 60 520, 200 460, 360 468 S 600 560, 780 548 S 1040 430, 1180 452 S 1420 520, 1560 488" stroke="url(#tpw-warm)" stroke-width="1.3" opacity=".6" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 662 C 100 622, 240 602, 420 632 S 680 702, 860 664 S 1100 578, 1260 594 S 1480 656, 1560 638" stroke="url(#tpw-cool)" stroke-width="1.4" opacity=".5" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
       <p class="kicker">One last step</p>
       <h2>Reply with your payment reference</h2>
       <p>Reply to your order email, or write to
         <a href="mailto:belisarius7393@gmail.com?subject=Resonance%20payment%20reference&amp;body=Payment%20reference%3A%20%0A%0ATier%20(CREW%20%249%20%2F%20ARCHITECT%20%2415%20%2F%20BROADCAST%20%2425)%3A%20%0A%0AEmail%20used%20to%20pay%3A%20%0A">belisarius7393@gmail.com</a>,
         and include:</p>
       <ul class="thanks-list">
-        <li><strong>Your payment reference</strong> — the receipt number in your payment email, or the email address you used to pay.</li>
-        <li><strong>Your tier</strong> — CREW ($9), ARCHITECT ($15) or BROADCAST ($25).</li>
+        <li><strong>Your payment reference</strong>: the receipt number in your payment email, or the email address you used to pay.</li>
+        <li><strong>Your tier</strong>: CREW ($9), ARCHITECT ($15) or BROADCAST ($25).</li>
       </ul>
       <p>I check the payment and email your PDF files, usually within 24 hours.</p>
       <div class="btnrow">

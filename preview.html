@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Look inside Resonance — preview pages</title>
+<title>Look inside Resonance: preview pages</title>
 <meta name="description" content="Real pages from the Resonance print-and-play PDFs: the free First Signal demo, the free Deep Sky demo and sample pages from the full base game.">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/preview.html">
 <meta name="theme-color" content="#070D1D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonance">
-<meta property="og:title" content="Look inside Resonance — preview pages">
+<meta property="og:title" content="Look inside Resonance: preview pages">
 <meta property="og:description" content="Real pages from the Resonance print-and-play PDFs: both free demos and sample pages from the full base game.">
 <meta property="og:url" content="https://beli7393.github.io/resonance-play/preview.html">
 <meta property="og:image" content="https://beli7393.github.io/resonance-play/preview-cover.jpg">
@@ -18,12 +18,141 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Resonance print-and-play cover with sample pages and station cards">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Look inside Resonance — preview pages">
+<meta name="twitter:title" content="Look inside Resonance: preview pages">
 <meta name="twitter:description" content="Real pages from both free Resonance demos and the full base game.">
 <meta name="twitter:image" content="https://beli7393.github.io/resonance-play/preview-cover.jpg">
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<style>
+/* Cover-art pass. Decoration only: no words, facts, links or layout change. */
+.preview-hero-waves {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none; opacity: .55;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
+  animation: preview-wave-drift 18s ease-in-out infinite alternate;
+}
+@keyframes preview-wave-drift {
+  from { transform: translate3d(-12px, 0, 0); }
+  to { transform: translate3d(12px, 0, 0); }
+}
+.preview-hero::after {
+  opacity: .7;
+  background-image:
+    radial-gradient(circle at 16% 24%, rgba(255, 255, 255, .75) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 66% 16%, rgba(255, 255, 255, .6) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 42% 70%, rgba(99, 230, 210, .65) 0 1.3px, transparent 1.8px),
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 220px 190px, 310px 260px, 270px 230px, 64px 64px, 64px 64px;
+  background-position: 0 0, 30px 40px, 0 0, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
+}
+.preview-hero h1 {
+  text-shadow:
+    0 .022em 0 #3A78F2,
+    0 .044em 0 #7350E8,
+    0 .066em 0 #C43D8E,
+    0 .095em .078em rgba(1, 4, 12, .8),
+    0 0 .4em rgba(99, 230, 210, .16);
+}
+.preview-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
+.preview-section {
+  --halo-a: rgba(43, 103, 224, .10); --halo-b: rgba(115, 80, 232, .07);
+  position: relative; overflow: hidden;
+}
+.preview-section--deep { --halo-a: rgba(115, 80, 232, .10); --halo-b: rgba(196, 61, 142, .07); }
+.preview-section--base { --halo-a: rgba(196, 61, 142, .09); --halo-b: rgba(242, 184, 75, .12); }
+.preview-section::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(46% 42% at 100% 0%, var(--halo-a), transparent 70%),
+    radial-gradient(40% 38% at 0% 100%, var(--halo-b), transparent 72%),
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 44px, rgba(43, 103, 224, .055) 44px 45px),
+    radial-gradient(circle at 22% 18%, rgba(7, 13, 29, .09) 0 1px, transparent 1.6px);
+  background-size: auto, auto, auto, 180px 160px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+.preview-section > .wrap { position: relative; z-index: 1; }
+.preview-section .kicker {
+  gap: 8px; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  background: var(--ink); color: var(--gold); border: 1px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(7, 13, 29, .14); font-size: 13.5px; line-height: 1.2;
+}
+.preview-section .kicker::before {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent, var(--mint));
+  box-shadow: 0 0 12px var(--accent, var(--mint));
+}
+.preview-section .section-head h2::after, .final h2::after {
+  content: ""; display: block; width: 88px; height: 5px; margin-top: 16px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+}
+.preview-section h2 {
+  text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12);
+}
+.preview-section figure {
+  box-shadow: 8px 8px 0 var(--accent), 0 22px 40px -26px rgba(7, 13, 29, .45);
+}
+.preview-section figure:hover {
+  box-shadow: 12px 12px 0 var(--accent), 0 28px 48px -26px rgba(7, 13, 29, .5);
+}
+.preview-section .btn-primary, .final .btn-primary {
+  box-shadow: 4px 4px 0 var(--blue), 0 0 28px rgba(242, 184, 75, .22);
+}
+.preview-section .btn-primary:hover, .final .btn-primary:hover {
+  box-shadow: 7px 7px 0 var(--violet), 0 0 38px rgba(242, 184, 75, .34);
+}
+.preview-final-wrap {
+  position: relative; background-color: var(--paper-2);
+  background-image:
+    radial-gradient(42% 46% at 0% 0%, rgba(242, 184, 75, .14), transparent 72%),
+    radial-gradient(42% 46% at 100% 100%, rgba(115, 80, 232, .10), transparent 72%),
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 44px, rgba(115, 80, 232, .055) 44px 45px),
+    radial-gradient(circle at 18% 26%, rgba(7, 13, 29, .09) 0 1px, transparent 1.6px);
+  background-size: auto, auto, auto, 190px 170px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+.final {
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: 0 24px 60px rgba(7, 13, 29, .3), 0 0 80px -34px rgba(115, 80, 232, .55), inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+.final > .final-waves {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; opacity: .5;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .2) 0, #000 55%, #000 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .2) 0, #000 55%, #000 100%);
+  animation: preview-wave-drift 18s ease-in-out infinite alternate;
+}
+.final::after {
+  content: ""; position: absolute; right: -110px; top: -130px; width: 360px; height: 360px; z-index: 0;
+  border-radius: 50%; pointer-events: none; border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 0 0 44px rgba(255, 255, 255, .03);
+}
+.final h2 {
+  text-shadow: .03em .03em 0 rgba(58, 120, 242, .5), .06em .06em 0 rgba(196, 61, 142, .32);
+}
+footer {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(55% 150% at 10% 0%, rgba(115, 80, 232, .24), transparent 65%),
+    radial-gradient(55% 150% at 92% 100%, rgba(196, 61, 142, .16), transparent 65%),
+    radial-gradient(circle at 14% 34%, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px);
+  background-size: auto, auto, 200px 160px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+footer strong { color: var(--gold); }
+@media (max-width: 640px) {
+  .preview-section .kicker { padding: 4px 10px; font-size: 12.5px; margin-bottom: 11px; }
+  .preview-section .section-head h2::after, .final h2::after { width: 66px; height: 4px; margin-top: 12px; }
+  .preview-section figure { box-shadow: 5px 5px 0 var(--accent), 0 16px 28px -22px rgba(7, 13, 29, .45); }
+  .preview-section figure:hover { box-shadow: 5px 5px 0 var(--accent), 0 16px 28px -22px rgba(7, 13, 29, .45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-hero-waves, .final-waves { animation: none !important; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,6 +192,30 @@
 
 <main id="main">
 <section class="preview-hero">
+  <svg class="preview-hero-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="pvw-warm" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+        <stop offset=".22" stop-color="#63E6D2" stop-opacity=".5"/>
+        <stop offset=".5" stop-color="#F2B84B" stop-opacity=".85"/>
+        <stop offset=".78" stop-color="#C43D8E" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#C43D8E" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="pvw-cool" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2B67E0" stop-opacity="0"/>
+        <stop offset=".25" stop-color="#2B67E0" stop-opacity=".65"/>
+        <stop offset=".55" stop-color="#7350E8" stop-opacity=".65"/>
+        <stop offset=".82" stop-color="#63E6D2" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#63E6D2" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-120 588 C 40 556, 180 498, 320 510 S 560 608, 720 594 S 980 470, 1120 486 S 1380 568, 1560 518" stroke="url(#pvw-warm)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+      <path d="M-120 634 C 80 572, 200 560, 360 590 S 600 660, 760 628 S 1020 530, 1180 548 S 1400 620, 1560 596" stroke="url(#pvw-cool)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+      <path d="M-120 552 C 60 520, 200 460, 360 468 S 600 560, 780 548 S 1040 430, 1180 452 S 1420 520, 1560 488" stroke="url(#pvw-warm)" stroke-width="1.3" opacity=".6" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+      <path d="M-120 662 C 100 622, 240 602, 420 632 S 680 702, 860 664 S 1100 578, 1260 594 S 1460 656, 1560 638" stroke="url(#pvw-cool)" stroke-width="1.4" opacity=".5" vector-effect="non-scaling-stroke"/>
+    </g>
+  </svg>
   <div class="wrap">
     <p class="eyebrow"><span class="dot"></span>Real pages from the finished PDFs</p>
     <h1>LOOK INSIDE RESONANCE</h1>
@@ -75,7 +228,7 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">First Signal</p>
-      <h2>Resonance: First Signal — free demo</h2>
+      <h2>Resonance: First Signal (free demo)</h2>
       <p class="sub">Five pages on A4: one page of rules, two crew starter sheets, nine station cards and one tile sheet.
         1–4 players, 10–15 minutes, goals 58 / 87 / 116 Harmony, Dissonance limit 7.</p>
     </div>
@@ -104,7 +257,7 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Deep Sky</p>
-      <h2>Resonance: Deep Sky — free demo</h2>
+      <h2>Resonance: Deep Sky (free demo)</h2>
       <p class="sub">Six pages on A4: one page of rules for The Quiet Drift, two crew starter sheets (Listener and Voyager),
         nine Deep Sky station cards and two tile sheets. Goals 150 / 225 / 300 Harmony, Dissonance limit 12.</p>
     </div>
@@ -126,7 +279,7 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Full base game</p>
-      <h2>The full base game — CREW, $9</h2>
+      <h2>The full base game: CREW, $9</h2>
       <p class="sub">The full base game adds the complete rulebook, 90 card faces (36 station cards, 48 crew starter cards and 6 write-in blanks),
         four tile sheets, four crew boards, tokens, a quick reference sheet and a printing guide. A4 and US Letter,
         Colour and Low-ink.</p>
@@ -148,6 +301,29 @@
 <section class="preview-final-wrap">
   <div class="wrap">
     <div class="final">
+      <svg class="final-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="fvw-warm" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+            <stop offset=".22" stop-color="#63E6D2" stop-opacity=".5"/>
+            <stop offset=".5" stop-color="#F2B84B" stop-opacity=".9"/>
+            <stop offset=".78" stop-color="#C43D8E" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#C43D8E" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="fvw-cool" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+            <stop offset=".3" stop-color="#63E6D2" stop-opacity=".65"/>
+            <stop offset=".62" stop-color="#2B67E0" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#2B67E0" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <path d="M-120 588 C 40 556, 180 498, 320 510 S 560 608, 720 594 S 980 470, 1120 486 S 1380 568, 1560 518" stroke="url(#fvw-warm)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 634 C 80 572, 200 560, 360 590 S 600 660, 760 628 S 1020 530, 1180 548 S 1400 620, 1560 596" stroke="url(#fvw-cool)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 552 C 60 520, 200 460, 360 468 S 600 560, 780 548 S 1040 430, 1180 452 S 1420 520, 1560 488" stroke="url(#fvw-warm)" stroke-width="1.3" opacity=".6" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+          <path d="M-120 662 C 100 622, 240 602, 420 632 S 680 702, 860 664 S 1100 578, 1260 594 S 1480 656, 1560 638" stroke="url(#fvw-cool)" stroke-width="1.4" opacity=".5" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
       <h2>Print the free demo first.</h2>
       <p>If it works at your table, the full game is there when you want it. If it does not, you saved your money.
         Join the launch list for one message when the campaign opens and one reminder before it closes.</p>
