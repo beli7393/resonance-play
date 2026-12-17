@@ -47,6 +47,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
         Main page
       </a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="index.html#tiers">Tiers &amp; buy</a>
+          <a href="Resonance_First_Signal_Starter_Pack.pdf">Free demo PDF</a>
+          <a class="mm-cta" href="index.html">Main page</a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -156,5 +164,38 @@
     <div><a href="index.html">Main page</a> · <a href="index.html#tiers">Tiers &amp; buy</a> · <a href="index.html#faq">FAQ</a></div>
   </div>
 </footer>
+<script>
+/* Mobile menu: close after choosing a link, on outside click or Escape. */
+(function () {
+  "use strict";
+  var menus = document.querySelectorAll(".mobile-menu");
+  if (!menus.length) return;
+  function closeAll(except) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i] !== except) menus[i].open = false;
+    }
+  }
+  for (var i = 0; i < menus.length; i++) {
+    menus[i].addEventListener("toggle", function () {
+      if (this.open) closeAll(this);
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i].open && !menus[i].contains(ev.target)) menus[i].open = false;
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeAll(null);
+  });
+  var links = document.querySelectorAll(".mobile-menu-panel a");
+  for (var j = 0; j < links.length; j++) {
+    links[j].addEventListener("click", function () {
+      var d = this.closest ? this.closest("details") : null;
+      if (d) d.open = false;
+    });
+  }
+})();
+</script>
 </body>
 </html>
