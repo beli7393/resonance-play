@@ -1,0 +1,31 @@
+name: Publish README wording fix
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1797507392.9d0bde6c3e94eefb/wiAeGXoKCwlc/demo-bundle3.zip" -o /tmp/demo_bundle3.zip
+          unzip -o /tmp/demo_bundle3.zip -d .
+          echo "78c9dcd0a1bc603412ceabf0775c2affcd14ba977ba5b4a5a446012f70bcb700  README.md" | sha256sum -c -
+      - name: Commit files
+        run: |
+          set -euo pipefail
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add README.md
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Clarify Astronomer cards come from the full card set"
+          git push
