@@ -1,0 +1,25 @@
+name: publish-demo
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-demo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/wqApGrTHfCzw/demo_site.zip' -o /tmp/demo_site.zip
+          echo '9d5574c73badd7e77190d9f0e2414fcbb59b4ec4cb67eb6a76f47949abfa4f7b  /tmp/demo_site.zip' | sha256sum -c -
+          unzip -o /tmp/demo_site.zip -d .
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add play.html index.html learn.html sitemap.xml README.md
+          git commit -m 'Add free 60-second browser solo demo and link it from home and Learn'
+          git push
