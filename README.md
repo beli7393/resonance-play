@@ -9,6 +9,9 @@ This public repository holds only the public site files and the two free demo PD
 
 - `index.html` — the sales page
 - `preview.html` — "Look inside" page: real rendered pages from the finished PDFs
+- `site.css` — shared styles for both pages (self-hosted fonts, responsive layout, motion)
+- `fonts/` — Unbounded and Instrument Sans (SIL OFL 1.1) plus licence files
+- `art/` — four card images rendered from the free First Signal demo PDF for the home-page hero
 - `preview-cover.jpg` — 1200 × 630 link-preview image used by the page metadata
 - `previews/` — four preview JPEGs used by `preview.html`
 - `robots.txt` — search-engine rules
