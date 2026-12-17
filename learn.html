@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="site.css">
 <style>
 /* Styles used only by the short Learn to Play page. It is built to fit one
-   phone screen (390 x 844) without scrolling. */
+   phone screen (390 x 844, 360 x 800 and 375 x 667) without scrolling. */
 .learn-page { background: var(--paper); }
 .learn-hero {
   position: relative; overflow: hidden; isolation: isolate;
@@ -163,6 +163,64 @@
   .learn-footer { padding: 9px 0 10px !important; }
   .learn-footer .wrap { font-size: 10.5px; gap: 4px 10px; }
 }
+/* Narrow phones (360 px wide): tighter spacing so the page still fits one screen. */
+@media (max-width: 380px) {
+  .learn-hero .wrap, .learn-body .wrap, .learn-footer .wrap { padding-left: 12px; padding-right: 12px; }
+  .learn-hero { padding: 12px 0 12px; }
+  .learn-hero .eyebrow { margin-bottom: 7px; padding: 4px 9px; font-size: 10.5px; }
+  .learn-hero h1 { font-size: 24px; }
+  .learn-hero .lead { font-size: 12px; line-height: 1.35; margin-top: 6px; }
+  .learn-body { padding: 9px 0 9px; }
+  .learn-goal { padding: 6px 9px; margin-bottom: 8px; gap: 2px 8px; }
+  .learn-goal .kicker { font-size: 11px; }
+  .learn-goal p:last-child { font-size: 11.5px; line-height: 1.32; }
+  .learn-steps { gap: 6px; margin-bottom: 7px; }
+  .learn-step { padding: 6px 4px 7px; }
+  .learn-step-top { margin-bottom: 5px; gap: 3px; }
+  .learn-num { width: 17px; height: 17px; font-size: 9px; }
+  .learn-tag { font-size: 8.5px; padding: 2px 5px; }
+  .learn-step img { width: clamp(60px, 19vw, 74px); }
+  .learn-step figcaption { font-size: 10px; line-height: 1.25; margin-top: 5px; }
+  .learn-sum { font-size: 11px; line-height: 1.3; padding: 5px 8px; margin-bottom: 7px; }
+  .learn-array { padding: 5px 8px; margin-bottom: 7px; gap: 7px; }
+  .learn-array-cards img { width: 38px; }
+  .learn-array p { font-size: 10px; line-height: 1.28; }
+  .learn-actions { gap: 6px; }
+  .learn-actions .btn { min-height: 38px; padding: 6px 6px; font-size: 11px; }
+  .learn-footer { padding: 7px 0 8px !important; }
+  .learn-footer .wrap { font-size: 9.5px; }
+}
+/* Short phones (e.g. 375 x 667): compact mode so the whole lesson stays on one screen. */
+@media (max-height: 720px) {
+  .learn-page .top .wrap { min-height: 52px; }
+  .learn-page .brand .mark { width: 32px; height: 32px; }
+  .learn-page .brand-text { font-size: 17px; }
+  .learn-page .mobile-menu summary { min-height: 40px; height: 40px; }
+  .learn-hero { padding: 8px 0 9px; }
+  .learn-hero .eyebrow { margin-bottom: 5px; padding: 3px 8px; font-size: 10px; }
+  .learn-hero h1 { font-size: 22px; }
+  .learn-hero .lead { font-size: 11.5px; line-height: 1.3; margin-top: 4px; }
+  .learn-body { padding: 7px 0 7px; }
+  .learn-goal { padding: 5px 8px; margin-bottom: 6px; gap: 2px 7px; }
+  .learn-goal .kicker { font-size: 10.5px; }
+  .learn-goal p:last-child { font-size: 11px; line-height: 1.28; }
+  .learn-steps { gap: 5px; margin-bottom: 6px; }
+  .learn-step { padding: 5px 3px 6px; }
+  .learn-step-top { margin-bottom: 4px; gap: 3px; }
+  .learn-num { width: 16px; height: 16px; font-size: 8.5px; }
+  .learn-tag { font-size: 8px; padding: 2px 5px; }
+  .learn-step img { width: 58px; border-radius: 5px; }
+  .learn-step figcaption { font-size: 9.5px; line-height: 1.22; margin-top: 4px; }
+  .learn-sum { font-size: 10px; line-height: 1.26; padding: 4px 7px; margin-bottom: 6px; }
+  .learn-array { padding: 4px 7px; margin-bottom: 6px; gap: 6px; }
+  .learn-array-cards img { width: 32px; }
+  .learn-array p { font-size: 9.5px; line-height: 1.24; }
+  .learn-actions { gap: 6px; }
+  .learn-actions .btn { min-height: 36px; padding: 5px 6px; font-size: 10.5px; gap: 4px; }
+  .learn-actions .btn svg { width: 15px; height: 15px; }
+  .learn-footer { padding: 5px 0 6px !important; }
+  .learn-footer .wrap { font-size: 9px; gap: 2px 8px; }
+}
 </style>
 </head>
 <body class="learn-page">
@@ -234,8 +292,8 @@
       <li class="learn-step">
         <div class="learn-step-top"><span class="learn-num">3</span><span class="learn-tag">Match High</span></div>
         <figure>
-          <img src="art/card-tune.webp" width="420" height="587" alt="Tune card again: matching the High band adds +1 Resonance." decoding="async">
-          <figcaption><strong>Tune again</strong><span>+1 Harmony + 1 Resonance.</span></figcaption>
+          <img src="art/card-tune.webp" width="420" height="587" alt="Tune card again: matching the High band gives +1 Resonance, for +2 Harmony." decoding="async">
+          <figcaption><strong>Tune again</strong><span>Match High: +1 Resonance = +2 Harmony.</span></figcaption>
         </figure>
       </li>
     </ol>
@@ -248,7 +306,7 @@
         <img src="art/card-echo-chamber.webp" width="420" height="586" alt="" loading="lazy" decoding="async">
         <img src="art/card-phase-tuner.webp" width="420" height="587" alt="" loading="lazy" decoding="async">
       </div>
-      <p><strong>Spend Signal on Array stations.</strong> They join your deck. At end of turn, discard and draw 4.</p>
+      <p><strong>Spend Signal on Array stations.</strong> They join your deck at the next shuffle. At end of turn, discard and draw 4.</p>
     </div>
 
     <div class="learn-actions">
