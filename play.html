@@ -168,6 +168,12 @@
 .flow li.is-done span { background: var(--teal); color: #fff; }
 .flow li.is-next { border-style: dashed; border-color: var(--gold-2); color: #7A4E00; background: #FFF9EA; }
 
+.card-key {
+  margin: 0 0 12px; padding: 8px 11px; border: 1.5px solid var(--line); border-radius: 11px;
+  background: #fff; font-size: 12px; line-height: 1.42; color: #3E4A60;
+}
+.card-key strong { color: var(--ink); }
+
 .turn-area { padding: 14px 20px 20px; }
 .phase-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
 .phase-num {
@@ -684,6 +690,7 @@
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 11px 13px 0; }
   .flow li { padding: 6px 5px; font-size: 11.5px; gap: 6px; justify-content: flex-start; }
   .flow li span { width: 19px; height: 19px; font-size: 9px; }
+  .card-key { margin-bottom: 10px; padding: 7px 9px; font-size: 11.5px; line-height: 1.4; }
   .turn-area { padding: 12px 13px 15px; }
   .phase-head { gap: 8px; margin-bottom: 10px; }
   .phase-num { width: 26px; height: 26px; font-size: 10.5px; }
@@ -893,7 +900,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
           Start the demo
         </a>
-        <a class="btn btn-ghost" href="index.html#tiers">See the paid packs — from $9</a>
+        <a class="btn btn-ghost" href="index.html#tiers">See the paid packs from $9</a>
       </div>
       <p class="play-hero-note">Two guided paths with fixed draws. CREW uses Helmsman cards; ARCHITECT uses real Astronomer cards from the full card set. The ARCHITECT pack adds blank templates and the Maker guide, not new printed cards.</p>
     </div>
@@ -969,6 +976,7 @@
 
       <div id="game-live">
         <div class="turn-area">
+          <p class="card-key" id="card-key"><strong>Card key:</strong> LOW, MID and HIGH are bands. The number is the Signal cost. FREE costs 0 Signal. Play a card of a band you already played this turn to get Resonance (+1 Harmony) and any Chain effect on the card.</p>
           <div class="phase-head">
             <span class="phase-num" id="phase-num" aria-hidden="true">1</span>
             <div>
@@ -1026,7 +1034,7 @@
               <span class="log-total" id="log-total"></span>
             </div>
             <ol class="play-log" id="play-log"></ol>
-            <p class="log-note">Resonance: +1 Harmony when the band is already open. Chain: the card's extra effect when the band is already open. <span id="log-ability-text">Afterburner: +1 Signal on your first Low card each turn.</span> Attune does not trigger Resonance or Chain.</p>
+            <p class="log-note">Base = the card's printed effect. Resonance: +1 Harmony when you already played a card of that band this turn. Chain: the card's extra effect when you already played a card of that band this turn. <span id="log-ability-text">Afterburner: +1 Signal on your first Low card each turn.</span> Attune does not trigger Resonance or Chain.</p>
           </section>
         </div>
         <p class="sr-only" id="status-live" role="status" aria-live="polite"></p>
@@ -1067,7 +1075,7 @@
             </div>
             <canvas id="share-canvas" width="1080" height="1080" hidden aria-hidden="true"></canvas>
           </div>
-          <p class="result-note" id="res-note">This was a guided example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards — and the same 70 Harmony goal.</p>
+          <p class="result-note" id="res-note">This was a guided example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards, with the same 70 Harmony goal.</p>
         </div>
 
         <div class="result-cta-grid">
@@ -1099,7 +1107,7 @@
               <li><strong>ARCHITECT</strong> $15</li>
               <li><strong>BROADCAST</strong> $25</li>
             </ul>
-            <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the paid packs — from $9</a>
+            <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the paid packs from $9</a>
             <p class="end-more"><a href="preview.html">Look inside the PDFs</a> · <a href="learn.html">Learn to play in 60 seconds</a> · <a href="Resonance_First_Signal_Starter_Pack.pdf" download>Free print demo (PDF)</a></p>
           </div>
         </div>
@@ -1145,7 +1153,7 @@
     <div class="recap-foot">
       <p id="recap-ability"><strong>Helmsman Afterburner:</strong> Once per turn, when you play a Low-band card, gain +1 Signal.</p>
       <div class="recap-links">
-        <a href="index.html#tiers">See the paid packs — from $9</a>
+        <a href="index.html#tiers">See the paid packs from $9</a>
         <a href="index.html#signup">Join the launch list</a>
         <a href="quick-start.pdf" download>Free quick-start PDF</a>
         <a href="learn.html">Learn to play in 60 seconds</a>
@@ -1163,7 +1171,7 @@
   </div>
 </footer>
 
-<script id="demo-data" type="application/json">{"goal":70,"limit":9,"score_base":9,"cards":{"A1":{"code":"A1","name":"Star Chart","band":"M","cost":null,"kind":"crew","sig":0,"har":1,"draw":1,"damp":0,"csig":1,"char":0,"cdraw":0,"cdamp":0},"A2":{"code":"A2","name":"Long Gaze","band":"M","cost":null,"kind":"crew","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0},"B01":{"code":"B01","name":"Pulse","band":"L","cost":null,"kind":"basic","sig":1,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"B02":{"code":"B02","name":"Tune","band":"H","cost":null,"kind":"basic","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"H1":{"code":"H1","name":"Thruster Burn","band":"L","cost":null,"kind":"crew","sig":2,"har":0,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0},"H2":{"code":"H2","name":"Slingshot","band":"L","cost":null,"kind":"crew","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S03":{"code":"S03","name":"Brass Section","band":"L","cost":2,"kind":"station","sig":1,"har":0,"draw":0,"damp":0,"csig":2,"char":0,"cdraw":0,"cdamp":0},"S05":{"code":"S05","name":"Low Hum","band":"L","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0},"S06":{"code":"S06","name":"Pulse Foundry","band":"L","cost":4,"kind":"station","sig":4,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S07":{"code":"S07","name":"Low Tide","band":"L","cost":4,"kind":"station","sig":1,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S09":{"code":"S09","name":"Drum Circle","band":"L","cost":5,"kind":"station","sig":2,"har":2,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S11":{"code":"S11","name":"Beacon Array","band":"L","cost":5,"kind":"station","sig":3,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S12":{"code":"S12","name":"Master Clock","band":"L","cost":6,"kind":"station","sig":4,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S13":{"code":"S13","name":"Echo Chamber","band":"M","cost":3,"kind":"station","sig":0,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S14":{"code":"S14","name":"Filter Hum","band":"M","cost":3,"kind":"station","sig":0,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S15":{"code":"S15","name":"Phase Bridge","band":"M","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":1,"cdamp":0},"S17":{"code":"S17","name":"Tide Reader","band":"M","cost":4,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S19":{"code":"S19","name":"Calm Waters","band":"M","cost":4,"kind":"station","sig":0,"har":1,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S22":{"code":"S22","name":"Broadcaster","band":"M","cost":5,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":1,"cdamp":0},"S32":{"code":"S32","name":"Harmonic Loom","band":"H","cost":5,"kind":"station","sig":1,"har":3,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S33":{"code":"S33","name":"Vault Key","band":"H","cost":5,"kind":"station","sig":0,"har":4,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S34":{"code":"S34","name":"Perfect Chord","band":"H","cost":6,"kind":"station","sig":0,"har":3,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S36":{"code":"S36","name":"Final Note","band":"H","cost":7,"kind":"station","sig":0,"har":6,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0}},"families":{"crew":{"key":"crew","label":"CREW","pack":"CREW Pack","price":"$9","crew":"H","crew_name":"Helmsman","crew_ability_name":"Afterburner","crew_ability":"Once per turn, when you play a Low-band card, gain +1 Signal.","ability_type":"afterburner","ability_band":"L","ability_gain":"Signal","ability_band_word":"Low","result_title":"You held the line.","result_note":"This was a guided CREW example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards — and the same 70 Harmony goal.","array_start":["S19","S12","S07","S36"],"station_refills":["S14","S32","S17","S33","S06","S05"],"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Pulse and Afterburner can make 4 Signal — enough for Calm Waters. Attune Signal.","wrong":"Harmony is useful later. This guided line needs Signal now: two Pulses with Attune and Afterburner make 4 Signal to buy Calm Waters.","hand":["B01","B02","B02","B01"],"draw_queue":[],"play_order":["B01","B02","B02","B01"],"buy":{"slot":0,"card":"S19"},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile. Then end the round: Dissonance moves up 1."},{"round":2,"attune":"signal","attune_any":false,"tip":"Slingshot with Attune and Afterburner starts you at 3 Signal. The later Pulse makes 4 — enough for Low Tide.","wrong":"Harmony would add 1 Harmony, but Low Tide costs 4 Signal. Pick Attune Signal for this guided line.","hand":["H2","B02","B02","B01"],"draw_queue":[],"play_order":["H2","B02","B02","B01"],"buy":{"slot":2,"card":"S07"},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 8 Signal — enough for Final Note (cost 7).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would also afford Final Note, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H2","H1","B01","H1"],"draw_queue":[],"play_order":["H2","H1","H1","B01"],"buy":{"slot":3,"card":"S36"},"buy_hint":"Spend 7 Signal on Final Note. It goes to your discard pile. Keep 1 unused Signal? It is lost at the end of your turn."},{"round":4,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards. Attune Signal gives 1 Signal on the first card, and Afterburner adds 1 later. You need 4 Signal for Tide Reader.","wrong":"Tide Reader costs 4 Signal. Calm Waters gives 0 Signal, so Attune Signal is needed here.","hand":["S19","B02","S36","B01"],"draw_queue":["B02","B01"],"play_order":["S19","B02","S36","B01","B02","B01"],"buy":{"slot":3,"card":"S17"},"buy_hint":"Spend 4 Signal on Tide Reader. It draws a card when you play it. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Pulse and Thruster Burn make 5 Signal with Attune and Afterburner — enough for Vault Key (+4 Harmony).","wrong":"Vault Key costs 5 Signal. Attune Signal this turn so you can buy it.","hand":["B01","H1","B02","B02"],"draw_queue":[],"play_order":["B01","H1","B02","B02"],"buy":{"slot":3,"card":"S33"},"buy_hint":"Spend 5 Signal on Vault Key. It goes to your discard pile. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 7 Signal — enough for Master Clock (cost 6).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would still afford Master Clock, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H1","H2","B01","H2"],"draw_queue":[],"play_order":["H2","H1","B01","H2"],"buy":{"slot":1,"card":"S12"},"buy_hint":"Spend 6 Signal on Master Clock. It goes to your discard pile. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 44 Harmony. The cards in your hand and deck can finish the job. Attune Harmony to add +1 Harmony to the first card. Attune Signal also works.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["S07","S17","S33","B01"],"draw_queue":["S12","S36","B02","S19","B01","H1"],"play_order":["S07","S17","S12","S19","H1","S33","S36","B01","B02","B01"],"buy":null,"buy_hint":""}]},"architect":{"key":"architect","label":"ARCHITECT","pack":"ARCHITECT Pack","price":"$15","crew":"A","crew_name":"Astronomer","crew_ability_name":"Align","crew_ability":"Once per turn, when you play a Mid-band card, gain +1 Harmony.","ability_type":"align","ability_band":"M","ability_gain":"Harmony","ability_band_word":"Mid","result_title":"You read the wave.","result_note":"This was a guided ARCHITECT path with fixed draws, using real Astronomer cards from the ARCHITECT pack. ARCHITECT adds blank card and tile templates plus the Make Your Own Station guide to the full card set. The full solo mode also adds Dampeners and 36 station cards — with the same 70 Harmony goal.","array_start":["S34","S14","S03","S19"],"station_refills":["S09","S07","S11","S22","S13","S15"],"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Two Pulses with Attune Signal make 4 Signal — enough for Calm Waters. Star Chart also draws a card and turns on Align.","wrong":"Calm Waters costs 4 Signal. Attune Signal makes 4 Signal; Attune Harmony makes only 3. Pick Attune Signal.","hand":["A2","B01","B01","A1"],"draw_queue":["B02"],"play_order":["B01","B01","A2","A1","B02"],"buy":{"slot":3,"card":"S19","cost":4},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile and draws 2 cards when you play it later. Then end the round."},{"round":2,"attune":"signal","attune_any":false,"tip":"Attune Signal gives 2 Signal from Pulse. Star Chart draws Long Gaze and turns on Align; Brass Section costs 2.","wrong":"Brass Section costs 2 Signal. Attune Signal makes 2 Signal; Attune Harmony makes only 1. Pick Attune Signal.","hand":["A1","B01","B02","B02"],"draw_queue":["A2"],"play_order":["B01","B02","B02","A1","A2"],"buy":{"slot":2,"card":"S03","cost":2},"buy_hint":"Spend 2 Signal on Brass Section. It gains +2 Signal when its Low band is already open. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Brass Section adds +2 Signal on a Chain. With Attune Signal, this hand makes 6 Signal — enough for Perfect Chord.","wrong":"Perfect Chord costs 6 Signal. Attune Signal makes 6 Signal; Attune Harmony makes only 5. Pick Attune Signal.","hand":["B02","B01","B01","S03"],"draw_queue":[],"play_order":["B01","S03","B02","B01"],"buy":{"slot":0,"card":"S34","cost":6},"buy_hint":"Spend 6 Signal on Perfect Chord. It goes to your discard pile and draws 2 cards when you play it. Then end the round."},{"round":4,"attune":"signal","attune_any":false,"tip":"Star Chart adds +1 Signal on a Chain. With Attune Signal, this hand makes 4 Signal — enough for Low Tide.","wrong":"Low Tide costs 4 Signal. Attune Signal makes 4 Signal; Attune Harmony makes only 3. Pick Attune Signal.","hand":["A1","B01","B01","A1"],"draw_queue":["B02","B02"],"play_order":["B01","B01","A1","A1","B02","B02"],"buy":{"slot":2,"card":"S07","cost":4},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards and adds +1 Signal with Attune. This hand makes 3 Signal — enough for Filter Hum.","wrong":"Filter Hum costs 3 Signal. Attune Signal makes 3 Signal; Attune Harmony makes only 2. Pick Attune Signal.","hand":["A2","S19","B02","A2"],"draw_queue":["B01","A1","B02"],"play_order":["S19","A2","A2","A1","B02","B01","B02"],"buy":{"slot":1,"card":"S14","cost":3},"buy_hint":"Spend 3 Signal on Filter Hum. It draws 2 cards when you play it. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Attune Signal on Tune gives 1 Signal. This hand makes 7 Signal — enough for Beacon Array (cost 5).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would still afford Beacon Array, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["A1","B02","B02","B01"],"draw_queue":["S34","B01","S07","S03"],"play_order":["B02","B02","B01","A1","S34","S07","S03","B01"],"buy":{"slot":0,"card":"S11","cost":5},"buy_hint":"Spend 5 Signal on Beacon Array. It draws a card when you play it. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 51 Harmony. Calm Waters, Beacon Array and Perfect Chord draw through the deck to the finish. Attune Harmony adds +1 Harmony to the first card; Attune Signal also wins.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["B01","S19","S11","A2"],"draw_queue":["B01","B02","S34","S14","B02","A1","A1","A2","B02"],"play_order":["S19","S11","S34","S14","A2","A1","A1","A2","B01","B01","B02","B02","B02"],"buy":null,"buy_hint":""}]}}}</script>
+<script id="demo-data" type="application/json">{"goal":70,"limit":9,"score_base":9,"cards":{"A1":{"code":"A1","name":"Star Chart","band":"M","cost":null,"kind":"crew","sig":0,"har":1,"draw":1,"damp":0,"csig":1,"char":0,"cdraw":0,"cdamp":0},"A2":{"code":"A2","name":"Long Gaze","band":"M","cost":null,"kind":"crew","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0},"B01":{"code":"B01","name":"Pulse","band":"L","cost":null,"kind":"basic","sig":1,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"B02":{"code":"B02","name":"Tune","band":"H","cost":null,"kind":"basic","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"H1":{"code":"H1","name":"Thruster Burn","band":"L","cost":null,"kind":"crew","sig":2,"har":0,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0},"H2":{"code":"H2","name":"Slingshot","band":"L","cost":null,"kind":"crew","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S03":{"code":"S03","name":"Brass Section","band":"L","cost":2,"kind":"station","sig":1,"har":0,"draw":0,"damp":0,"csig":2,"char":0,"cdraw":0,"cdamp":0},"S05":{"code":"S05","name":"Low Hum","band":"L","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0},"S06":{"code":"S06","name":"Pulse Foundry","band":"L","cost":4,"kind":"station","sig":4,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S07":{"code":"S07","name":"Low Tide","band":"L","cost":4,"kind":"station","sig":1,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S09":{"code":"S09","name":"Drum Circle","band":"L","cost":5,"kind":"station","sig":2,"har":2,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S11":{"code":"S11","name":"Beacon Array","band":"L","cost":5,"kind":"station","sig":3,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S12":{"code":"S12","name":"Master Clock","band":"L","cost":6,"kind":"station","sig":4,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S13":{"code":"S13","name":"Echo Chamber","band":"M","cost":3,"kind":"station","sig":0,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S14":{"code":"S14","name":"Filter Hum","band":"M","cost":3,"kind":"station","sig":0,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S15":{"code":"S15","name":"Phase Bridge","band":"M","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":1,"cdamp":0},"S17":{"code":"S17","name":"Tide Reader","band":"M","cost":4,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S19":{"code":"S19","name":"Calm Waters","band":"M","cost":4,"kind":"station","sig":0,"har":1,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S22":{"code":"S22","name":"Broadcaster","band":"M","cost":5,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":1,"cdamp":0},"S32":{"code":"S32","name":"Harmonic Loom","band":"H","cost":5,"kind":"station","sig":1,"har":3,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S33":{"code":"S33","name":"Vault Key","band":"H","cost":5,"kind":"station","sig":0,"har":4,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S34":{"code":"S34","name":"Perfect Chord","band":"H","cost":6,"kind":"station","sig":0,"har":3,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S36":{"code":"S36","name":"Final Note","band":"H","cost":7,"kind":"station","sig":0,"har":6,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0}},"families":{"crew":{"key":"crew","label":"CREW","pack":"CREW Pack","price":"$9","crew":"H","crew_name":"Helmsman","crew_ability_name":"Afterburner","crew_ability":"Once per turn, when you play a Low-band card, gain +1 Signal.","ability_type":"afterburner","ability_band":"L","ability_gain":"Signal","ability_band_word":"Low","result_title":"You held the line.","result_note":"This was a guided CREW example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards, with the same 70 Harmony goal.","array_start":["S19","S12","S07","S36"],"station_refills":["S14","S32","S17","S33","S06","S05"],"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Pulse and Afterburner can make 4 Signal, enough for Calm Waters. Attune Signal.","wrong":"Harmony is useful later. This guided line needs Signal now: two Pulses with Attune and Afterburner make 4 Signal to buy Calm Waters.","hand":["B01","B02","B02","B01"],"draw_queue":[],"play_order":["B01","B02","B02","B01"],"buy":{"slot":0,"card":"S19"},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile and can be drawn in a later round. Then end the round: Dissonance moves up 1."},{"round":2,"attune":"signal","attune_any":false,"tip":"Slingshot with Attune and Afterburner starts you at 3 Signal. The later Pulse makes 4, enough for Low Tide.","wrong":"Harmony would add 1 Harmony, but Low Tide costs 4 Signal. Pick Attune Signal for this guided line.","hand":["H2","B02","B02","B01"],"draw_queue":[],"play_order":["H2","B02","B02","B01"],"buy":{"slot":2,"card":"S07"},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 8 Signal, enough for Final Note (cost 7).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would also afford Final Note, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H2","H1","B01","H1"],"draw_queue":[],"play_order":["H2","H1","H1","B01"],"buy":{"slot":3,"card":"S36"},"buy_hint":"Spend 7 Signal on Final Note. It goes to your discard pile and can be drawn in a later round. Keep 1 unused Signal? It is lost at the end of your turn."},{"round":4,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards. Attune Signal gives 1 Signal on the first card, and Afterburner adds 1 later. You need 4 Signal for Tide Reader.","wrong":"Tide Reader costs 4 Signal. Calm Waters gives 0 Signal, so Attune Signal is needed here.","hand":["S19","B02","S36","B01"],"draw_queue":["B02","B01"],"play_order":["S19","B02","S36","B01","B02","B01"],"buy":{"slot":3,"card":"S17"},"buy_hint":"Spend 4 Signal on Tide Reader. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Pulse and Thruster Burn make 5 Signal with Attune and Afterburner, enough for Vault Key (+4 Harmony).","wrong":"Vault Key costs 5 Signal. Attune Signal this turn so you can buy it.","hand":["B01","H1","B02","B02"],"draw_queue":[],"play_order":["B01","H1","B02","B02"],"buy":{"slot":3,"card":"S33"},"buy_hint":"Spend 5 Signal on Vault Key. It goes to your discard pile and can be drawn in a later round. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 7 Signal, enough for Master Clock (cost 6).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would still afford Master Clock, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H1","H2","B01","H2"],"draw_queue":[],"play_order":["H2","H1","B01","H2"],"buy":{"slot":1,"card":"S12"},"buy_hint":"Spend 6 Signal on Master Clock. It goes to your discard pile and can be drawn in a later round. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 44 Harmony. The cards in your hand and deck can finish the job. Attune Harmony to add +1 Harmony to the first card. Attune Signal also works.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["S07","S17","S33","B01"],"draw_queue":["S12","S36","B02","S19","B01","H1"],"play_order":["S07","S17","S12","S19","H1","S33","S36","B01","B02","B01"],"buy":null,"buy_hint":""}]},"architect":{"key":"architect","label":"ARCHITECT","pack":"ARCHITECT Pack","price":"$15","crew":"A","crew_name":"Astronomer","crew_ability_name":"Align","crew_ability":"Once per turn, when you play a Mid-band card, gain +1 Harmony.","ability_type":"align","ability_band":"M","ability_gain":"Harmony","ability_band_word":"Mid","result_title":"You read the wave.","result_note":"This was a guided ARCHITECT path with fixed draws, using real Astronomer cards from the ARCHITECT pack. ARCHITECT adds blank card and tile templates plus the Make Your Own Station guide to the full card set. The full solo mode also adds Dampeners and 36 station cards, with the same 70 Harmony goal.","array_start":["S34","S14","S03","S19"],"station_refills":["S09","S07","S11","S22","S13","S15"],"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Two Pulses with Attune Signal make 4 Signal, enough for Calm Waters. Star Chart also draws a card and turns on Align.","wrong":"Calm Waters costs 4 Signal. Attune Signal makes 4 Signal; Attune Harmony makes only 3. Pick Attune Signal.","hand":["A2","B01","B01","A1"],"draw_queue":["B02"],"play_order":["B01","B01","A2","A1","B02"],"buy":{"slot":3,"card":"S19","cost":4},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile and draws 2 cards when you play it later. Then end the round."},{"round":2,"attune":"signal","attune_any":false,"tip":"Attune Signal gives 2 Signal from Pulse. Star Chart draws Long Gaze and turns on Align; Brass Section costs 2.","wrong":"Brass Section costs 2 Signal. Attune Signal makes 2 Signal; Attune Harmony makes only 1. Pick Attune Signal.","hand":["A1","B01","B02","B02"],"draw_queue":["A2"],"play_order":["B01","B02","B02","A1","A2"],"buy":{"slot":2,"card":"S03","cost":2},"buy_hint":"Spend 2 Signal on Brass Section. It goes to your discard pile and can be drawn in a later round. It gains +2 Signal when you already played a Low card this turn. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Brass Section adds +2 Signal on a Chain. With Attune Signal, this hand makes 6 Signal, enough for Perfect Chord.","wrong":"Perfect Chord costs 6 Signal. Attune Signal makes 6 Signal; Attune Harmony makes only 5. Pick Attune Signal.","hand":["B02","B01","B01","S03"],"draw_queue":[],"play_order":["B01","S03","B02","B01"],"buy":{"slot":0,"card":"S34","cost":6},"buy_hint":"Spend 6 Signal on Perfect Chord. It goes to your discard pile and draws 2 cards when you play it later. Then end the round."},{"round":4,"attune":"signal","attune_any":false,"tip":"Star Chart adds +1 Signal on a Chain. With Attune Signal, this hand makes 4 Signal, enough for Low Tide.","wrong":"Low Tide costs 4 Signal. Attune Signal makes 4 Signal; Attune Harmony makes only 3. Pick Attune Signal.","hand":["A1","B01","B01","A1"],"draw_queue":["B02","B02"],"play_order":["B01","B01","A1","A1","B02","B02"],"buy":{"slot":2,"card":"S07","cost":4},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards and adds +1 Signal with Attune. This hand makes 3 Signal, enough for Filter Hum.","wrong":"Filter Hum costs 3 Signal. Attune Signal makes 3 Signal; Attune Harmony makes only 2. Pick Attune Signal.","hand":["A2","S19","B02","A2"],"draw_queue":["B01","A1","B02"],"play_order":["S19","A2","A2","A1","B02","B01","B02"],"buy":{"slot":1,"card":"S14","cost":3},"buy_hint":"Spend 3 Signal on Filter Hum. It goes to your discard pile and draws 2 cards when you play it later. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Attune Signal on Tune gives 1 Signal. This hand makes 7 Signal, enough for Beacon Array (cost 5).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would still afford Beacon Array, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["A1","B02","B02","B01"],"draw_queue":["S34","B01","S07","S03"],"play_order":["B02","B02","B01","A1","S34","S07","S03","B01"],"buy":{"slot":0,"card":"S11","cost":5},"buy_hint":"Spend 5 Signal on Beacon Array. It goes to your discard pile and draws a card when you play it later. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 51 Harmony. Calm Waters, Beacon Array and Perfect Chord draw through the deck to the finish. Attune Harmony adds +1 Harmony to the first card; Attune Signal also wins.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["B01","S19","S11","A2"],"draw_queue":["B01","B02","S34","S14","B02","A1","A1","A2","B02"],"play_order":["S19","S11","S34","S14","A2","A1","A1","A2","B01","B01","B02","B02","B02"],"buy":null,"buy_hint":""}]}}}</script>
 <script>
 (function () {
   "use strict";
@@ -1355,7 +1363,7 @@
       $("phase-num").textContent = "2";
       $("phase-title").textContent = "Play your hand";
       var pfam = currentFamily();
-      $("phase-desc").textContent = "The hand plays in a guided order. Resonance and Chain trigger when a band is already open; " + pfam.crew_ability_name + " adds +1 " + pfam.ability_gain + " on your first " + pfam.ability_band_word + " card.";
+      $("phase-desc").textContent = "The hand plays in a guided order. Resonance and Chain trigger when you already played a card of that band this turn. " + pfam.crew_ability_name + " adds +1 " + pfam.ability_gain + " on your first " + pfam.ability_band_word + " card.";
       attunePanel.hidden = false;
       attunePanel.classList.add("is-locked");
       handCards.hidden = false;
@@ -1425,7 +1433,7 @@
     box.appendChild(document.createTextNode(" This turn: +" + total.har + " Harmony"));
     if (total.sig) box.appendChild(document.createTextNode(" and +" + total.sig + " Signal."));
     else box.appendChild(document.createTextNode("."));
-    box.appendChild(document.createTextNode(" Signal is spent at the Array now; unspent Signal is lost when the turn ends."));
+    box.appendChild(document.createTextNode(" The card-by-card log below shows why. Signal is spent at the Array now; unspent Signal is lost when the turn ends."));
   }
 
   function renderArray() {
@@ -1455,8 +1463,8 @@
     $("buy-note").innerHTML = "";
     $("buy-note").appendChild(document.createTextNode("Buy "));
     $("buy-note").appendChild(el("strong", "", c.name));
-    $("buy-note").appendChild(document.createTextNode(" for " + c.cost + " Signal. It goes to your discard pile, not your hand. Then the round ends: Dissonance moves from " + state.dissonance + " to " + (state.dissonance + 1) + "."));
-    $("buy-btn").textContent = "Buy " + c.name + " — " + c.cost + " Signal · end round";
+    $("buy-note").appendChild(document.createTextNode(" for " + c.cost + " Signal. It goes to your discard pile, not your hand, and can be drawn in a later round. Then the round ends: Dissonance moves from " + state.dissonance + " to " + (state.dissonance + 1) + "."));
+    $("buy-btn").textContent = "Buy " + c.name + " for " + c.cost + " Signal · end round";
   }
 
   function renderLog() {
@@ -1478,7 +1486,7 @@
       if (e.reasons.length) {
         why.textContent = e.reasons.join(" · ");
       } else {
-        why.textContent = "Base card effect";
+        why.textContent = "No effect";
       }
       li.appendChild(why);
       list.appendChild(li);
@@ -1524,6 +1532,7 @@
     renderAll();
     announce("Attuned to " + label + ". Play your hand.");
     $("play-btn").focus({ preventScroll: true });
+    revealAction($("play-btn"));
   }
 
   function playHand() {
@@ -1549,6 +1558,28 @@
       var sig = c.sig + (chained ? c.csig : 0);
       var har = c.har + (chained ? c.char : 0);
       var reasons = [];
+      if (c.sig) reasons.push("Base +" + c.sig + " Signal");
+      if (c.har) reasons.push("Base +" + c.har + " Harmony");
+      if (c.damp) reasons.push("Base Dissonance back " + c.damp);
+      var drawN = c.draw + (chained ? c.cdraw : 0);
+      var baseDrawNames = [];
+      var chainDrawNames = [];
+      if (drawN) {
+        for (var d = 0; d < drawN; d++) {
+          if (draws.length) {
+            var dcode = draws.shift();
+            hand.push(dcode);
+            if (d < c.draw) baseDrawNames.push(card(dcode).name);
+            else chainDrawNames.push(card(dcode).name);
+          }
+        }
+        if (c.draw) reasons.push("Base " + drawPhrase(c.draw) + (baseDrawNames.length ? " (" + baseDrawNames.join(", ") + ")" : ""));
+      }
+      if (first) {
+        first = false;
+        if (state.attune === "signal") { sig += 1; reasons.push("Attune +1 Signal"); }
+        else { har += 1; reasons.push("Attune +1 Harmony"); }
+      }
       if (chained) {
         har += 1;
         reasons.push("Resonance +1 Harmony");
@@ -1556,15 +1587,10 @@
           var ch = [];
           if (c.char) ch.push("+" + c.char + " Harmony");
           if (c.csig) ch.push("+" + c.csig + " Signal");
-          if (c.cdraw) ch.push(drawPhrase(c.cdraw));
+          if (c.cdraw) ch.push(drawPhrase(c.cdraw) + (chainDrawNames.length ? " (" + chainDrawNames.join(", ") + ")" : ""));
           if (c.cdamp) ch.push("Dissonance back " + c.cdamp);
           reasons.push("Chain " + ch.join(", "));
         }
-      }
-      if (first) {
-        first = false;
-        if (state.attune === "signal") { sig += 1; reasons.unshift("Attune +1 Signal"); }
-        else { har += 1; reasons.unshift("Attune +1 Harmony"); }
       }
       if (c.band === fam.ability_band && !abilityUsed) {
         abilityUsed = true;
@@ -1576,22 +1602,9 @@
           reasons.push(fam.crew_ability_name + " +1 Harmony");
         }
       }
-      var drawN = c.draw + (chained ? c.cdraw : 0);
-      if (drawN) {
-        var drawnNames = [];
-        for (var d = 0; d < drawN; d++) {
-          if (draws.length) {
-            var dcode = draws.shift();
-            hand.push(dcode);
-            drawnNames.push(card(dcode).name);
-          }
-        }
-        reasons.push(drawPhrase(drawN) + (drawnNames.length ? " (" + drawnNames.join(", ") + ")" : ""));
-      }
       var damp = c.damp + (chained ? c.cdamp : 0);
       if (damp) {
         state.dissonance = Math.max(0, state.dissonance - damp);
-        reasons.push("Dissonance back " + damp);
       }
       signal += sig;
       turnHar += har;
@@ -1620,7 +1633,10 @@
     if (tBuy) brief += " Buy " + tBuy.name + " for " + tBuy.cost + " Signal.";
     announce(brief);
     var buyBtn = $("buy-btn");
-    if (buyBtn) buyBtn.focus();
+    if (buyBtn) {
+      buyBtn.focus({ preventScroll: true });
+      revealAction(buyBtn);
+    }
   }
 
   function buyAndEndRound() {
@@ -1656,7 +1672,27 @@
     setCoach(note, "");
     announce("Round " + (state.round + 1) + ". Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". " + state.turn.tip);
     var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
-    if (recommended) recommended.focus();
+    if (recommended) {
+      recommended.focus({ preventScroll: true });
+      revealAction(recommended);
+    }
+  }
+
+  function revealAction(el) {
+    if (!el || !el.getBoundingClientRect) return;
+    var r = el.getBoundingClientRect();
+    var header = document.querySelector(".top");
+    var headerH = header ? header.getBoundingClientRect().height : 0;
+    var margin = 14;
+    var delta = 0;
+    if (r.bottom > window.innerHeight - margin) delta = r.bottom - window.innerHeight + margin;
+    else if (r.top < headerH + margin) delta = r.top - headerH - margin;
+    if (!delta) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollBy(0, delta);
+    root.style.scrollBehavior = prev;
   }
 
   function scrollGameToTop() {
@@ -1716,7 +1752,7 @@
     var fam = currentFamily();
     var text = shareLineText();
     if (navigator.share) {
-      navigator.share({ title: "Resonance solo demo — " + fam.label, text: text, url: SHARE_URL })
+      navigator.share({ title: "Resonance solo demo: " + fam.label, text: text, url: SHARE_URL })
         .then(function () { setShareFeedback("Shared.", true); })
         .catch(function (err) {
           if (err && err.name === "AbortError") return;
