@@ -36,6 +36,123 @@
   .top nav { gap: 14px; }
   .top nav a { font-size: 14px; }
 }
+
+/* Cover-art hero pass. Decoration only: no copy or facts change. */
+.hero {
+  background:
+    radial-gradient(48% 62% at 78% 46%, rgba(242, 184, 75, .22), transparent 64%),
+    radial-gradient(40% 52% at 100% 4%, rgba(196, 61, 142, .30), transparent 66%),
+    radial-gradient(46% 58% at 2% 100%, rgba(43, 103, 224, .28), transparent 68%),
+    linear-gradient(180deg, #050A18 0%, #070D1D 56%, #0A1027 100%);
+}
+.hero::before {
+  background:
+    radial-gradient(52% 70% at 78% 46%, rgba(242, 184, 75, .30), transparent 62%),
+    radial-gradient(44% 58% at 98% 4%, rgba(196, 61, 142, .30), transparent 66%),
+    radial-gradient(44% 56% at 4% 100%, rgba(43, 103, 224, .34), transparent 68%),
+    radial-gradient(34% 46% at 36% 0%, rgba(115, 80, 232, .30), transparent 70%);
+}
+.hero::after {
+  opacity: .75;
+  background-image:
+    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, .8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 46% 68%, rgba(99, 230, 210, .7) 0 1.3px, transparent 1.8px),
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 220px 190px, 310px 260px, 270px 230px, 64px 64px, 64px 64px;
+  background-position: 0 0, 30px 40px, 0 0, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
+}
+.hero-orbit { opacity: 1; }
+.hero-waves {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none; opacity: .9;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .22) 0, #000 40%, #000 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, .22) 0, #000 40%, #000 100%);
+  animation: hero-wave-drift 16s ease-in-out infinite alternate;
+}
+@keyframes hero-wave-drift {
+  from { transform: translate3d(-12px, 0, 0); }
+  to { transform: translate3d(12px, 0, 0); }
+}
+.hero-title-row { position: relative; }
+.hero h1 {
+  text-shadow:
+    0 .024em 0 #3A78F2,
+    0 .048em 0 #7350E8,
+    0 .072em 0 #C43D8E,
+    0 .105em .085em rgba(1, 4, 12, .85),
+    0 0 .45em rgba(99, 230, 210, .18);
+}
+.hero .btn-primary { box-shadow: 4px 4px 0 var(--blue), 0 0 32px rgba(242, 184, 75, .24); }
+.hero .btn-primary:hover { box-shadow: 7px 7px 0 var(--violet), 0 0 42px rgba(242, 184, 75, .36); }
+.hero-art { isolation: isolate; }
+.hero-art::before,
+.hero-art::after { content: ""; position: absolute; z-index: 0; pointer-events: none; }
+.hero-art::before {
+  left: 50%; top: 48%; width: min(550px, 108%); aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 233, 176, .62) 0%, rgba(242, 184, 75, .42) 12%, rgba(196, 61, 142, .28) 30%, rgba(115, 80, 232, .18) 46%, rgba(43, 103, 224, .08) 58%, transparent 68%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 0 110px 24px rgba(242, 184, 75, .14);
+}
+.hero-art::after {
+  left: 50%; bottom: 16px; width: min(82%, 450px); height: 90px;
+  transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(99, 230, 210, .42), rgba(43, 103, 224, .20) 42%, transparent 72%);
+}
+.hero-art .orbit-svg { z-index: 1; }
+.card-fan { z-index: 2; }
+.art-caption { z-index: 4; }
+.card-fan::before {
+  content: ""; position: absolute; left: 50%; top: 50%; z-index: 0;
+  width: 82%; height: 92%; transform: translate(-50%, -50%) rotate(7deg);
+  border-radius: 22px; pointer-events: none;
+  background: linear-gradient(145deg, rgba(99, 230, 210, .16), rgba(255, 255, 255, .02) 36%, rgba(242, 184, 75, .13) 62%, rgba(196, 61, 142, .21));
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .35), inset 0 0 46px rgba(99, 230, 210, .08), 0 0 40px rgba(115, 80, 232, .14);
+}
+.card-fan img {
+  box-shadow: 0 26px 50px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .22), 0 18px 46px var(--card-glow, rgba(115, 80, 232, .4));
+}
+.card-fan .c-crew { --card-glow: rgba(43, 103, 224, .46); }
+.card-fan .c-low { --card-glow: rgba(43, 103, 224, .42); }
+.card-fan .c-mid { --card-glow: rgba(115, 80, 232, .56); }
+.card-fan .c-high { --card-glow: rgba(196, 61, 142, .56); }
+.card-fan:hover img {
+  box-shadow: 0 34px 60px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .34), 0 20px 64px var(--card-glow, rgba(115, 80, 232, .5));
+}
+.ticker {
+  background: linear-gradient(90deg, rgba(43, 103, 224, .14), rgba(99, 230, 210, .07) 35%, rgba(196, 61, 142, .14));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+@media (min-width: 901px) {
+  .hero-art { min-height: 470px; }
+  .card-fan { --card-w: clamp(156px, 17.4vw, 218px); --spread: 1; height: 426px; max-width: 560px; }
+}
+@media (max-width: 900px) {
+  .hero-art::before { width: min(500px, 108%); }
+  .hero-art::after { bottom: 4px; height: 70px; }
+}
+@media (max-width: 640px) {
+  .hero-title-row { margin-bottom: 15px; }
+  .hero-art::before { width: 102%; }
+  .hero-art::after { bottom: -2px; width: 84%; height: 60px; }
+  .card-fan::before { border-radius: 16px; transform: translate(-50%, -50%) rotate(5deg); }
+  .hero h1 {
+    text-shadow:
+      0 .02em 0 #3A78F2,
+      0 .04em 0 #7350E8,
+      0 .06em 0 #C43D8E,
+      0 .085em .06em rgba(1, 4, 12, .85),
+      0 0 .4em rgba(99, 230, 210, .14);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-waves { animation: none !important; }
+}
 </style>
 <!--
   Resonance — one-page sales page.
@@ -120,6 +237,30 @@
       <circle cx="400" cy="400" r="330" fill="none" stroke="rgba(99,230,210,.22)" stroke-width="1" stroke-dasharray="2 16"/>
       <circle cx="400" cy="70" r="3" fill="#63E6D2"/>
       <circle cx="685" cy="520" r="3" fill="#F2B84B"/>
+    </g>
+  </svg>
+  <svg class="hero-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hw-warm" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
+        <stop offset=".22" stop-color="#63E6D2" stop-opacity=".5"/>
+        <stop offset=".5" stop-color="#F2B84B" stop-opacity=".85"/>
+        <stop offset=".78" stop-color="#C43D8E" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#C43D8E" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="hw-cool" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2B67E0" stop-opacity="0"/>
+        <stop offset=".25" stop-color="#2B67E0" stop-opacity=".65"/>
+        <stop offset=".55" stop-color="#7350E8" stop-opacity=".65"/>
+        <stop offset=".82" stop-color="#63E6D2" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#63E6D2" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-120 588 C 40 556, 180 498, 320 510 S 560 608, 720 594 S 980 470, 1120 486 S 1380 568, 1560 518" stroke="url(#hw-warm)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+      <path d="M-120 634 C 80 572, 200 560, 360 590 S 600 660, 760 628 S 1020 530, 1180 548 S 1400 620, 1560 596" stroke="url(#hw-cool)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+      <path d="M-120 552 C 60 520, 200 460, 360 468 S 600 560, 780 548 S 1040 430, 1180 452 S 1420 520, 1560 488" stroke="url(#hw-warm)" stroke-width="1.3" opacity=".6" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+      <path d="M-120 662 C 100 622, 240 602, 420 632 S 680 702, 860 664 S 1100 578, 1260 594 S 1460 656, 1560 638" stroke="url(#hw-cool)" stroke-width="1.4" opacity=".5" vector-effect="non-scaling-stroke"/>
     </g>
   </svg>
   <div class="wrap">
