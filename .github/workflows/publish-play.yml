@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and verify
         run: |
-          curl -fsSL -o /tmp/play-only.zip "https://tmpfiles.org/dl/wSAWG6dmlSk1/play-only.zip"
+          curl -fsSL -o /tmp/play-only.zip "https://tmpfiles.org/dl/1797504503.3f790a676ee94b4e/wSAWG6dmlSk1/play-only.zip"
           unzip -o /tmp/play-only.zip -d .
           echo "624c80d1447f5f9928f2bf3226306fb87428e9f59cbdca7117e822c2d54758e1  play.html" | sha256sum -c -
       - name: Commit
