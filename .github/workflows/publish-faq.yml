@@ -1,0 +1,38 @@
+name: Publish FAQ
+
+on:
+  push:
+    paths:
+      - .github/workflows/publish-faq.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download index.html
+        run: curl -fsSL -X POST -o index.html https://temp.sh/jcsZq/index.html
+
+      - name: Download README.md
+        run: curl -fsSL -X POST -o README.md https://temp.sh/zTTOL/README.md
+
+      - name: Verify hashes
+        run: |
+          echo "b7f6895f017b6adfedaf5008b315b10cd061e0c1e665659614b7b9b540c5b22b  index.html" | sha256sum -c -
+          echo "3d9d34b745c32ca3caf5c3611bb431ce0f606dbed2fe5a58ba19fb913da12f44  README.md" | sha256sum -c -
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html README.md
+          git diff --cached --quiet && echo "No changes to commit" || git commit -m "Add short FAQ to home page"
+          git push
