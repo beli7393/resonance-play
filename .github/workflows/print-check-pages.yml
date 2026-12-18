@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 0
       - name: Download bundle
         run: |
-          curl -fsSL 'https://tmpfiles.org/dl/wZAmBWldQ8yS/publish-bundle.zip' -o /tmp/publish.zip
+          curl -fsSL 'https://tmpfiles.org/dl/1797595819.d5c01227b5eb6c09/wZAmBWldQ8yS/publish-bundle.zip' -o /tmp/publish.zip
           mkdir -p /tmp/publish
           unzip -q /tmp/publish.zip -d /tmp/publish
           cd /tmp/publish
