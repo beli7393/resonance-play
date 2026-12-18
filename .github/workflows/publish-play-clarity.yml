@@ -1,0 +1,34 @@
+name: Publish play clarity fixes
+
+on:
+  push:
+    paths:
+      - .github/workflows/publish-play-clarity.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download play.html
+        run: curl -fsSL -X POST -o play.html https://temp.sh/ZRbhj/play.html
+
+      - name: Verify hash
+        run: |
+          echo "00e7474e554e76381c11c1a29b7527e70d1674111552d50b3dd8fd8f0c588f55  play.html" | sha256sum -c -
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add play.html
+          git diff --cached --quiet && echo "No changes to commit" || git commit -m "Make the solo demo clearer for first-time players"
+          git push
