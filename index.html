@@ -899,15 +899,15 @@ footer strong { color: var(--gold); }
     </div>
 
     <div id="order-info" class="order-info">
-      <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount ($9 CREW, $15 ARCHITECT or $25 BROADCAST) and the email address where you want your files. <strong>After you pay:</strong> email <a href="mailto:belisarius7393@gmail.com?subject=Resonance%20payment%20reference">belisarius7393@gmail.com</a> with your payment reference and tier. I email the PDFs after payment.</p>
-      <p id="pay-email"><strong>Email an order.</strong> Press a button on a tier, or use the links below, to email your order to <a id="order-email-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order">belisarius7393@gmail.com</a>. You get a reply with a payment link, then the PDFs by email after payment. <strong>After you pay:</strong> reply to the order email with your payment reference and tier so I can match it and send your files.</p>
+      <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount ($9 CREW, $15 ARCHITECT or $25 BROADCAST) and the email address where you want your files. <strong>After you pay:</strong> email <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20payment%20reference">mizeandmagic@outlook.com</a> with your payment reference and tier. I email the PDFs after payment.</p>
+      <p id="pay-email"><strong>Email an order.</strong> Use the tier links below to email your order to <a id="order-email-link" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order">mizeandmagic@outlook.com</a>. You get a reply with a payment link, then the PDFs by email after payment. <strong>After you pay:</strong> reply to the order email with your payment reference and tier so I can match it and send your files.</p>
       <p id="order-links" class="order-links">Email an order:
-        <a class="order-mail" data-tier="crew" data-name="CREW" data-amount="9" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20CREW%20(%249)">CREW: $9</a> ·
-        <a class="order-mail" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20ARCHITECT%20(%2415)">ARCHITECT: $15</a> ·
-        <a class="order-mail" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="mailto:belisarius7393@gmail.com?subject=Resonance%20order%20-%20BROADCAST%20(%2425)">BROADCAST: $25</a>
+        <a class="order-mail" data-tier="crew" data-name="CREW" data-amount="9" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20CREW%20(%249)">CREW: $9</a> ·
+        <a class="order-mail" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20ARCHITECT%20(%2415)">ARCHITECT: $15</a> ·
+        <a class="order-mail" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20BROADCAST%20(%2425)">BROADCAST: $25</a>
       </p>
-      <p class="support">Not ready to buy? <a id="support-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20support">Support the project</a> with any amount. The free demos below are always free.</p>
-      <p class="after-pay"><strong>Already paid?</strong> <a href="thank-you.html">Open the thank-you page</a> to see what to send to <a href="mailto:belisarius7393@gmail.com?subject=Resonance%20payment%20reference">belisarius7393@gmail.com</a>.</p>
+      <p class="support">Not ready to buy? <a id="support-link" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20support">Support the project</a> with any amount. The free demos below are always free.</p>
+      <p class="after-pay"><strong>Already paid?</strong> <a href="thank-you.html">Open the thank-you page</a> to see what to send to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20payment%20reference">mizeandmagic@outlook.com</a>.</p>
     </div>
   </div>
 </section>
@@ -1049,7 +1049,7 @@ footer strong { color: var(--gold); }
         <p>Leave your email and I will send one message when the Gamefound campaign opens, plus one reminder before it closes.
           You can also tick the optional box for the free 4-email welcome series. No newsletter, no spam. Nothing is charged now.</p>
         <p class="where">Prefer email? Write to
-          <a id="contact-link" href="mailto:belisarius7393@gmail.com?subject=Resonance%20launch%20list">belisarius7393@gmail.com</a>
+          <a id="contact-link" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20launch%20list">mizeandmagic@outlook.com</a>
           with the subject “Resonance launch list”.</p>
       </div>
       <form id="signup-form" class="signup-form" action="https://sendm8.com/f/fsbq01e14g" method="POST" novalidate>
@@ -1122,8 +1122,8 @@ footer strong { color: var(--gold); }
    with the page.
 
    CONTACT_EMAIL  The public contact address. Used for the "write to" line
-                  and the order-by-email links. Signups go to the same inbox
-                  through the sendm8 form below.
+                  and the order-by-email links. Signups go through the sendm8
+                  form below.
 
    PAYMENT_URL    ONE checkout link turns on online checkout. One link is
                   either Stripe or PayPal. Recommended: a Stripe Payment Link
@@ -1145,7 +1145,7 @@ footer strong { color: var(--gold); }
                   To change the receiving address, confirm a new sendm8 form
                   and update SIGNUP_ENDPOINT and the form action together.
 --------------------------------------------------------------------------- */
-var CONTACT_EMAIL = "belisarius7393@gmail.com";
+var CONTACT_EMAIL = "mizeandmagic@outlook.com";
 var PAYMENT_URL = "";
 var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
 
@@ -1167,13 +1167,14 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
   var orderEmailLink = document.getElementById("order-email-link");
   if (orderEmailLink) {
     orderEmailLink.textContent = CONTACT_EMAIL;
-    orderEmailLink.href = mailto("Resonance order");
+    orderEmailLink.href = mailto("Resonance order",
+      "Hello, I would like to order a Resonance pack.\n\nTier (CREW $9 / ARCHITECT $15 / BROADCAST $25): \nEmail for the PDFs: \n\nPlease reply with a payment link, then email the PDF files after payment.");
   }
   var orderMails = document.querySelectorAll(".order-mail");
   for (var i = 0; i < orderMails.length; i++) {
     var m = orderMails[i];
     m.href = mailto("Resonance order - " + m.getAttribute("data-name") + " ($" + m.getAttribute("data-amount") + ")",
-      "I would like to order the " + m.getAttribute("data-name") + " pack ($" + m.getAttribute("data-amount") + " USD). Please reply with a payment link, then email the PDF files after payment.");
+      "I would like to order the " + m.getAttribute("data-name") + " pack ($" + m.getAttribute("data-amount") + " USD).\n\nEmail for the PDFs: \n\nPlease reply with a payment link, then email the PDF files after payment.");
   }
 
   // Paid-download and support path.
