@@ -672,6 +672,144 @@
 .play-footer strong { color: var(--gold); }
 .play-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* How to play in 5 minutes: print-and-play starter block */
+.quick5 {
+  position: relative; padding: 26px 0 6px;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(46% 42% at 100% 0%, rgba(115, 80, 232, .12), transparent 72%),
+    radial-gradient(42% 42% at 0% 100%, rgba(242, 184, 75, .18), transparent 72%),
+    radial-gradient(circle at 24% 10%, rgba(7, 13, 29, .08) 0 1px, transparent 1.6px);
+  background-size: auto, auto, 210px 190px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.quick5-panel {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 26px 26px 22px; border: 2px solid var(--ink); border-radius: 26px;
+  background:
+    radial-gradient(60% 90% at 96% 0%, rgba(115, 80, 232, .4), transparent 62%),
+    radial-gradient(50% 80% at 0% 100%, rgba(43, 103, 224, .3), transparent 66%),
+    radial-gradient(36% 54% at 46% 0%, rgba(196, 61, 142, .18), transparent 70%),
+    #0B1428;
+  color: #fff;
+  box-shadow: 8px 8px 0 var(--gold), 0 24px 50px -20px rgba(7, 13, 29, .5);
+}
+.quick5-panel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 2;
+  background: linear-gradient(90deg, var(--mint), var(--blue), var(--violet), var(--magenta), var(--gold));
+}
+.quick5-panel::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(circle at 16% 24%, rgba(255, 255, 255, .7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 44% 70%, rgba(99, 230, 210, .6) 0 1.3px, transparent 1.8px),
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 220px 190px, 310px 260px, 270px 230px, 56px 56px, 56px 56px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .85), transparent 94%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .85), transparent 94%);
+}
+.quick5-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; position: relative; z-index: 1; }
+.quick5-copy { min-width: 0; }
+.quick5 .kicker {
+  gap: 8px; padding: 6px 13px; border-radius: 999px; margin: 6px 0 14px;
+  background: rgba(99, 230, 210, .1); border: 1px solid rgba(99, 230, 210, .32);
+  color: #BFE9E2; font-size: 13px; line-height: 1.2;
+}
+.quick5 .kicker::before { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+.quick5 h2 {
+  margin: 0; font-family: "Unbounded", sans-serif; font-weight: 900;
+  font-size: clamp(27px, 3.6vw, 42px); line-height: 1.02; letter-spacing: -.035em; color: #fff;
+  text-shadow: .03em .03em 0 rgba(58, 120, 242, .55), .06em .06em 0 rgba(196, 61, 142, .35);
+}
+.quick5-lead { margin: 12px 0 0; max-width: 660px; font-size: clamp(14.5px, 1.4vw, 17px); line-height: 1.55; color: #C8D3E6; }
+.quick5-lead strong { color: var(--gold); }
+.quick5-stamp {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 92px; height: 92px; border-radius: 50%; transform: rotate(4deg);
+  background: radial-gradient(circle at 32% 28%, #FFD98A 0%, var(--gold) 62%, #D99A2B 100%);
+  color: var(--ink); border: 2px solid #fff; box-shadow: 4px 4px 0 var(--violet), 0 0 30px rgba(242, 184, 75, .35);
+}
+.quick5-stamp span { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 36px; line-height: .9; letter-spacing: -.04em; }
+.quick5-stamp small { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.quick5-steps {
+  position: relative; z-index: 1; list-style: none; margin: 20px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+}
+.quick5-steps li {
+  --q5: var(--blue);
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  padding: 13px 13px 13px; border-radius: 16px; border: 2px solid var(--ink);
+  background: linear-gradient(180deg, #fff 0%, #FFFCF5 100%);
+  color: #3E4A60; font-size: 13.5px; line-height: 1.42;
+  box-shadow: 4px 4px 0 var(--q5), 0 14px 22px -18px rgba(0, 0, 0, .6);
+}
+.quick5-steps li:nth-child(1) { --q5: var(--blue); }
+.quick5-steps li:nth-child(2) { --q5: var(--teal); }
+.quick5-steps li:nth-child(3) { --q5: var(--gold); }
+.quick5-steps li:nth-child(4) { --q5: var(--violet); }
+.quick5-steps li:nth-child(5) { --q5: var(--magenta); }
+.quick5-steps strong { display: block; color: var(--ink); font-size: 14px; line-height: 1.25; margin-bottom: 2px; }
+.quick5-num {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--q5); color: #fff; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 12px; line-height: 1;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .6), 0 3px 0 rgba(7, 13, 29, .16);
+}
+.quick5-steps li:nth-child(3) .quick5-num { color: var(--ink); }
+.quick5-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.quick5-actions .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 50px; padding: 12px 22px; border-radius: 14px;
+  font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
+}
+.quick5-start {
+  border: 2px solid #fff; color: var(--ink);
+  background: linear-gradient(135deg, #A6F4E8 0%, var(--mint) 55%, #4FD6C2 100%);
+  box-shadow: 4px 4px 0 var(--violet), 0 0 28px rgba(99, 230, 210, .32);
+}
+.quick5-start:hover { color: var(--ink); background: #fff; transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--violet), 0 0 36px rgba(99, 230, 210, .44); }
+.quick5-start:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--violet); }
+.quick5-start svg { width: 20px; height: 20px; flex: none; }
+.quick5-order {
+  border: 2px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .07); color: #fff;
+  box-shadow: 4px 4px 0 var(--gold);
+}
+.quick5-order:hover { color: var(--ink); background: var(--gold); border-color: var(--gold); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--blue); }
+.quick5-order:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--gold); }
+.quick5 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.quick5-note { position: relative; z-index: 1; margin: 14px 0 0; max-width: 980px; font-size: 12.5px; line-height: 1.5; color: #AFC0D8; }
+.quick5-note strong { color: #fff; }
+@media (max-width: 1000px) {
+  .quick5-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick5-steps li:nth-child(5) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .quick5 { padding: 16px 0 2px; }
+  .quick5-panel { padding: 19px 14px 16px; border-radius: 20px; box-shadow: 5px 5px 0 var(--gold), 0 18px 34px -20px rgba(7, 13, 29, .5); }
+  .quick5-stamp { width: 62px; height: 62px; box-shadow: 3px 3px 0 var(--violet), 0 0 18px rgba(242, 184, 75, .3); }
+  .quick5-stamp span { font-size: 24px; }
+  .quick5-stamp small { font-size: 7px; letter-spacing: .08em; }
+  .quick5 .kicker { padding: 5px 10px; font-size: 11.5px; margin: 4px 0 10px; }
+  .quick5 h2 { font-size: clamp(24px, 7.4vw, 31px); }
+  .quick5-lead { margin-top: 9px; font-size: 14px; line-height: 1.48; }
+  .quick5-steps { grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+  .quick5-steps li { flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px 11px; border-radius: 13px; font-size: 12.8px; line-height: 1.4; box-shadow: 3px 3px 0 var(--q5); }
+  .quick5-steps li:nth-child(5) { grid-column: auto; }
+  .quick5-steps strong { font-size: 13px; }
+  .quick5-num { width: 24px; height: 24px; font-size: 10.5px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .55), 0 2px 0 rgba(7, 13, 29, .16); margin-top: 1px; }
+  .quick5-actions { flex-direction: column; gap: 9px; margin-top: 15px; }
+  .quick5-actions .btn { width: 100%; min-height: 48px; padding: 11px 14px; font-size: 14.5px; border-radius: 12px; }
+  .quick5-note { margin-top: 11px; font-size: 11.5px; line-height: 1.45; }
+}
+@media (max-width: 380px) {
+  .quick5-panel { padding: 17px 12px 14px; }
+  .quick5-steps li { font-size: 12.4px; padding: 9px 10px; }
+  .quick5-steps strong { font-size: 12.6px; }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .play-hero .wrap { grid-template-columns: 1fr; gap: 0; }
@@ -943,6 +1081,53 @@
           <p class="card-eff">+6 Harmony · <strong>Chain:</strong> +2 Harmony</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="quick5" id="play-in-5" aria-labelledby="quick5-title">
+  <div class="wrap">
+    <div class="quick5-panel">
+      <div class="quick5-head">
+        <div class="quick5-copy">
+          <p class="kicker">Start here · print and play</p>
+          <h2 id="quick5-title">How to play in 5 minutes</h2>
+          <p class="quick5-lead">Print the free cards, read one aloud, and take turns. All players share one Harmony total and win together.</p>
+        </div>
+        <div class="quick5-stamp" aria-hidden="true"><span>5</span><small>minutes</small></div>
+      </div>
+      <ol class="quick5-steps">
+        <li>
+          <span class="quick5-num" aria-hidden="true">1</span>
+          <div><strong>Print.</strong> Print the free 3-card sampler or the First Signal starter pack at 100%.</div>
+        </li>
+        <li>
+          <span class="quick5-num" aria-hidden="true">2</span>
+          <div><strong>Cut the cards.</strong> Cut along the crop marks.</div>
+        </li>
+        <li>
+          <span class="quick5-num" aria-hidden="true">3</span>
+          <div><strong>Read one card aloud.</strong> Then do what it says.</div>
+        </li>
+        <li>
+          <span class="quick5-num" aria-hidden="true">4</span>
+          <div><strong>Take turns.</strong> Play cards, match a band for +1 Harmony, and spend Signal on station cards.</div>
+        </li>
+        <li>
+          <span class="quick5-num" aria-hidden="true">5</span>
+          <div><strong>Reach the goal.</strong> Reach the crew goal in Harmony before Dissonance hits the limit. As soon as Harmony reaches the goal, you all win.</div>
+        </li>
+      </ol>
+      <div class="quick5-actions">
+        <a class="btn quick5-start" href="resonance-free-sampler.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          Open the free sampler PDF
+        </a>
+        <a class="btn quick5-order" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20CREW%20(%249)&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20CREW%20pack%20(%249%20USD).%0A%0AName%3A%20%0AOrder%20details%3A%20%0A%0APlease%20reply%20with%20a%20payment%20link%2C%20then%20email%20the%20PDFs%20after%20payment.">
+          Email an order: CREW $9
+        </a>
+      </div>
+      <p class="quick5-note"><strong>Free files:</strong> sampler is 3 cards on 1 page. Starter pack is 5 pages, 27 cards and 10 to 15 minutes. <strong>Next pack:</strong> the full game is CREW at $9. The order button opens your email app with a ready-made message to mizeandmagic@outlook.com. You get a reply with a payment link, then the PDFs by email after payment.</p>
     </div>
   </div>
 </section>
