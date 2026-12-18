@@ -150,7 +150,7 @@
 .hud-dissonance.is-danger .hud-value strong { color: #FF5C8A; }
 
 .flow {
-  list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px;
+  list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;
   margin: 0; padding: 14px 20px 0; background: var(--paper-2);
   position: sticky; top: 73px; z-index: 20;
 }
@@ -169,13 +169,19 @@
 .flow li.is-current span { background: var(--gold); color: var(--ink); }
 .flow li.is-done { background: rgba(14, 142, 130, .09); border-color: rgba(14, 142, 130, .4); color: var(--teal-d); }
 .flow li.is-done span { background: var(--teal); color: #fff; }
-.flow li.is-next { border-style: dashed; border-color: var(--gold-2); color: #7A4E00; background: #FFF9EA; }
 
 .card-key {
   margin: 0 0 12px; padding: 8px 11px; border: 1.5px solid var(--line); border-radius: 11px;
   background: #fff; font-size: 12px; line-height: 1.42; color: #3E4A60;
 }
 .card-key strong { color: var(--ink); }
+.card-key .key-band {
+  display: inline-block; padding: 1px 5px; border-radius: 999px; font-size: 10px; font-weight: 800;
+  letter-spacing: .04em; line-height: 1.35; white-space: nowrap;
+}
+.card-key .key-low { background: rgba(43, 103, 224, .12); color: var(--blue-d); }
+.card-key .key-mid { background: rgba(115, 80, 232, .12); color: #4B2DB8; }
+.card-key .key-high { background: rgba(196, 61, 142, .12); color: #9A2C6E; }
 
 .turn-area { padding: 14px 20px 20px; }
 .phase-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
@@ -215,7 +221,10 @@
   background: var(--ink); color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .08em;
   text-transform: uppercase; line-height: 1.15;
 }
-.attune-btn--harmony .attune-badge { color: var(--ink); background: var(--gold); }
+.attune-badge.is-pick {
+  padding: 4px 9px; background: var(--gold); color: var(--ink); font-size: 10px;
+  box-shadow: 0 0 0 2px rgba(242, 184, 75, .35), 0 4px 10px -4px rgba(242, 184, 75, .8);
+}
 .attune-title { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(14px, 1.45vw, 16px); line-height: 1.15; letter-spacing: -.02em; }
 .attune-gain { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11.5px; line-height: 1.2; color: var(--teal-d); }
 .attune-btn--harmony .attune-gain { color: #7A4E00; }
@@ -695,8 +704,8 @@
   .hud-note { font-size: 10px; }
   .pips { gap: 2px; height: 7px; margin-top: 7px; }
   .meter { height: 8px; margin-top: 6px; }
-  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 11px 13px 0; top: 65px; }
-  .flow li { padding: 6px 5px; font-size: 11.5px; gap: 6px; justify-content: flex-start; }
+  .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 11px 13px 0; top: 65px; }
+  .flow li { padding: 6px 4px; font-size: 11px; gap: 5px; justify-content: flex-start; }
   .flow li span { width: 19px; height: 19px; font-size: 9px; }
   .card-key { margin-bottom: 10px; padding: 7px 9px; font-size: 11.5px; line-height: 1.4; }
   .turn-area { padding: 12px 13px 15px; }
@@ -711,6 +720,7 @@
   .attune-gain { font-size: 10.5px; }
   .attune-desc { font-size: 10.8px; line-height: 1.32; }
   .attune-badge { font-size: 8px; padding: 2px 5px; }
+  .attune-badge.is-pick { font-size: 9px; padding: 3px 7px; }
   .coach { font-size: 12px; padding: 8px 10px; margin-top: 8px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .card { padding: 9px 8px 9px; border-radius: 12px; box-shadow: 2px 2px 0 rgba(7, 13, 29, .16); }
@@ -981,13 +991,12 @@
       <ol class="flow" id="turn-steps" aria-label="Turn steps">
         <li data-step="attune" class="is-current"><span>1</span>Attune</li>
         <li data-step="play"><span>2</span>Play cards</li>
-        <li data-step="buy"><span>3</span>Buy</li>
-        <li data-step="end"><span>4</span>End round</li>
+        <li data-step="buy"><span>3</span>Buy &amp; end</li>
       </ol>
 
       <div id="game-live">
         <div class="turn-area">
-          <p class="card-key" id="card-key"><strong>Card key:</strong> LOW, MID and HIGH are bands. The number is the Signal cost. FREE costs 0 Signal. Play a card of a band you already played this turn to get Resonance (+1 Harmony) and any Chain effect on the card.</p>
+          <p class="card-key" id="card-key"><strong>Card key:</strong> <span class="key-band key-low">LOW</span> <span class="key-band key-mid">MID</span> <span class="key-band key-high">HIGH</span> are bands. The number is the Signal cost. FREE costs 0. Play a second card of the same band for Resonance (+1 Harmony) and the card's Chain effect.</p>
           <div class="phase-head">
             <span class="phase-num" id="phase-num" aria-hidden="true">1</span>
             <div>
@@ -1342,7 +1351,6 @@
     var cur = map[phase];
     items[cur].classList.add("is-current");
     for (var d = 0; d < cur; d++) items[d].classList.add("is-done");
-    if (phase === "buy") items[3].classList.add("is-next");
   }
 
   function renderPhase() {
@@ -1424,13 +1432,14 @@
     var bs = $("badge-signal");
     var bh = $("badge-harmony");
     bs.hidden = true; bh.hidden = true;
+    bs.classList.remove("is-pick"); bh.classList.remove("is-pick");
     if (t.attune_any) {
       bs.hidden = false; bs.textContent = "Also wins";
       bh.hidden = false; bh.textContent = "For the finish";
     } else if (t.attune === "signal") {
-      bs.hidden = false; bs.textContent = "Guided pick";
+      bs.hidden = false; bs.textContent = "Guided pick"; bs.classList.add("is-pick");
     } else {
-      bh.hidden = false; bh.textContent = "Guided pick";
+      bh.hidden = false; bh.textContent = "Guided pick"; bh.classList.add("is-pick");
     }
   }
 
