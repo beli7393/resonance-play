@@ -435,6 +435,93 @@ footer strong { color: var(--gold); }
   .demo-visual::before { width: 82%; height: 44%; top: 24%; border-radius: 18px; transform: translate(-50%, -50%) rotate(4deg); }
   #how .how-note { padding: 12px 14px; }
 }
+
+/* Inside the packs: real sample cards and plain facts before the tiers. */
+.inside-section {
+  background-color: var(--paper-2);
+  background-image:
+    radial-gradient(46% 52% at 100% 0%, rgba(115, 80, 232, .10), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgba(242, 184, 75, .14), transparent 70%),
+    radial-gradient(circle at 16% 20%, rgba(7, 13, 29, .07) 0 1px, transparent 1.6px);
+  background-size: auto, auto, 200px 180px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.inside-section .section-head { max-width: 880px; margin-bottom: 34px; }
+.inside-section .kicker {
+  gap: 8px; padding: 6px 13px; border-radius: 999px; margin-bottom: 14px;
+  background: var(--ink); color: var(--gold); border: 1px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(7, 13, 29, .14); line-height: 1.2;
+}
+.inside-section .kicker::before { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+.inside-section h2 { text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12); }
+.inside-packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.inside-pack {
+  --accent: var(--blue);
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: linear-gradient(180deg, #0D1730 0%, #101B38 100%);
+  color: #fff; border-radius: 22px; padding: 24px 22px 24px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 22px 44px rgba(7, 13, 29, .28), 0 0 44px -20px var(--accent);
+}
+.inside-pack::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+.inside-pack::after {
+  content: ""; position: absolute; right: -70px; top: -70px; width: 210px; height: 210px; border-radius: 50%;
+  border: 28px solid rgba(255, 255, 255, .045); pointer-events: none;
+}
+.inside-pack--crew { --accent: var(--blue); }
+.inside-pack--architect { --accent: var(--teal-d); }
+.inside-pack--broadcast { --accent: var(--magenta); }
+.inside-pack :focus-visible { outline-color: var(--gold); }
+.inside-pack-head { position: relative; z-index: 1; }
+.inside-pack .tag {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 999px; background: var(--accent); color: #fff; margin-bottom: 10px;
+}
+.inside-pack h3 { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.05; letter-spacing: -.02em; margin: 0; color: #fff; }
+.inside-pack .who { font-size: 14.5px; line-height: 1.45; color: #C8D3E6; margin: 8px 0 0; }
+.inside-cards {
+  position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-end;
+  margin: 16px 0 10px; padding: 8px 0 4px; min-height: 176px;
+}
+.inside-card { flex: none; width: 32%; max-width: 122px; margin: 0; position: relative; transition: transform .25s ease; }
+.inside-card img { width: 100%; height: auto; border-radius: 7px; background: #fff; box-shadow: 0 12px 24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .22); }
+.inside-card--a { transform: rotate(-5deg) translateY(4px); z-index: 1; }
+.inside-card--b { transform: translateY(-4px); z-index: 2; margin: 0 -10px; }
+.inside-card--c { transform: rotate(5deg) translateY(4px); z-index: 1; }
+.inside-pack:hover .inside-card--a { transform: rotate(-7deg) translateY(2px); }
+.inside-pack:hover .inside-card--b { transform: translateY(-8px); }
+.inside-pack:hover .inside-card--c { transform: rotate(7deg) translateY(2px); }
+.inside-caption { position: relative; z-index: 1; margin: 0 0 12px; font-size: 12.5px; line-height: 1.4; color: #9FB0C7; text-align: center; }
+.inside-facts { position: relative; z-index: 1; list-style: none; margin: 0 0 14px; padding: 0; font-size: 14px; line-height: 1.45; color: #D6DEEA; }
+.inside-facts li { position: relative; padding-left: 18px; margin-bottom: 7px; }
+.inside-facts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+.inside-facts strong { color: #fff; }
+.inside-format { position: relative; z-index: 1; margin: 0 0 14px; padding-top: 11px; border-top: 1px dashed rgba(255, 255, 255, .22); font-size: 12.5px; line-height: 1.45; color: #AFC0D8; }
+.inside-note { position: relative; z-index: 1; margin: 0 0 14px; padding: 9px 11px; border-radius: 10px; background: rgba(242, 184, 75, .12); border: 1px solid rgba(242, 184, 75, .3); font-size: 12px; line-height: 1.4; color: #FFE3A6; }
+.inside-pack .buy-btn { position: relative; z-index: 1; display: flex; width: 100%; margin-top: auto; font-size: 15.5px; padding: 13px 16px; box-shadow: 4px 4px 0 var(--accent), 0 0 22px rgba(242, 184, 75, .18); }
+.inside-pack .buy-btn:hover { box-shadow: 7px 7px 0 var(--accent), 0 0 30px rgba(242, 184, 75, .3); }
+.inside-foot { margin: 22px 0 0; font-size: 14px; line-height: 1.5; color: #4C586A; text-align: center; }
+@media (max-width: 1040px) {
+  .inside-packs { gap: 16px; }
+  .inside-pack { padding: 22px 18px 22px; }
+}
+@media (max-width: 900px) {
+  .inside-packs { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
+  .inside-cards { min-height: 190px; }
+  .inside-card { max-width: 132px; }
+}
+@media (max-width: 640px) {
+  .inside-section .kicker { padding: 5px 11px; font-size: 12.5px; margin-bottom: 11px; }
+  .inside-pack { padding: 20px 18px 22px; border-radius: 18px; }
+  .inside-pack h3 { font-size: 22px; }
+  .inside-cards { min-height: 156px; margin: 14px 0 8px; }
+  .inside-card { max-width: 112px; }
+  .inside-facts { font-size: 13.5px; }
+  .inside-foot { text-align: left; }
+}
 </style>
 <!--
   Resonance: one-page sales page.
@@ -653,6 +740,91 @@ footer strong { color: var(--gold); }
         </article>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="inside" class="section section-paper-alt inside-section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Inside the packs</p>
+      <h2>See what is inside each pack</h2>
+      <p class="sub">Every pack is a digital download. Here are real sample cards from each pack, with the exact counts and print format. Prices in USD.</p>
+    </div>
+    <div class="inside-packs">
+      <article class="inside-pack inside-pack--crew">
+        <div class="inside-pack-head">
+          <span class="tag">CREW · $9</span>
+          <h3>Crew Pack</h3>
+          <p class="who">The complete base game. Print it and play.</p>
+        </div>
+        <div class="inside-cards" role="group" aria-label="Sample cards from the Crew Pack">
+          <figure class="inside-card inside-card--a"><img src="art/pack-crew-beacon-array.webp" width="480" height="670" loading="lazy" decoding="async" alt="Beacon Array card: Low band, cost 5, +3 Signal, +1 Harmony, draw 1 card."></figure>
+          <figure class="inside-card inside-card--b"><img src="art/pack-crew-star-chart.webp" width="480" height="670" loading="lazy" decoding="async" alt="Star Chart crew card: Mid band, +1 Harmony, draw 1 card, Chain: +1 Signal."></figure>
+          <figure class="inside-card inside-card--c"><img src="art/pack-crew-final-note.webp" width="480" height="670" loading="lazy" decoding="async" alt="Final Note card: High band, cost 7, +6 Harmony, Chain: +2 Harmony."></figure>
+        </div>
+        <p class="inside-caption">Sample cards: Beacon Array, Star Chart (Astronomer crew card), Final Note.</p>
+        <ul class="inside-facts">
+          <li><strong>90 card faces</strong>: 36 station cards, 48 crew starter cards, 6 write-in blanks</li>
+          <li><strong>35 sheets on A4</strong> (41 on US Letter), plus a 5-page printing guide</li>
+          <li><strong>17-page rulebook</strong> (A4) or 18 (US Letter), with solo mode</li>
+          <li><strong>4 crew boards, 4 tile sheets</strong>, tokens sheet and quick reference</li>
+          <li><strong>28 PDFs</strong> · A4 + US Letter · Colour + Low-ink</li>
+        </ul>
+        <p class="inside-format">Cards are 63 × 88 mm with crop marks. Print at 100% (actual size). Personal print licence.</p>
+        <a class="btn btn-primary buy-btn" data-tier="crew" data-name="CREW" data-amount="9" href="#order-info">Buy CREW: $9</a>
+      </article>
+
+      <article class="inside-pack inside-pack--architect">
+        <div class="inside-pack-head">
+          <span class="tag">ARCHITECT · $15</span>
+          <h3>Architect Pack</h3>
+          <p class="who">Everything in CREW, plus the tools to design your own cards, crews and tiles.</p>
+        </div>
+        <div class="inside-cards" role="group" aria-label="Sample blank card frames from the Architect Pack">
+          <figure class="inside-card inside-card--a"><img src="art/pack-architect-station-frame.webp" width="480" height="670" loading="lazy" decoding="async" alt="Blank station card frame with space for name, band, cost, art and effect."></figure>
+          <figure class="inside-card inside-card--b"><img src="art/pack-architect-crew-frame.webp" width="480" height="670" loading="lazy" decoding="async" alt="Blank crew card frame with space for name, band, art and ability."></figure>
+          <figure class="inside-card inside-card--c"><img src="art/pack-architect-basic-frame.webp" width="480" height="670" loading="lazy" decoding="async" alt="Blank basic card frame with space for name, band, art and effect."></figure>
+        </div>
+        <p class="inside-caption">Sample blank frames: station, crew, basic.</p>
+        <ul class="inside-facts">
+          <li><strong>Everything in CREW</strong></li>
+          <li><strong>24 blank card frames</strong>: 12 station, 6 crew, 6 basic</li>
+          <li><strong>3 tile template sheets</strong> and an <strong>8-page Maker Guide</strong> (A4) or 9 (US Letter)</li>
+          <li><strong>6 editable SVG frames</strong> + 1 PNG card background</li>
+          <li><strong>49 sheets on A4</strong> (57 on US Letter), plus the 5-page printing guide</li>
+          <li><strong>40 PDFs + 6 SVG + 1 PNG</strong> (47 files) · A4 + US Letter · Colour + Low-ink</li>
+        </ul>
+        <p class="inside-format">Cards are 63 × 88 mm with crop marks. Print at 100% (actual size). Personal print licence. Your creations stay yours.</p>
+        <a class="btn btn-primary buy-btn" data-tier="architect" data-name="ARCHITECT" data-amount="15" href="#order-info">Buy ARCHITECT: $15</a>
+      </article>
+
+      <article class="inside-pack inside-pack--broadcast">
+        <div class="inside-pack-head">
+          <span class="tag">BROADCAST · $25</span>
+          <h3>Broadcast Pack</h3>
+          <p class="who">Everything in ARCHITECT, plus the Deep Sky expansion and Designer's Notes.</p>
+        </div>
+        <div class="inside-cards" role="group" aria-label="Sample cards from the Broadcast Pack">
+          <figure class="inside-card inside-card--a"><img src="art/pack-broadcast-drift-sail.webp" width="480" height="670" loading="lazy" decoding="async" alt="Drift Sail card: Low band, cost 3, +2 Signal, Chain: +1 Harmony."></figure>
+          <figure class="inside-card inside-card--b"><img src="art/pack-broadcast-hollow-moon.webp" width="480" height="670" loading="lazy" decoding="async" alt="Hollow Moon card: Mid band, cost 4, +3 Harmony, Chain: +1 Harmony."></figure>
+          <figure class="inside-card inside-card--c"><img src="art/pack-broadcast-event-horizon.webp" width="480" height="670" loading="lazy" decoding="async" alt="Event Horizon card: High band, cost 7, +5 Harmony, Chain: +2 Harmony."></figure>
+        </div>
+        <p class="inside-caption">Sample cards: Drift Sail, Hollow Moon, Event Horizon.</p>
+        <ul class="inside-facts">
+          <li><strong>Everything in ARCHITECT</strong></li>
+          <li><strong>Deep Sky expansion</strong>: 30 card faces (18 station, 8 crew, 4 write-in blanks)</li>
+          <li><strong>22 pages on A4</strong> (24 on US Letter): 12-page rulebook (A4) or 13 (US Letter) with 3 scenarios, 4 tile sheets, 1 crew board sheet, 1 tokens sheet</li>
+          <li><strong>5-page Designer's Notes</strong></li>
+          <li><strong>76 sheets on A4</strong> (86 on US Letter), plus the 5-page printing guide</li>
+          <li><strong>64 PDFs + 6 SVG + 1 PNG</strong> (71 files) · A4 + US Letter · Colour + Low-ink</li>
+          <li><strong>Group print licence</strong>: up to 12 players and free library sessions</li>
+        </ul>
+        <p class="inside-note">The Deep Sky scenarios are first drafts and have not been playtested at a table.</p>
+        <p class="inside-format">Cards are 63 × 88 mm with crop marks. Print at 100% (actual size).</p>
+        <a class="btn btn-primary buy-btn" data-tier="broadcast" data-name="BROADCAST" data-amount="25" href="#order-info">Buy BROADCAST: $25</a>
+      </article>
+    </div>
+    <p class="inside-foot">All packs are digital files. No shipping, no box. Press a Buy button to order.</p>
   </div>
 </section>
 

@@ -21,14 +21,14 @@ Resonance: Base Game is a cooperative sci-fi deck-builder for 1–4 players, sol
 
 This public repository holds only the public site files, the two free demo PDFs, the free quick-start sheet and the free 3-card sampler:
 
-- `index.html` — the sales page (with `og:image` and description meta tags for shared links)
+- `index.html` — the sales page (with `og:image` and description meta tags for shared links), including the "Inside the packs" section with real sample cards, counts and print format for CREW, ARCHITECT and BROADCAST
 - `play.html` — free 60-second browser solo demo: pick CREW (Helmsman) or ARCHITECT (Astronomer), 7 guided turns with real cards, score, copy/share result line, free 1080 × 1080 share image, launch-list signup and paid-pack link; fits a 360 px phone screen
 - `learn.html` — short Learn to Play page: goal, real card images and a 3-step turn example; fits one phone screen
 - `preview.html` — "Look inside" page: real rendered pages from the finished PDFs
 - `thank-you.html` — after-payment step: asks the buyer to reply to the order email with their payment reference and tier
 - `site.css` — shared styles (self-hosted fonts, responsive layout, motion); `play.html`, `learn.html` and `thank-you.html` add small inline blocks
 - `fonts/` — Unbounded and Instrument Sans (SIL OFL 1.1) plus licence files
-- `art/` — six card images rendered from the free First Signal demo PDF: four for the home-page hero, plus Pulse and Tune for the Learn to Play page
+- `art/` — card images: six rendered from the free First Signal demo PDF (four for the home-page hero, plus Pulse and Tune for the Learn to Play page) and nine sample card images from the paid packs for the home page "Inside the packs" section
 - `resonance-og-1200x630.jpg` — 1200 × 630 link-preview image set as the home page `og:image` and `twitter:image`
 - `preview-cover.jpg` — 1200 × 630 link-preview image used by the preview page
 - `previews/` — four preview JPEGs used by `preview.html`
