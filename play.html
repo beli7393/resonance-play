@@ -112,7 +112,7 @@
 .shell-round span:last-child { color: #9FB0C7; font-size: 12px; letter-spacing: .04em; }
 .shell-crew { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; flex: 1 1 260px; min-width: 0; font-size: 12.5px; line-height: 1.4; color: #C8D3E6; }
 .crew-tag {
-  flex: none; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 9px; letter-spacing: .08em;
+  flex: none; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .08em;
   text-transform: uppercase; color: var(--ink); background: var(--mint); border-radius: 999px; padding: 4px 8px; line-height: 1.1;
 }
 .shell-crew strong { color: #fff; }
@@ -419,7 +419,7 @@
 .share-line { margin: 0 0 9px; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; user-select: text; }
 .share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .share-actions .btn { min-height: 44px; padding: 9px 13px; font-size: 13px; text-align: center; justify-content: center; }
-.share-feedback { display: block; margin-top: 7px; font-size: 11.5px; line-height: 1.4; color: #536176; }
+  .share-feedback { display: block; margin-top: 7px; font-size: 12px; line-height: 1.4; color: #536176; }
 .share-feedback.is-ok { color: var(--teal-d); font-weight: 700; }
 .share-preview-wrap { flex: none; }
 .share-preview {
@@ -797,18 +797,18 @@
   .quick5-panel { padding: 19px 14px 16px; border-radius: 20px; box-shadow: 5px 5px 0 var(--gold), 0 18px 34px -20px rgba(7, 13, 29, .5); }
   .quick5-stamp { width: 62px; height: 62px; box-shadow: 3px 3px 0 var(--violet), 0 0 18px rgba(242, 184, 75, .3); }
   .quick5-stamp span { font-size: 24px; }
-  .quick5-stamp small { font-size: 7px; letter-spacing: .08em; }
-  .quick5 .kicker { padding: 5px 10px; font-size: 11.5px; margin: 4px 0 10px; }
+  .quick5-stamp small { font-size: 10px; letter-spacing: .08em; }
+  .quick5 .kicker { padding: 5px 10px; font-size: 12px; margin: 4px 0 10px; }
   .quick5 h2 { font-size: clamp(24px, 7.4vw, 31px); }
   .quick5-lead { margin-top: 9px; font-size: 14px; line-height: 1.48; }
   .quick5-steps { grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
   .quick5-steps li { flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px 11px; border-radius: 13px; font-size: 12.8px; line-height: 1.4; box-shadow: 3px 3px 0 var(--q5); }
   .quick5-steps li:nth-child(5) { grid-column: auto; }
   .quick5-steps strong { font-size: 13px; }
-  .quick5-num { width: 24px; height: 24px; font-size: 10.5px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .55), 0 2px 0 rgba(7, 13, 29, .16); margin-top: 1px; }
+  .quick5-num { width: 24px; height: 24px; font-size: 11.5px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .55), 0 2px 0 rgba(7, 13, 29, .16); margin-top: 1px; }
   .quick5-actions { flex-direction: column; gap: 9px; margin-top: 15px; }
   .quick5-actions .btn { width: 100%; min-height: 48px; padding: 11px 14px; font-size: 14.5px; border-radius: 12px; }
-  .quick5-note { margin-top: 11px; font-size: 11.5px; line-height: 1.45; }
+  .quick5-note { margin-top: 11px; font-size: 12.5px; line-height: 1.45; }
 }
 @media (max-width: 380px) {
   .quick5-panel { padding: 17px 12px 14px; }
@@ -825,58 +825,59 @@
 }
 @media (max-width: 640px) {
   .play-hero { padding: 22px 0 24px; }
-  .play-hero .eyebrow { font-size: 11px; padding: 5px 10px; margin-bottom: 10px; }
+  .play-hero .eyebrow { font-size: 12px; padding: 5px 10px; margin-bottom: 10px; }
   .play-hero h1 { font-size: clamp(31px, 9.6vw, 40px); }
   .play-hero .lead { font-size: 14.5px; line-height: 1.48; margin-top: 10px; }
   .play-facts { gap: 5px; margin-top: 12px; }
-  .play-facts li { padding: 4px 8px; font-size: 11px; }
-  .play-facts strong { font-size: 10px; }
+  .play-facts li { padding: 4px 8px; font-size: 12px; }
+  .play-facts strong { font-size: 11px; }
   .play-hero-actions { margin-top: 13px; flex-direction: column; align-items: stretch; }
   .play-hero-actions .btn { width: 100%; min-height: 44px; padding: 10px 16px; font-size: 14px; }
-  .play-hero-note { font-size: 11px; text-align: center; }
+  .play-hero-note { font-size: 12px; text-align: center; }
   .play-section { padding: 16px 0 26px; }
   .demo-shell { border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); }
   .shell-top { padding: 11px 13px; gap: 7px 10px; border-radius: 18px 18px 0 0; }
   .shell-round strong { font-size: 17px; }
+  .shell-round { font-size: 11.5px; }
   .shell-crew { flex-basis: 100%; order: 3; font-size: 12px; }
   .shell-restart { margin-left: auto; min-height: 44px; padding: 0 11px; font-size: 12px; }
   .hud { padding: 11px 13px 13px; gap: 9px; }
-  .hud-label { font-size: 9.5px; letter-spacing: .08em; }
-  .hud-label span { font-size: 10px; }
+  .hud-label { font-size: 10.5px; letter-spacing: .08em; }
+  .hud-label span { font-size: 11px; }
   .hud-value strong { font-size: 20px; }
   .hud-value em { font-size: 11px; }
-  .hud-note { font-size: 10px; }
+  .hud-note { font-size: 11px; }
   .pips { gap: 2px; height: 7px; margin-top: 7px; }
   .meter { height: 8px; margin-top: 6px; }
   .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 11px 13px 0; top: 65px; }
-  .flow li { padding: 6px 4px; font-size: 11px; gap: 5px; justify-content: flex-start; }
-  .flow li span { width: 19px; height: 19px; font-size: 9px; }
-  .card-key { margin-bottom: 10px; padding: 7px 9px; font-size: 11.5px; line-height: 1.4; }
+  .flow li { padding: 6px 4px; font-size: 11.5px; gap: 5px; justify-content: flex-start; }
+  .flow li span { width: 19px; height: 19px; font-size: 10px; }
+  .card-key { margin-bottom: 10px; padding: 7px 9px; font-size: 12px; line-height: 1.4; }
   .turn-area { padding: 12px 13px 15px; }
   .phase-head { gap: 8px; margin-bottom: 10px; }
-  .phase-num { width: 26px; height: 26px; font-size: 10.5px; }
+  .phase-num { width: 26px; height: 26px; font-size: 11px; }
   .phase-title { font-size: 18px; }
   .phase-desc { font-size: 13px; line-height: 1.44; }
   .attune-grid { gap: 8px; }
   .attune-btn { padding: 10px 10px 10px; min-height: 0; border-radius: 13px; box-shadow: 3px 3px 0 var(--acc); }
   .attune-btn::before { left: 10px; right: 10px; }
   .attune-title { font-size: 13.5px; }
-  .attune-gain { font-size: 10.5px; }
-  .attune-desc { font-size: 10.8px; line-height: 1.32; }
-  .attune-badge { font-size: 8px; padding: 2px 5px; }
-  .attune-badge.is-pick { font-size: 9px; padding: 3px 7px; }
+  .attune-gain { font-size: 11px; }
+  .attune-desc { font-size: 11.5px; line-height: 1.32; }
+  .attune-badge { font-size: 10px; padding: 2px 5px; }
+  .attune-badge.is-pick { font-size: 10px; padding: 3px 7px; }
   .coach { font-size: 12px; padding: 8px 10px; margin-top: 8px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .card { padding: 9px 8px 9px; border-radius: 12px; box-shadow: 2px 2px 0 rgba(7, 13, 29, .16); }
   .card h4 { font-size: 12px; }
-  .card-eff { font-size: 10.8px; line-height: 1.32; }
+  .card-eff { font-size: 11.5px; line-height: 1.32; }
   .card-head { min-height: 22px; margin-bottom: 3px; }
-  .card-band { font-size: 8.5px; letter-spacing: .06em; }
-  .card-cost { min-width: 22px; height: 22px; font-size: 10px; }
-  .card-cost.is-free { font-size: 8px; }
+  .card-band { font-size: 10px; letter-spacing: .06em; }
+  .card-cost { min-width: 22px; height: 22px; font-size: 10.5px; }
+  .card-cost.is-free { font-size: 10px; }
   .zone-head { margin-bottom: 6px; }
   .zone-head h3 { font-size: 14px; }
-  .zone-chip { font-size: 10px; padding: 2px 7px; }
+  .zone-chip { font-size: 10.5px; padding: 2px 7px; }
   .zone-action { gap: 8px; margin-top: 8px; }
   .zone-hint { flex-basis: 100%; font-size: 12.5px; }
   .btn-game { width: 100%; min-height: 46px; font-size: 14.5px; padding: 10px 14px; }
@@ -886,9 +887,9 @@
   .log-total { font-size: 11px; }
   .play-log li { padding: 6px 8px; }
   .log-card { font-size: 12px; }
-  .log-gain { font-size: 11px; }
-  .log-why { font-size: 10.8px; }
-  .log-note { font-size: 10.5px; }
+  .log-gain { font-size: 11.5px; }
+  .log-why { font-size: 11.5px; }
+  .log-note { font-size: 11px; }
   .result-panel { padding: 15px 13px 16px; }
   .result-main { padding-bottom: 13px; }
   .result-main h2 { font-size: 28px; }
@@ -897,7 +898,7 @@
   .score-card { padding: 12px 14px; border-radius: 15px; box-shadow: 4px 4px 0 var(--gold); }
   .score-line strong { font-size: 44px; }
   .result-stats div { padding: 8px 9px; border-radius: 11px; }
-  .result-stats dt { font-size: 9.5px; }
+  .result-stats dt { font-size: 10.5px; }
   .result-stats dd { font-size: 15px; }
   .end-box { padding: 13px 12px 13px; border-radius: 15px; box-shadow: 3px 3px 0 var(--ink); }
   .end-box h3 { font-size: 18px; }
@@ -922,7 +923,7 @@
   .family-options { gap: 6px; }
   .family-btn { padding: 7px 8px; min-height: 46px; border-radius: 10px; box-shadow: 2px 2px 0 var(--acc); }
   .family-name { font-size: 11.5px; }
-  .family-sub { font-size: 9.8px; }
+  .family-sub { font-size: 10.5px; }
   .share-box { grid-template-columns: minmax(0, 1fr) 96px; align-items: start; padding: 11px 10px; box-shadow: 3px 3px 0 var(--mint); }
   .share-actions .btn { flex: 1 1 100%; min-height: 44px; padding: 8px 10px; font-size: 12.5px; }
   .share-actions #share-img-btn { flex-basis: 100%; }
@@ -932,21 +933,21 @@
 @media (max-width: 380px) {
   .play-hero .wrap, .play-section .wrap, .rules-recap .wrap, .play-page .top .wrap { padding-left: 12px; padding-right: 12px; }
   .play-hero h1 { font-size: 30px; }
-  .play-facts li { font-size: 10.5px; padding: 4px 7px; }
+  .play-facts li { font-size: 11.5px; padding: 4px 7px; }
   .shell-top { padding: 10px 11px; }
   .hud { padding: 10px 11px 12px; gap: 8px; }
   .hud-value strong { font-size: 18px; }
-  .hud-note { font-size: 9.5px; }
+  .hud-note { font-size: 10.5px; }
   .flow { padding: 10px 11px 0; }
   .turn-area { padding: 11px 11px 13px; }
   .attune-grid { gap: 6px; }
   .attune-btn { padding: 9px 8px 9px; }
   .attune-title { font-size: 12.5px; }
-  .attune-desc { font-size: 10.2px; }
+  .attune-desc { font-size: 11px; }
   .cards { gap: 6px; }
   .card { padding: 8px 7px 8px; }
-  .card h4 { font-size: 11.5px; }
-  .card-eff { font-size: 10.2px; }
+  .card h4 { font-size: 12px; }
+  .card-eff { font-size: 11px; }
   .result-panel { padding: 13px 11px 14px; }
   .result-main h2 { font-size: 25px; }
   .share-box { grid-template-columns: minmax(0, 1fr) 84px; }
