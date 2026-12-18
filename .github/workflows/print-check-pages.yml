@@ -1,0 +1,43 @@
+name: Publish print check files
+
+on:
+  push:
+    paths:
+      - '.github/workflows/print-check-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/wZAmBWldQ8yS/publish-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'EOF'
+          05b15c442e76e8bb050e44c87bda79fba6028e84b3adf5289a4ecf8e67cf7d34  play.html
+          8daa25210511fd08e1f51d08dff895bc952a288b0c8938c68ad4f92bfc413929  README.md
+          20bc76fd612c1a2a32de7690fd847e8fe5a0002d4b2a3861cfac4b94299b76b3  resonance-free-sampler.pdf
+          d46cb27014cf109dafd6467738eb4108785854caeb501148f7d7f248a8d583bb  Resonance_First_Signal_Starter_Pack.pdf
+          896a688ef84de3c450bd536bb5153f2542c1d6908ad3ba497bedf4038edf6a48  Resonance_First_Signal_Starter_Pack_Letter.pdf
+          EOF
+      - name: Copy files
+        run: |
+          cp /tmp/publish/play.html /tmp/publish/README.md /tmp/publish/resonance-free-sampler.pdf /tmp/publish/Resonance_First_Signal_Starter_Pack.pdf /tmp/publish/Resonance_First_Signal_Starter_Pack_Letter.pdf "$GITHUB_WORKSPACE/"
+      - name: Commit files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add play.html README.md resonance-free-sampler.pdf Resonance_First_Signal_Starter_Pack.pdf Resonance_First_Signal_Starter_Pack_Letter.pdf
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Publish print check fixes and US Letter starter pack'
+          git push origin HEAD:main
