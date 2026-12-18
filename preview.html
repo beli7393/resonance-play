@@ -359,9 +359,9 @@ footer strong { color: var(--gold); }
         <p class="lead">Nothing here is a mock-up. Every image is a rendered page from the files you get.
           Print the free demo at 100% (actual size) and see how it plays before you buy.</p>
         <div class="hero-tiers" aria-label="Pack prices">
-          <a class="hero-tier hero-tier--crew" href="#packs" aria-label="See the CREW pack, 9 dollars"><span>CREW</span><strong>$9</strong></a>
-          <a class="hero-tier hero-tier--architect" href="#packs" aria-label="See the ARCHITECT pack, 15 dollars"><span>ARCHITECT</span><strong>$15</strong></a>
-          <a class="hero-tier hero-tier--broadcast" href="#packs" aria-label="See the BROADCAST pack, 25 dollars"><span>BROADCAST</span><strong>$25</strong></a>
+          <a class="hero-tier hero-tier--crew" href="#packs"><span>CREW</span><strong>$9</strong></a>
+          <a class="hero-tier hero-tier--architect" href="#packs"><span>ARCHITECT</span><strong>$15</strong></a>
+          <a class="hero-tier hero-tier--broadcast" href="#packs"><span>BROADCAST</span><strong>$25</strong></a>
         </div>
         <div class="hero-actions">
           <a class="btn btn-primary" href="Resonance_First_Signal_Starter_Pack.pdf" download>
@@ -386,10 +386,10 @@ footer strong { color: var(--gold); }
           <path d="M20 280 C 70 220, 110 220, 150 280 S 230 340, 280 280 S 370 220, 420 280 S 500 340, 540 280" fill="none" stroke="rgba(99,230,210,.45)" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <div class="card-fan">
-          <img class="c-crew" src="art/card-crew.webp" width="420" height="587" alt="Crew card: Vesper Station turn summary and Harmony goals." decoding="async">
-          <img class="c-low" src="art/card-signal-drum.webp" width="420" height="587" alt="Signal Drum card: Low band, +2 Signal." decoding="async">
-          <img class="c-mid" src="art/card-echo-chamber.webp" width="420" height="586" alt="Echo Chamber card: Mid band, +1 Harmony and draw 1 card." decoding="async">
-          <img class="c-high" src="art/card-phase-tuner.webp" width="420" height="587" alt="Phase Tuner card: High band, +2 Harmony." decoding="async">
+          <img class="c-crew" src="art/card-crew-320.webp" width="420" height="587" alt="Crew card: Vesper Station turn summary and Harmony goals." decoding="async">
+          <img class="c-low" src="art/card-signal-drum-320.webp" width="420" height="587" alt="Signal Drum card: Low band, +2 Signal." decoding="async">
+          <img class="c-mid" src="art/card-echo-chamber-320.webp" width="420" height="586" alt="Echo Chamber card: Mid band, +1 Harmony and draw 1 card." decoding="async">
+          <img class="c-high" src="art/card-phase-tuner-320.webp" width="420" height="587" alt="Phase Tuner card: High band, +2 Harmony." decoding="async">
         </div>
       </div>
     </div>
@@ -407,20 +407,20 @@ footer strong { color: var(--gold); }
       </div>
       <div class="preview-cards">
         <div class="preview-cards-row">
-          <img src="art/card-pulse.webp" width="420" height="587" loading="lazy" decoding="async" alt="Pulse card, Low band: +1 Signal.">
-          <img src="art/card-echo-chamber.webp" width="420" height="586" loading="lazy" decoding="async" alt="Echo Chamber card, Mid band: +1 Harmony and draw 1 card.">
-          <img src="art/card-tune.webp" width="420" height="587" loading="lazy" decoding="async" alt="Tune card, High band: +1 Harmony.">
+          <img src="art/card-pulse-180.webp" width="420" height="587" loading="lazy" decoding="async" alt="Pulse card, Low band: +1 Signal.">
+          <img src="art/card-echo-chamber-180.webp" width="420" height="586" loading="lazy" decoding="async" alt="Echo Chamber card, Mid band: +1 Harmony and draw 1 card.">
+          <img src="art/card-tune-180.webp" width="420" height="587" loading="lazy" decoding="async" alt="Tune card, High band: +1 Harmony.">
         </div>
         <p class="preview-cards-cap">Real cards from the free demo: Pulse, Echo Chamber and Tune.</p>
       </div>
     </div>
     <figure>
-      <img src="previews/first-signal-pages.jpg" width="1600" height="496" decoding="async"
+      <img src="previews/first-signal-pages.jpg" srcset="previews/first-signal-pages-480.jpg 480w, previews/first-signal-pages-640.jpg 640w, previews/first-signal-pages-1200.jpg 1200w, previews/first-signal-pages.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 1228px) calc(100vw - 72px), 1156px" width="1600" height="496" decoding="async"
         alt="Five pages of the free Resonance: First Signal demo: quick rules, two crew starter sheets, nine station cards and the Vault Core and Array tile sheet.">
       <figcaption>All five pages of the free demo, in print order.</figcaption>
     </figure>
     <figure>
-      <img src="previews/first-signal-cards.jpg" width="1600" height="1172" loading="lazy" decoding="async"
+      <img src="previews/first-signal-cards.jpg" srcset="previews/first-signal-cards-480.jpg 480w, previews/first-signal-cards-640.jpg 640w, previews/first-signal-cards-1200.jpg 1200w, previews/first-signal-cards.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 1228px) calc(100vw - 72px), 1156px" width="1600" height="1172" loading="lazy" decoding="async"
         alt="Close-up of the First Signal crew starter sheet and the nine station cards, with crop marks.">
       <figcaption>Crew starter sheet and the nine station cards. Cards are 63 × 88 mm with crop marks.</figcaption>
     </figure>
@@ -446,15 +446,15 @@ footer strong { color: var(--gold); }
       </div>
       <div class="preview-cards">
         <div class="preview-cards-row">
-          <img src="art/pack-broadcast-drift-sail.webp" width="480" height="670" loading="lazy" decoding="async" alt="Drift Sail card from the Deep Sky expansion.">
-          <img src="art/pack-broadcast-hollow-moon.webp" width="480" height="670" loading="lazy" decoding="async" alt="Hollow Moon card from the Deep Sky expansion.">
-          <img src="art/pack-broadcast-event-horizon.webp" width="480" height="670" loading="lazy" decoding="async" alt="Event Horizon card from the Deep Sky expansion.">
+          <img src="art/pack-broadcast-drift-sail-160.webp" width="480" height="670" loading="lazy" decoding="async" alt="Drift Sail card from the Deep Sky expansion.">
+          <img src="art/pack-broadcast-hollow-moon-160.webp" width="480" height="670" loading="lazy" decoding="async" alt="Hollow Moon card from the Deep Sky expansion.">
+          <img src="art/pack-broadcast-event-horizon-160.webp" width="480" height="670" loading="lazy" decoding="async" alt="Event Horizon card from the Deep Sky expansion.">
         </div>
         <p class="preview-cards-cap">Sample cards from the Deep Sky expansion: Drift Sail, Hollow Moon and Event Horizon.</p>
       </div>
     </div>
     <figure>
-      <img src="previews/deepsky-demo-pages.jpg" width="1600" height="1579" loading="lazy" decoding="async"
+      <img src="previews/deepsky-demo-pages.jpg" srcset="previews/deepsky-demo-pages-480.jpg 480w, previews/deepsky-demo-pages-640.jpg 640w, previews/deepsky-demo-pages-1200.jpg 1200w, previews/deepsky-demo-pages.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 1228px) calc(100vw - 72px), 1156px" width="1600" height="1579" loading="lazy" decoding="async"
         alt="Six pages of the free Resonance: Deep Sky demo: The Quiet Drift rules, Listener and Voyager crew starter sheets, nine station cards and two tile sheets.">
       <figcaption>All six pages of the Deep Sky demo. The three Deep Sky scenarios are first drafts and have not been playtested at a table.</figcaption>
     </figure>
@@ -479,15 +479,15 @@ footer strong { color: var(--gold); }
       </div>
       <div class="preview-cards">
         <div class="preview-cards-row">
-          <img src="art/pack-crew-beacon-array.webp" width="480" height="670" loading="lazy" decoding="async" alt="Beacon Array card from the full base game.">
-          <img src="art/pack-crew-star-chart.webp" width="480" height="670" loading="lazy" decoding="async" alt="Star Chart card from the full base game.">
-          <img src="art/pack-crew-final-note.webp" width="480" height="670" loading="lazy" decoding="async" alt="Final Note card from the full base game.">
+          <img src="art/pack-crew-beacon-array-160.webp" width="480" height="670" loading="lazy" decoding="async" alt="Beacon Array card from the full base game.">
+          <img src="art/pack-crew-star-chart-160.webp" width="480" height="670" loading="lazy" decoding="async" alt="Star Chart card from the full base game.">
+          <img src="art/pack-crew-final-note-160.webp" width="480" height="670" loading="lazy" decoding="async" alt="Final Note card from the full base game.">
         </div>
         <p class="preview-cards-cap">Sample cards from the full base game: Beacon Array, Star Chart and Final Note.</p>
       </div>
     </div>
     <figure>
-      <img src="previews/base-game-pages.jpg" width="1600" height="2325" loading="lazy" decoding="async"
+      <img src="previews/base-game-pages.jpg" srcset="previews/base-game-pages-480.jpg 480w, previews/base-game-pages-640.jpg 640w, previews/base-game-pages-1200.jpg 1200w, previews/base-game-pages.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 1228px) calc(100vw - 72px), 1156px" width="1600" height="2325" loading="lazy" decoding="async"
         alt="Sample pages from the full base game: rulebook cover, card faces, Vault Core tile and crew boards.">
       <figcaption>Sample pages from the paid base game: rulebook cover, card faces, Vault Core tile and crew boards.</figcaption>
     </figure>
@@ -514,7 +514,7 @@ footer strong { color: var(--gold); }
           <span class="tag">CREW · $9</span>
           <h3>Crew Pack</h3>
           <div class="price">$9 <small>USD</small></div>
-          <img class="tier-thumb" src="art/pack-crew-star-chart.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
+          <img class="tier-thumb" src="art/pack-crew-star-chart-160.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
         </div>
         <div class="tier-body">
           <p class="who">The complete base game. Pick this if you just want to print and play.</p>
@@ -533,7 +533,7 @@ footer strong { color: var(--gold); }
           <span class="tag">ARCHITECT · $15</span>
           <h3>Architect Pack</h3>
           <div class="price">$15 <small>USD</small></div>
-          <img class="tier-thumb" src="art/pack-architect-crew-frame.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
+          <img class="tier-thumb" src="art/pack-architect-crew-frame-160.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
         </div>
         <div class="tier-body">
           <p class="who">Everything in CREW, plus the tools to design your own cards, crews and tiles.</p>
@@ -552,7 +552,7 @@ footer strong { color: var(--gold); }
           <span class="tag">BROADCAST · $25</span>
           <h3>Broadcast Pack</h3>
           <div class="price">$25 <small>USD</small></div>
-          <img class="tier-thumb" src="art/pack-broadcast-hollow-moon.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
+          <img class="tier-thumb" src="art/pack-broadcast-hollow-moon-160.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
         </div>
         <div class="tier-body">
           <p class="who">Everything in ARCHITECT, plus the Deep Sky expansion and Designer's Notes.</p>

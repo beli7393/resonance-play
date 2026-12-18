@@ -2,7 +2,7 @@
    No external dependency: one local service worker and the browser Cache API. */
 "use strict";
 
-var CACHE = "resonance-offline-v2";
+var CACHE = "resonance-offline-v3";
 var CORE = [
   "./",
   "index.html",
@@ -10,11 +10,11 @@ var CORE = [
   "site.css",
   "fonts/unbounded-latin.woff2",
   "fonts/instrument-sans-latin.woff2",
-  "art/card-crew.webp",
-  "art/card-signal-drum.webp",
-  "art/card-echo-chamber.webp",
-  "art/card-phase-tuner.webp",
-  "previews/first-signal-cards.jpg"
+  "art/card-crew-320.webp",
+  "art/card-signal-drum-320.webp",
+  "art/card-echo-chamber-320.webp",
+  "art/card-phase-tuner-320.webp",
+  "previews/first-signal-cards-640.jpg"
 ];
 
 self.addEventListener("install", function (event) {
