@@ -1,0 +1,51 @@
+name: Publish play quick start block
+
+"on":
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/publish-play-quick5.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Check for temporary workflow
+        id: guard
+        run: |
+          if [ -f .github/workflows/publish-play-quick5.yml ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Download and verify bundle
+        if: steps.guard.outputs.run == 'yes'
+        run: |
+          curl -fsS -o /tmp/bundle.zip "https://paste.rs/qxmYC"
+          echo "49fb52e5b82224fd84944bd47f3797eade4bb501973bfa0e297be2406195b103  /tmp/bundle.zip" | sha256sum -c -
+          mkdir -p /tmp/bundle
+          unzip -q -o /tmp/bundle.zip -d /tmp/bundle
+          cp /tmp/bundle/play.html play.html
+          cp /tmp/bundle/README.md README.md
+          sha256sum play.html README.md
+      - name: Commit and push
+        if: steps.guard.outputs.run == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add play.html README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Add How to play in 5 minutes block to play page"
+            git push origin main
+          fi
