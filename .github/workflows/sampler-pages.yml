@@ -1,0 +1,40 @@
+name: Publish free sampler
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sampler-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797572687.35adf63f27a0e11b/w9AjGY44PsTk/sampler-publish.zip' -o /tmp/sampler.zip
+          echo '824e0fddd920166cce3d341cb5aa024278fe4cbbf977f57db251358525220345  /tmp/sampler.zip' | sha256sum -c -
+      - name: Unpack and verify
+        run: |
+          mkdir -p /tmp/sampler-out
+          unzip -q /tmp/sampler.zip -d /tmp/sampler-out
+          cd /tmp/sampler-out
+          echo 'b4c9bcaf377f7b762ed85ab9c386e50b6203bcf4f0c2c5a9e7acd1d8ca9e1b97  index.html' | sha256sum -c -
+          echo 'ada150a292fea92addc217ca4c0abcb16743aab633a4e218784a8cd89857f67d  resonance-free-sampler.pdf' | sha256sum -c -
+          echo '370958bc78d96f3f0c432e035d8f9b0d287daa97d004347bcf1fd41cd8eaee2a  README.md' | sha256sum -c -
+          cp index.html resonance-free-sampler.pdf README.md "$GITHUB_WORKSPACE/"
+      - name: Commit files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html resonance-free-sampler.pdf README.md
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add free 3-card sampler PDF and home download link'
+          git push origin HEAD:main
