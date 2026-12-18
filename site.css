@@ -51,6 +51,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 img { max-width: 100%; display: block; }
+picture { display: block; }
 a { color: var(--blue-d); }
 button, input { font: inherit; }
 [hidden] { display: none !important; }
