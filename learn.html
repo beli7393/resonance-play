@@ -27,103 +27,200 @@
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <style>
-/* Styles used only by the short Learn to Play page. It is built to fit one
-   phone screen (390 x 844, 360 x 800 and 375 x 667) without scrolling. */
-.learn-page { background: var(--paper); }
+/* Learn page: same visual language as the home page, using real repo art. */
 .learn-hero {
-  position: relative; overflow: hidden; isolation: isolate;
-  background: var(--ink); color: #fff; padding: 26px 0 22px;
+  padding: 44px 0 0;
+  background:
+    radial-gradient(48% 62% at 78% 46%, rgba(242, 184, 75, .22), transparent 64%),
+    radial-gradient(40% 52% at 100% 4%, rgba(196, 61, 142, .30), transparent 66%),
+    radial-gradient(46% 58% at 2% 100%, rgba(43, 103, 224, .28), transparent 68%),
+    linear-gradient(180deg, #050A18 0%, #070D1D 56%, #0A1027 100%);
 }
 .learn-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -2;
   background:
-    radial-gradient(55% 80% at 92% 0%, rgba(115, 80, 232, .36), transparent 62%),
-    radial-gradient(45% 70% at 2% 100%, rgba(196, 61, 142, .24), transparent 65%),
-    radial-gradient(45% 60% at 42% 0%, rgba(43, 103, 224, .26), transparent 70%);
+    radial-gradient(52% 70% at 78% 46%, rgba(242, 184, 75, .30), transparent 62%),
+    radial-gradient(44% 58% at 98% 4%, rgba(196, 61, 142, .30), transparent 66%),
+    radial-gradient(44% 56% at 4% 100%, rgba(43, 103, 224, .34), transparent 68%),
+    radial-gradient(34% 46% at 36% 0%, rgba(115, 80, 232, .30), transparent 70%);
 }
 .learn-hero::after {
-  content: ""; position: absolute; inset: 0; z-index: -2; opacity: .5;
-  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), transparent 90%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), transparent 90%);
+  opacity: .75;
+  background-image:
+    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, .8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 46% 68%, rgba(99, 230, 210, .7) 0 1.3px, transparent 1.8px),
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 220px 190px, 310px 260px, 270px 230px, 64px 64px, 64px 64px;
+  background-position: 0 0, 30px 40px, 0 0, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
 }
-.learn-hero .wrap { position: relative; z-index: 1; }
-.learn-hero .eyebrow { margin: 0 0 10px; padding: 5px 11px; font-size: 11.5px; }
+.learn-hero-waves {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none; opacity: .6;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
+  animation: learn-wave-drift 18s ease-in-out infinite alternate;
+}
+@keyframes learn-wave-drift {
+  from { transform: translate3d(-12px, 0, 0); }
+  to { transform: translate3d(12px, 0, 0); }
+}
+.learn-hero .hero-grid { padding-bottom: 44px; }
 .learn-hero h1 {
-  font-family: "Unbounded", sans-serif; font-weight: 900;
-  font-size: clamp(27px, 4.3vw, 46px); line-height: 1; letter-spacing: -.04em;
-  margin: 0; color: #fff;
-  text-shadow: .035em .035em 0 rgba(43, 103, 224, .55), .07em .07em 0 rgba(196, 61, 142, .32);
+  font-size: clamp(34px, 4.6vw, 62px); line-height: .98; letter-spacing: -.045em;
+  text-shadow:
+    0 .022em 0 #3A78F2,
+    0 .044em 0 #7350E8,
+    0 .066em 0 #C43D8E,
+    0 .095em .078em rgba(1, 4, 12, .8),
+    0 0 .4em rgba(99, 230, 210, .16);
 }
-.learn-hero .lead { font-size: clamp(13.5px, 1.35vw, 17px); line-height: 1.45; color: #D8E1F2; margin: 8px 0 0; max-width: 780px; }
+.learn-hero .hero-copy .lead { margin-bottom: 18px; }
+.learn-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
+.learn-hero .hero-art { min-height: 430px; }
+.learn-hero .card-fan { --card-w: clamp(150px, 16.5vw, 205px); --spread: 1; height: 400px; max-width: 540px; }
+.learn-hero .card-fan::before {
+  content: ""; position: absolute; left: 50%; top: 50%; z-index: 0;
+  width: 82%; height: 92%; transform: translate(-50%, -50%) rotate(7deg);
+  border-radius: 22px; pointer-events: none;
+  background: linear-gradient(145deg, rgba(99, 230, 210, .16), rgba(255, 255, 255, .02) 36%, rgba(242, 184, 75, .13) 62%, rgba(196, 61, 142, .21));
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .35), inset 0 0 46px rgba(99, 230, 210, .08), 0 0 40px rgba(115, 80, 232, .14);
+}
+.learn-hero .card-fan img {
+  box-shadow: 0 26px 50px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .22), 0 18px 46px var(--card-glow, rgba(115, 80, 232, .4));
+}
+.learn-hero .card-fan .c-crew { --card-glow: rgba(43, 103, 224, .46); }
+.learn-hero .card-fan .c-low { --card-glow: rgba(43, 103, 224, .42); }
+.learn-hero .card-fan .c-mid { --card-glow: rgba(115, 80, 232, .56); }
+.learn-hero .card-fan .c-high { --card-glow: rgba(196, 61, 142, .56); }
+.learn-hero .card-fan:hover img {
+  box-shadow: 0 34px 60px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .34), 0 20px 64px var(--card-glow, rgba(115, 80, 232, .5));
+}
 
-.learn-body { padding: 14px 0 18px; }
-.learn-goal {
-  display: flex; flex-wrap: wrap; gap: 3px 12px; align-items: baseline;
-  background: var(--paper-2); border: 2px solid var(--ink); border-radius: 14px;
-  padding: 9px 14px; box-shadow: 4px 4px 0 var(--gold); margin-bottom: 12px;
+/* Price chips (same as home). */
+.hero-tiers { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.hero-tier {
+  --tier-accent: var(--blue);
+  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-width: 108px; min-height: 52px; padding: 7px 14px 8px; border-radius: 12px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .22); border-top: 3px solid var(--tier-accent);
+  color: #fff; text-decoration: none;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.learn-goal .kicker { margin: 0; font-size: 12px; flex: none; }
-.learn-goal p:last-child { margin: 0; font-size: 14px; line-height: 1.42; color: #3E4A60; }
+.hero-tier--crew { --tier-accent: var(--blue); }
+.hero-tier--architect { --tier-accent: var(--mint); }
+.hero-tier--broadcast { --tier-accent: var(--magenta); }
+.hero-tier span { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 9px; line-height: 1.2; letter-spacing: .11em; color: #C8D3E6; }
+.hero-tier strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 18px; line-height: 1.05; letter-spacing: -.03em; color: var(--gold); }
+.hero-tier:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .5); border-top-color: var(--tier-accent); box-shadow: 0 10px 24px rgba(0, 0, 0, .3), 0 0 22px -8px var(--tier-accent); }
+
+/* Lesson blocks. */
+.learn-lesson {
+  position: relative; padding: 60px 0 64px;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(46% 42% at 100% 0%, rgba(115, 80, 232, .10), transparent 70%),
+    radial-gradient(40% 38% at 0% 100%, rgba(43, 103, 224, .08), transparent 72%),
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 44px, rgba(43, 103, 224, .06) 44px 45px),
+    radial-gradient(circle at 22% 18%, rgba(7, 13, 29, .10) 0 1px, transparent 1.6px);
+  background-size: auto, auto, auto, 170px 160px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+.learn-lesson::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+}
+.learn-head { margin-bottom: 24px; }
+.learn-head h2 { text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12); }
+.learn-head h2::after {
+  content: ""; display: block; width: 88px; height: 5px; margin-top: 14px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+}
+.learn-goal {
+  position: relative; margin: 0 0 22px; padding: 20px 24px 20px 22px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(242, 184, 75, .20), transparent 60%),
+    linear-gradient(180deg, #FFFDF8 0%, var(--paper-2) 100%);
+  border: 2px solid var(--ink); border-left: 8px solid var(--gold); border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--gold);
+}
+.learn-goal .kicker {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 5px 11px;
+  border-radius: 999px; background: var(--ink); color: var(--gold);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; line-height: 1.2;
+}
+.learn-goal .kicker::before { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+.learn-goal p:last-child { margin: 0; font-size: 17.5px; line-height: 1.5; color: #2B3648; }
 .learn-goal strong { color: var(--ink); }
 
 .learn-steps {
-  list-style: none; margin: 0 0 10px; padding: 0;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  list-style: none; margin: 0 0 18px; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
 }
 .learn-step {
-  background: var(--paper-2); border: 2px solid var(--ink); border-radius: 16px;
-  padding: 10px 8px 12px; box-shadow: 4px 4px 0 var(--ink);
+  --accent: var(--blue); --accent-ink: var(--blue-d); --accent-soft: rgba(43, 103, 224, .12);
+  position: relative; overflow: hidden;
+  background: var(--paper-2); border: 2px solid var(--ink); border-radius: 20px;
+  padding: 18px 14px 16px; box-shadow: 6px 6px 0 var(--accent);
   display: flex; flex-direction: column; align-items: center; text-align: center;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.learn-step-top { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.learn-step:nth-child(2) { --accent: var(--violet); --accent-ink: #4B2DB8; --accent-soft: rgba(115, 80, 232, .12); }
+.learn-step:nth-child(3) { --accent: var(--magenta); --accent-ink: #9A2C6E; --accent-soft: rgba(196, 61, 142, .12); }
+.learn-step::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+.learn-step:hover { transform: translateY(-3px); box-shadow: 8px 8px 0 var(--accent); }
+.learn-step-top { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .learn-num {
-  width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff;
-  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 11px; line-height: 1;
+  width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff;
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 12px; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center; flex: none;
 }
 .learn-tag {
-  font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
-  color: var(--blue-d); background: rgba(43, 103, 224, .1); border-radius: 999px; padding: 4px 8px; line-height: 1.2;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 4px 9px; line-height: 1.2;
 }
-.learn-step:nth-child(2) .learn-tag { color: #5B3BC4; background: rgba(115, 80, 232, .11); }
-.learn-step:nth-child(3) .learn-tag { color: #A02C71; background: rgba(196, 61, 142, .11); }
 .learn-step figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
 .learn-step img {
-  display: block; width: clamp(76px, 24vw, 150px); height: auto;
-  border-radius: 8px; box-shadow: 0 8px 18px rgba(7, 13, 29, .28), 0 0 0 1px rgba(7, 13, 29, .12);
+  display: block; width: clamp(96px, 13vw, 150px); height: auto;
+  border-radius: 9px;
+  box-shadow: 0 14px 26px rgba(7, 13, 29, .3), 0 0 0 1px rgba(7, 13, 29, .12), 0 0 26px -8px var(--accent);
+  transition: transform .25s ease;
 }
-.learn-step figcaption { margin-top: 7px; font-size: 12.5px; line-height: 1.34; color: #3E4A60; }
+.learn-step:hover img { transform: translateY(-4px) rotate(-1.5deg); }
+.learn-step figcaption { margin-top: 10px; font-size: 14px; line-height: 1.38; color: #3E4A60; }
 .learn-step figcaption strong { color: var(--ink); }
 .learn-step figcaption span { display: block; }
 
 .learn-sum {
-  margin: 0 0 10px; font-size: 13.5px; line-height: 1.42; color: #3E4A60;
-  background: rgba(242, 184, 75, .18); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; padding: 7px 12px;
+  margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: #2B3648;
+  background: rgba(242, 184, 75, .18); border-left: 5px solid var(--gold); border-radius: 0 14px 14px 0; padding: 12px 16px;
 }
 .learn-sum strong { color: var(--ink); }
 
 .learn-array {
-  display: flex; align-items: center; gap: 12px; margin: 0 0 10px;
-  background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 12px;
+  display: flex; align-items: center; gap: 18px; margin: 0 0 22px; padding: 16px 20px;
+  background: linear-gradient(135deg, #0D1730 0%, #111E3D 58%, #1A1740 100%);
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 18px; color: #D3DCEA;
+  box-shadow: 0 16px 34px -18px rgba(7, 13, 29, .5);
 }
 .learn-array-cards { display: flex; flex: none; align-items: center; }
 .learn-array-cards img {
-  width: clamp(46px, 11vw, 66px); height: auto; border-radius: 5px; display: block;
-  box-shadow: 0 4px 10px rgba(7, 13, 29, .22), 0 0 0 1px rgba(7, 13, 29, .12);
+  width: 64px; height: auto; border-radius: 6px; display: block;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .22);
 }
-.learn-array-cards img + img { margin-left: -11px; }
-.learn-array p { margin: 0; font-size: 12.5px; line-height: 1.4; color: #3E4A60; }
-.learn-array strong { color: var(--ink); }
+.learn-array-cards img + img { margin-left: -14px; }
+.learn-array p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.learn-array strong { color: #fff; }
 
-.learn-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.learn-actions .btn { min-height: 44px; padding: 10px 18px; font-size: 14.5px; }
-
-.learn-sampler-wrap { margin-top: 10px; }
+.learn-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.learn-actions .btn { min-height: 46px; }
+.learn-sampler-wrap { margin-top: 14px; }
 .learn-sampler {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 46px;
-  padding: 10px 18px 10px 15px; border-radius: 14px; border: 2px solid var(--ink);
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  padding: 11px 18px 11px 15px; border-radius: 14px; border: 2px solid var(--ink);
   background: linear-gradient(135deg, #A6F4E8 0%, var(--mint) 55%, #4FD6C2 100%);
   color: var(--ink); font-family: "Instrument Sans", sans-serif; font-weight: 700;
   font-size: 15px; line-height: 1.2; text-decoration: none;
@@ -135,232 +232,92 @@
 .learn-sampler:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .learn-sampler svg { width: 18px; height: 18px; flex: none; }
 
-.learn-footer { padding: 12px 0 14px !important; }
-.learn-footer .wrap { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 11.5px; line-height: 1.5; }
+/* Packs: same tier cards as the home page. */
+.learn-packs { padding: 72px 0 80px; }
+.tier-top { padding-right: 104px; }
+.tier h3 { font-size: 22px; }
+.tier-thumb {
+  position: absolute; right: 16px; top: 50%; width: 74px; height: auto; z-index: 1;
+  transform: translateY(-50%) rotate(6deg); border-radius: 8px; border: 2px solid rgba(255, 255, 255, .62);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, .38), 0 0 22px -6px rgba(255, 255, 255, .35); pointer-events: none;
+}
+.learn-packs .tier .who { min-height: 48px; }
+.learn-packs .tier ul { margin-bottom: 16px; }
+.learn-packs .tier .buy-btn { text-align: center; justify-content: center; }
+.learn-footer .wrap { font-size: 13px; }
 
-@media (min-width: 700px) {
-  .learn-hero { padding: 40px 0 32px; }
-  .learn-body { padding: 22px 0 26px; }
-  .learn-goal { padding: 12px 18px; margin-bottom: 16px; }
-  .learn-goal p:last-child { font-size: 15px; }
-  .learn-steps { gap: 16px; margin-bottom: 14px; }
-  .learn-step { padding: 14px 12px 14px; border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); }
-  .learn-step-top { margin-bottom: 10px; }
-  .learn-tag { font-size: 11.5px; padding: 4px 10px; }
-  .learn-step figcaption { font-size: 14px; margin-top: 9px; }
-  .learn-sum { font-size: 15px; padding: 10px 16px; margin-bottom: 14px; }
-  .learn-array { gap: 16px; padding: 10px 16px; margin-bottom: 14px; }
-  .learn-array-cards img + img { margin-left: -6px; }
-  .learn-array p { font-size: 14.5px; }
-  .learn-actions .btn { font-size: 15px; min-height: 46px; padding: 11px 20px; }
-  .learn-footer .wrap { font-size: 12.5px; }
+@media (max-width: 1040px) {
+  .tier-thumb { width: 64px; right: 14px; }
+  .tier-top { padding-right: 88px; }
+  .tier h3 { font-size: 20px; }
+}
+@media (max-width: 900px) {
+  .learn-hero .hero-art { min-height: 360px; }
+  .learn-hero .card-fan { --card-w: clamp(128px, 30vw, 170px); --spread: .72; height: 330px; }
+  .learn-hero .card-fan::before { border-radius: 18px; }
 }
 @media (max-width: 640px) {
-  .learn-hero { padding: 11px 0 10px; }
-  .learn-hero .eyebrow { margin-bottom: 8px; }
-  .learn-hero h1 { font-size: clamp(25px, 7.5vw, 31px); }
-  .learn-hero .lead { margin-top: 6px; }
-  .learn-body { padding: 5px 0 5px; }
-  .learn-goal { padding: 8px 11px; margin-bottom: 5px; }
-  .learn-goal p:last-child { font-size: 12.8px; line-height: 1.36; }
-  .learn-steps { gap: 7px; margin-bottom: 5px; }
-  .learn-step { padding: 8px 5px 9px; border-radius: 13px; box-shadow: 3px 3px 0 var(--ink); }
-  .learn-step-top { gap: 4px; margin-bottom: 6px; }
-  .learn-num { width: 19px; height: 19px; font-size: 10px; }
+  .learn-hero { padding: 20px 0 0; }
+  .learn-hero .hero-grid { gap: 8px; padding-bottom: 26px; }
+  .learn-hero h1 { font-size: clamp(27px, 8.2vw, 36px); letter-spacing: -.045em; }
+  .learn-hero .hero-copy .lead { font-size: 15.5px; line-height: 1.48; margin-bottom: 14px; }
+  .learn-hero .hero-art { min-height: 236px; }
+  .learn-hero .card-fan { --card-w: 104px; --spread: .58; height: 226px; }
+  .learn-hero .card-fan::before { border-radius: 16px; transform: translate(-50%, -50%) rotate(5deg); }
+  .hero-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .hero-tier { min-width: 0; min-height: 48px; padding: 6px 9px 7px; border-radius: 10px; }
+  .hero-tier span { font-size: 8px; letter-spacing: .08em; }
+  .hero-tier strong { font-size: 16px; }
+  .learn-lesson { padding: 42px 0 46px; }
+  .learn-head { margin-bottom: 18px; }
+  .learn-head h2 { font-size: clamp(26px, 8vw, 34px); }
+  .learn-head h2::after { width: 66px; height: 4px; margin-top: 11px; }
+  .learn-goal { padding: 14px 14px 14px 13px; margin-bottom: 16px; border-left-width: 6px; border-radius: 14px; box-shadow: 4px 4px 0 var(--gold); }
+  .learn-goal .kicker { font-size: 10.5px; padding: 4px 9px; margin-bottom: 7px; }
+  .learn-goal p:last-child { font-size: 14.5px; line-height: 1.45; }
+  .learn-steps { gap: 8px; margin-bottom: 14px; }
+  .learn-step { padding: 11px 6px 11px; border-radius: 14px; box-shadow: 4px 4px 0 var(--accent); }
+  .learn-step:hover { transform: none; box-shadow: 4px 4px 0 var(--accent); }
+  .learn-step::before { height: 4px; }
+  .learn-step-top { gap: 4px; margin-bottom: 8px; }
+  .learn-num { width: 20px; height: 20px; font-size: 10px; }
   .learn-tag { font-size: 9px; padding: 3px 6px; letter-spacing: .02em; }
-  .learn-step img { width: clamp(66px, 18.5vw, 80px); border-radius: 6px; }
-  .learn-step figcaption { font-size: 11px; line-height: 1.28; margin-top: 6px; }
-  .learn-sum { font-size: 12px; line-height: 1.35; padding: 6px 9px; margin-bottom: 5px; }
-  .learn-array { gap: 8px; padding: 6px 9px; margin-bottom: 5px; border-radius: 11px; }
-  .learn-array-cards img { width: clamp(40px, 10.5vw, 50px); }
+  .learn-step img { width: clamp(72px, 21vw, 96px); border-radius: 7px; }
+  .learn-step:hover img { transform: none; }
+  .learn-step figcaption { font-size: 11.5px; line-height: 1.3; margin-top: 7px; }
+  .learn-sum { font-size: 13px; line-height: 1.42; padding: 9px 11px; margin-bottom: 14px; border-radius: 0 11px 11px 0; }
+  .learn-array { gap: 12px; padding: 12px 13px; margin-bottom: 16px; border-radius: 14px; }
+  .learn-array-cards img { width: 46px; }
   .learn-array-cards img + img { margin-left: -10px; }
-  .learn-array p { font-size: 11px; line-height: 1.32; }
-  .learn-actions { gap: 7px; }
-  .learn-actions .btn { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 8px 8px; font-size: 11.8px; gap: 5px; white-space: normal; }
-  .learn-sampler-wrap { margin-top: 6px; }
-  .learn-sampler { display: flex; width: 100%; justify-content: center; min-height: 44px; padding: 8px 10px; font-size: 12.5px; gap: 7px; border-radius: 11px; box-shadow: 3px 3px 0 var(--violet); }
-  .learn-sampler svg { width: 16px; height: 16px; }
-  .learn-footer { padding: 7px 0 8px !important; }
-  .learn-footer .wrap { font-size: 10.5px; gap: 4px 10px; }
-}
-/* Narrow phones (360 px wide): tighter spacing so the page still fits one screen. */
-@media (max-width: 380px) {
-  .learn-hero .wrap, .learn-body .wrap, .learn-footer .wrap { padding-left: 12px; padding-right: 12px; }
-  .learn-hero { padding: 12px 0 12px; }
-  .learn-hero .eyebrow { margin-bottom: 7px; padding: 4px 9px; font-size: 10.5px; }
-  .learn-hero h1 { font-size: 24px; }
-  .learn-hero .lead { font-size: 12px; line-height: 1.35; margin-top: 6px; }
-  .learn-body { padding: 9px 0 9px; }
-  .learn-goal { padding: 6px 9px; margin-bottom: 8px; gap: 2px 8px; }
-  .learn-goal .kicker { font-size: 11px; }
-  .learn-goal p:last-child { font-size: 11.5px; line-height: 1.32; }
-  .learn-steps { gap: 6px; margin-bottom: 7px; }
-  .learn-step { padding: 6px 4px 7px; }
-  .learn-step-top { margin-bottom: 5px; gap: 3px; }
-  .learn-num { width: 17px; height: 17px; font-size: 9px; }
-  .learn-tag { font-size: 8.5px; padding: 2px 5px; }
-  .learn-step img { width: clamp(60px, 19vw, 74px); }
-  .learn-step figcaption { font-size: 10px; line-height: 1.25; margin-top: 5px; }
-  .learn-sum { font-size: 11px; line-height: 1.3; padding: 5px 8px; margin-bottom: 7px; }
-  .learn-array { padding: 5px 8px; margin-bottom: 7px; gap: 7px; }
-  .learn-array-cards img { width: 38px; }
-  .learn-array p { font-size: 10px; line-height: 1.28; }
-  .learn-actions { gap: 6px; }
-  .learn-actions .btn { min-height: 38px; padding: 6px 6px; font-size: 11px; }
-  .learn-footer { padding: 7px 0 8px !important; }
-  .learn-footer .wrap { font-size: 9.5px; }
-}
-/* Short phones (e.g. 375 x 667): compact mode so the whole lesson stays on one screen. */
-@media (max-height: 720px) {
-  .learn-page .top .wrap { min-height: 52px; }
-  .learn-page .brand .mark { width: 32px; height: 32px; }
-  .learn-page .brand-text { font-size: 17px; }
-  .learn-page .mobile-menu summary { min-height: 40px; height: 40px; }
-  .learn-hero { padding: 7px 0 8px; }
-  .learn-hero .eyebrow { margin-bottom: 5px; padding: 3px 8px; font-size: 10px; }
-  .learn-hero h1 { font-size: 22px; }
-  .learn-hero .lead { font-size: 11.5px; line-height: 1.3; margin-top: 4px; }
-  .learn-body { padding: 7px 0 7px; }
-  .learn-goal { padding: 5px 8px; margin-bottom: 6px; gap: 2px 7px; }
-  .learn-goal .kicker { font-size: 10.5px; }
-  .learn-goal p:last-child { font-size: 11px; line-height: 1.28; }
-  .learn-steps { gap: 5px; margin-bottom: 6px; }
-  .learn-step { padding: 5px 3px 6px; }
-  .learn-step-top { margin-bottom: 4px; gap: 3px; }
-  .learn-num { width: 16px; height: 16px; font-size: 8.5px; }
-  .learn-tag { font-size: 8px; padding: 2px 5px; }
-  .learn-step img { width: 58px; border-radius: 5px; }
-  .learn-step figcaption { font-size: 9.5px; line-height: 1.22; margin-top: 4px; }
-  .learn-sum { font-size: 10px; line-height: 1.26; padding: 4px 7px; margin-bottom: 6px; }
-  .learn-array { padding: 4px 7px; margin-bottom: 6px; gap: 6px; }
-  .learn-array-cards img { width: 32px; }
-  .learn-array p { font-size: 9.5px; line-height: 1.24; }
-  .learn-actions { gap: 6px; }
-  .learn-actions .btn { min-height: 36px; padding: 5px 6px; font-size: 10.5px; gap: 4px; }
-  .learn-actions .btn svg { width: 15px; height: 15px; }
-  .learn-sampler-wrap { margin-top: 3px; }
-  .learn-sampler { min-height: 36px; padding: 5px 8px; font-size: 10.5px; gap: 5px; border-radius: 9px; }
-  .learn-sampler svg { width: 14px; height: 14px; }
-  .learn-footer { padding: 4px 0 5px !important; }
-  .learn-footer .wrap { font-size: 9px; gap: 2px 8px; }
-}
-
-/* Cover-art pass. Decoration only: no words, facts, links or phone layout change. */
-.learn-hero-waves {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  z-index: -1; pointer-events: none; opacity: .55;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
-  animation: learn-wave-drift 18s ease-in-out infinite alternate;
-}
-@keyframes learn-wave-drift {
-  from { transform: translate3d(-12px, 0, 0); }
-  to { transform: translate3d(12px, 0, 0); }
-}
-.learn-hero::after {
-  opacity: .7;
-  background-image:
-    radial-gradient(circle at 16% 24%, rgba(255, 255, 255, .75) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 66% 16%, rgba(255, 255, 255, .6) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 42% 70%, rgba(99, 230, 210, .65) 0 1.3px, transparent 1.8px),
-    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
-  background-size: 220px 190px, 310px 260px, 270px 230px, 56px 56px, 56px 56px;
-  background-position: 0 0, 30px 40px, 0 0, 0 0, 0 0;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
-}
-.learn-hero h1 {
-  text-shadow:
-    0 .022em 0 #3A78F2,
-    0 .044em 0 #7350E8,
-    0 .066em 0 #C43D8E,
-    0 .095em .078em rgba(1, 4, 12, .8),
-    0 0 .4em rgba(99, 230, 210, .16);
-}
-.learn-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
-.learn-body {
-  position: relative; background-color: var(--paper);
-  background-image:
-    radial-gradient(46% 42% at 100% 0%, rgba(115, 80, 232, .10), transparent 70%),
-    radial-gradient(40% 38% at 0% 100%, rgba(43, 103, 224, .08), transparent 72%),
-    repeating-radial-gradient(circle at 100% 0%, transparent 0 44px, rgba(43, 103, 224, .06) 44px 45px),
-    radial-gradient(circle at 22% 18%, rgba(7, 13, 29, .10) 0 1px, transparent 1.6px);
-  background-size: auto, auto, auto, 170px 160px;
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-}
-.learn-body::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none;
-  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
-}
-.learn-goal {
-  position: relative;
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(242, 184, 75, .20), transparent 60%),
-    linear-gradient(180deg, #FFFDF8 0%, var(--paper-2) 100%);
-  box-shadow: 5px 5px 0 var(--gold), 0 16px 30px -22px rgba(7, 13, 29, .45);
-}
-.learn-goal .kicker {
-  gap: 7px; padding: 5px 11px; border-radius: 999px;
-  background: var(--ink); color: var(--gold); border: 1px solid var(--ink);
-  box-shadow: 0 3px 0 rgba(7, 13, 29, .14); line-height: 1.2;
-}
-.learn-goal .kicker::before {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--mint);
-  box-shadow: 0 0 12px var(--mint);
-}
-.learn-step {
-  --step-accent: var(--blue); --step-soft: rgba(43, 103, 224, .16); --step-glow: rgba(43, 103, 224, .38);
-  position: relative;
-  background:
-    radial-gradient(120% 90% at 100% 0%, var(--step-soft), transparent 58%),
-    linear-gradient(180deg, #FFFDF8 0%, var(--paper-2) 100%);
-  box-shadow: 4px 4px 0 var(--step-accent), 0 14px 22px -18px rgba(7, 13, 29, .4);
-}
-.learn-step:nth-child(2) { --step-accent: var(--violet); --step-soft: rgba(115, 80, 232, .16); --step-glow: rgba(115, 80, 232, .4); }
-.learn-step:nth-child(3) { --step-accent: var(--magenta); --step-soft: rgba(196, 61, 142, .15); --step-glow: rgba(196, 61, 142, .4); }
-.learn-step img {
-  box-shadow: 0 8px 18px rgba(7, 13, 29, .28), 0 0 0 1px rgba(7, 13, 29, .12), 0 10px 20px -8px var(--step-glow);
-}
-.learn-num { background: var(--ink); color: var(--gold); box-shadow: 0 2px 0 rgba(7, 13, 29, .24); }
-.learn-sum {
-  background: linear-gradient(90deg, rgba(242, 184, 75, .22), rgba(242, 184, 75, .12));
-  box-shadow: 0 8px 20px -16px rgba(7, 13, 29, .35);
-}
-.learn-array {
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(99, 230, 210, .12), transparent 60%),
-    var(--paper-2);
-  box-shadow: 4px 4px 0 rgba(14, 142, 130, .32);
-}
-.learn-actions .btn-primary { box-shadow: 4px 4px 0 var(--blue), 0 0 26px rgba(242, 184, 75, .2); }
-.learn-actions .btn-primary:hover { box-shadow: 7px 7px 0 var(--violet), 0 0 34px rgba(242, 184, 75, .32); }
-.learn-footer {
-  background-color: var(--ink);
-  background-image:
-    radial-gradient(55% 150% at 10% 0%, rgba(115, 80, 232, .24), transparent 65%),
-    radial-gradient(55% 150% at 92% 100%, rgba(196, 61, 142, .16), transparent 65%),
-    radial-gradient(circle at 14% 34%, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px);
-  background-size: auto, auto, 200px 160px;
-  background-repeat: no-repeat, no-repeat, repeat;
-}
-.learn-footer strong { color: var(--gold); }
-@media (min-width: 700px) {
-  .learn-step { box-shadow: 5px 5px 0 var(--step-accent), 0 16px 24px -18px rgba(7, 13, 29, .42); }
-}
-@media (max-width: 640px) {
-  .learn-goal .kicker { padding: 3px 8px; margin: -3px 0; font-size: 12px; }
-  .learn-step { box-shadow: 3px 3px 0 var(--step-accent), 0 10px 18px -16px rgba(7, 13, 29, .4); }
-  .learn-array { box-shadow: 3px 3px 0 rgba(14, 142, 130, .32); }
+  .learn-array p { font-size: 12.5px; line-height: 1.45; }
+  .learn-actions { gap: 9px; }
+  .learn-actions .btn { flex: 1 1 calc(50% - 5px); min-width: 0; min-height: 46px; padding: 10px 10px; font-size: 14px; justify-content: center; }
+  .learn-actions .btn:nth-child(3) { flex-basis: 100%; }
+  .learn-sampler-wrap { margin-top: 10px; }
+  .learn-sampler { display: flex; width: 100%; justify-content: center; min-height: 48px; padding: 10px 12px; font-size: 13.5px; gap: 8px; border-radius: 12px; box-shadow: 3px 3px 0 var(--violet); }
+  .learn-sampler svg { width: 17px; height: 17px; }
+  .learn-packs { padding: 52px 0 58px; }
+  .learn-packs .section-head { margin-bottom: 26px; }
+  .tier-top { padding: 20px 84px 18px 20px; }
+  .tier-thumb { width: 60px; right: 12px; }
+  .tier h3 { font-size: 21px; }
+  .learn-packs .tier .who { min-height: 0; }
+  .learn-footer .wrap { font-size: 12px; }
 }
 @media (max-width: 380px) {
-  .learn-goal .kicker { padding: 2px 7px; margin: -2px 0; font-size: 11px; }
-}
-@media (max-height: 720px) {
-  .learn-goal .kicker { padding: 2px 7px; margin: -2px 0; font-size: 10.5px; }
+  .learn-hero h1 { font-size: 26px; }
+  .learn-step { padding: 9px 4px 10px; }
+  .learn-step img { width: 68px; }
+  .learn-step figcaption { font-size: 10.5px; }
+  .learn-array p { font-size: 11.5px; }
+  .tier-top { padding-right: 74px; }
+  .tier-thumb { width: 52px; right: 10px; }
+  .tier h3 { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .learn-hero-waves { animation: none !important; }
+  .learn-step:hover { transform: none; }
+  .learn-step:hover img { transform: none; }
 }
 </style>
 </head>
@@ -400,7 +357,7 @@
 </header>
 
 <main id="main">
-<section class="learn-hero">
+<section class="hero learn-hero">
   <svg class="learn-hero-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="lw-warm" x1="0" y1="0" x2="1" y2="0">
@@ -426,14 +383,55 @@
     </g>
   </svg>
   <div class="wrap">
-    <p class="eyebrow"><span class="dot"></span>Learn to play · under 60 seconds</p>
-    <h1>HOW RESONANCE WORKS</h1>
-    <p class="lead">A cooperative sci-fi deck-builder for 1–4 players. Build Harmony together before the dissonance wave hits.</p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Learn to play · under 60 seconds</p>
+        <h1>HOW RESONANCE WORKS</h1>
+        <p class="lead">A cooperative sci-fi deck-builder for 1–4 players. Build Harmony together before the dissonance wave hits.</p>
+        <div class="hero-tiers" aria-label="Pack prices">
+          <a class="hero-tier hero-tier--crew" href="#packs" aria-label="See the CREW pack, 9 dollars"><span>CREW</span><strong>$9</strong></a>
+          <a class="hero-tier hero-tier--architect" href="#packs" aria-label="See the ARCHITECT pack, 15 dollars"><span>ARCHITECT</span><strong>$15</strong></a>
+          <a class="hero-tier hero-tier--broadcast" href="#packs" aria-label="See the BROADCAST pack, 25 dollars"><span>BROADCAST</span><strong>$25</strong></a>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="play.html">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            Play the demo
+          </a>
+          <a class="btn btn-ghost" href="#packs">See the packs</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg class="orbit-svg" viewBox="0 0 560 560" aria-hidden="true">
+          <circle cx="280" cy="280" r="250" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+          <circle cx="280" cy="280" r="205" fill="none" stroke="#F2B84B" stroke-width="1.5" stroke-dasharray="3 10" opacity=".65"/>
+          <circle cx="280" cy="280" r="155" fill="none" stroke="#7350E8" stroke-width="1.5" opacity=".6"/>
+          <circle cx="280" cy="280" r="105" fill="none" stroke="#2B67E0" stroke-width="1.5" opacity=".65"/>
+          <circle cx="280" cy="280" r="55" fill="none" stroke="#C43D8E" stroke-width="1.5" opacity=".7"/>
+          <circle cx="280" cy="75" r="5" fill="#F2B84B"/>
+          <circle cx="435" cy="280" r="4" fill="#7350E8"/>
+          <circle cx="280" cy="485" r="4" fill="#C43D8E"/>
+          <circle cx="125" cy="280" r="3" fill="#2B67E0"/>
+          <path d="M20 280 C 70 220, 110 220, 150 280 S 230 340, 280 280 S 370 220, 420 280 S 500 340, 540 280" fill="none" stroke="rgba(99,230,210,.45)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="card-fan">
+          <img class="c-crew" src="art/card-crew.webp" width="420" height="587" alt="Crew card: Vesper Station turn summary and Harmony goals." decoding="async">
+          <img class="c-low" src="art/card-signal-drum.webp" width="420" height="587" alt="Signal Drum card: Low band, +2 Signal." decoding="async">
+          <img class="c-mid" src="art/card-echo-chamber.webp" width="420" height="586" alt="Echo Chamber card: Mid band, +1 Harmony and draw 1 card." decoding="async">
+          <img class="c-high" src="art/card-phase-tuner.webp" width="420" height="587" alt="Phase Tuner card: High band, +2 Harmony." decoding="async">
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="learn-body" aria-label="Learn to play">
+<section class="section learn-lesson" aria-label="Learn to play">
   <div class="wrap">
+    <div class="section-head learn-head">
+      <p class="kicker">The 60-second lesson</p>
+      <h2>One turn, three cards</h2>
+    </div>
+
     <div class="learn-goal">
       <p class="kicker">The goal</p>
       <p><strong>Reach the crew goal in Harmony before the wave hits.</strong> All players share one Harmony total. You win or lose together. <strong>Solo mode:</strong> one crew, 70 Harmony, Attune each turn.</p>
@@ -488,8 +486,82 @@
     <div class="learn-sampler-wrap">
       <a class="learn-sampler" href="resonance-free-sampler.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
-        Free 3-card sampler: 1 page PDF →
+        Free 3-card sampler: 1 page PDF ›
       </a>
+    </div>
+  </div>
+</section>
+
+<section id="packs" class="section section-dark tiers-section learn-packs">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Tiers &amp; buy</p>
+      <h2>Pick your pack</h2>
+      <p class="sub">Every tier is digital: PDF files, A4 and US Letter, in a Colour version and a Low-ink version. Prices in USD.
+        Press an order button to email your order.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier tier--crew">
+        <div class="tier-top">
+          <span class="tag">CREW · $9</span>
+          <h3>Crew Pack</h3>
+          <div class="price">$9 <small>USD</small></div>
+          <img class="tier-thumb" src="art/pack-crew-star-chart.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="tier-body">
+          <p class="who">The complete base game. Pick this if you just want to print and play.</p>
+          <ul>
+            <li><strong>Full rulebook</strong> with solo mode and a full example of play</li>
+            <li><strong>90 card faces</strong>, 4 tile sheets, 4 crew boards, tokens and quick reference</li>
+            <li>A4 + US Letter · Colour + Low-ink · personal print licence</li>
+          </ul>
+          <div class="note">Print as often as you like for your own table. No shipping, no box.</div>
+          <a class="btn btn-primary buy-btn" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20CREW%20(%249)&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20CREW%20pack%20(%249%20USD).%0A%0AMy%20email%3A%20">Email an order: CREW $9</a>
+        </div>
+      </article>
+
+      <article class="tier tier--architect">
+        <div class="tier-top">
+          <span class="tag">ARCHITECT · $15</span>
+          <h3>Architect Pack</h3>
+          <div class="price">$15 <small>USD</small></div>
+          <img class="tier-thumb" src="art/pack-architect-crew-frame.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="tier-body">
+          <p class="who">Everything in CREW, plus the tools to design your own cards, crews and tiles.</p>
+          <ul>
+            <li><strong>Everything in CREW</strong></li>
+            <li><strong>24 blank card frames</strong>, 3 tile template sheets and 6 editable SVG files</li>
+            <li><strong>Maker Guide</strong>: 8 pages (A4) or 9 (US Letter)</li>
+          </ul>
+          <div class="note">The same point budget that scores all 36 base cards within about 1 point.</div>
+          <a class="btn btn-primary buy-btn" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20ARCHITECT%20(%2415)&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20ARCHITECT%20pack%20(%2415%20USD).%0A%0AMy%20email%3A%20">Email an order: ARCHITECT $15</a>
+        </div>
+      </article>
+
+      <article class="tier tier--broadcast">
+        <div class="tier-top">
+          <span class="tag">BROADCAST · $25</span>
+          <h3>Broadcast Pack</h3>
+          <div class="price">$25 <small>USD</small></div>
+          <img class="tier-thumb" src="art/pack-broadcast-hollow-moon.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="tier-body">
+          <p class="who">Everything in ARCHITECT, plus the Deep Sky expansion and Designer's Notes.</p>
+          <ul>
+            <li><strong>Everything in ARCHITECT</strong></li>
+            <li><strong>Deep Sky expansion</strong>: 30 card faces, 3 scenarios, tiles, crew boards, tokens and rulebook</li>
+            <li><strong>Designer's Notes</strong> and a group print licence for up to 12 players</li>
+          </ul>
+          <div class="note">The Deep Sky scenarios are first drafts and have not been playtested at a table.</div>
+          <a class="btn btn-primary buy-btn" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20BROADCAST%20(%2425)&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20BROADCAST%20pack%20(%2425%20USD).%0A%0AMy%20email%3A%20">Email an order: BROADCAST $25</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="order-info">
+      <p><strong>Email an order.</strong> Use a tier button above to email your order to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order">mizeandmagic@outlook.com</a>. You get a reply with a payment link, then the PDFs by email after payment. <strong>After you pay:</strong> reply to the order email with your payment reference and tier so I can match it and send your files.</p>
+      <p class="support">Want the full pack details? <a href="index.html#tiers">See the tiers and buy on the main page</a>. The free demos are always free.</p>
     </div>
   </div>
 </section>

@@ -25,10 +25,38 @@
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <style>
-/* Cover-art pass. Decoration only: no words, facts, links or layout change. */
+/* Preview page: same visual language as the home page, using real repo art. */
+.preview-hero {
+  padding: 44px 0 0;
+  background:
+    radial-gradient(48% 62% at 78% 46%, rgba(242, 184, 75, .22), transparent 64%),
+    radial-gradient(40% 52% at 100% 4%, rgba(196, 61, 142, .30), transparent 66%),
+    radial-gradient(46% 58% at 2% 100%, rgba(43, 103, 224, .28), transparent 68%),
+    linear-gradient(180deg, #050A18 0%, #070D1D 56%, #0A1027 100%);
+}
+.preview-hero::before {
+  background:
+    radial-gradient(52% 70% at 78% 46%, rgba(242, 184, 75, .30), transparent 62%),
+    radial-gradient(44% 58% at 98% 4%, rgba(196, 61, 142, .30), transparent 66%),
+    radial-gradient(44% 56% at 4% 100%, rgba(43, 103, 224, .34), transparent 68%),
+    radial-gradient(34% 46% at 36% 0%, rgba(115, 80, 232, .30), transparent 70%);
+}
+.preview-hero::after {
+  opacity: .75;
+  background-image:
+    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, .8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 46% 68%, rgba(99, 230, 210, .7) 0 1.3px, transparent 1.8px),
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 220px 190px, 310px 260px, 270px 230px, 64px 64px, 64px 64px;
+  background-position: 0 0, 30px 40px, 0 0, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
+}
 .preview-hero-waves {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  z-index: -1; pointer-events: none; opacity: .55;
+  z-index: -1; pointer-events: none; opacity: .6;
   -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, .12) 0, #000 55%, #000 100%);
   animation: preview-wave-drift 18s ease-in-out infinite alternate;
@@ -37,20 +65,9 @@
   from { transform: translate3d(-12px, 0, 0); }
   to { transform: translate3d(12px, 0, 0); }
 }
-.preview-hero::after {
-  opacity: .7;
-  background-image:
-    radial-gradient(circle at 16% 24%, rgba(255, 255, 255, .75) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 66% 16%, rgba(255, 255, 255, .6) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 42% 70%, rgba(99, 230, 210, .65) 0 1.3px, transparent 1.8px),
-    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
-  background-size: 220px 190px, 310px 260px, 270px 230px, 64px 64px, 64px 64px;
-  background-position: 0 0, 30px 40px, 0 0, 0 0, 0 0;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 68%, transparent 96%);
-}
+.preview-hero .hero-grid { padding-bottom: 44px; }
 .preview-hero h1 {
+  font-size: clamp(34px, 4.6vw, 62px); line-height: .98; letter-spacing: -.045em;
   text-shadow:
     0 .022em 0 #3A78F2,
     0 .044em 0 #7350E8,
@@ -58,7 +75,68 @@
     0 .095em .078em rgba(1, 4, 12, .8),
     0 0 .4em rgba(99, 230, 210, .16);
 }
+.preview-hero .hero-copy .lead { margin-bottom: 18px; }
 .preview-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
+.preview-hero .hero-art { min-height: 430px; }
+.preview-hero .card-fan { --card-w: clamp(150px, 16.5vw, 205px); --spread: 1; height: 400px; max-width: 540px; }
+.preview-hero .card-fan::before {
+  content: ""; position: absolute; left: 50%; top: 50%; z-index: 0;
+  width: 82%; height: 92%; transform: translate(-50%, -50%) rotate(7deg);
+  border-radius: 22px; pointer-events: none;
+  background: linear-gradient(145deg, rgba(99, 230, 210, .16), rgba(255, 255, 255, .02) 36%, rgba(242, 184, 75, .13) 62%, rgba(196, 61, 142, .21));
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .35), inset 0 0 46px rgba(99, 230, 210, .08), 0 0 40px rgba(115, 80, 232, .14);
+}
+.preview-hero .card-fan img {
+  box-shadow: 0 26px 50px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .22), 0 18px 46px var(--card-glow, rgba(115, 80, 232, .4));
+}
+.preview-hero .card-fan .c-crew { --card-glow: rgba(43, 103, 224, .46); }
+.preview-hero .card-fan .c-low { --card-glow: rgba(43, 103, 224, .42); }
+.preview-hero .card-fan .c-mid { --card-glow: rgba(115, 80, 232, .56); }
+.preview-hero .card-fan .c-high { --card-glow: rgba(196, 61, 142, .56); }
+.preview-hero .card-fan:hover img {
+  box-shadow: 0 34px 60px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .34), 0 20px 64px var(--card-glow, rgba(115, 80, 232, .5));
+}
+
+/* Price chips (same as home). */
+.hero-tiers { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.hero-tier {
+  --tier-accent: var(--blue);
+  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-width: 108px; min-height: 52px; padding: 7px 14px 8px; border-radius: 12px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .22); border-top: 3px solid var(--tier-accent);
+  color: #fff; text-decoration: none;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.hero-tier--crew { --tier-accent: var(--blue); }
+.hero-tier--architect { --tier-accent: var(--mint); }
+.hero-tier--broadcast { --tier-accent: var(--magenta); }
+.hero-tier span { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 9px; line-height: 1.2; letter-spacing: .11em; color: #C8D3E6; }
+.hero-tier strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 18px; line-height: 1.05; letter-spacing: -.03em; color: var(--gold); }
+.hero-tier:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .5); border-top-color: var(--tier-accent); box-shadow: 0 10px 24px rgba(0, 0, 0, .3), 0 0 22px -8px var(--tier-accent); }
+
+/* Section heads with real card art. */
+.preview-head-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 32px; align-items: end;
+  margin-bottom: 30px;
+}
+.preview-head-grid .section-head { margin-bottom: 0; }
+.preview-cards { display: flex; flex-direction: column; align-items: flex-end; }
+.preview-cards-row { display: flex; align-items: center; justify-content: flex-end; padding: 8px 6px 4px; }
+.preview-cards-row img {
+  width: clamp(74px, 7.6vw, 104px); height: auto; border-radius: 8px;
+  box-shadow: 0 14px 26px rgba(7, 13, 29, .3), 0 0 0 1px rgba(7, 13, 29, .14);
+  transition: transform .25s ease;
+}
+.preview-cards-row img + img { margin-left: -14px; }
+.preview-cards-row img:nth-child(1) { transform: rotate(-7deg) translateY(6px); }
+.preview-cards-row img:nth-child(2) { transform: translateY(-5px); z-index: 1; }
+.preview-cards-row img:nth-child(3) { transform: rotate(7deg) translateY(6px); }
+.preview-cards:hover .preview-cards-row img:nth-child(1) { transform: rotate(-10deg) translate(-4px, 4px); }
+.preview-cards:hover .preview-cards-row img:nth-child(2) { transform: translateY(-9px); }
+.preview-cards:hover .preview-cards-row img:nth-child(3) { transform: rotate(10deg) translate(4px, 4px); }
+.preview-cards-cap { margin: 8px 0 0; font-size: 12.5px; line-height: 1.4; color: #4C586A; text-align: right; max-width: 280px; }
+
 .preview-section {
   --halo-a: rgba(43, 103, 224, .10); --halo-b: rgba(115, 80, 232, .07);
   position: relative; overflow: hidden;
@@ -104,6 +182,20 @@
 .preview-section .btn-primary:hover, .final .btn-primary:hover {
   box-shadow: 7px 7px 0 var(--violet), 0 0 38px rgba(242, 184, 75, .34);
 }
+
+/* Packs: same tier cards as the home page. */
+.preview-packs { padding: 72px 0 80px; }
+.tier-top { padding-right: 104px; }
+.tier h3 { font-size: 22px; }
+.tier-thumb {
+  position: absolute; right: 16px; top: 50%; width: 74px; height: auto; z-index: 1;
+  transform: translateY(-50%) rotate(6deg); border-radius: 8px; border: 2px solid rgba(255, 255, 255, .62);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, .38), 0 0 22px -6px rgba(255, 255, 255, .35); pointer-events: none;
+}
+.preview-packs .tier .who { min-height: 48px; }
+.preview-packs .tier ul { margin-bottom: 16px; }
+.preview-packs .tier .buy-btn { text-align: center; justify-content: center; }
+
 .preview-final-wrap {
   position: relative; background-color: var(--paper-2);
   background-image:
@@ -143,14 +235,57 @@ footer {
   background-repeat: no-repeat, no-repeat, repeat;
 }
 footer strong { color: var(--gold); }
+
+@media (max-width: 1040px) {
+  .tier-thumb { width: 64px; right: 14px; }
+  .tier-top { padding-right: 88px; }
+  .tier h3 { font-size: 20px; }
+}
+@media (max-width: 900px) {
+  .preview-hero .hero-art { min-height: 360px; }
+  .preview-hero .card-fan { --card-w: clamp(128px, 30vw, 170px); --spread: .72; height: 330px; }
+  .preview-hero .card-fan::before { border-radius: 18px; }
+  .preview-head-grid { grid-template-columns: 1fr; gap: 14px; align-items: start; }
+  .preview-cards { align-items: flex-start; }
+  .preview-cards-row { justify-content: flex-start; padding-left: 2px; }
+  .preview-cards-cap { text-align: left; max-width: none; }
+}
 @media (max-width: 640px) {
+  .preview-hero { padding: 20px 0 0; }
+  .preview-hero .hero-grid { gap: 8px; padding-bottom: 26px; }
+  .preview-hero h1 { font-size: clamp(27px, 8.2vw, 36px); letter-spacing: -.045em; }
+  .preview-hero .hero-copy .lead { font-size: 15.5px; line-height: 1.48; margin-bottom: 14px; }
+  .preview-hero .hero-art { min-height: 236px; }
+  .preview-hero .card-fan { --card-w: 104px; --spread: .58; height: 226px; }
+  .preview-hero .card-fan::before { border-radius: 16px; transform: translate(-50%, -50%) rotate(5deg); }
+  .hero-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .hero-tier { min-width: 0; min-height: 48px; padding: 6px 9px 7px; border-radius: 10px; }
+  .hero-tier span { font-size: 8px; letter-spacing: .08em; }
+  .hero-tier strong { font-size: 16px; }
   .preview-section .kicker { padding: 4px 10px; font-size: 12.5px; margin-bottom: 11px; }
   .preview-section .section-head h2::after, .final h2::after { width: 66px; height: 4px; margin-top: 12px; }
+  .preview-head-grid { margin-bottom: 24px; gap: 12px; }
+  .preview-cards-row img { width: 68px; }
+  .preview-cards-row img + img { margin-left: -10px; }
+  .preview-cards-cap { font-size: 11.5px; margin-top: 6px; }
   .preview-section figure { box-shadow: 5px 5px 0 var(--accent), 0 16px 28px -22px rgba(7, 13, 29, .45); }
   .preview-section figure:hover { box-shadow: 5px 5px 0 var(--accent), 0 16px 28px -22px rgba(7, 13, 29, .45); }
+  .preview-packs { padding: 52px 0 58px; }
+  .preview-packs .section-head { margin-bottom: 26px; }
+  .tier-top { padding: 20px 84px 18px 20px; }
+  .tier-thumb { width: 60px; right: 12px; }
+  .tier h3 { font-size: 21px; }
+  .preview-packs .tier .who { min-height: 0; }
+}
+@media (max-width: 380px) {
+  .preview-hero h1 { font-size: 26px; }
+  .tier-top { padding-right: 74px; }
+  .tier-thumb { width: 52px; right: 10px; }
+  .tier h3 { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .preview-hero-waves, .final-waves { animation: none !important; }
+  .preview-cards-row img { transition: none; }
 }
 </style>
 </head>
@@ -217,20 +352,67 @@ footer strong { color: var(--gold); }
     </g>
   </svg>
   <div class="wrap">
-    <p class="eyebrow"><span class="dot"></span>Real pages from the finished PDFs</p>
-    <h1>LOOK INSIDE RESONANCE</h1>
-    <p class="lead">Nothing here is a mock-up. Every image is a rendered page from the files you get.
-      Print the free demo at 100% (actual size) and see how it plays before you buy.</p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Real pages from the finished PDFs</p>
+        <h1>LOOK INSIDE RESONANCE</h1>
+        <p class="lead">Nothing here is a mock-up. Every image is a rendered page from the files you get.
+          Print the free demo at 100% (actual size) and see how it plays before you buy.</p>
+        <div class="hero-tiers" aria-label="Pack prices">
+          <a class="hero-tier hero-tier--crew" href="#packs" aria-label="See the CREW pack, 9 dollars"><span>CREW</span><strong>$9</strong></a>
+          <a class="hero-tier hero-tier--architect" href="#packs" aria-label="See the ARCHITECT pack, 15 dollars"><span>ARCHITECT</span><strong>$15</strong></a>
+          <a class="hero-tier hero-tier--broadcast" href="#packs" aria-label="See the BROADCAST pack, 25 dollars"><span>BROADCAST</span><strong>$25</strong></a>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="Resonance_First_Signal_Starter_Pack.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Download the free demo (PDF)
+          </a>
+          <a class="btn btn-ghost" href="#packs">See packs from $9</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <a class="art-sticker" href="#first-signal"><span>Free demo</span><strong>5 pages</strong></a>
+        <svg class="orbit-svg" viewBox="0 0 560 560" aria-hidden="true">
+          <circle cx="280" cy="280" r="250" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+          <circle cx="280" cy="280" r="205" fill="none" stroke="#F2B84B" stroke-width="1.5" stroke-dasharray="3 10" opacity=".65"/>
+          <circle cx="280" cy="280" r="155" fill="none" stroke="#7350E8" stroke-width="1.5" opacity=".6"/>
+          <circle cx="280" cy="280" r="105" fill="none" stroke="#2B67E0" stroke-width="1.5" opacity=".65"/>
+          <circle cx="280" cy="280" r="55" fill="none" stroke="#C43D8E" stroke-width="1.5" opacity=".7"/>
+          <circle cx="280" cy="75" r="5" fill="#F2B84B"/>
+          <circle cx="435" cy="280" r="4" fill="#7350E8"/>
+          <circle cx="280" cy="485" r="4" fill="#C43D8E"/>
+          <circle cx="125" cy="280" r="3" fill="#2B67E0"/>
+          <path d="M20 280 C 70 220, 110 220, 150 280 S 230 340, 280 280 S 370 220, 420 280 S 500 340, 540 280" fill="none" stroke="rgba(99,230,210,.45)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="card-fan">
+          <img class="c-crew" src="art/card-crew.webp" width="420" height="587" alt="Crew card: Vesper Station turn summary and Harmony goals." decoding="async">
+          <img class="c-low" src="art/card-signal-drum.webp" width="420" height="587" alt="Signal Drum card: Low band, +2 Signal." decoding="async">
+          <img class="c-mid" src="art/card-echo-chamber.webp" width="420" height="586" alt="Echo Chamber card: Mid band, +1 Harmony and draw 1 card." decoding="async">
+          <img class="c-high" src="art/card-phase-tuner.webp" width="420" height="587" alt="Phase Tuner card: High band, +2 Harmony." decoding="async">
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="first-signal" class="preview-section preview-section--first">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">First Signal</p>
-      <h2>Resonance: First Signal (free demo)</h2>
-      <p class="sub">Five pages on A4: one page of rules, two crew starter sheets, nine station cards and one tile sheet.
-        1–4 players, 10–15 minutes, goals 58 / 87 / 116 Harmony, Dissonance limit 7.</p>
+    <div class="preview-head-grid">
+      <div class="section-head">
+        <p class="kicker">First Signal</p>
+        <h2>Resonance: First Signal (free demo)</h2>
+        <p class="sub">Five pages on A4: one page of rules, two crew starter sheets, nine station cards and one tile sheet.
+          1–4 players, 10–15 minutes, goals 58 / 87 / 116 Harmony, Dissonance limit 7.</p>
+      </div>
+      <div class="preview-cards">
+        <div class="preview-cards-row">
+          <img src="art/card-pulse.webp" width="420" height="587" loading="lazy" decoding="async" alt="Pulse card, Low band: +1 Signal.">
+          <img src="art/card-echo-chamber.webp" width="420" height="586" loading="lazy" decoding="async" alt="Echo Chamber card, Mid band: +1 Harmony and draw 1 card.">
+          <img src="art/card-tune.webp" width="420" height="587" loading="lazy" decoding="async" alt="Tune card, High band: +1 Harmony.">
+        </div>
+        <p class="preview-cards-cap">Real cards from the free demo: Pulse, Echo Chamber and Tune.</p>
+      </div>
     </div>
     <figure>
       <img src="previews/first-signal-pages.jpg" width="1600" height="496" decoding="async"
@@ -255,11 +437,21 @@ footer strong { color: var(--gold); }
 
 <section id="deepsky" class="preview-section preview-section--deep">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Deep Sky</p>
-      <h2>Resonance: Deep Sky (free demo)</h2>
-      <p class="sub">Six pages on A4: one page of rules for The Quiet Drift, two crew starter sheets (Listener and Voyager),
-        nine Deep Sky station cards and two tile sheets. Goals 150 / 225 / 300 Harmony, Dissonance limit 12.</p>
+    <div class="preview-head-grid">
+      <div class="section-head">
+        <p class="kicker">Deep Sky</p>
+        <h2>Resonance: Deep Sky (free demo)</h2>
+        <p class="sub">Six pages on A4: one page of rules for The Quiet Drift, two crew starter sheets (Listener and Voyager),
+          nine Deep Sky station cards and two tile sheets. Goals 150 / 225 / 300 Harmony, Dissonance limit 12.</p>
+      </div>
+      <div class="preview-cards">
+        <div class="preview-cards-row">
+          <img src="art/pack-broadcast-drift-sail.webp" width="480" height="670" loading="lazy" decoding="async" alt="Drift Sail card from the Deep Sky expansion.">
+          <img src="art/pack-broadcast-hollow-moon.webp" width="480" height="670" loading="lazy" decoding="async" alt="Hollow Moon card from the Deep Sky expansion.">
+          <img src="art/pack-broadcast-event-horizon.webp" width="480" height="670" loading="lazy" decoding="async" alt="Event Horizon card from the Deep Sky expansion.">
+        </div>
+        <p class="preview-cards-cap">Sample cards from the Deep Sky expansion: Drift Sail, Hollow Moon and Event Horizon.</p>
+      </div>
     </div>
     <figure>
       <img src="previews/deepsky-demo-pages.jpg" width="1600" height="1579" loading="lazy" decoding="async"
@@ -277,12 +469,22 @@ footer strong { color: var(--gold); }
 
 <section id="base-game" class="preview-section preview-section--base">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Full base game</p>
-      <h2>The full base game: CREW, $9</h2>
-      <p class="sub">The full base game adds the complete rulebook, 90 card faces (36 station cards, 48 crew starter cards and 6 write-in blanks),
-        four tile sheets, four crew boards, tokens, a quick reference sheet and a printing guide. A4 and US Letter,
-        Colour and Low-ink.</p>
+    <div class="preview-head-grid">
+      <div class="section-head">
+        <p class="kicker">Full base game</p>
+        <h2>The full base game: CREW, $9</h2>
+        <p class="sub">The full base game adds the complete rulebook, 90 card faces (36 station cards, 48 crew starter cards and 6 write-in blanks),
+          four tile sheets, four crew boards, tokens, a quick reference sheet and a printing guide. A4 and US Letter,
+          Colour and Low-ink.</p>
+      </div>
+      <div class="preview-cards">
+        <div class="preview-cards-row">
+          <img src="art/pack-crew-beacon-array.webp" width="480" height="670" loading="lazy" decoding="async" alt="Beacon Array card from the full base game.">
+          <img src="art/pack-crew-star-chart.webp" width="480" height="670" loading="lazy" decoding="async" alt="Star Chart card from the full base game.">
+          <img src="art/pack-crew-final-note.webp" width="480" height="670" loading="lazy" decoding="async" alt="Final Note card from the full base game.">
+        </div>
+        <p class="preview-cards-cap">Sample cards from the full base game: Beacon Array, Star Chart and Final Note.</p>
+      </div>
     </div>
     <figure>
       <img src="previews/base-game-pages.jpg" width="1600" height="2325" loading="lazy" decoding="async"
@@ -295,6 +497,80 @@ footer strong { color: var(--gold); }
     </div>
     <p class="note">ARCHITECT ($15) adds card and tile templates plus the Maker Guide.
       BROADCAST ($25) adds the Deep Sky expansion, Designer's Notes and a group print licence.</p>
+  </div>
+</section>
+
+<section id="packs" class="section section-dark tiers-section preview-packs">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Tiers &amp; buy</p>
+      <h2>Pick your pack</h2>
+      <p class="sub">Every tier is digital: PDF files, A4 and US Letter, in a Colour version and a Low-ink version. Prices in USD.
+        Press an order button to email your order.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier tier--crew">
+        <div class="tier-top">
+          <span class="tag">CREW · $9</span>
+          <h3>Crew Pack</h3>
+          <div class="price">$9 <small>USD</small></div>
+          <img class="tier-thumb" src="art/pack-crew-star-chart.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="tier-body">
+          <p class="who">The complete base game. Pick this if you just want to print and play.</p>
+          <ul>
+            <li><strong>Full rulebook</strong> with solo mode and a full example of play</li>
+            <li><strong>90 card faces</strong>, 4 tile sheets, 4 crew boards, tokens and quick reference</li>
+            <li>A4 + US Letter · Colour + Low-ink · personal print licence</li>
+          </ul>
+          <div class="note">Print as often as you like for your own table. No shipping, no box.</div>
+          <a class="btn btn-primary buy-btn" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20CREW%20(%249)&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20CREW%20pack%20(%249%20USD).%0A%0AMy%20email%3A%20">Email an order: CREW $9</a>
+        </div>
+      </article>
+
+      <article class="tier tier--architect">
+        <div class="tier-top">
+          <span class="tag">ARCHITECT · $15</span>
+          <h3>Architect Pack</h3>
+          <div class="price">$15 <small>USD</small></div>
+          <img class="tier-thumb" src="art/pack-architect-crew-frame.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="tier-body">
+          <p class="who">Everything in CREW, plus the tools to design your own cards, crews and tiles.</p>
+          <ul>
+            <li><strong>Everything in CREW</strong></li>
+            <li><strong>24 blank card frames</strong>, 3 tile template sheets and 6 editable SVG files</li>
+            <li><strong>Maker Guide</strong>: 8 pages (A4) or 9 (US Letter)</li>
+          </ul>
+          <div class="note">The same point budget that scores all 36 base cards within about 1 point.</div>
+          <a class="btn btn-primary buy-btn" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20ARCHITECT%20(%2415)&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20ARCHITECT%20pack%20(%2415%20USD).%0A%0AMy%20email%3A%20">Email an order: ARCHITECT $15</a>
+        </div>
+      </article>
+
+      <article class="tier tier--broadcast">
+        <div class="tier-top">
+          <span class="tag">BROADCAST · $25</span>
+          <h3>Broadcast Pack</h3>
+          <div class="price">$25 <small>USD</small></div>
+          <img class="tier-thumb" src="art/pack-broadcast-hollow-moon.webp" width="480" height="670" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="tier-body">
+          <p class="who">Everything in ARCHITECT, plus the Deep Sky expansion and Designer's Notes.</p>
+          <ul>
+            <li><strong>Everything in ARCHITECT</strong></li>
+            <li><strong>Deep Sky expansion</strong>: 30 card faces, 3 scenarios, tiles, crew boards, tokens and rulebook</li>
+            <li><strong>Designer's Notes</strong> and a group print licence for up to 12 players</li>
+          </ul>
+          <div class="note">The Deep Sky scenarios are first drafts and have not been playtested at a table.</div>
+          <a class="btn btn-primary buy-btn" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20BROADCAST%20(%2425)&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20BROADCAST%20pack%20(%2425%20USD).%0A%0AMy%20email%3A%20">Email an order: BROADCAST $25</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="order-info">
+      <p><strong>Email an order.</strong> Use a tier button above to email your order to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order">mizeandmagic@outlook.com</a>. You get a reply with a payment link, then the PDFs by email after payment. <strong>After you pay:</strong> reply to the order email with your payment reference and tier so I can match it and send your files.</p>
+      <p class="support">Want the full pack details? <a href="index.html#tiers">See the tiers and buy on the main page</a>. The free demos are always free.</p>
+    </div>
   </div>
 </section>
 
