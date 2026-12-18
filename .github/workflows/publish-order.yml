@@ -1,0 +1,42 @@
+name: Publish order flow
+
+on:
+  push:
+    paths:
+      - .github/workflows/publish-order.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download index.html
+        run: curl -fsSL -X POST -o index.html https://temp.sh/EJPXP/index.html
+
+      - name: Download thank-you.html
+        run: curl -fsSL -X POST -o thank-you.html https://temp.sh/qAEoo/thank-you.html
+
+      - name: Download README.md
+        run: curl -fsSL -X POST -o README.md https://temp.sh/YpnNd/README.md
+
+      - name: Verify hashes
+        run: |
+          echo "d2baabac112a271be72715d999ee457ec6819deae9fd70c2186cf453df3278a0  index.html" | sha256sum -c -
+          echo "d51b5730a92aa3c9bdd3a23987efe7f69df56576108ecf853a49ad61adca34d2  thank-you.html" | sha256sum -c -
+          echo "788927127ccc55b82f77ae945f29940107aaa0d23eb820db14d134a38936c96d  README.md" | sha256sum -c -
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html thank-you.html README.md
+          git diff --cached --quiet && echo "No changes to commit" || git commit -m "Make email order flow clear and fix copy points"
+          git push
