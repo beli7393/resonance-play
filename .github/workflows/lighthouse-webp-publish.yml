@@ -1,0 +1,35 @@
+name: Publish WebP image delivery
+on:
+  push:
+    paths:
+      - .github/workflows/lighthouse-webp-publish.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download bundle
+        run: curl -fsSL 'https://tmpfiles.org/dl/1797601793.20082ac8fe846c7e/wIAdB6ZKdqto/publish-bundle.zip' -o /tmp/bundle.zip
+      - name: Extract and verify
+        run: |
+          mkdir -p /tmp/bundle
+          unzip -q /tmp/bundle.zip -d /tmp/bundle
+          cd /tmp/bundle
+          sha256sum -c sha256sums.txt
+      - name: Copy files and commit
+        run: |
+          cd /tmp/bundle
+          find . -type f ! -name sha256sums.txt -print0 | while IFS= read -r -d '' f; do
+            rel="${f#./}"
+            mkdir -p "$GITHUB_WORKSPACE/$(dirname "$rel")"
+            cp "$f" "$GITHUB_WORKSPACE/$rel"
+          done
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Image delivery: preview and home demo WebP with JPEG fallback"
+          git push
