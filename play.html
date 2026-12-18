@@ -782,6 +782,12 @@
 .quick5 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .quick5-note { position: relative; z-index: 1; margin: 14px 0 0; max-width: 980px; font-size: 12.5px; line-height: 1.5; color: #AFC0D8; }
 .quick5-note strong { color: #fff; }
+.quick5-pack {
+  border: 2px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .07); color: #fff;
+  box-shadow: 4px 4px 0 var(--teal);
+}
+.quick5-pack:hover { color: var(--ink); background: var(--mint); border-color: var(--mint); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--blue); }
+.quick5-pack:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--teal); }
 @media (max-width: 1000px) {
   .quick5-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quick5-steps li:nth-child(5) { grid-column: 1 / -1; }
@@ -1099,7 +1105,7 @@
       <ol class="quick5-steps">
         <li>
           <span class="quick5-num" aria-hidden="true">1</span>
-          <div><strong>Print.</strong> Print the free 3-card sampler or the First Signal starter pack at 100%.</div>
+          <div><strong>Print.</strong> Print the free 3-card sampler or the First Signal starter pack at 100% on US Letter or A4.</div>
         </li>
         <li>
           <span class="quick5-num" aria-hidden="true">2</span>
@@ -1123,11 +1129,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
           Open the free sampler PDF
         </a>
+        <a class="btn quick5-pack" href="Resonance_First_Signal_Starter_Pack.pdf" target="_blank" rel="noopener">
+          Open the A4 starter pack
+        </a>
+        <a class="btn quick5-pack" href="Resonance_First_Signal_Starter_Pack_Letter.pdf" target="_blank" rel="noopener">
+          Open the US Letter starter pack
+        </a>
         <a class="btn quick5-order" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20CREW%20(%249)&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20CREW%20pack%20(%249%20USD).%0A%0AName%3A%20%0AOrder%20details%3A%20%0A%0APlease%20reply%20with%20a%20payment%20link%2C%20then%20email%20the%20PDFs%20after%20payment.">
           Email an order: CREW $9
         </a>
       </div>
-      <p class="quick5-note"><strong>Free files:</strong> sampler is 3 cards on 1 page. Starter pack is 5 pages, 27 cards and 10 to 15 minutes. <strong>Next pack:</strong> the full game is CREW at $9. The order button opens your email app with a ready-made message to mizeandmagic@outlook.com. You get a reply with a payment link, then the PDFs by email after payment.</p>
+      <p class="quick5-note"><strong>Print at 100% on US Letter or A4.</strong> The sampler fits both paper sizes. The starter pack comes in A4 and US Letter files. <strong>Free files:</strong> sampler is 3 cards on 1 page. Starter pack is 5 pages on A4 or 6 pages on US Letter, 27 cards and 10 to 15 minutes. <strong>Next pack:</strong> the full game is CREW at $9. The order button opens your email app with a ready-made message to mizeandmagic@outlook.com. You get a reply with a payment link, then the PDFs by email after payment.</p>
     </div>
   </div>
 </section>
@@ -1319,7 +1331,7 @@
               <li><strong>BROADCAST</strong> $25</li>
             </ul>
             <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the paid packs from $9</a>
-            <p class="end-more"><a href="preview.html">Look inside the PDFs</a> · <a href="learn.html">Learn to play in 60 seconds</a> · <a href="Resonance_First_Signal_Starter_Pack.pdf" download>Free print demo (PDF)</a></p>
+            <p class="end-more"><a href="preview.html">Look inside the PDFs</a> · <a href="learn.html">Learn to play in 60 seconds</a> · Free print demo: <a href="Resonance_First_Signal_Starter_Pack.pdf" download>A4 PDF</a> · <a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a></p>
           </div>
         </div>
 
