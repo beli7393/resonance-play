@@ -24,15 +24,15 @@ jobs:
           unzip -q /tmp/publish.zip -d /tmp/publish
           cd /tmp/publish
           sha256sum -c <<'EOF'
-53a80d0de3a37588eb55e22ac0b9f09bbf06e56b1d5483a199a9b3d8c5cacd6a  index.html
-f7e2ee031402a47fc08af4d06a17d0bfeb89199750f975f91454b263fe34d714  preview.html
-247349114fad3f2e7d507914ad7f9d53e53bada0b7d6a7084754d33bb86d7605  sw.js
-be7e9dac686372edaeb520888355b75ad85adc7cc571aa769d7752b800ea4a60  fonts/unbounded-latin.woff2
-6736d1665090b7d8b2e35bad9fc9406e62bc7615c3780cd637abfcfed43610a1  fonts/instrument-sans-latin.woff2
-2c4b3af00cce4f74db6780f5250899c77c87f09ade6418172ee55027b27dd14d  art/card-crew-240.webp
-4fdd424080ef007c0ef44d11ce68486f3378f08dcbdfbfd797570b2a19b4a770  art/card-echo-chamber-240.webp
-17784aed91304c24a54acf4dd3f66c9948af67b3a100c5ec6cb3aa60a5e6a45c  art/card-phase-tuner-240.webp
-5fa63c1adad3c6f584b7c00f375141425ec03a6a4cb06363730b3c1d74643875  art/card-signal-drum-240.webp
+          53a80d0de3a37588eb55e22ac0b9f09bbf06e56b1d5483a199a9b3d8c5cacd6a  index.html
+          f7e2ee031402a47fc08af4d06a17d0bfeb89199750f975f91454b263fe34d714  preview.html
+          247349114fad3f2e7d507914ad7f9d53e53bada0b7d6a7084754d33bb86d7605  sw.js
+          be7e9dac686372edaeb520888355b75ad85adc7cc571aa769d7752b800ea4a60  fonts/unbounded-latin.woff2
+          6736d1665090b7d8b2e35bad9fc9406e62bc7615c3780cd637abfcfed43610a1  fonts/instrument-sans-latin.woff2
+          2c4b3af00cce4f74db6780f5250899c77c87f09ade6418172ee55027b27dd14d  art/card-crew-240.webp
+          4fdd424080ef007c0ef44d11ce68486f3378f08dcbdfbfd797570b2a19b4a770  art/card-echo-chamber-240.webp
+          17784aed91304c24a54acf4dd3f66c9948af67b3a100c5ec6cb3aa60a5e6a45c  art/card-phase-tuner-240.webp
+          5fa63c1adad3c6f584b7c00f375141425ec03a6a4cb06363730b3c1d74643875  art/card-signal-drum-240.webp
           EOF
       - name: Copy files
         run: |
