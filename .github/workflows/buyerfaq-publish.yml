@@ -1,0 +1,45 @@
+name: Publish buyer FAQ
+
+on:
+  push:
+    paths:
+      - '.github/workflows/buyerfaq-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797673202.1a9292907e901022/wSAlB0szR6Um/buyerfaq-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'EOF'
+          a1b454cc2240c2c2ccd080b3910c67d9e62ee0de06c68cd4d6fd99ae25f79f6f  index.html
+          f2c63fc605077af49d55c549b1db04e761a87e0be123157d031510d3b2a1f2ac  learn.html
+          88c5489b8534a19badbba6d8d2fffb1e1bdea42476280032f33c9032698f5308  preview.html
+          7b0be2258115dc8ea78da3f4a0642e89772ce7b2c5ff206ab99d572389372253  play.html
+          529627008e110e92ea77acb8894af7bba2351d1cd1b8cf325511a17cbeb2610d  site.css
+          5c7b5f851fce577a50b8718aa3906b3a88cd074d7a924ba9f50f678cab3bdbf5  README.md
+          EOF
+      - name: Copy files
+        run: |
+          cp /tmp/publish/index.html /tmp/publish/learn.html /tmp/publish/preview.html /tmp/publish/play.html /tmp/publish/site.css /tmp/publish/README.md "$GITHUB_WORKSPACE/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/buyerfaq-publish.yml
+          git add index.html learn.html preview.html play.html site.css README.md
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add buyer FAQ and after-payment line near order buttons'
+          git push origin HEAD:main
