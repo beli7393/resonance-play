@@ -353,6 +353,23 @@ h2 { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(30
 .order-info .order-links a { white-space: nowrap; }
 .order-info .support { font-size: 15px; color: #B8C4DA; }
 
+/* Order guidance. */
+.order-hint { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: #5A677C; }
+.inside-pack .order-hint { position: relative; z-index: 1; color: #B8C4DA; }
+.how-order { position: relative; z-index: 1; margin: 16px 0; padding: 15px 17px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; background: rgba(255, 255, 255, .05); color: #DCE4F5; }
+.how-order h3 { margin: 0 0 9px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 15px; line-height: 1.3; letter-spacing: -.01em; color: var(--gold); }
+.how-order ol { margin: 0; padding-left: 22px; }
+.how-order li { font-size: 14.5px; line-height: 1.55; color: #DCE4F5; padding-left: 2px; }
+.how-order li + li { margin-top: 6px; }
+.how-order li::marker { color: var(--gold); font-weight: 700; }
+.how-order strong { color: #fff; }
+.quick5 .how-order { margin: 14px 0 0; }
+@media (max-width: 640px) {
+  .order-hint { font-size: 12.5px; }
+  .how-order { padding: 14px; }
+  .how-order li { font-size: 14px; }
+}
+
 /* Demo */
 .demo-panel {
   position: relative; overflow: hidden;
