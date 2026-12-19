@@ -129,16 +129,14 @@
   background-size: auto, auto, auto, 170px 160px;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
-.learn-lesson::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none;
-  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
-}
 .learn-head { margin-bottom: 24px; }
 .learn-head h2 { text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12); }
-.learn-head h2::after {
-  content: ""; display: block; width: 88px; height: 5px; margin-top: 14px; border-radius: 999px;
-  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+.learn-head h2::after, .learn-packs .section-head h2::after {
+  content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
+  background: var(--signal-wave) left center / contain no-repeat;
 }
+.learn-packs .section-head h2 { text-shadow: .03em .03em 0 rgba(58, 120, 242, .5), .06em .06em 0 rgba(196, 61, 142, .32); }
+.learn-packs .section-head h2::after { filter: drop-shadow(0 0 6px rgba(99, 230, 210, .22)); }
 .learn-goal {
   position: relative; margin: 0 0 22px; padding: 20px 24px 20px 22px;
   background:
@@ -270,8 +268,7 @@
   .hero-tier strong { font-size: 16px; }
   .learn-lesson { padding: 42px 0 46px; }
   .learn-head { margin-bottom: 18px; }
-  .learn-head h2 { font-size: clamp(26px, 8vw, 34px); }
-  .learn-head h2::after { width: 66px; height: 4px; margin-top: 11px; }
+  .learn-head h2::after, .learn-packs .section-head h2::after { width: 132px; height: 15px; margin-top: 11px; }
   .learn-goal { padding: 14px 14px 14px 13px; margin-bottom: 16px; border-left-width: 6px; border-radius: 14px; box-shadow: 4px 4px 0 var(--gold); }
   .learn-goal .kicker { font-size: 11px; padding: 4px 9px; margin-bottom: 7px; }
   .learn-goal p:last-child { font-size: 14.5px; line-height: 1.45; }
@@ -426,6 +423,7 @@
 </section>
 
 <section class="section learn-lesson" aria-label="Learn to play">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head learn-head">
       <p class="kicker">The 60-second lesson</p>
@@ -493,6 +491,7 @@
 </section>
 
 <section id="packs" class="section section-dark tiers-section learn-packs">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Tiers &amp; buy</p>
