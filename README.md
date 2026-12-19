@@ -4,6 +4,7 @@
 **Play the free 60-second solo demo: https://beli7393.github.io/resonance-play/play.html**
 **Learn to play in 60 seconds: https://beli7393.github.io/resonance-play/learn.html**
 **Look inside the PDFs: https://beli7393.github.io/resonance-play/preview.html**
+**Review and press kit (fact sheet, images, free demos): https://beli7393.github.io/resonance-play/review.html**
 **After payment: https://beli7393.github.io/resonance-play/thank-you.html**
 **Free 1-page quick start: https://beli7393.github.io/resonance-play/quick-start.pdf**
 **Try 3 free cards (1 page PDF): https://beli7393.github.io/resonance-play/resonance-free-sampler.pdf**
@@ -25,6 +26,8 @@ This public repository holds only the public site files, the three free demo PDF
 - `play.html` — print-and-play starter block "How to play in 5 minutes" (five plain steps, print at 100% on US Letter or A4, start button for the free sampler PDF, links to the A4 and US Letter starter pack files, order email button for CREW $9), then the free 60-second browser solo demo: pick CREW (Helmsman) or ARCHITECT (Astronomer), 7 guided turns with real cards, score, copy/share result line, free 1080 × 1080 share image, launch-list signup and paid-pack link; fits a 360 px phone screen
 - `learn.html` — short Learn to Play page: goal, real card images, a 3-step turn example and pack tiers; the hero fits the first phone screen
 - `preview.html` — "Look inside" page: real rendered pages from the finished PDFs
+- `review.html`: review and press kit page: one-page fact sheet, three images, free demo links, exact pack facts and honest notes
+- `review/`: one-page fact sheet PDF and three review images (1080 × 1080, 1080 × 1920 and 1600 × 600 JPEGs)
 - `thank-you.html` — after-payment step: asks the buyer to reply to the order email with their payment reference and tier
 - `site.css` — shared styles (self-hosted fonts, responsive layout, motion); `play.html`, `learn.html` and `thank-you.html` add small inline blocks
 - `fonts/` — Unbounded and Instrument Sans (SIL OFL 1.1) plus licence files
@@ -33,7 +36,7 @@ This public repository holds only the public site files, the three free demo PDF
 - `preview-cover.jpg` — 1200 × 630 link-preview image used by the preview page
 - `previews/` — four preview JPEGs used by `preview.html`
 - `robots.txt` — search-engine rules
-- `sitemap.xml` — lists the home page, preview page, Learn to Play page and browser demo
+- `sitemap.xml` — lists the home page, preview page, Learn to Play page, browser demo and review kit
 - `quick-start.pdf` — free one-page quick-start sheet (A4): goal, setup, first turn, bands, solo line, free demos, paid packs and launch list
 - `resonance-free-sampler.pdf` - free one-page US Letter + A4 sampler: 3 real cards (Pulse, Echo Chamber and Tune) and a short how-to-play strip in plain words
 - `Resonance_First_Signal_Starter_Pack.pdf` — free First Signal demo (5 pages, A4)

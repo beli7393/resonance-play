@@ -478,7 +478,7 @@ footer { position: relative; background: var(--ink); color: #9FB0C7; padding: 42
 footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold)); }
 footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; line-height: 1.6; }
 footer strong { color: #fff; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .01em; }
-footer a { color: #DCE4F5; text-decoration: underline; text-underline-offset: 3px; }
+footer a { display: inline-block; color: #DCE4F5; text-decoration: underline; text-underline-offset: 3px; }
 footer a:hover { color: var(--gold); }
 .bands { display: inline-flex; gap: 6px; vertical-align: middle; margin-left: 6px; }
 .bands i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
