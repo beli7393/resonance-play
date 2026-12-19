@@ -1,0 +1,62 @@
+name: Publish paid pack sample pages
+
+on:
+  push:
+    paths:
+      - '.github/workflows/pack-samples-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797663016.0b7be600e5a6680f/wQAKBaC30UeO/pack-samples-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'EOF'
+          d15ccaca1523510cd5f0652eb3ea5f0c9dc2ea79eae197c3c081439387222650  index.html
+          db2820cbb8fbd1fe2c0b697d6c56cad54a2ad8499baa0072fe770468229db133  preview.html
+          5f0bc0611573b8b72091c1f9f01fa795b05e8724c444535b9c42e6a22d65a168  README.md
+          16fe47589e188f10ca86b8b586a970d3a680a60282ebf13f49405148122f32d8  previews/pack-sample-architect-1200.webp
+          fa234344ccd7210ade4c5e79f6766cf2d113f37b1d03d6b9bfc06de991b6ae9  previews/pack-sample-architect-480.jpg
+          622f52707f2b5171950992f6fceb26f1938a1757a7f8799c00df55bf7f5e0d17  previews/pack-sample-architect-480.webp
+          663e9607a0f42fd662823c17bd4f703fbf40840cf4b30a22339bd531bd0a3557  previews/pack-sample-architect-800.jpg
+          677a560887e1c6c7b450714ea8311858ae7d2dc5974a485fd3f5c325c50c1de9  previews/pack-sample-architect-800.webp
+          2e598ab5eaf342b5fb627fc5e17effd733e3a94f828f4e818d71a141f3b0949b  previews/pack-sample-architect.jpg
+          c522c4897b6ba9544e9363f4de269ab82c1e94f2866d2623632cf1cbde278d00  previews/pack-sample-broadcast-1200.webp
+          24433edc6805133e0e0256a621fa63742fc002a2431a438a88bfbd673afe5717  previews/pack-sample-broadcast-480.jpg
+          c3b24d4feadaabd69eafa8408e5175d2a8d98cfe3fe41b8cd6d631604efb56e3  previews/pack-sample-broadcast-480.webp
+          33a2021f27405cf1e86d2d383fd8f8d70c900f3eadd6ffc0769d70c161c3e858  previews/pack-sample-broadcast-800.jpg
+          6b8651bb74964af5e437790a313fee9c122dc81a13d7d78e218a7a3d6d17d551  previews/pack-sample-broadcast-800.webp
+          d9bab7461d5ae81c17309b768e12181321c2ec23157719a820b22f868f041bb8  previews/pack-sample-broadcast.jpg
+          9b074b7543a1dc136b96aab813d609ab1768f2c7e55855552cc54f6656c69820  previews/pack-sample-crew-1200.webp
+          baf8c3a570a0ffcb648d6d6283ca516f7e46b5b50e8e0e3b7bb45550bccb61f1  previews/pack-sample-crew-480.jpg
+          d26668cfb4eddb6a8bdf5f9499275d1c032eac4ed0207efd4bda1ada99eecdbc  previews/pack-sample-crew-480.webp
+          4409eec65659ed361ad2ab82de339df6a29afc077e9622ed9064c324f72bfd3d  previews/pack-sample-crew-800.jpg
+          45d501101767b77ff3319e7584002df6e9a3efb1d59bb5efc154eb20a817e380  previews/pack-sample-crew-800.webp
+          f39bc4d57b00eb406a7430d8dfed48aeed017e374b0933b21e7fe24e7633be68  previews/pack-sample-crew.jpg
+          EOF
+      - name: Copy files
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/previews"
+          cp /tmp/publish/index.html /tmp/publish/preview.html /tmp/publish/README.md "$GITHUB_WORKSPACE/"
+          cp /tmp/publish/previews/pack-sample-* "$GITHUB_WORKSPACE/previews/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/pack-samples-publish.yml
+          git add index.html preview.html README.md previews/pack-sample-*
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add real sample pages for each paid pack to preview'
+          git push origin HEAD:main
