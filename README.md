@@ -25,7 +25,7 @@ This public repository holds only the public site files, the three free demo PDF
 - `index.html` — the sales page (with `og:image` and description meta tags for shared links), including the "How it plays in 60 seconds" card row, the "Inside the packs" section with real sample cards, counts and print format for CREW, ARCHITECT and BROADCAST, sample card art on each tier card, and a short FAQ with 6 common buyer questions
 - `play.html` — print-and-play starter block "How to play in 5 minutes" (five plain steps, print at 100% on US Letter or A4, start button for the free sampler PDF, links to the A4 and US Letter starter pack files, order email button for CREW $9), then the free 60-second browser solo demo: pick CREW (Helmsman) or ARCHITECT (Astronomer), 7 guided turns with real cards, score, copy/share result line, free 1080 × 1080 share image, launch-list signup and paid-pack link; fits a 360 px phone screen
 - `learn.html` — short Learn to Play page: goal, real card images, a 3-step turn example and pack tiers; the hero fits the first phone screen
-- `preview.html` — "Look inside" page: real rendered pages from the finished PDFs
+- `preview.html` — "Look inside" page: both free demos, the base game contact sheet and one real sample page from each paid pack (CREW rulebook, ARCHITECT card frames, Deep Sky cards)
 - `review.html`: review and press kit page: one-page fact sheet, three images, free demo links, exact pack facts and honest notes
 - `review/`: one-page fact sheet PDF and three review images (1080 × 1080, 1080 × 1920 and 1600 × 600 JPEGs)
 - `thank-you.html` — after-payment step: asks the buyer to reply to the order email with their payment reference and tier
@@ -34,7 +34,7 @@ This public repository holds only the public site files, the three free demo PDF
 - `art/` — card images: six rendered from the free First Signal demo PDF (four for the home-page hero, plus Pulse and Tune for the home-page plays row and the Learn to Play page) and nine sample card images from the paid packs for the home page "Inside the packs" section
 - `resonance-og-1200x630.jpg` — 1200 × 630 link-preview image set as the home page `og:image` and `twitter:image`
 - `preview-cover.jpg` — 1200 × 630 link-preview image used by the preview page
-- `previews/` — four preview JPEGs used by `preview.html`
+- `previews/` — responsive JPEG and WebP preview pages used by `preview.html`: the free demos, the base game contact sheet and one sample page from each paid pack (`pack-sample-crew`, `pack-sample-architect`, `pack-sample-broadcast`)
 - `robots.txt` — search-engine rules
 - `sitemap.xml` — lists the home page, preview page, Learn to Play page, browser demo and review kit
 - `quick-start.pdf` — free one-page quick-start sheet (A4): goal, setup, first turn, bands, solo line, free demos, paid packs and launch list

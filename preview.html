@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Look inside Resonance: preview pages</title>
-<meta name="description" content="Real pages from the Resonance print-and-play PDFs: the free First Signal demo, the free Deep Sky demo and sample pages from the full base game.">
+<title>Look inside Resonance: preview pages and pack samples</title>
+<meta name="description" content="Real pages from the Resonance print-and-play PDFs: both free demos, the full base game and one real sample page from each paid pack: CREW $9, ARCHITECT $15 and BROADCAST $25.">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/preview.html">
 <meta name="theme-color" content="#070D1D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonance">
-<meta property="og:title" content="Look inside Resonance: preview pages">
-<meta property="og:description" content="Real pages from the Resonance print-and-play PDFs: both free demos and sample pages from the full base game.">
+<meta property="og:title" content="Look inside Resonance: preview pages and pack samples">
+<meta property="og:description" content="Real pages from the Resonance print-and-play PDFs: both free demos and one real sample page from each paid pack: CREW, ARCHITECT and BROADCAST.">
 <meta property="og:url" content="https://beli7393.github.io/resonance-play/preview.html">
 <meta property="og:image" content="https://beli7393.github.io/resonance-play/preview-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Resonance print-and-play cover with sample pages and station cards">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Look inside Resonance: preview pages">
-<meta name="twitter:description" content="Real pages from both free Resonance demos and the full base game.">
+<meta name="twitter:title" content="Look inside Resonance: preview pages and pack samples">
+<meta name="twitter:description" content="Real pages from both free Resonance demos and one sample page from each paid pack: CREW, ARCHITECT and BROADCAST.">
 <meta name="twitter:image" content="https://beli7393.github.io/resonance-play/preview-cover.jpg">
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -287,6 +287,107 @@ footer strong { color: var(--gold); }
   .preview-hero-waves, .final-waves { animation: none !important; }
   .preview-cards-row img { transition: none; }
 }
+
+/* One real sample page from each paid pack. */
+.pack-pages-section {
+  position: relative; overflow: hidden; padding: 68px 0 76px; color: #fff;
+  background: linear-gradient(180deg, #050A18 0%, #081127 58%, #0A132A 100%);
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.pack-pages-section::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(48% 58% at 10% 0%, rgba(43, 103, 224, .34), transparent 66%),
+    radial-gradient(44% 54% at 92% 8%, rgba(196, 61, 142, .24), transparent 68%),
+    radial-gradient(44% 50% at 50% 100%, rgba(242, 184, 75, .14), transparent 70%),
+    repeating-radial-gradient(circle at 86% 14%, transparent 0 58px, rgba(255, 255, 255, .04) 58px 59px),
+    radial-gradient(circle at 16% 22%, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px);
+  background-size: auto, auto, auto, auto, 250px 210px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+.pack-pages-section > .wrap { position: relative; z-index: 1; }
+.pack-pages-section .kicker {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 13px;
+  border-radius: 999px; border: 1px solid rgba(99, 230, 210, .32);
+  background: rgba(99, 230, 210, .1); color: #BFE9E2; font-size: 13.5px; line-height: 1.2;
+}
+.pack-pages-section .kicker::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+}
+.pack-pages-section .section-head { max-width: 840px; margin-bottom: 30px; }
+.pack-pages-section h2 {
+  margin: 0; color: #fff; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.03em;
+  text-shadow: .03em .03em 0 rgba(58, 120, 242, .5), .06em .06em 0 rgba(196, 61, 142, .32);
+}
+.pack-pages-section .section-head h2::after {
+  content: ""; display: block; width: 88px; height: 5px; margin-top: 16px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+}
+.pack-pages-section .sub { max-width: 720px; margin: 14px 0 0; color: #D8E1F2; font-size: 17px; line-height: 1.6; }
+.pack-pages-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.pack-page-card {
+  --accent: var(--blue);
+  position: relative; display: flex; flex-direction: column; padding: 22px 20px 24px;
+  border-radius: 20px; border: 2px solid rgba(255, 255, 255, .38); color: var(--ink);
+  background: linear-gradient(180deg, #FBF8EF 0%, var(--paper) 100%);
+  box-shadow: 0 18px 38px -20px rgba(0, 0, 0, .65), 0 0 0 1px rgba(7, 13, 29, .18);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.pack-page-card--crew { --accent: var(--blue); }
+.pack-page-card--architect { --accent: #0E8E82; }
+.pack-page-card--broadcast { --accent: var(--magenta); }
+.pack-page-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 44px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(7, 13, 29, .18);
+}
+.pack-page-card::before {
+  content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 5px;
+  border-radius: 0 0 6px 6px; background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+.pack-page-card .tag {
+  align-self: flex-start; display: inline-block; margin-bottom: 10px; padding: 6px 10px;
+  border-radius: 999px; background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+}
+.pack-page-card h3 { margin: 0 0 6px; color: var(--ink); font-size: 22px; line-height: 1.1; }
+.pack-page-for { margin: 0 0 14px; color: #3F4B5E; font-size: 15px; line-height: 1.45; min-height: 44px; }
+.pack-page-figure {
+  margin: 0 0 14px; padding: 8px; border-radius: 14px; border: 2px solid var(--ink);
+  background: #fff; box-shadow: 5px 5px 0 var(--accent);
+}
+.pack-page-figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.pack-page-figure figcaption { margin-top: 8px; padding: 0 2px 2px; color: #4C586A; font-size: 12.5px; line-height: 1.4; }
+.pack-page-facts { margin: 0 0 16px; padding-left: 20px; color: var(--ink); font-size: 14.5px; line-height: 1.5; }
+.pack-page-facts li { margin-bottom: 7px; }
+.pack-page-note {
+  margin: -4px 0 14px; padding: 10px 12px; border-radius: 10px; border-left: 4px solid var(--gold);
+  background: rgba(242, 184, 75, .18); color: #3F2630; font-size: 13px; line-height: 1.4;
+}
+.pack-page-card .btn { margin-top: auto; justify-content: center; text-align: center; }
+.pack-pages-foot { margin: 24px 0 0; text-align: center; color: #D8E1F2; font-size: 15px; line-height: 1.5; }
+.pack-pages-foot a {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--mint);
+  font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
+.pack-pages-foot a:hover { color: #fff; }
+@media (max-width: 960px) {
+  .pack-pages-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+  .pack-page-for { min-height: 0; }
+  .pack-page-figure { max-width: 420px; width: 100%; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 640px) {
+  .pack-pages-section { padding: 50px 0 56px; }
+  .pack-pages-section .sub { font-size: 16px; }
+  .pack-pages-grid { gap: 18px; }
+  .pack-page-card { padding: 20px 16px 22px; }
+  .pack-page-card h3 { font-size: 21px; }
+  .pack-pages-foot { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack-page-card { transition: none; }
+  .pack-page-card:hover { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -509,6 +610,83 @@ footer strong { color: var(--gold); }
     </div>
     <p class="note">ARCHITECT ($15) adds card and tile templates plus the Maker Guide.
       BROADCAST ($25) adds the Deep Sky expansion, Designer's Notes and a group print licence.</p>
+  </div>
+</section>
+
+<section id="pack-pages" class="pack-pages-section" aria-labelledby="pack-pages-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">One page from each pack</p>
+      <h2 id="pack-pages-title">See a real sample page from each paid pack</h2>
+      <p class="sub">These are finished pages from the paid PDFs, not mock-ups. Compare what each pack adds, then pick the one that fits your table. The free demos stay free.</p>
+    </div>
+    <div class="pack-pages-grid">
+      <article class="pack-page-card pack-page-card--crew">
+        <div class="pack-page-head">
+          <span class="tag">CREW · $9</span>
+          <h3>Crew Pack</h3>
+          <p class="pack-page-for"><strong>Best if</strong> you want the complete base game to print and play.</p>
+        </div>
+        <figure class="pack-page-figure">
+          <picture>
+            <source type="image/webp" srcset="previews/pack-sample-crew-480.webp 480w, previews/pack-sample-crew-800.webp 800w, previews/pack-sample-crew-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 960px) 420px, 330px">
+            <img src="previews/pack-sample-crew.jpg" srcset="previews/pack-sample-crew-480.jpg 480w, previews/pack-sample-crew-800.jpg 800w, previews/pack-sample-crew.jpg 1200w" sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 960px) 420px, 330px" width="1200" height="1698" loading="lazy" decoding="async" alt="Sample page from the Resonance base game rulebook, page 5: section 5 On your turn, with five turn steps and a labelled card diagram.">
+          </picture>
+          <figcaption>Sample page: Base Rulebook, page 5 (A4, Colour).</figcaption>
+        </figure>
+        <ul class="pack-page-facts">
+          <li><strong>Full 17-page rulebook</strong> (18 on US Letter), with solo mode and a full example of play.</li>
+          <li><strong>90 card faces</strong>, 4 tile sheets, 4 crew boards, tokens and quick reference.</li>
+          <li><strong>35 sheets on A4</strong> (41 on US Letter), plus a 5-page printing guide. 28 PDFs in total, A4 + US Letter, Colour + Low-ink.</li>
+        </ul>
+        <a class="btn btn-outline" href="#packs">See the CREW pack · $9</a>
+      </article>
+
+      <article class="pack-page-card pack-page-card--architect">
+        <div class="pack-page-head">
+          <span class="tag">ARCHITECT · $15</span>
+          <h3>Architect Pack</h3>
+          <p class="pack-page-for"><strong>Best if</strong> you want to design your own cards, crews and tiles.</p>
+        </div>
+        <figure class="pack-page-figure">
+          <picture>
+            <source type="image/webp" srcset="previews/pack-sample-architect-480.webp 480w, previews/pack-sample-architect-800.webp 800w, previews/pack-sample-architect-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 960px) 420px, 330px">
+            <img src="previews/pack-sample-architect.jpg" srcset="previews/pack-sample-architect-480.jpg 480w, previews/pack-sample-architect-800.jpg 800w, previews/pack-sample-architect.jpg 1200w" sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 960px) 420px, 330px" width="1200" height="1698" loading="lazy" decoding="async" alt="Sample page from the Resonance Architect card templates: nine blank station card frames with crop marks on sheet 1 of 3.">
+          </picture>
+          <figcaption>Sample page: Card Frames template, sheet 1 of 3 (A4, Colour).</figcaption>
+        </figure>
+        <ul class="pack-page-facts">
+          <li><strong>Everything in CREW</strong>, plus 24 blank card frames: 12 station, 6 crew and 6 basic.</li>
+          <li><strong>3 tile template sheets</strong>, 6 editable SVG frames and 1 PNG card background.</li>
+          <li><strong>8-page Maker Guide</strong> (A4) or 9 (US Letter). Adds templates, not new printed cards.</li>
+          <li><strong>47 files</strong>: 40 PDFs (A4 + US Letter, Colour + Low-ink), 6 SVG frames and 1 PNG background.</li>
+        </ul>
+        <a class="btn btn-outline" href="#packs">See the ARCHITECT pack · $15</a>
+      </article>
+
+      <article class="pack-page-card pack-page-card--broadcast">
+        <div class="pack-page-head">
+          <span class="tag">BROADCAST · $25</span>
+          <h3>Broadcast Pack</h3>
+          <p class="pack-page-for"><strong>Best if</strong> you want the Deep Sky expansion and a group print licence.</p>
+        </div>
+        <figure class="pack-page-figure">
+          <picture>
+            <source type="image/webp" srcset="previews/pack-sample-broadcast-480.webp 480w, previews/pack-sample-broadcast-800.webp 800w, previews/pack-sample-broadcast-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 960px) 420px, 330px">
+            <img src="previews/pack-sample-broadcast.jpg" srcset="previews/pack-sample-broadcast-480.jpg 480w, previews/pack-sample-broadcast-800.jpg 800w, previews/pack-sample-broadcast.jpg 1200w" sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 960px) 420px, 330px" width="1200" height="1698" loading="lazy" decoding="async" alt="Sample page from the Resonance Deep Sky expansion card sheets: nine station cards including Drift Sail, Comet Tap and Twin Tunnel, with crop marks.">
+          </picture>
+          <figcaption>Sample page: Deep Sky Cards, sheet 1 of 4 (A4, Colour).</figcaption>
+        </figure>
+        <ul class="pack-page-facts">
+          <li><strong>Everything in ARCHITECT</strong>, plus Deep Sky: 30 card faces, 3 scenarios, 12-page rulebook (13 on US Letter), 4 tile sheets, crew boards and tokens.</li>
+          <li><strong>5-page Designer's Notes</strong> and a group print licence for up to 12 players and free library sessions.</li>
+          <li><strong>76 sheets on A4</strong> (86 on US Letter). 71 files: 64 PDFs, 6 SVG frames and 1 PNG background.</li>
+        </ul>
+        <p class="pack-page-note">The Deep Sky scenarios are first drafts and have not been playtested at a table.</p>
+        <a class="btn btn-outline" href="#packs">See the BROADCAST pack · $25</a>
+      </article>
+    </div>
+    <p class="pack-pages-foot">Every image on this page is a real PDF page. <a href="index.html#inside">See the full contents list for each pack ›</a></p>
   </div>
 </section>
 
