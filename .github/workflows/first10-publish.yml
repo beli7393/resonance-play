@@ -1,0 +1,43 @@
+name: Publish First 10 Minutes teaching sheet
+
+on:
+  push:
+    paths:
+      - '.github/workflows/first10-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797671955.1970d185e5dd99cd/wiAMBHBbPRgU/first10-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'EOF'
+          bc924692f4c1cac9a85db32c9e8fe4faf8ed4076b357d4000c655861d34f2b85  index.html
+          58b53a5a0eadcd456d52770271fa338c0465ec216b279efa22b80fb0bc160384  first-10-minutes.pdf
+          6e833addc88e54dbfa4ed351d580088e751dc288b462a1ac07697f13dedce701  first-10-minutes-letter.pdf
+          d872deea3dc3a3b88a91a6a5bfd2c095442148fc3208fd2307e72d7362e5bf6f  README.md
+          EOF
+      - name: Copy files
+        run: |
+          cp /tmp/publish/index.html /tmp/publish/first-10-minutes.pdf /tmp/publish/first-10-minutes-letter.pdf /tmp/publish/README.md "$GITHUB_WORKSPACE/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/first10-publish.yml
+          git add index.html first-10-minutes.pdf first-10-minutes-letter.pdf README.md
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add free one-page First 10 Minutes teaching sheet in A4 and US Letter'
+          git push origin HEAD:main
