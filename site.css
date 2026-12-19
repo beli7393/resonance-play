@@ -36,6 +36,7 @@
   --line: rgba(7, 13, 29, .16);
   --line-light: rgba(255, 255, 255, .14);
   --shadow-ink: 5px 5px 0 var(--ink);
+  --signal-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%232B67E0'/%3E%3Cstop offset='.34' stop-color='%237350E8'/%3E%3Cstop offset='.68' stop-color='%23C43D8E'/%3E%3Cstop offset='1' stop-color='%23F2B84B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 9 C 15 2, 25 2, 36 9 S 57 16, 68 9 S 89 2, 100 9 S 121 16, 132 9 S 153 2, 164 9' fill='none' stroke='url(%23g)' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='168' cy='9' r='3.4' fill='%23F2B84B'/%3E%3Ccircle cx='4' cy='9' r='2.2' fill='%232B67E0'/%3E%3C/svg%3E");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -279,7 +280,7 @@ details.mobile-menu[open] > summary::after { transform: rotate(-135deg); backgro
 .kicker { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--blue-d); }
 .kicker::before { content: ""; width: 22px; height: 2px; background: currentColor; flex: none; }
 .section-dark .kicker { color: var(--mint); }
-h2 { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(30px, 4.2vw, 54px); line-height: 1.02; letter-spacing: -.035em; margin: 0; color: var(--ink); }
+h2 { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: clamp(32px, 4.4vw, 58px); line-height: 1; letter-spacing: -.04em; margin: 0; color: var(--ink); text-wrap: balance; }
 .section-dark h2 { color: #fff; }
 .sub { font-size: 18px; line-height: 1.6; color: #3E4A60; max-width: 700px; margin: 16px 0 0; }
 .section-dark .sub { color: #B8C4DA; }
@@ -623,6 +624,16 @@ footer a:hover { color: var(--gold); }
   .btnrow .btn { width: 100%; }
   .final { padding: 26px 20px; border-radius: 22px; }
   .preview-final-wrap { padding: 54px 0 62px; }
+}
+
+/* Design pass: shared signal rail, bolder headings and a wave rule under every section title. */
+main > section { position: relative; }
+.signal-rail {
+  position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 4; pointer-events: none;
+  background: linear-gradient(90deg, var(--blue) 0 25%, var(--violet) 25% 50%, var(--magenta) 50% 75%, var(--gold) 75% 100%);
+}
+@media (max-width: 640px) {
+  h2 { font-size: clamp(30px, 8vw, 35px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

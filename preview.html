@@ -164,8 +164,8 @@
   box-shadow: 0 0 12px var(--accent, var(--mint));
 }
 .preview-section .section-head h2::after, .final h2::after {
-  content: ""; display: block; width: 88px; height: 5px; margin-top: 16px; border-radius: 999px;
-  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+  content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
+  background: var(--signal-wave) left center / contain no-repeat;
 }
 .preview-section h2 {
   text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12);
@@ -263,7 +263,7 @@ footer strong { color: var(--gold); }
   .hero-tier span { font-size: 10px; letter-spacing: .08em; }
   .hero-tier strong { font-size: 16px; }
   .preview-section .kicker { padding: 4px 10px; font-size: 12.5px; margin-bottom: 11px; }
-  .preview-section .section-head h2::after, .final h2::after { width: 66px; height: 4px; margin-top: 12px; }
+  .preview-section .section-head h2::after, .final h2::after { width: 132px; height: 15px; margin-top: 11px; }
   .preview-head-grid { margin-bottom: 24px; gap: 12px; }
   .preview-cards-row img { width: 68px; }
   .preview-cards-row img + img { margin-left: -10px; }
@@ -321,8 +321,9 @@ footer strong { color: var(--gold); }
   text-shadow: .03em .03em 0 rgba(58, 120, 242, .5), .06em .06em 0 rgba(196, 61, 142, .32);
 }
 .pack-pages-section .section-head h2::after {
-  content: ""; display: block; width: 88px; height: 5px; margin-top: 16px; border-radius: 999px;
-  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+  content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
+  background: var(--signal-wave) left center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(99, 230, 210, .22));
 }
 .pack-pages-section .sub { max-width: 720px; margin: 14px 0 0; color: #D8E1F2; font-size: 17px; line-height: 1.6; }
 .pack-pages-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
@@ -498,6 +499,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section id="first-signal" class="preview-section preview-section--first">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="preview-head-grid">
       <div class="section-head">
@@ -543,6 +545,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section id="deepsky" class="preview-section preview-section--deep">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="preview-head-grid">
       <div class="section-head">
@@ -578,6 +581,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section id="base-game" class="preview-section preview-section--base">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="preview-head-grid">
       <div class="section-head">
@@ -614,6 +618,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section id="pack-pages" class="pack-pages-section" aria-labelledby="pack-pages-title">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">One page from each pack</p>
@@ -691,6 +696,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section id="packs" class="section section-dark tiers-section preview-packs">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Tiers &amp; buy</p>
@@ -777,6 +783,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section class="preview-final-wrap">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="final">
       <svg class="final-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

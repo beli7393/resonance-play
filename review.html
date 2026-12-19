@@ -166,8 +166,8 @@
 .review-assets .section-head h2::after,
 .review-notes .section-head h2::after,
 .review-packs .section-head h2::after {
-  content: ""; display: block; width: 88px; height: 5px; margin-top: 16px; border-radius: 999px;
-  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+  content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
+  background: var(--signal-wave) left center / contain no-repeat;
 }
 .review-pill h2 { text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12); }
 .review-demos { padding: 76px 0; background: var(--paper); }
@@ -307,8 +307,9 @@
   text-shadow: .03em .03em 0 rgba(58, 120, 242, .5), .06em .06em 0 rgba(196, 61, 142, .32);
 }
 .final h2::after {
-  content: ""; display: block; width: 88px; height: 5px; margin-top: 16px; border-radius: 999px;
-  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+  content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
+  background: var(--signal-wave) left center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(99, 230, 210, .22));
 }
 .final a:not(.btn) { color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .final a:not(.btn):hover { color: #fff; }
@@ -357,7 +358,7 @@ footer strong { color: var(--gold); }
   .review-packs { padding: 56px 0 60px; }
   .review-demos .section-head h2::after, .review-assets .section-head h2::after,
   .review-notes .section-head h2::after, .review-packs .section-head h2::after,
-  .final h2::after { width: 66px; height: 4px; margin-top: 12px; }
+  .final h2::after { width: 132px; height: 15px; margin-top: 11px; }
   .demo-card { padding: 20px; border-radius: 16px; box-shadow: 5px 5px 0 var(--accent), 0 16px 28px -22px rgba(7, 13, 29, .4); }
   .demo-card h3 { font-size: 20px; }
   .factsheet { padding: 18px; gap: 14px; border-radius: 16px; box-shadow: 5px 5px 0 var(--blue), 0 16px 28px -22px rgba(7, 13, 29, .4); }
@@ -378,6 +379,19 @@ footer strong { color: var(--gold); }
 }
 @media (prefers-reduced-motion: reduce) {
   .review-cover-card { transition: none; }
+}
+
+/* Design pass: two real game cards peek from behind the review sheet on wide screens. Decoration only. */
+@media (min-width: 1121px) {
+  .review-cover { z-index: 0; }
+  .review-cover-card { position: relative; z-index: 1; }
+  .review-cover::before, .review-cover::after {
+    content: ""; position: absolute; z-index: 0; width: 166px; height: 232px; border-radius: 10px;
+    background-position: center; background-size: cover; pointer-events: none;
+    box-shadow: 0 22px 42px rgba(0, 0, 0, .48), 0 0 0 1px rgba(255, 255, 255, .24);
+  }
+  .review-cover::before { right: -52px; top: -42px; transform: rotate(11deg); background-image: url("art/card-signal-drum-320.webp"); }
+  .review-cover::after { left: -56px; bottom: -42px; transform: rotate(-12deg); background-image: url("art/card-tune-180.webp"); }
 }
 </style>
 </head>
@@ -452,6 +466,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section class="review-facts">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <dl class="facts-grid">
       <div class="fact"><dt>Players</dt><dd>1 to 4 players, with solo mode</dd></div>
@@ -465,6 +480,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section class="section review-pill review-demos" id="demos">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Try it first</p>
@@ -533,6 +549,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section class="section review-pill review-assets" id="review-assets">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Review assets</p>
@@ -594,6 +611,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section class="section section-dark tiers-section review-packs" id="packs">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">The packs</p>
@@ -668,6 +686,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section class="section review-pill review-notes" id="honest-notes">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Honest notes</p>
@@ -704,6 +723,7 @@ footer strong { color: var(--gold); }
 </section>
 
 <section class="review-final-wrap">
+  <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
     <div class="final">
       <svg class="final-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
