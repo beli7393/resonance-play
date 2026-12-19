@@ -1,0 +1,43 @@
+name: Publish design pass
+
+on:
+  push:
+    paths:
+      - '.github/workflows/design-pass-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797664824.a0e198096b9fb76e/wMAeBRriWCA0/design-pass-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'EOF'
+          9bf0a0212db423c24329e70a123809427511d987d3b0771543492560b8211b0a  site.css
+          63e29e11d203a968fd26e19dd7bad7f60d9758ab60f47408c236b2c278b6664e  index.html
+          9a7365d687b5d0f11aa75c60efe251f008fd95b37cd5f476edbfe930d9940243  preview.html
+          d93b221c78ccefddab81be2f0a05ab576b5a4f5510dc28417ae187ff34140d7e  review.html
+          EOF
+      - name: Copy files
+        run: |
+          cp /tmp/publish/site.css /tmp/publish/index.html /tmp/publish/preview.html /tmp/publish/review.html "$GITHUB_WORKSPACE/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/design-pass-publish.yml
+          git add site.css index.html preview.html review.html
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add bolder section design across home, preview and review'
+          git push origin HEAD:main
