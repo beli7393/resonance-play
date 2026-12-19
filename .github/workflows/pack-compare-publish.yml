@@ -1,0 +1,42 @@
+name: Publish pack contents comparison table
+
+on:
+  push:
+    paths:
+      - '.github/workflows/pack-compare-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797669533.a091c0c08c4aa6f1/wUAmBqGEzykV/pack-compare-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'EOF'
+          91649510050580fa6b147256ad7e85af32a4190c2ed35a67184f7527c19aa802  index.html
+          dfffe57490ac104fbde856faa8b84dc27e0bfd68ad62bd2d893ed839ca3212c0  preview.html
+          ec6a4a1d2feef2da4935f416582a928bc5c7d755acb6f1a86447d05fb97ef847  README.md
+          EOF
+      - name: Copy files
+        run: |
+          cp /tmp/publish/index.html /tmp/publish/preview.html /tmp/publish/README.md "$GITHUB_WORKSPACE/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/pack-compare-publish.yml
+          git add index.html preview.html README.md
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add side-by-side pack contents table with exact page counts'
+          git push origin HEAD:main
