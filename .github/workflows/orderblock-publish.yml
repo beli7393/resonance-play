@@ -1,0 +1,47 @@
+name: Publish email order block and hero
+
+on:
+  push:
+    paths:
+      - '.github/workflows/orderblock-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797693403.f5ec784cc98b91e1/wPADs0lEG5n4/orderblock-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'EOF'
+          e1d56a17df641b24995b67b1e496ee3132d680e15cebd67a46e7d45ddf5ac733  index.html
+          27266e9728712b18fda09d028ff445544d8c85c431ce3f4c283e5cef9d3fd9b4  learn.html
+          f021c87881d8253dc18bca1f1abd9c003f82f50fae59bfc48d0952f872f509a4  preview.html
+          788d0784c0ca05c68f38c1fd9021a2a239507979caf56e5cb8ee473a2eb98ca3  play.html
+          5112b4cef643ef9a5f6c72df97c8efb052cd4fe56e1b7672d649ce63cc2d884f  review.html
+          d9055e732e04830e6b9d6d94879c7b22029dede9bbc4e41efd7f3a25753ba3b0  thank-you.html
+          1fa83d771d590b8c8a0454efd2e910b5a3c15259495d563b9268d151e185f665  site.css
+          189c2788e16aa640ec74751ded5452c808d8927e1111134d66db14358f032f64  README.md
+          EOF
+      - name: Copy files
+        run: |
+          cp /tmp/publish/index.html /tmp/publish/learn.html /tmp/publish/preview.html /tmp/publish/play.html /tmp/publish/review.html /tmp/publish/thank-you.html /tmp/publish/site.css /tmp/publish/README.md "$GITHUB_WORKSPACE/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/orderblock-publish.yml
+          git add index.html learn.html preview.html play.html review.html thank-you.html site.css README.md
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add email order block on every priced page and a stronger home hero'
+          git push origin HEAD:main
