@@ -79,6 +79,14 @@
 }
 .learn-hero .hero-copy .lead { margin-bottom: 18px; }
 .learn-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
+.learn-top-art {
+  position: relative; max-width: 960px; margin: 0 auto 28px; padding: 6px;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 24px; box-shadow: 8px 8px 0 var(--blue), 0 24px 54px rgba(0, 0, 0, .42);
+  transform: rotate(-.35deg);
+}
+.learn-top-art picture { display: block; border-radius: 18px; overflow: hidden; }
+.learn-top-art img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .learn-hero .hero-art { min-height: 430px; }
 .learn-hero .card-fan { --card-w: clamp(150px, 16.5vw, 205px); --spread: 1; height: 400px; max-width: 540px; }
 .learn-hero .card-fan::before {
@@ -250,12 +258,16 @@
   .tier h3 { font-size: 20px; }
 }
 @media (max-width: 900px) {
+  .learn-top-art { max-width: 840px; margin-bottom: 22px; }
   .learn-hero .hero-art { min-height: 360px; }
   .learn-hero .card-fan { --card-w: clamp(128px, 30vw, 170px); --spread: .72; height: 330px; }
   .learn-hero .card-fan::before { border-radius: 18px; }
 }
 @media (max-width: 640px) {
   .learn-hero { padding: 20px 0 0; }
+  .learn-top-art { margin-bottom: 16px; padding: 4px; border-radius: 16px; box-shadow: 4px 4px 0 var(--blue), 0 16px 34px rgba(0, 0, 0, .36); transform: none; }
+  .learn-top-art picture, .learn-top-art img { border-radius: 12px; }
+  .learn-hero .hero-art { display: none; }
   .learn-hero .hero-grid { gap: 8px; padding-bottom: 26px; }
   .learn-hero h1 { font-size: clamp(27px, 8.2vw, 36px); letter-spacing: -.045em; }
   .learn-hero .hero-copy .lead { font-size: 15.5px; line-height: 1.48; margin-bottom: 14px; }
@@ -380,6 +392,12 @@
     </g>
   </svg>
   <div class="wrap">
+    <figure class="learn-top-art">
+      <picture>
+        <source type="image/webp" srcset="previews/learn-hero-480.webp 480w, previews/learn-hero-840.webp 840w, previews/learn-hero-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1000px) calc(100vw - 48px), 960px">
+        <img src="previews/learn-hero-1200.jpg" srcset="previews/learn-hero-480.jpg 480w, previews/learn-hero-840.jpg 840w, previews/learn-hero-1200.jpg 1200w" sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1000px) calc(100vw - 48px), 960px" width="1200" height="500" alt="Resonance campaign art: the game name over a table with the Vault Core board and real cards from the free demo." decoding="async" fetchpriority="high">
+      </picture>
+    </figure>
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span>Learn to play · under 60 seconds</p>
