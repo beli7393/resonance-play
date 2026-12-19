@@ -745,6 +745,94 @@ footer strong { color: var(--gold); }
   .faq-art-card--b { right: 16px; top: 86px; transform: rotate(10deg); background-image: url("art/card-tune-180.webp"); }
   .faq-art-card--c { left: 50%; top: 122px; width: 150px; height: 210px; margin-left: -75px; transform: rotate(-1deg); z-index: 2; background-image: url("art/card-echo-chamber-180.webp"); }
 }
+
+/* Landing page top pass: stronger headline and a sample table diagram. */
+.hero-title-row { align-items: flex-end; }
+.hero h1.hero-title { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: inherit; line-height: 1; }
+.hero .hero-name {
+  display: block; font-family: "Unbounded", sans-serif; font-weight: 900;
+  font-size: clamp(28px, 3.8vw, 52px); line-height: .9; letter-spacing: -.045em; color: #fff;
+  text-shadow: 0 .03em 0 #3A78F2, 0 .06em 0 #7350E8, 0 .09em 0 #C43D8E, 0 .13em .09em rgba(1, 4, 12, .85);
+}
+.hero .hero-hook {
+  display: block; font-family: "Unbounded", sans-serif; font-weight: 900;
+  font-size: clamp(34px, 4.8vw, 72px); line-height: .94; letter-spacing: -.05em; color: #fff;
+  text-shadow: 0 .028em 0 rgba(58, 120, 242, .55), 0 .056em 0 rgba(196, 61, 142, .32), 0 .09em .07em rgba(1, 4, 12, .75);
+}
+.hero .hero-hook > span {
+  display: block; color: var(--gold);
+  text-shadow: 0 .03em 0 rgba(196, 61, 142, .68), 0 .065em .07em rgba(1, 4, 12, .78);
+}
+.hero-art > .art-sticker { top: 0; left: 0; }
+.hero-art > .art-sticker--sampler { top: 4px; bottom: auto; right: 0; left: auto; }
+.hero-table {
+  position: relative; z-index: 2; width: min(100%, 620px); margin-top: 54px; padding: 12px 14px 12px;
+  border-radius: 24px; border: 1px solid rgba(255, 255, 255, .24);
+  background: linear-gradient(160deg, rgba(14, 25, 51, .97), rgba(10, 19, 40, .95) 55%, rgba(31, 17, 58, .96));
+  box-shadow: 0 28px 60px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 46px -16px rgba(115, 80, 232, .55);
+  transform: rotate(-1.2deg);
+}
+.hero-table-hud { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 2px 2px 10px; }
+.hero-table-badge {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(242, 184, 75, .14); border: 1px solid rgba(242, 184, 75, .55); color: var(--gold);
+  font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .08em; white-space: nowrap;
+}
+.hero-table-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.hero-table-meter { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-family: "Unbounded", sans-serif; font-size: 10px; line-height: 1.1; letter-spacing: .06em; color: #9FB0C7; }
+.hero-table-meter strong { font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: #fff; }
+.hero-table-meter--wave strong { color: #FFB3B3; }
+.hero-table-bar { display: block; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.hero-table-bar i { display: block; height: 100%; width: 15%; border-radius: inherit; background: linear-gradient(90deg, var(--mint), var(--gold)); box-shadow: 0 0 10px rgba(242, 184, 75, .65); }
+.hero-table-body {
+  position: relative; z-index: 1; height: 285px; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+.hero-lanes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); pointer-events: none; }
+.hero-lane { position: relative; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .1em; color: #fff; }
+.hero-lane::before { content: ""; position: absolute; inset: 0; opacity: .24; }
+.hero-lane--low::before { background: linear-gradient(180deg, rgba(43, 103, 224, .7), rgba(43, 103, 224, .05)); }
+.hero-lane--mid::before { background: linear-gradient(180deg, rgba(115, 80, 232, .7), rgba(115, 80, 232, .05)); }
+.hero-lane--high::before { background: linear-gradient(180deg, rgba(196, 61, 142, .7), rgba(196, 61, 142, .05)); }
+.hero-lane > span { position: relative; z-index: 1; padding: 4px 8px; border-radius: 999px; background: rgba(7, 13, 29, .6); border: 1px solid rgba(255, 255, 255, .2); }
+.hero-table .card-fan { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; z-index: 2; --card-w: clamp(132px, 12.8vw, 168px); --spread: .9; }
+.hero-wave-track { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 2px 0; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 10px; line-height: 1.1; letter-spacing: .07em; color: #B8C4DA; }
+.hero-wave-title { color: var(--gold); white-space: nowrap; }
+.hero-wave-pips { display: flex; gap: 5px; flex: 1 1 auto; min-width: 0; }
+.hero-wave-pips i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .2); flex: 0 1 auto; }
+.hero-wave-pips i.on { background: var(--magenta); border-color: #FF9BD1; box-shadow: 0 0 10px rgba(196, 61, 142, .75); }
+.hero-wave-num { white-space: nowrap; }
+.hero-table .art-caption { position: static; transform: none; display: flex; justify-content: center; width: fit-content; max-width: 100%; margin: 10px auto 0; padding: 6px 12px; font-size: 12px; }
+@media (min-width: 901px) {
+  .hero-art { min-height: 480px; }
+}
+@media (max-width: 900px) {
+  .hero .hero-hook { font-size: clamp(34px, 5.9vw, 56px); }
+  .hero-art { min-height: 420px; }
+  .hero-table { margin-top: 60px; }
+  .hero-table-body { height: 285px; }
+  .hero-table .card-fan { --card-w: clamp(124px, 20vw, 152px); --spread: .72; }
+}
+@media (max-width: 640px) {
+  .hero .hero-name { display: none; }
+  .hero .hero-hook { font-size: clamp(26px, 8.4vw, 38px); }
+  .hero-title-row { margin-bottom: 12px; }
+  .hero-art { min-height: 390px; }
+  .hero-table { margin-top: 56px; padding: 10px 10px 10px; border-radius: 18px; transform: rotate(-1deg); }
+  .hero-table-hud { gap: 7px; padding-bottom: 8px; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .hero-table-badge { padding: 5px 8px; font-size: 10px; gap: 5px; }
+  .hero-table-meter { font-size: 10px; }
+  .hero-table-meter strong { font-size: 13px; }
+  .hero-table-body { height: 235px; }
+  .hero-table .card-fan { --card-w: 118px; --spread: .62; }
+  .hero-lane { padding-top: 7px; font-size: 10px; }
+  .hero-wave-track { gap: 7px; padding-top: 8px; font-size: 10px; }
+  .hero-wave-pips { gap: 4px; }
+  .hero-wave-pips i { width: 7px; height: 7px; }
+  .hero-table .art-caption { margin-top: 8px; padding: 5px 10px; font-size: 11px; }
+}
 </style>
 <!--
   Resonance: one-page sales page.
@@ -858,7 +946,10 @@ footer strong { color: var(--gold); }
   <div class="wrap">
     <p class="eyebrow"><span class="dot"></span>Cooperative deck-building · 1–4 players · 45–60 minutes (estimate) · Digital print-and-play</p>
     <div class="hero-title-row">
-      <h1>RESONANCE</h1>
+      <h1 class="hero-title">
+        <span class="hero-name">RESONANCE</span>
+        <span class="hero-hook">SEAL THE VAULT.<span>SURVIVE THE WAVE.</span></span>
+      </h1>
       <div class="hero-edition">Base game<span>Print-and-play PDFs</span></div>
     </div>
     <div class="hero-grid">
@@ -894,13 +985,32 @@ footer strong { color: var(--gold); }
           <circle cx="125" cy="280" r="3" fill="#2B67E0"/>
           <path d="M20 280 C 70 220, 110 220, 150 280 S 230 340, 280 280 S 370 220, 420 280 S 500 340, 540 280" fill="none" stroke="rgba(99,230,210,.45)" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <div class="card-fan">
-          <img class="c-crew" src="art/card-crew-320.webp" srcset="art/card-crew-240.webp 240w, art/card-crew-320.webp 320w" sizes="(max-width: 640px) 135px, (max-width: 900px) 180px, 215px" width="420" height="587" alt="Crew card: Vesper Station turn summary and Harmony goals." decoding="async">
-          <img class="c-low" src="art/card-signal-drum-320.webp" srcset="art/card-signal-drum-240.webp 240w, art/card-signal-drum-320.webp 320w" sizes="(max-width: 640px) 135px, (max-width: 900px) 180px, 215px" width="420" height="587" alt="Signal Drum card: Low band, +2 Signal." decoding="async">
-          <img class="c-mid" src="art/card-echo-chamber-320.webp" srcset="art/card-echo-chamber-240.webp 240w, art/card-echo-chamber-320.webp 320w" sizes="(max-width: 640px) 135px, (max-width: 900px) 180px, 215px" width="420" height="586" alt="Echo Chamber card: Mid band, +1 Harmony and draw 1 card." decoding="async">
-          <img class="c-high" src="art/card-phase-tuner-320.webp" srcset="art/card-phase-tuner-240.webp 240w, art/card-phase-tuner-320.webp 320w" sizes="(max-width: 640px) 135px, (max-width: 900px) 180px, 215px" width="420" height="587" alt="Phase Tuner card: High band, +2 Harmony." decoding="async">
+        <div class="hero-table">
+          <div class="hero-table-hud">
+            <span class="hero-table-badge"><i aria-hidden="true"></i>VAULT CORE</span>
+            <span class="hero-table-meter"><span>HARMONY</span><strong>18 / 120</strong><span class="hero-table-bar" aria-hidden="true"><i></i></span></span>
+            <span class="hero-table-meter hero-table-meter--wave"><span>DISSONANCE</span><strong>4 / 9</strong></span>
+          </div>
+          <div class="hero-table-body">
+            <div class="hero-lanes" aria-hidden="true">
+              <span class="hero-lane hero-lane--low"><span>LOW</span></span>
+              <span class="hero-lane hero-lane--mid"><span>MID</span></span>
+              <span class="hero-lane hero-lane--high"><span>HIGH</span></span>
+            </div>
+            <div class="card-fan">
+              <img class="c-crew" src="art/card-crew-320.webp" srcset="art/card-crew-240.webp 240w, art/card-crew-320.webp 320w" sizes="(max-width: 640px) 135px, (max-width: 900px) 180px, 215px" width="420" height="587" alt="Crew card: Vesper Station turn summary and Harmony goals." decoding="async">
+              <img class="c-low" src="art/card-signal-drum-320.webp" srcset="art/card-signal-drum-240.webp 240w, art/card-signal-drum-320.webp 320w" sizes="(max-width: 640px) 135px, (max-width: 900px) 180px, 215px" width="420" height="587" alt="Signal Drum card: Low band, +2 Signal." decoding="async">
+              <img class="c-mid" src="art/card-echo-chamber-320.webp" srcset="art/card-echo-chamber-240.webp 240w, art/card-echo-chamber-320.webp 320w" sizes="(max-width: 640px) 135px, (max-width: 900px) 180px, 215px" width="420" height="586" alt="Echo Chamber card: Mid band, +1 Harmony and draw 1 card." decoding="async">
+              <img class="c-high" src="art/card-phase-tuner-320.webp" srcset="art/card-phase-tuner-240.webp 240w, art/card-phase-tuner-320.webp 320w" sizes="(max-width: 640px) 135px, (max-width: 900px) 180px, 215px" width="420" height="587" alt="Phase Tuner card: High band, +2 Harmony." decoding="async">
+            </div>
+          </div>
+          <div class="hero-wave-track" aria-hidden="true">
+            <span class="hero-wave-title">DISSONANCE WAVE</span>
+            <span class="hero-wave-pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hero-wave-num">0 to 9</span>
+          </div>
+          <div class="art-caption"><span class="bands" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i><i style="background:var(--magenta)"></i></span>Sample table: real cards from the free demo</div>
         </div>
-        <div class="art-caption"><span class="bands" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i><i style="background:var(--magenta)"></i></span>Real cards from the free demo</div>
       </div>
     </div>
   </div>
@@ -1214,6 +1324,22 @@ footer strong { color: var(--gold); }
     <div id="order-info" class="order-info">
       <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount ($9 CREW, $15 ARCHITECT or $25 BROADCAST) and the email address where you want your files. <strong>After you pay:</strong> email <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20payment%20reference">mizeandmagic@outlook.com</a> with your payment reference and tier. I email the PDFs after payment.</p>
       <p id="pay-email"><strong>Email an order.</strong> Press an order button to open your email app with a ready-made message to <a id="order-email-link" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order&amp;body=Hello%2C%20I%20would%20like%20to%20order%20a%20Resonance%20pack.%0A%0ATier%20(CREW%20%249%20%2F%20ARCHITECT%20%2415%20%2F%20BROADCAST%20%2425)%3A%20%0AName%3A%20%0AOrder%20details%3A%20%0A%0APlease%20reply%20with%20a%20payment%20link%2C%20then%20email%20the%20PDFs%20after%20payment.">mizeandmagic@outlook.com</a>. You get a reply with a payment link, then the PDFs by email after payment. <strong>After you pay:</strong> reply to the order email with your payment reference and tier so I can match it and send your files.</p>
+      <div class="order-now" id="order-now">
+        <h3 class="order-now-title">Order by email</h3>
+        <div class="order-now-row">
+          <label class="order-now-field" for="order-tier">
+            <span>Choose a pack</span>
+            <select class="order-now-select" id="order-tier" name="tier">
+                <option value="crew" data-href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20CREW%20%28%249%29%20-%20PDFs%3A%20Resonance_Base_Cards%2C%20Resonance_Base_CrewBoards%2C%20Resonance_Base_QuickReference%2C%20Resonance_Base_Rulebook%2C%20Resonance_Base_Tiles%2C%20Resonance_Base_Tokens%2C%20Resonance_Printing_Guide&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20CREW%20pack%20%28%249%20USD%29.%0A%0APDFs%20in%20CREW%20%2828%20files%3B%20each%20name%20below%20has%20A4%20and%20US%20Letter%2C%20Colour%20and%20Low-ink%20versions%29%3A%0AResonance_Base_Cards%0AResonance_Base_CrewBoards%0AResonance_Base_QuickReference%0AResonance_Base_Rulebook%0AResonance_Base_Tiles%0AResonance_Base_Tokens%0AResonance_Printing_Guide%0A%0AName%3A%20%0AOrder%20details%3A%20%0A%0APlease%20reply%20with%20a%20payment%20link%2C%20then%20email%20the%20PDFs%20after%20payment." selected>CREW · $9</option>
+                <option value="architect" data-href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20ARCHITECT%20%28%2415%29%20-%20PDFs%3A%20Resonance_Base_Cards%2C%20Resonance_Base_CrewBoards%2C%20Resonance_Base_QuickReference%2C%20Resonance_Base_Rulebook%2C%20Resonance_Base_Tiles%2C%20Resonance_Base_Tokens%2C%20Resonance_Printing_Guide%2C%20Resonance_Maker_Guide%2C%20Resonance_Templates_Cards%2C%20Resonance_Templates_Tiles&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20ARCHITECT%20pack%20%28%2415%20USD%29.%0A%0APDFs%20in%20ARCHITECT%20%2840%20files%3B%20each%20name%20below%20has%20A4%20and%20US%20Letter%2C%20Colour%20and%20Low-ink%20versions%29%3A%0AResonance_Base_Cards%0AResonance_Base_CrewBoards%0AResonance_Base_QuickReference%0AResonance_Base_Rulebook%0AResonance_Base_Tiles%0AResonance_Base_Tokens%0AResonance_Printing_Guide%0AResonance_Maker_Guide%0AResonance_Templates_Cards%0AResonance_Templates_Tiles%0A%0AName%3A%20%0AOrder%20details%3A%20%0A%0APlease%20reply%20with%20a%20payment%20link%2C%20then%20email%20the%20PDFs%20after%20payment.">ARCHITECT · $15</option>
+                <option value="broadcast" data-href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20BROADCAST%20%28%2425%29%20-%20PDFs%3A%20Resonance_Base_Cards%2C%20Resonance_Base_CrewBoards%2C%20Resonance_Base_QuickReference%2C%20Resonance_Base_Rulebook%2C%20Resonance_Base_Tiles%2C%20Resonance_Base_Tokens%2C%20Resonance_Printing_Guide%2C%20Resonance_Maker_Guide%2C%20Resonance_Templates_Cards%2C%20Resonance_Templates_Tiles%2C%20Resonance_DeepSky_Cards%2C%20Resonance_DeepSky_CrewBoards%2C%20Resonance_DeepSky_Rulebook%2C%20Resonance_DeepSky_Tiles%2C%20Resonance_DeepSky_Tokens%2C%20Resonance_Designer_Notes&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20BROADCAST%20pack%20%28%2425%20USD%29.%0A%0APDFs%20in%20BROADCAST%20%2864%20files%3B%20each%20name%20below%20has%20A4%20and%20US%20Letter%2C%20Colour%20and%20Low-ink%20versions%29%3A%0AResonance_Base_Cards%0AResonance_Base_CrewBoards%0AResonance_Base_QuickReference%0AResonance_Base_Rulebook%0AResonance_Base_Tiles%0AResonance_Base_Tokens%0AResonance_Printing_Guide%0AResonance_Maker_Guide%0AResonance_Templates_Cards%0AResonance_Templates_Tiles%0AResonance_DeepSky_Cards%0AResonance_DeepSky_CrewBoards%0AResonance_DeepSky_Rulebook%0AResonance_DeepSky_Tiles%0AResonance_DeepSky_Tokens%0AResonance_Designer_Notes%0A%0AName%3A%20%0AOrder%20details%3A%20%0A%0APlease%20reply%20with%20a%20payment%20link%2C%20then%20email%20the%20PDFs%20after%20payment.">BROADCAST · $25</option>
+            </select>
+          </label>
+          <a class="btn btn-primary order-now-btn" id="order-now-btn" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20CREW%20%28%249%29%20-%20PDFs%3A%20Resonance_Base_Cards%2C%20Resonance_Base_CrewBoards%2C%20Resonance_Base_QuickReference%2C%20Resonance_Base_Rulebook%2C%20Resonance_Base_Tiles%2C%20Resonance_Base_Tokens%2C%20Resonance_Printing_Guide&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20CREW%20pack%20%28%249%20USD%29.%0A%0APDFs%20in%20CREW%20%2828%20files%3B%20each%20name%20below%20has%20A4%20and%20US%20Letter%2C%20Colour%20and%20Low-ink%20versions%29%3A%0AResonance_Base_Cards%0AResonance_Base_CrewBoards%0AResonance_Base_QuickReference%0AResonance_Base_Rulebook%0AResonance_Base_Tiles%0AResonance_Base_Tokens%0AResonance_Printing_Guide%0A%0AName%3A%20%0AOrder%20details%3A%20%0A%0APlease%20reply%20with%20a%20payment%20link%2C%20then%20email%20the%20PDFs%20after%20payment.">Email my order</a>
+        </div>
+        <p class="order-now-note">Orders are confirmed by email. If you want a different tier, write CREW ($9), ARCHITECT ($15) or BROADCAST ($25) in your email.</p>
+      </div>
+
       <div class="how-order" id="how-to-order">
         <h3>How to order</h3>
         <ol>
@@ -1598,6 +1724,8 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
     if (howToOrder) howToOrder.hidden = false;
   }
   for (var k = 0; k < orderHints.length; k++) orderHints[k].hidden = hasPayment;
+  var orderNow = document.querySelector(".order-now");
+  if (orderNow) orderNow.hidden = hasPayment;
 
   // Signup form (sendm8 JSON endpoint).
   var form = document.getElementById("signup-form");
@@ -1737,6 +1865,21 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js").catch(function () {});
   });
+})();
+</script>
+<script>
+/* Order block: keep the email button in step with the chosen pack. */
+(function () {
+  "use strict";
+  var select = document.getElementById("order-tier");
+  var button = document.getElementById("order-now-btn");
+  if (!select || !button) return;
+  function sync() {
+    var option = select.options[select.selectedIndex];
+    if (option && option.getAttribute("data-href")) button.href = option.getAttribute("data-href");
+  }
+  select.addEventListener("change", sync);
+  sync();
 })();
 </script>
 </body>
