@@ -1,0 +1,53 @@
+name: Publish print-safe sampler and previews
+
+on:
+  push:
+    paths:
+      - '.github/workflows/paidprint-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797683682.51f97e85a589993e/wkA0Bkx56wIF/paidprint-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'EOF'
+          41ee49eb748fc804f0bc17ef796417a53a24fdf2554ac0b35e532bdfab5c32a3  previews/pack-sample-architect-1200.webp
+          c842bd1a2bfba4cd6e0f736f68a13ee514201833ece143f6db13923f7084fe10  previews/pack-sample-architect-480.jpg
+          13cdbf74b3137a821f99b7d72eed8cc3993bb552c2a4ee94ec3245bdfc63a891  previews/pack-sample-architect-480.webp
+          d446ce35b3d86cd4a2afc33a29e8d9d270c13ae65955c8b003dfa3cb234b502b  previews/pack-sample-architect-800.jpg
+          bf8165a8ca4211fec42703c6dde84b3081975b3d6a414025e9e88dc396fde5a4  previews/pack-sample-architect-800.webp
+          330f923a2e2e4579ef5c9c1081f2143e00fb5870b705e67c3ec0ffbfb4eab640  previews/pack-sample-architect.jpg
+          2125dc6a7b01c23582d1547464f593f1ca41bbc86fed4f6d5715a964bb0d0b2a  previews/pack-sample-broadcast-1200.webp
+          74bcc017030833d0115078b6248543bee6fe4ff9ab14f5952b7d8f63bd9b02fe  previews/pack-sample-broadcast-480.jpg
+          2145774e10a3561b213df562beacd443c691ff38acf783b8056a3816cd9be142  previews/pack-sample-broadcast-480.webp
+          49a9aa09c5057b9a6a60664f7c471fd38b81350945d78d82808f0a5c87c27e61  previews/pack-sample-broadcast-800.jpg
+          37744461d8b210be892ab365a0bf85f766e97fcc166a325ba5e0515417bc3f9c  previews/pack-sample-broadcast-800.webp
+          559d3d7ff6554bfc5191c412f7c4c85a36e8496cf12d3b375a49e52eb3fd2969  previews/pack-sample-broadcast.jpg
+          85307ef22a074e99fe25ad7bf083fab423b8ed7a6304b567fe716b19e9857072  resonance-free-sampler.pdf
+          EOF
+      - name: Copy files
+        run: |
+          cp /tmp/publish/resonance-free-sampler.pdf "$GITHUB_WORKSPACE/resonance-free-sampler.pdf"
+          cp /tmp/publish/previews/* "$GITHUB_WORKSPACE/previews/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/paidprint-publish.yml
+          git add resonance-free-sampler.pdf previews
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Rebuild free sampler and pack sample previews with print-safe margins, card bleed and cut marks'
+          git push origin HEAD:main
