@@ -1,0 +1,47 @@
+name: Publish paid ZIP delivery flow
+
+on:
+  push:
+    paths:
+      - '.github/workflows/order-zip-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797747362.57064380b746785d/wyAQsoOhkilQ/order-delivery-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          b892dc91aa05d0c0a84dbb27b0492029629a95e2a62d8816999960b03b747a75  README.md
+          2caf502c6036081ab2f6fb813cdcef5e6f10a40756ee1412ef4918ae8ad5c893  index.html
+          985a3ef24f19392673086d63e6ce63e490b0ffb6ab9d45c48a34b014bf4a638b  learn.html
+          d62e0d064402bfd73f0206c76a7479db8cf167a08e0b8b8dc97eaf5fcb86d700  play.html
+          8cbe3a3db75eaa124eb21f4e661cefa8e7c539e53b07fd6799d360227d7bd1c1  preview.html
+          4f64ed3f9d66c133200cbc88cb85d91b8fc6c5f767f6f68d5b9c6f93ab5b9802  review.html
+          31ca2efbb6660796826d12382e2ac6c42032da9a59e16d8b423a88d8190c94d3  site.css
+          c87b479b1b9e1d1385fc723a3a12186646d527cf85eb044b1d716beb51f4ea28  thank-you.html
+          HASHES
+      - name: Copy files
+        run: |
+          cp /tmp/publish/README.md /tmp/publish/index.html /tmp/publish/learn.html /tmp/publish/play.html /tmp/publish/preview.html /tmp/publish/review.html /tmp/publish/site.css /tmp/publish/thank-you.html "$GITHUB_WORKSPACE/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/order-zip-publish.yml
+          git add README.md index.html learn.html play.html preview.html review.html site.css thank-you.html
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Name the matching tier ZIP in the order block and thank-you page'
+          git push origin HEAD:main
