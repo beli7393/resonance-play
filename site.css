@@ -689,12 +689,15 @@ main > section { position: relative; }
 }
 .order-now .order-now-btn:hover { color: var(--ink); }
 .order-now .order-now-note { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #DCE4F5; }
+.order-now .order-now-zip { margin: 10px 0 0; font-size: 14.5px; line-height: 1.45; color: #F2D48A; }
+.order-now .order-now-zip strong { color: #fff; font-weight: 800; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .order-now { padding: 16px; border-radius: 16px; }
   .order-now-title { font-size: 18px; }
   .order-now-row { grid-template-columns: 1fr; gap: 10px; }
   .order-now .order-now-btn { width: 100%; }
   .order-now .order-now-note { font-size: 14px; }
+  .order-now .order-now-zip { font-size: 13.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
