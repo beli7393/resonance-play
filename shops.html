@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale Resonance for game shops: prices, terms and order form</title>
+<meta name="description" content="Wholesale Resonance for game shops: CREW $4.50, ARCHITECT $7.50 and BROADCAST $12.50 per copy, minimum 10 copies, 50% margin at listed retail, one-page order form and shelf talker.">
+<link rel="canonical" href="https://beli7393.github.io/resonance-play/shops.html">
+<meta name="theme-color" content="#070D1D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resonance">
+<meta property="og:title" content="Wholesale Resonance for game shops: prices, terms and order form">
+<meta property="og:description" content="Stock Resonance for your shelf: three tiers at 50% wholesale margin, minimum 10 copies, print rights for in-store demo, shelf talker, taster and one-page order form.">
+<meta property="og:url" content="https://beli7393.github.io/resonance-play/shops.html">
+<meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Resonance: cooperative sci-fi deck-builder with real cards from the free demo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wholesale Resonance for game shops">
+<meta name="twitter:description" content="Three wholesale tiers, minimum 10 copies, 50% margin at listed retail, one-page order form, shelf talker and counter taster.">
+<meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<meta name="twitter:image:alt" content="Resonance: cooperative sci-fi deck-builder with real cards from the free demo.">
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+/* Shops page: same visual language as the rest of the site. */
+.shops-page h1, .shops-page h2, .shops-page h3 { font-family: "Unbounded", sans-serif; letter-spacing: -.03em; }
+.shops-hero {
+  position: relative; overflow: hidden; isolation: isolate; padding: 46px 0 0;
+  background:
+    radial-gradient(48% 62% at 78% 46%, rgba(242, 184, 75, .22), transparent 64%),
+    radial-gradient(40% 52% at 100% 4%, rgba(196, 61, 142, .28), transparent 66%),
+    radial-gradient(46% 58% at 2% 100%, rgba(43, 103, 224, .28), transparent 68%),
+    linear-gradient(180deg, #050A18 0%, #070D1D 56%, #0A1027 100%);
+  color: #fff;
+}
+.shops-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background:
+    radial-gradient(52% 70% at 78% 46%, rgba(242, 184, 75, .28), transparent 62%),
+    radial-gradient(44% 58% at 98% 4%, rgba(196, 61, 142, .26), transparent 66%),
+    radial-gradient(44% 56% at 4% 100%, rgba(43, 103, 224, .32), transparent 68%);
+}
+.shops-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; opacity: .65;
+  background-image:
+    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, .8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 46% 68%, rgba(99, 230, 210, .7) 0 1.3px, transparent 1.8px),
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 220px 190px, 310px 260px, 270px 230px, 64px 64px, 64px 64px;
+  background-position: 0 0, 30px 40px, 0 0, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .35) 68%, transparent 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .35) 68%, transparent 96%);
+}
+.shops-hero .hero-grid { align-items: center; gap: 34px; padding-bottom: 46px; }
+.shops-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
+.shops-hero h1 {
+  font-weight: 900; font-size: clamp(33px, 4.9vw, 65px); line-height: .96; letter-spacing: -.045em;
+  margin: 0; color: #fff;
+  text-shadow: .035em .035em 0 rgba(43, 103, 224, .55), .07em .07em 0 rgba(196, 61, 142, .32);
+}
+.shops-hero .lead {
+  font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: #D8E1F2;
+  max-width: 650px; margin: 17px 0 22px;
+}
+.shops-hero .hero-actions { gap: 12px; }
+.shops-hero .hero-note { margin: 15px 0 0; font-size: 14.5px; line-height: 1.5; color: #B8C4DA; }
+.shops-hero-art { position: relative; display: flex; justify-content: center; }
+.shop-sheet {
+  position: relative; width: min(100%, 400px); margin: 0; transform: rotate(-1.4deg);
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 20px;
+  padding: 18px 18px 16px; box-shadow: 10px 10px 0 var(--blue), 0 26px 50px rgba(0, 0, 0, .45);
+  transition: transform .3s ease;
+}
+.shops-hero-art:hover .shop-sheet { transform: rotate(0deg) translateY(-4px); }
+.shop-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.shop-sheet-head strong { font-family: "Unbounded", sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .03em; }
+.shop-sheet-head span { font-size: 11px; font-weight: 700; letter-spacing: .09em; color: var(--teal-d); }
+.shop-sheet-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; padding: 11px 0 10px; border-bottom: 1px solid #DDD4C0; }
+.shop-sheet-row h3 { grid-column: 1 / -1; margin: 0 0 2px; font-size: 15px; letter-spacing: .02em; }
+.shop-sheet-row .ws { font-size: 12px; line-height: 1.2; color: #4C586A; }
+.shop-sheet-row .ws b { display: block; font-family: "Unbounded", sans-serif; font-size: 21px; line-height: 1.15; color: var(--ink); }
+.shop-sheet-row .rt { font-size: 12px; line-height: 1.2; color: #4C586A; text-align: right; }
+.shop-sheet-row .rt b { display: block; font-family: "Unbounded", sans-serif; font-size: 14px; color: var(--ink); }
+.shop-sheet-foot { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; align-items: center; padding-top: 12px; font-size: 12px; font-weight: 700; color: var(--ink); }
+.shop-sheet-foot span:last-child { color: var(--teal-d); }
+.shop-sticker {
+  position: absolute; right: -6px; top: -15px; z-index: 2; margin: 0;
+  background: var(--gold); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px;
+  padding: 7px 13px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 11px; line-height: 1.2;
+  letter-spacing: .03em; white-space: nowrap; transform: rotate(3deg); box-shadow: 3px 3px 0 var(--ink);
+}
+
+.shops-prices { background: var(--paper-2); border-bottom: 1px solid var(--line); }
+.shops-prices .section-head h2::after,
+.shops-faq .section-head h2::after {
+  content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
+  background: var(--signal-wave) left center / contain no-repeat;
+}
+.shop-price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.shop-tier {
+  --accent: var(--blue); display: flex; flex-direction: column; background: #fff;
+  border: 2px solid var(--ink); border-top: 7px solid var(--accent); border-radius: 18px;
+  padding: 20px 20px 18px; box-shadow: 6px 6px 0 var(--accent);
+}
+.shop-tier--crew { --accent: var(--blue); }
+.shop-tier--architect { --accent: var(--violet); }
+.shop-tier--broadcast { --accent: var(--magenta); }
+.shop-tier .tag { align-self: flex-start; }
+.shop-tier h3 { margin: 12px 0 4px; font-size: 21px; }
+.shop-tier .what { margin: 0; font-size: 14.5px; line-height: 1.45; color: #3E4A60; min-height: 44px; }
+.shop-tier .pack-meta { margin: 8px 0 0; font-size: 12.5px; line-height: 1.4; color: #5A677C; }
+.shop-price-rows { display: grid; gap: 7px; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); }
+.shop-price-rows div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.shop-price-rows dt { margin: 0; font-size: 13px; font-weight: 700; color: #4C586A; }
+.shop-price-rows dd { margin: 0; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 17px; color: var(--ink); }
+.shop-price-rows .wholesale dt { color: var(--teal-d); }
+.shop-price-rows .wholesale dd { font-size: 26px; color: var(--ink); }
+.shop-price-rows .margin { border-top: 1px dashed var(--line); padding-top: 8px; }
+.shop-price-rows .margin dt, .shop-price-rows .margin dd { font-size: 13px; font-weight: 700; }
+.shop-price-rows .margin dd { font-family: "Instrument Sans", sans-serif; color: var(--teal-d); }
+.shop-tier .copy-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.4; color: #5A677C; }
+
+.shop-min {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; align-items: center;
+  margin-top: 22px; background: var(--ink); color: #fff; border-radius: 20px; padding: 22px 24px;
+  box-shadow: 6px 6px 0 var(--gold);
+}
+.shop-min h3 { margin: 0; color: #fff; font-size: 19px; line-height: 1.25; }
+.shop-min p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: #C8D3E5; }
+.shop-min .min-example { border-left: 2px solid rgba(255, 255, 255, .2); padding-left: 18px; }
+.shop-min .min-example strong { color: var(--gold); }
+.shop-min .min-example .math { display: block; margin-top: 4px; font-size: 16px; font-weight: 700; color: #fff; }
+.shop-min .min-example small { display: block; margin-top: 5px; font-size: 12px; line-height: 1.4; color: #A9B7CD; }
+
+.shops-included { padding: 74px 0 78px; }
+.shops-included .section-head h2::after {
+  content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
+  background: var(--signal-wave) left center / contain no-repeat;
+}
+.shop-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+.terms-card {
+  background: #fff; color: var(--ink); border-radius: 20px; padding: 22px 22px 20px;
+  border: 2px solid rgba(255, 255, 255, .18); box-shadow: 7px 7px 0 var(--teal);
+}
+.terms-card--no { border-color: rgba(255, 255, 255, .16); box-shadow: 7px 7px 0 var(--gold); }
+.terms-card h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; font-size: 20px; }
+.terms-card h3 .mark { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; font-family: "Instrument Sans", sans-serif; font-size: 15px; font-weight: 800; background: var(--teal); color: #fff; }
+.terms-card--no h3 .mark { background: var(--gold); color: var(--ink); }
+.terms-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.terms-card li { position: relative; padding-left: 20px; font-size: 14.5px; line-height: 1.5; color: #2E3B52; }
+.terms-card li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.terms-card--no li::before { background: var(--gold); border-radius: 2px; }
+.terms-card li strong { color: var(--ink); }
+.shop-terms-note { margin: 18px 0 0; font-size: 14px; line-height: 1.55; color: #B8C4DA; }
+.shop-terms-note strong { color: #fff; }
+
+.shops-order { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 74px 0 78px; }
+.shops-order .section-head h2::after,
+.shop-files h3::after {
+  content: ""; display: block; width: 132px; height: 15px; margin-top: 11px;
+  background: var(--signal-wave) left center / contain no-repeat;
+}
+.shop-order-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 28px; align-items: start; }
+.shop-steps { margin: 0; padding: 0; list-style: none; counter-reset: shopstep; display: grid; gap: 12px; }
+.shop-steps li { position: relative; padding: 13px 14px 13px 50px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; font-size: 15px; line-height: 1.5; color: #2E3B52; counter-increment: shopstep; }
+.shop-steps li::before {
+  content: counter(shopstep); position: absolute; left: 13px; top: 13px; width: 25px; height: 25px;
+  border-radius: 50%; background: var(--violet); color: #fff; font-weight: 800; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+.shop-steps li strong { color: var(--ink); }
+.shop-steps a { color: var(--blue-d); font-weight: 700; }
+.shop-mail {
+  margin-top: 16px; background: var(--ink); color: #fff; border-radius: 18px; padding: 18px 18px 16px;
+  border: 1px solid rgba(255, 255, 255, .14); box-shadow: 6px 6px 0 var(--blue);
+}
+.shop-mail .mail-label { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.shop-mail .mail-address { display: inline-block; margin: 8px 0 2px; font-family: "Unbounded", sans-serif; font-size: clamp(14px, 1.35vw, 17px); font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 4px; word-break: break-word; }
+.shop-mail .mail-address:hover { color: var(--gold); }
+.shop-mail .mail-sub { margin: 0 0 10px; font-size: 13px; color: #B8C4DA; }
+.shop-mail .mail-sub strong { color: #fff; }
+.shop-mail .mail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.shop-mail .btn-outline { color: #fff; border-color: rgba(255, 255, 255, .55); }
+.shop-mail .btn-outline:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.shop-mail .mail-note { margin: 11px 0 0; font-size: 12.5px; line-height: 1.45; color: #A9B7CD; }
+
+.shop-files { display: grid; gap: 14px; }
+.file-card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 16px 16px 15px; box-shadow: 5px 5px 0 var(--accent, var(--blue)); }
+.file-card--form { --accent: var(--violet); }
+.file-card--talker { --accent: var(--teal); }
+.file-card--taster { --accent: var(--gold); }
+.file-card .tag { margin-bottom: 6px; }
+.file-card h3 { margin: 0 0 4px; font-size: 17px; }
+.file-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; color: #4C586A; }
+.file-card .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.file-card .card-actions .btn { flex: 1 1 140px; }
+.file-card .file-meta { margin: 9px 0 0; font-size: 12px; line-height: 1.4; color: #5A677C; }
+
+.shops-faq { padding: 74px 0 78px; }
+.shop-faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.faq-card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 17px 18px 16px; box-shadow: 4px 4px 0 var(--ink); }
+.faq-card h3 { margin: 0 0 6px; font-size: 16.5px; line-height: 1.3; }
+.faq-card p { margin: 0; font-size: 14px; line-height: 1.55; color: #3E4A60; }
+.faq-card p strong { color: var(--ink); }
+
+.shops-final-wrap { padding: 0 0 76px; background: var(--paper); }
+.shops-final {
+  position: relative; overflow: hidden; background: linear-gradient(135deg, #0D1730 0%, #111E3D 58%, #1A1740 100%);
+  color: #fff; border: 1px solid rgba(255, 255, 255, .12); border-radius: 26px; padding: 38px 40px;
+  box-shadow: 0 24px 60px rgba(7, 13, 29, .25);
+}
+.shops-final::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 70% at 95% 10%, rgba(115, 80, 232, .32), transparent 65%), radial-gradient(45% 60% at 0% 100%, rgba(43, 103, 224, .24), transparent 65%); }
+.shops-final > * { position: relative; z-index: 1; }
+.shops-final h2 { margin: 0 0 10px; color: #fff; font-size: clamp(24px, 3vw, 36px); }
+.shops-final p { margin: 0 0 18px; max-width: 680px; font-size: 16px; line-height: 1.55; color: #D3DCEA; }
+.shops-final .btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.shops-final .final-contact { margin: 14px 0 0; font-size: 14px; color: #B8C4DA; }
+.shops-final .final-contact a { color: var(--gold); font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .shops-hero .hero-grid { grid-template-columns: 1fr; }
+  .shops-hero-art { justify-content: flex-start; }
+  .shop-sheet { transform: none; }
+  .shop-price-grid { grid-template-columns: 1fr; }
+  .shop-tier .what { min-height: 0; }
+  .shop-order-grid { grid-template-columns: 1fr; }
+  .shop-terms { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .shop-min { grid-template-columns: 1fr; gap: 12px; padding: 18px 17px; }
+  .shop-min .min-example { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .2); padding: 12px 0 0; }
+  .shop-faq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .shops-hero { padding: 26px 0 0; }
+  .shops-hero .hero-grid { gap: 20px; padding-bottom: 30px; }
+  .shops-hero h1 { font-size: clamp(30px, 9vw, 42px); }
+  .shops-hero .lead { font-size: 16px; line-height: 1.5; margin: 13px 0 16px; }
+  .shops-hero .hero-actions { gap: 10px; }
+  .shops-hero .hero-actions .btn { width: 100%; }
+  .shop-sheet { width: 100%; padding: 15px 14px 13px; box-shadow: 6px 6px 0 var(--blue), 0 18px 36px rgba(0, 0, 0, .42); }
+  .shop-sticker { right: 2px; top: -19px; font-size: 10px; padding: 6px 10px; }
+  .shops-prices, .shops-included, .shops-order, .shops-faq { padding: 52px 0 56px; }
+  .shops-final-wrap { padding: 0 0 54px; }
+  .shop-tier { padding: 17px 16px 15px; border-radius: 16px; box-shadow: 5px 5px 0 var(--accent); }
+  .shop-tier h3 { font-size: 20px; }
+  .shop-price-rows .wholesale dd { font-size: 24px; }
+  .terms-card { padding: 18px 16px 16px; border-radius: 16px; box-shadow: 5px 5px 0 var(--teal); }
+  .terms-card--no { box-shadow: 5px 5px 0 var(--gold); }
+  .terms-card h3 { font-size: 18px; }
+  .shop-steps li { font-size: 14px; padding: 12px 12px 12px 46px; }
+  .shop-steps li::before { left: 11px; top: 12px; }
+  .shop-mail { padding: 16px 14px 14px; border-radius: 16px; box-shadow: 5px 5px 0 var(--blue); }
+  .shop-mail .mail-actions .btn { width: 100%; }
+  .file-card { padding: 14px 14px 13px; }
+  .file-card .card-actions .btn { flex: 1 1 100%; }
+  .file-card { box-shadow: 4px 4px 0 var(--accent, var(--blue)); }
+  .faq-card { padding: 15px 14px 14px; box-shadow: 4px 4px 0 var(--ink); }
+  .shops-final { padding: 24px 18px; border-radius: 20px; }
+  .shops-final .btnrow { flex-direction: column; align-items: stretch; }
+  .shops-final .btnrow .btn { width: 100%; }
+  .shops-final .final-contact { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-sheet { transition: none; }
+}
+</style>
+</head>
+<body class="shops-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#F2B84B" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="#7350E8" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="5" fill="#2B67E0"/>
+        <circle cx="20" cy="20" r="1.8" fill="#fff"/>
+        <circle cx="20" cy="3" r="2" fill="#F2B84B"/>
+      </svg>
+      <span class="brand-text">RESONANCE<small>For game shops</small></span>
+    </a>
+    <nav aria-label="For game shops">
+      <a class="nav-link" href="index.html">Main page</a>
+      <a class="nav-link" href="learn.html">Learn to play</a>
+      <a class="nav-link" href="shops.html" aria-current="page">Shops</a>
+      <a class="nav-link" href="review.html">Review kit</a>
+      <a class="nav-cta" href="#order">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+        Order form
+      </a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="index.html">Main page</a>
+          <a href="learn.html">Learn to play</a>
+          <a href="shops.html" aria-current="page">Shops</a>
+          <a href="preview.html">Look inside</a>
+          <a href="review.html">Review kit</a>
+          <a class="mm-cta" href="#order">Order form</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero shops-hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Wholesale for game shops</p>
+        <h1>STOCK RESONANCE IN YOUR SHOP</h1>
+        <p class="lead">A cooperative sci-fi deck-builder for 1 to 4 players.<br>Players tune the station, build Harmony and seal the Vault before the dissonance wave hits.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#prices">See wholesale prices</a>
+          <a class="btn btn-ghost" href="#order-forms">Download the order form</a>
+        </div>
+        <p class="hero-note">Print-and-play PDFs. No boxes or shipping. Minimum order 10 copies. Margin at listed retail: 50%.</p>
+      </div>
+      <div class="hero-art shops-hero-art">
+        <div class="shop-sheet">
+          <p class="shop-sticker">50% margin at retail</p>
+          <div class="shop-sheet-head"><strong>SHOP PRICE SHEET</strong><span>USD · PER COPY</span></div>
+          <div class="shop-sheet-row">
+            <h3>CREW</h3>
+            <span class="ws">Wholesale<b>$4.50</b></span>
+            <span class="rt">Retail<b>$9.00</b></span>
+          </div>
+          <div class="shop-sheet-row">
+            <h3>ARCHITECT</h3>
+            <span class="ws">Wholesale<b>$7.50</b></span>
+            <span class="rt">Retail<b>$15.00</b></span>
+          </div>
+          <div class="shop-sheet-row">
+            <h3>BROADCAST</h3>
+            <span class="ws">Wholesale<b>$12.50</b></span>
+            <span class="rt">Retail<b>$25.00</b></span>
+          </div>
+          <div class="shop-sheet-foot"><span>Margin per copy: $4.50 / $7.50 / $12.50</span><span>Min 10 copies</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section shops-prices" id="prices">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Wholesale prices</p>
+      <h2>Three tiers. One simple margin.</h2>
+      <p class="sub">Each wholesale copy is one customer copy of that tier. The listed retail price is the public pack price. You set your in-store price. The margin shown is at the listed retail price, in USD.</p>
+    </div>
+    <div class="shop-price-grid">
+      <article class="shop-tier shop-tier--crew">
+        <span class="tag">CREW · WHOLESALE $4.50</span>
+        <h3>Crew Pack</h3>
+        <p class="what">The complete base game. One customer copy of the full print-and-play pack.</p>
+        <p class="pack-meta">28 PDFs · A4 + US Letter · Colour + Low-ink</p>
+        <dl class="shop-price-rows">
+          <div><dt>Listed retail price</dt><dd>$9.00</dd></div>
+          <div class="wholesale"><dt>Wholesale price</dt><dd>$4.50</dd></div>
+          <div class="margin"><dt>Margin at listed retail</dt><dd>$4.50 per copy (50%)</dd></div>
+        </dl>
+        <p class="copy-note">Crew goals 58, 87 and 116 Harmony. 1 to 4 players, 45 to 60 minutes (estimate).</p>
+      </article>
+      <article class="shop-tier shop-tier--architect">
+        <span class="tag">ARCHITECT · WHOLESALE $7.50</span>
+        <h3>Architect Pack</h3>
+        <p class="what">CREW plus blank templates, 6 editable SVGs, 1 PNG and the Maker Guide.</p>
+        <p class="pack-meta">47 files: 40 PDFs, 6 SVG, 1 PNG · A4 + US Letter</p>
+        <dl class="shop-price-rows">
+          <div><dt>Listed retail price</dt><dd>$15.00</dd></div>
+          <div class="wholesale"><dt>Wholesale price</dt><dd>$7.50</dd></div>
+          <div class="margin"><dt>Margin at listed retail</dt><dd>$7.50 per copy (50%)</dd></div>
+        </dl>
+        <p class="copy-note">Everything in CREW plus the Maker Guide and 24 blank card frames. Does not add printed cards.</p>
+      </article>
+      <article class="shop-tier shop-tier--broadcast">
+        <span class="tag">BROADCAST · WHOLESALE $12.50</span>
+        <h3>Broadcast Pack</h3>
+        <p class="what">CREW and ARCHITECT plus Deep Sky and the 5-page Designer's Notes.</p>
+        <p class="pack-meta">71 files: 64 PDFs, 6 SVG, 1 PNG · A4 + US Letter</p>
+        <dl class="shop-price-rows">
+          <div><dt>Listed retail price</dt><dd>$25.00</dd></div>
+          <div class="wholesale"><dt>Wholesale price</dt><dd>$12.50</dd></div>
+          <div class="margin"><dt>Margin at listed retail</dt><dd>$12.50 per copy (50%)</dd></div>
+        </dl>
+        <p class="copy-note">Everything in CREW and ARCHITECT plus Deep Sky: 2 crews, 18 station cards and 3 scenarios.</p>
+      </article>
+    </div>
+    <div class="shop-min">
+      <div>
+        <h3>Minimum order: 10 copies. Mix any tiers.</h3>
+        <p>Order 10 or more copies in total. Add any mix of CREW, ARCHITECT and BROADCAST. One copy is one customer copy of one tier.</p>
+      </div>
+      <div class="min-example">
+        <strong>Example order</strong>
+        <span class="math">4 CREW + 4 ARCHITECT + 2 BROADCAST = 10 copies</span>
+        <p class="math" style="font-size:14px;font-weight:600;color:#C8D3E5;">$18.00 + $30.00 + $25.00 = <strong style="color:#F2B84B;">$73.00 wholesale</strong></p>
+        <small>Illustration only. No income promise. You set your in-store price and pay any printing costs.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark shops-included" id="included">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">What you get</p>
+      <h2>Included, and not included.</h2>
+      <p class="sub">Clear terms before you order. No surprises and no income promise.</p>
+    </div>
+    <div class="shop-terms">
+      <article class="terms-card">
+        <h3><span class="mark" aria-hidden="true">+</span>Each order includes</h3>
+        <ul>
+          <li><strong>Shop stock licence:</strong> supply the copies you order to customers in your shop, as PDFs by email or as printed copies.</li>
+          <li><strong>Print rights for in-store demo:</strong> one extra demo copy of each tier you order, plus free First Signal demo copies for your tables.</li>
+          <li><strong>Shelf talker:</strong> A6 and A5 PDFs with the title, one line of hook, play time, player count and QR code to the live page.</li>
+          <li><strong>Counter taster:</strong> A4 and US Letter PDFs with one round of play, free demo facts and QR code to the live page.</li>
+          <li><strong>Licence note by email:</strong> names your shop and the number of copies ordered.</li>
+        </ul>
+      </article>
+      <article class="terms-card terms-card--no">
+        <h3><span class="mark" aria-hidden="true">-</span>Not included</h3>
+        <ul>
+          <li><strong>Printed copies, boxes, paper, card stock, printing, cutting or shipping.</strong> All files arrive by email.</li>
+          <li><strong>Extra copies</strong> beyond the number you order.</li>
+          <li><strong>Online PDF resale</strong>, marketplaces, file sharing or sales outside your shop.</li>
+          <li><strong>Exclusive rights</strong> or territory protection.</li>
+          <li><strong>Any income promise or sales guarantee.</strong> Margin shown is the difference between the listed retail price and the wholesale price, not a promise of sales.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="shop-terms-note"><strong>Plain terms:</strong> one wholesale copy lets you supply one customer with that tier, by emailing the PDFs or printing one copy for them. You print from the same print-ready PDFs that players get. Printing costs are yours and vary by place. If you want a printed copy of each tier for your demo table, the demo print right covers one extra copy of each tier you order.</p>
+  </div>
+</section>
+
+<section class="section shops-order" id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Order by mail</p>
+      <h2>One email. No back and forth.</h2>
+      <p class="sub">Fill the form, or put the same details in one email. We reply with your total and a payment link. Orders are confirmed by email.</p>
+    </div>
+    <div class="shop-order-grid">
+      <div>
+        <ol class="shop-steps">
+          <li><strong>Pick your tiers and quantities.</strong> The minimum is 10 copies in any mix of CREW, ARCHITECT and BROADCAST.</li>
+          <li><strong>Fill in the order form by hand.</strong> Download the A4 or US Letter PDF, or copy the same details into an email.</li>
+          <li><strong>Email it to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20wholesale%20order">mizeandmagic@outlook.com</a>.</strong> One message with your shop details and quantities is enough.</li>
+          <li><strong>Get your total, pay, and get the files.</strong> We reply with your wholesale total and a payment link. After payment we email the tier PDFs, licence note, shelf talker and taster.</li>
+        </ol>
+        <div class="shop-mail">
+          <p class="mail-label">Order email address</p>
+          <a class="mail-address" id="shop-order-email" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20wholesale%20order&amp;body=Hello%2C%20I%20would%20like%20a%20wholesale%20order.%0A%0AShop%20name%3A%20%0AContact%20name%3A%20%0AEmail%3A%20%0APhone%3A%20%0AShop%20street%20address%3A%20%0ACountry%3A%20%0A%0ACREW%20copies%20(%244.50%20each)%3A%20%0AARCHITECT%20copies%20(%247.50%20each)%3A%20%0ABROADCAST%20copies%20(%2412.50%20each)%3A%20%0ATotal%20copies%20(minimum%2010)%3A%20%0A%0APlease%20reply%20with%20my%20total%20and%20a%20payment%20link.">mizeandmagic@outlook.com</a>
+          <p class="mail-sub">Subject line: <strong>Resonance wholesale order</strong></p>
+          <div class="mail-actions">
+            <a class="btn btn-primary btn-sm" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20wholesale%20order&amp;body=Hello%2C%20I%20would%20like%20a%20wholesale%20order.%0A%0AShop%20name%3A%20%0AContact%20name%3A%20%0AEmail%3A%20%0APhone%3A%20%0AShop%20street%20address%3A%20%0ACountry%3A%20%0A%0ACREW%20copies%20(%244.50%20each)%3A%20%0AARCHITECT%20copies%20(%247.50%20each)%3A%20%0ABROADCAST%20copies%20(%2412.50%20each)%3A%20%0ATotal%20copies%20(minimum%2010)%3A%20%0A%0APlease%20reply%20with%20my%20total%20and%20a%20payment%20link.">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+              Email a wholesale order
+            </a>
+            <a class="btn btn-outline btn-sm" href="resonance-wholesale-order-form.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              Order form: A4 PDF
+            </a>
+          </div>
+          <p class="mail-note">No account and no checkout page. Send no payment until we send your total. Open the A4 or US Letter order form to fill it in by hand.</p>
+        </div>
+      </div>
+      <div class="shop-files" id="order-forms">
+        <article class="file-card file-card--form">
+          <span class="tag">Order form</span>
+          <h3>Wholesale order form</h3>
+          <p>One page with the three tiers, quantity boxes, blank shop details and the order email address. Fill it in by hand and email a photo or scan.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="resonance-wholesale-order-form.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              A4 PDF
+            </a>
+            <a class="btn btn-outline btn-sm" href="resonance-wholesale-order-form-letter.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              US Letter PDF
+            </a>
+          </div>
+          <p class="file-meta">Print at 100%. Prices in USD. Minimum 10 copies.</p>
+        </article>
+        <article class="file-card file-card--talker">
+          <span class="tag">Shelf talker</span>
+          <h3>Shelf talker for your shelf</h3>
+          <p>Title, one line of hook, play time and player count for the game, plus a QR code that opens the live page.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="resonance-shelf-talker-a6.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              A6 PDF
+            </a>
+            <a class="btn btn-outline btn-sm" href="resonance-shelf-talker-a5.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              A5 PDF
+            </a>
+          </div>
+          <p class="file-meta">Print at 100% on A6 or A5. QR code to the live page.</p>
+        </article>
+        <article class="file-card file-card--taster">
+          <span class="tag">Counter taster</span>
+          <h3>Counter taster</h3>
+          <p>One free page with the hook, one round of play, step-by-step first-turn rules and a QR code to the live page.</p>
+          <div class="card-actions">
+            <a class="btn btn-outline btn-sm" href="resonance-shop-taster.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              A4 PDF
+            </a>
+            <a class="btn btn-outline btn-sm" href="resonance-shop-taster-letter.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              US Letter PDF
+            </a>
+          </div>
+          <p class="file-meta">Print at 100%. Uses only free First Signal demo rules and cards. No paid content.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section shops-faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Shop questions</p>
+      <h2>Straight answers.</h2>
+    </div>
+    <div class="shop-faq-grid">
+      <article class="faq-card">
+        <h3>What is one wholesale copy?</h3>
+        <p>One customer copy of one tier. You may supply that copy to one customer in your shop by emailing the tier PDFs or printing one copy for them.</p>
+      </article>
+      <article class="faq-card">
+        <h3>Do you ship printed games?</h3>
+        <p><strong>No.</strong> Resonance is print-and-play. All files arrive by email. If you want printed copies to sell in your shop, you print them from the PDFs. Printing costs are yours.</p>
+      </article>
+      <article class="faq-card">
+        <h3>Can I mix tiers in the minimum order?</h3>
+        <p><strong>Yes.</strong> The minimum is 10 copies in total. Mix CREW, ARCHITECT and BROADCAST as you like. Use the example on this page to check your total.</p>
+      </article>
+      <article class="faq-card">
+        <h3>Can I sell the PDFs online?</h3>
+        <p><strong>No.</strong> The stock licence covers copies you supply to customers in your shop. Online resale, marketplaces, file sharing and sales outside your shop are not included.</p>
+      </article>
+      <article class="faq-card">
+        <h3>What about in-store demo rights?</h3>
+        <p>Each order includes the right to print one extra demo copy of each tier you order, plus free First Signal demo copies for your tables. The shelf talker and taster are included to promote the game in your shop.</p>
+      </article>
+      <article class="faq-card">
+        <h3>Do you promise sales or income?</h3>
+        <p><strong>No.</strong> We make no income promise. The margin shown is the difference between the listed retail price and the wholesale price. Sales depend on your shop, location and customers.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="shops-final-wrap">
+  <div class="wrap">
+    <div class="shops-final">
+      <h2>Ready to stock Resonance?</h2>
+      <p>Send your order form or the quantities to <strong>mizeandmagic@outlook.com</strong>. One email is enough. We reply with your total and a payment link.</p>
+      <div class="btnrow">
+        <a class="btn btn-primary" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20wholesale%20order&amp;body=Hello%2C%20I%20would%20like%20a%20wholesale%20order.%0A%0AShop%20name%3A%20%0AContact%20name%3A%20%0AEmail%3A%20%0APhone%3A%20%0AShop%20street%20address%3A%20%0ACountry%3A%20%0A%0ACREW%20copies%20(%244.50%20each)%3A%20%0AARCHITECT%20copies%20(%247.50%20each)%3A%20%0ABROADCAST%20copies%20(%2412.50%20each)%3A%20%0ATotal%20copies%20(minimum%2010)%3A%20%0A%0APlease%20reply%20with%20my%20total%20and%20a%20payment%20link.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+          Email a wholesale order
+        </a>
+        <a class="btn btn-ghost" href="resonance-wholesale-order-form.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          Order form: A4 PDF
+        </a>
+      </div>
+      <p class="final-contact">Questions about stock or the order form? Write to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20wholesale%20question">mizeandmagic@outlook.com</a>. Reviewers can use the <a href="review.html">review kit</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Resonance: Base Game</strong> · digital print-and-play.<br>
+      Wholesale for game shops.</div>
+    <div><a href="index.html">Main page</a> · <a href="learn.html">Learn to play</a> · <a href="preview.html">Look inside</a> · <a href="review.html">Review kit</a> · <a href="play.html">Play demo</a></div>
+  </div>
+</footer>
+<script>
+/* Mobile menu: close after choosing a link, on outside click or Escape. */
+(function () {
+  "use strict";
+  var menus = document.querySelectorAll(".mobile-menu");
+  if (!menus.length) return;
+  function closeAll(except) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i] !== except) menus[i].open = false;
+    }
+  }
+  for (var i = 0; i < menus.length; i++) {
+    menus[i].addEventListener("toggle", function () {
+      if (this.open) closeAll(this);
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i].open && !menus[i].contains(ev.target)) menus[i].open = false;
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeAll(null);
+  });
+  var links = document.querySelectorAll(".mobile-menu-panel a");
+  for (var j = 0; j < links.length; j++) {
+    links[j].addEventListener("click", function () {
+      var d = this.closest ? this.closest("details") : null;
+      if (d) d.open = false;
+    });
+  }
+})();
+</script>
+</body>
+</html>
