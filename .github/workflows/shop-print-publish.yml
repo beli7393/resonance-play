@@ -1,0 +1,46 @@
+name: Publish shop print pack and links
+
+on:
+  push:
+    paths:
+      - '.github/workflows/shop-print-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797750564.547e5146bd566712/wpAlsgCAwPRu/shop-print-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          b192dc72d63ec934f7016a7ccdde81881c0711e6b7723fb7f715e3bd3e953572  README.md
+          cdd7505f230b5a853e2bf16a3763ff09357f3cd0c5cc28a0f2812816c6da2449  learn.html
+          def2cfa6fd8e2f67be3bafc3674e63a3eb4dbc42c6d787d59441ab7a203de862  review.html
+          fdab64517d91fb1ca2208e0558f04943e07107d2e1be89970d431137f338a66d  resonance-shop-flyer.pdf
+          5f01aee91c743468fde71bd559912a5c9be7318bf32059200b8855a38e094220  resonance-shop-flyer-letter.pdf
+          8b482c937033092663e49ff5307c6091e2b9d0c68757121b19cb57aa4483544d  resonance-shop-taster.pdf
+          0aaad67c358a9cfb5e7ec3b9c77d1b4873329d71cb9ca03ce082f3ed8edbdc96  resonance-shop-taster-letter.pdf
+          HASHES
+      - name: Copy files
+        run: |
+          cp /tmp/publish/README.md /tmp/publish/learn.html /tmp/publish/review.html /tmp/publish/resonance-shop-flyer.pdf /tmp/publish/resonance-shop-flyer-letter.pdf /tmp/publish/resonance-shop-taster.pdf /tmp/publish/resonance-shop-taster-letter.pdf "$GITHUB_WORKSPACE/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/shop-print-publish.yml
+          git add README.md learn.html review.html resonance-shop-flyer.pdf resonance-shop-flyer-letter.pdf resonance-shop-taster.pdf resonance-shop-taster-letter.pdf
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add shop counter taster, flyer QR codes and site links'
+          git push origin HEAD:main
