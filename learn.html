@@ -242,6 +242,10 @@
 .learn-shop strong { color: var(--ink); }
 .learn-shop-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .learn-shop-actions .btn { min-height: 46px; }
+.learn-video { margin-top: 14px; }
+.learn-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; border: 2px solid var(--ink); background: #070D1D; }
+.learn-video p { margin: 10px 0 0; }
+.learn-video + .learn-shop-actions { margin-top: 12px; }
 
 /* Packs: same tier cards as the home page. */
 .learn-packs { padding: 72px 0 80px; }
@@ -314,6 +318,8 @@
   .learn-shop p { font-size: 13px; line-height: 1.45; margin-bottom: 10px; }
   .learn-shop-actions { gap: 8px; }
   .learn-shop-actions .btn { flex: 1 1 calc(50% - 4px); min-width: 0; min-height: 46px; padding: 10px 8px; font-size: 12.5px; justify-content: center; }
+  .learn-shop-actions .btn:last-child:nth-child(odd) { flex-basis: 100%; }
+  .learn-video video { border-radius: 12px; }
   .learn-packs { padding: 52px 0 58px; }
   .learn-packs .section-head { margin-bottom: 26px; }
   .tier-top { padding: 20px 84px 18px 20px; }
@@ -515,7 +521,7 @@
       </a>
     </div>
     <div class="learn-shop" id="shop-print">
-      <p><strong>For game shops and counter displays.</strong> Print the free one-page taster or the shop flyer and leave it out. Both have a QR code that opens the live Resonance page. No account needed.</p>
+      <p><strong>For game shops and counter displays.</strong> Print the free one-page taster or the shop flyer and leave it out. Both have a QR code that opens the live Resonance page. No account needed. New: a free how-to-play sheet and a 30-second video show one turn with the free demo cards.</p>
       <div class="learn-shop-actions">
         <a class="btn btn-outline btn-sm" href="resonance-shop-taster.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
@@ -532,6 +538,27 @@
         <a class="btn btn-outline btn-sm" href="resonance-shop-flyer-letter.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
           Shop flyer: US Letter PDF
+        </a>
+      </div>
+      <div class="learn-video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="resonance-how-to-play-poster.jpg" aria-label="30-second Resonance how-to-play video, captions on screen, no audio">
+          <source src="resonance-how-to-play-30s-1080p.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="resonance-how-to-play-30s-1080p.mp4" download>Download the 30-second video (MP4)</a>.
+        </video>
+        <p><strong>See a turn in 30 seconds.</strong> Watch the free how-to-play video with captions on screen and no audio. Then print the one-page how-to-play sheet for setup, a turn in four steps and winning.</p>
+      </div>
+      <div class="learn-shop-actions">
+        <a class="btn btn-primary btn-sm" href="resonance-how-to-play-30s-1080p.mp4" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          30-second video: MP4
+        </a>
+        <a class="btn btn-outline btn-sm" href="resonance-how-to-play.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          How to play: A4 PDF
+        </a>
+        <a class="btn btn-outline btn-sm" href="resonance-how-to-play-letter.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          How to play: US Letter PDF
         </a>
       </div>
     </div>

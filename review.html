@@ -198,6 +198,7 @@
 .demo-card p { margin: 0 0 16px; font-size: 15.5px; line-height: 1.55; color: #3E4A60; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
 .card-actions .btn { flex: 1 1 140px; }
+.demo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; border: 2px solid var(--ink); background: #070D1D; margin: 0 0 16px; }
 .review-more { margin: 22px 0 0; font-size: 15.5px; line-height: 1.55; color: #3E4A60; }
 .review-more a { color: var(--blue-d); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -540,6 +541,38 @@ footer strong { color: var(--gold); }
           <a class="btn btn-outline btn-sm" href="quick-start.pdf" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
             Quick-start PDF
+          </a>
+        </div>
+      </article>
+
+      <article class="demo-card demo-card--blue">
+        <span class="tag">30-second video</span>
+        <h3>Watch a real turn in 30 seconds</h3>
+        <p>Landscape 1080p video with captions on screen and no audio. It lays out the free First Signal demo, plays a four-card turn with real demo cards and shows how winning works. No paid content.</p>
+        <video class="demo-video" controls preload="none" playsinline width="1920" height="1080" poster="resonance-how-to-play-poster.jpg" aria-label="30-second Resonance how-to-play video, captions on screen, no audio">
+          <source src="resonance-how-to-play-30s-1080p.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="resonance-how-to-play-30s-1080p.mp4" download>Download the video (MP4)</a>.
+        </video>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="resonance-how-to-play-30s-1080p.mp4" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            30-second video: MP4
+          </a>
+        </div>
+      </article>
+
+      <article class="demo-card demo-card--teal">
+        <span class="tag">How-to-play sheet</span>
+        <h3>Setup, a turn and winning on one page</h3>
+        <p>Free one-page sheet with setup, a turn in four steps, a worked turn from the free First Signal demo, winning and a QR code to the live page. A4 and US Letter. No paid content inside.</p>
+        <div class="card-actions">
+          <a class="btn btn-outline btn-sm" href="resonance-how-to-play.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            How to play: A4 PDF
+          </a>
+          <a class="btn btn-outline btn-sm" href="resonance-how-to-play-letter.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            How to play: US Letter PDF
           </a>
         </div>
       </article>
