@@ -1,0 +1,45 @@
+name: Publish wholesale order tool and runbook
+
+on:
+  push:
+    paths:
+      - '.github/workflows/wholesale-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797760743.4ef5717ce225bc64/wbAjs44IIXIA/wholesale-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          8cc22d391874419a9844a330e6ca8fb6396ef0a6121048d7484685409c6dd279  wholesale_order.py
+          38fd33fecf1622444333853711ac48157301223e02a932708bf3d30ae23b7b73  test_wholesale_order.py
+          939ee61485da32f80f4570db3d17834c46bb0e8108ac05ef85b2ba5f2807d061  wholesale-run-2026-12-20.md
+          HASHES
+      - name: Copy files into repo folders
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/tools" "$GITHUB_WORKSPACE/docs"
+          install -m 755 /tmp/publish/wholesale_order.py "$GITHUB_WORKSPACE/tools/wholesale_order.py"
+          install -m 755 /tmp/publish/test_wholesale_order.py "$GITHUB_WORKSPACE/tools/test_wholesale_order.py"
+          install -m 644 /tmp/publish/wholesale-run-2026-12-20.md "$GITHUB_WORKSPACE/docs/wholesale-run-2026-12-20.md"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/wholesale-publish.yml
+          git add tools/wholesale_order.py tools/test_wholesale_order.py docs/wholesale-run-2026-12-20.md
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add wholesale order tool, tests and runbook'
+          git push origin HEAD:main
