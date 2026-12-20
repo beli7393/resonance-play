@@ -237,6 +237,11 @@
 .learn-sampler:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--violet); }
 .learn-sampler:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .learn-sampler svg { width: 18px; height: 18px; flex: none; }
+.learn-shop { margin-top: 18px; padding: 16px 18px 17px; border-radius: 16px; border: 2px solid var(--ink); background: #FFFDF7; box-shadow: 4px 4px 0 var(--violet); }
+.learn-shop p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #3A4658; }
+.learn-shop strong { color: var(--ink); }
+.learn-shop-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.learn-shop-actions .btn { min-height: 46px; }
 
 /* Packs: same tier cards as the home page. */
 .learn-packs { padding: 72px 0 80px; }
@@ -305,6 +310,10 @@
   .learn-sampler-wrap { margin-top: 10px; }
   .learn-sampler { display: flex; width: 100%; justify-content: center; min-height: 48px; padding: 10px 12px; font-size: 13.5px; gap: 8px; border-radius: 12px; box-shadow: 3px 3px 0 var(--violet); }
   .learn-sampler svg { width: 17px; height: 17px; }
+  .learn-shop { margin-top: 14px; padding: 13px 14px 14px; border-radius: 14px; }
+  .learn-shop p { font-size: 13px; line-height: 1.45; margin-bottom: 10px; }
+  .learn-shop-actions { gap: 8px; }
+  .learn-shop-actions .btn { flex: 1 1 calc(50% - 4px); min-width: 0; min-height: 46px; padding: 10px 8px; font-size: 12.5px; justify-content: center; }
   .learn-packs { padding: 52px 0 58px; }
   .learn-packs .section-head { margin-bottom: 26px; }
   .tier-top { padding: 20px 84px 18px 20px; }
@@ -504,6 +513,27 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
         Free 3-card sampler: 1 page PDF ›
       </a>
+    </div>
+    <div class="learn-shop" id="shop-print">
+      <p><strong>For game shops and counter displays.</strong> Print the free one-page taster or the shop flyer and leave it out. Both have a QR code that opens the live Resonance page. No account needed.</p>
+      <div class="learn-shop-actions">
+        <a class="btn btn-outline btn-sm" href="resonance-shop-taster.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          Counter taster: A4 PDF
+        </a>
+        <a class="btn btn-outline btn-sm" href="resonance-shop-taster-letter.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          Counter taster: US Letter PDF
+        </a>
+        <a class="btn btn-outline btn-sm" href="resonance-shop-flyer.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          Shop flyer: A4 PDF
+        </a>
+        <a class="btn btn-outline btn-sm" href="resonance-shop-flyer-letter.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          Shop flyer: US Letter PDF
+        </a>
+      </div>
     </div>
   </div>
 </section>
