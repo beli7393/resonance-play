@@ -1,0 +1,53 @@
+name: Publish wholesale shops page, order forms and shelf talkers
+
+on:
+  push:
+    paths:
+      - '.github/workflows/shops-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797758642.0cfb03248f5a5bc8/w7AgsYhIRgWW/shops-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          f5c2293a800242043d2c76eab3defa7edee4766fd06e4bc28f003b99c0234a71  README.md
+          d823b9727e3ef0d25415eab12c13ced14e21682a41ae99b2a5e266ca4b4c493b  index.html
+          06e5c6ef98725abe4ac0347c77fdb022aefe9c3212c66af7c7c1955b80674c5f  learn.html
+          d48704c6a34eba45cc43863cad3ed50d252e69dd56f11130f211de55922915a6  play.html
+          797058213ebb41709c1f20a5b6e092b12849d35899f19354134eaa8892a66308  preview.html
+          29acfc32dee3ddde6990c1ba5e595b32eeb5cf81aa518da1f6d1967fb6e301a1  resonance-shelf-talker-a5.pdf
+          f86c32fb98eb99e7ad030b93037a9f6baf86aee2e6f511ead17371cba8f78e79  resonance-shelf-talker-a6.pdf
+          21bc930030fb1ed87c7e5c3e7e43a24833cbb1265e40b7059411e574a3e52ef0  resonance-wholesale-order-form-letter.pdf
+          44e51469e76d940077d0b300148e07e9b613ed657200589d367e81d77b160c36  resonance-wholesale-order-form.pdf
+          acbe6d76cd0d27dbdfb5d1d1fca336ed455d4c7e259f329f206494968be2906f  review.html
+          40907f3a1a31b1f9feffafc43c584cc4af290160eb6bafb7225adbae0bd86f4f  shops.html
+          aa7c3d8b7b341a20f7d2180560a214ae363e6f5689407d8c62edb479295a5e88  site.css
+          de06ebe0ca167a041bfb7a307450599279cf8f8da58427001541bff30f4c9c8a  sitemap.xml
+          a90bd476977335d0b4e1df655b514da354d6515a18b0be7dd8cf152748c821e4  thank-you.html
+          HASHES
+      - name: Copy files
+        run: |
+          cp /tmp/publish/README.md /tmp/publish/index.html /tmp/publish/learn.html /tmp/publish/play.html /tmp/publish/preview.html /tmp/publish/resonance-shelf-talker-a5.pdf /tmp/publish/resonance-shelf-talker-a6.pdf /tmp/publish/resonance-wholesale-order-form-letter.pdf /tmp/publish/resonance-wholesale-order-form.pdf /tmp/publish/review.html /tmp/publish/shops.html /tmp/publish/site.css /tmp/publish/sitemap.xml /tmp/publish/thank-you.html "$GITHUB_WORKSPACE/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/shops-publish.yml
+          git add README.md index.html learn.html play.html preview.html resonance-shelf-talker-a5.pdf resonance-shelf-talker-a6.pdf resonance-wholesale-order-form-letter.pdf resonance-wholesale-order-form.pdf review.html shops.html site.css sitemap.xml thank-you.html
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add wholesale shops page, order forms and shelf talkers'
+          git push origin HEAD:main
