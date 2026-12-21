@@ -1,0 +1,52 @@
+name: Publish Campaign Book Two update
+
+on:
+  push:
+    paths:
+      - '.github/workflows/campaign-book-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797847145.a080add46a7ba9b7/wgAQhmSoskSe/campaign-book-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          bce72aa934c1a27e66c0afed0aa402bea0ded1fc04937006f14ec2307f91eb5d  README.md
+          0fa989db13cbc9c09005614ddc331372057301c3bfac91599b825c3b419f566f  index.html
+          9b8807744298b9062e5c67e145a49318107da1cf5f9ce368845d5dfb65941916  learn.html
+          124fab31ff39a4f4c94c3ec404185e38d4c6e7b4d547c884092621d4a258a782  play.html
+          b9dfc93ee52caece82a6ea65517ec9d3f167249740a362d0a4e19323c26e00cc  preview.html
+          bc439fb3372babc61673aed7fd4aa4df87b2f3e3d996ea4966967ff408773838  review.html
+          d35f6c5bbac98075bd85d9f1aa652a70f46c23647d6ce299ac5fefba8f27054c  shops.html
+          afe7884346c0675b28dd6c59e8bff015b7d09bff585fcf9257cd48c74972e1fd  thank-you.html
+          fa8f7cc7817120b498f61f4a4b278675e0e36c2cec44e1aa4e0eb74d1a785449  tools/check_launch_kit.py
+          466f1fbdcbf6d42127f876168db57d22373f7b300bb90976c3083164ef510c4d  tools/test_check_launch_kit.py
+          6f4855d71af3f27204b4a2ce6bc4ee6cf54d3582e2f7e9d7fb6d2edc457e0ce6  tools/test_wholesale_order.py
+          961ac65d5bbfabd5ffec60c7bd26cabf0c4b6bb2f4a75b6936a793f309cc82e8  tools/wholesale_order.py
+          HASHES
+      - name: Copy files
+        run: |
+          cp /tmp/publish/README.md /tmp/publish/index.html /tmp/publish/learn.html /tmp/publish/play.html /tmp/publish/preview.html /tmp/publish/review.html /tmp/publish/shops.html /tmp/publish/thank-you.html "$GITHUB_WORKSPACE/"
+          cp /tmp/publish/tools/check_launch_kit.py /tmp/publish/tools/test_check_launch_kit.py /tmp/publish/tools/test_wholesale_order.py /tmp/publish/tools/wholesale_order.py "$GITHUB_WORKSPACE/tools/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/campaign-book-publish.yml
+          git add README.md index.html learn.html play.html preview.html review.html shops.html thank-you.html tools/check_launch_kit.py tools/test_check_launch_kit.py tools/test_wholesale_order.py tools/wholesale_order.py
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Fix Campaign Book Two mission rules, tier checks and wholesale details'
+          git push origin HEAD:main
