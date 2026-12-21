@@ -1,0 +1,59 @@
+name: Publish free preview and order page
+
+on:
+  push:
+    paths:
+      - '.github/workflows/preview-order-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797852092.777536b44d8c0d9f/wHAthgGeByhO/free-preview-order-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          894c29bb8af9b7c07e9a4afe39eb45af194ff1089b14176bad55f026ed5c1257  README.md
+          9bf275cdc3e6fe8122cf7e29e760047c829052142b37c3715fa04b6a28f635d2  index.html
+          72777d9f13d682c1fa66b62212a32454f08ad6e0a27f9a8b41e7ad3b8c24f94a  learn.html
+          e3ede851ae98cb47318bf0ff426db738575dca0923d54b4a434585f952169c8c  play.html
+          a419e5c17cc09275d5175c1ba84d81d22950607f0a2fdd69994fffdc0dfe3caa  preview.html
+          ab10efe4bb4d671a015b33d7a75fdfc914f1fe87f72652d49f51d801f2a5af81  review.html
+          72af6d56eb0531434c168ce470920bc403819963502acc3586ed926ec19bfca3  shops.html
+          e92fdff20420f12a2a802cffdf6c3dd8b8a7287e3a9aa92482af5f325c5b3d69  thank-you.html
+          8d979ce6e4c50cac88ec24acc89ae3a72821cb57eccda8d2c840e03586f0e937  order.html
+          71eda5433e869e44dee4298f62b6058b580545396bcdcbefcefd189ac010c223  site.css
+          9e650abef6b7a7621f4baea0bb1ea4fba11b5a15f0765dd7cfa2e8dfaa3c0ec8  sitemap.xml
+          c275b2b1294874537f91f5bc13051fb19a3f1459da4bc3f0e70470c8d95af712  resonance-campaign-book-two-preview.pdf
+          80b6b111c815ae8b5f52b2329a4e9c9b366b0c4aaeb6b1c0d7bbeed274ad6a0d  resonance-campaign-book-two-preview-letter.pdf
+          0b8c57e0296b7c7102c6e0bd69a6d1a328a81212f2546f2e54e8a69e57d9f112  previews/book-two-preview-1.webp
+          24de9367ebf69440392e1863d34cd9a48cb3cf5063c2f4a9ef889d31a6e685a3  previews/book-two-preview-2.webp
+          b7ce9d35ef6d66d72e20495a29c11c93e558e819bfa1efa49d7f14a83a64fd46  tools/check_launch_kit.py
+          e214a4b61baf72584f96cfa569558ead0f6ac2e17e83509804e8cb23b1ba75f7  tools/test_check_launch_kit.py
+          HASHES
+      - name: Copy files
+        run: |
+          cp /tmp/publish/README.md /tmp/publish/index.html /tmp/publish/learn.html /tmp/publish/play.html /tmp/publish/preview.html /tmp/publish/review.html /tmp/publish/shops.html /tmp/publish/thank-you.html /tmp/publish/order.html /tmp/publish/site.css /tmp/publish/sitemap.xml /tmp/publish/resonance-campaign-book-two-preview.pdf /tmp/publish/resonance-campaign-book-two-preview-letter.pdf "$GITHUB_WORKSPACE/"
+          mkdir -p "$GITHUB_WORKSPACE/previews" "$GITHUB_WORKSPACE/tools"
+          cp /tmp/publish/previews/book-two-preview-1.webp /tmp/publish/previews/book-two-preview-2.webp "$GITHUB_WORKSPACE/previews/"
+          cp /tmp/publish/tools/check_launch_kit.py /tmp/publish/tools/test_check_launch_kit.py "$GITHUB_WORKSPACE/tools/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/preview-order-publish.yml
+          git add README.md index.html learn.html play.html preview.html review.html shops.html thank-you.html order.html site.css sitemap.xml resonance-campaign-book-two-preview.pdf resonance-campaign-book-two-preview-letter.pdf previews/book-two-preview-1.webp previews/book-two-preview-2.webp tools/check_launch_kit.py tools/test_check_launch_kit.py
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add free Campaign Book Two preview, order page and look pass'
+          git push origin HEAD:main
