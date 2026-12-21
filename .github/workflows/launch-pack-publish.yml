@@ -1,0 +1,50 @@
+name: Publish payment link config and launch pack
+
+on:
+  push:
+    paths:
+      - '.github/workflows/launch-pack-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797886023.b464d3fbc27f0730/wCAkkDch6DCV/launch-pack-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          2229496e86db0048a9bc6b5af56cbbe84b5b9ef6fd7b2c0b09ad5b08f1aa5430  payment-config.js
+          9ac6b74362ae1a38e922cbc3c46e26e3e0f4a95edf0f14b058f17946681424eb  index.html
+          bfcb2eaa0b15d66b421ce44810d4006264bc086bd216bc17e96b398928bee1ab  order.html
+          d67ef77ff4b0f786327f0c788cba8e2d0d0f3fdc298025e1131ac595090983af  sw.js
+          ac53dd762b30ded96555cd184ce9a4600c110f102e55393989f8728c4fb3ebd8  README.md
+          46bdf9fbf6b64eeeb098aefccb4a7d6432dcadec845e8b1776e58fd628a8cbf5  press/launch-kit.html
+          d959446cae81e4d83dd850497f341ebf9c968a902602ef221709989daf17b585  press/launch-pack.html
+          edc82ebe5651d48f09872da558912224678a12568eeed482ec8644fa50baf6c3  press/launch-pack-qr.svg
+          c1f840c7f2c5d3712e74e53b927f1c46cc399a089dd6c41ab976ff4138720a0e  press/resonance-sell-sheet.pdf
+          HASHES
+      - name: Copy files
+        run: |
+          cp /tmp/publish/README.md /tmp/publish/index.html /tmp/publish/order.html /tmp/publish/payment-config.js /tmp/publish/sw.js "$GITHUB_WORKSPACE/"
+          mkdir -p "$GITHUB_WORKSPACE/press"
+          cp /tmp/publish/press/launch-kit.html /tmp/publish/press/launch-pack.html /tmp/publish/press/launch-pack-qr.svg /tmp/publish/press/resonance-sell-sheet.pdf "$GITHUB_WORKSPACE/press/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/launch-pack-publish.yml
+          git add README.md index.html order.html payment-config.js sw.js press/launch-kit.html press/launch-pack.html press/launch-pack-qr.svg press/resonance-sell-sheet.pdf
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add single payment link config and launch pack'
+          git push origin HEAD:main
