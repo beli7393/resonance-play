@@ -1,0 +1,50 @@
+name: Publish order form and share kit
+
+on:
+  push:
+    paths:
+      - '.github/workflows/order-share-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797863379.35787760d106cde1/wPAahLNRd6PI/order-share-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          90590be081e6ffe439be4075b55fd2e48b227193907611286d5a904d865105ca  README.md
+          32132ff42ad124265a34bbb41b9acd7893567d15eb0e0231e13a43b6a328c663  order.html
+          0689b267ff48865387b14eb7972bf8b542bf87bdf33f55a8c1d8e90fc66ea405  press/launch-kit.html
+          f1b5ed3451bbb5bc6b09adeb6dfa889ceaa40daac8fc9986be1e91f355a1af6e  press/share-discord.jpg
+          9c319ffa2700eb187ee3e8c91cc8a7d96a9745cfeed62c9eb3304da19fffa96b  press/share-discord.txt
+          bd2e18c8258ef1e54ffb0a502e64567c8a2c87ace65af9893212851335a1f22d  press/share-bluesky.jpg
+          9f73e22d2fbb16782e25a34797c92bd9b9791b9382cb09ae0fd01d16a8d5241a  press/share-bluesky.txt
+          a581b325b4859b2c7ec3d7d75a0dc3ff2841143bffcf7bbf9905b03b2c9bd320  press/share-reddit.jpg
+          8368c4831e68aca11170c47ac228c7fbfbf4cdd87bcb7856387bbe9221d99ad0  press/share-reddit.txt
+          HASHES
+      - name: Copy files
+        run: |
+          cp /tmp/publish/README.md /tmp/publish/order.html "$GITHUB_WORKSPACE/"
+          mkdir -p "$GITHUB_WORKSPACE/press"
+          cp /tmp/publish/press/launch-kit.html /tmp/publish/press/share-discord.jpg /tmp/publish/press/share-discord.txt /tmp/publish/press/share-bluesky.jpg /tmp/publish/press/share-bluesky.txt /tmp/publish/press/share-reddit.jpg /tmp/publish/press/share-reddit.txt "$GITHUB_WORKSPACE/press/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/order-share-publish.yml
+          git add README.md order.html press/launch-kit.html press/share-discord.jpg press/share-discord.txt press/share-bluesky.jpg press/share-bluesky.txt press/share-reddit.jpg press/share-reddit.txt
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add order form fallback and share kit'
+          git push origin HEAD:main
