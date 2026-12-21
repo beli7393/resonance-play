@@ -4,6 +4,7 @@ Tests for the Resonance launch kit checker.
 
 Run:  .venv/bin/python tools/test_check_launch_kit.py
 """
+import importlib.util
 import re
 import shutil
 import sys
@@ -188,6 +189,158 @@ class LaunchKitCheckerTests(unittest.TestCase):
         self.assertIn('href="resonance-starter-rules-summary-letter.pdf" download', shops)
         self.assertIn('href="resonance-starter-pack.pdf" download', shops)
         self.assertIn('href="resonance-starter-pack-letter.pdf" download', shops)
+
+    @staticmethod
+    def _book_pdf(path, pages=12, extra_text="", letter=False):
+        import pymupdf
+        doc = pymupdf.open()
+        w, h = (612, 792) if letter else (595.2756, 841.8898)
+        lines = (
+            "CAMPAIGN BOOK TWO", "THE LONG ECHO", "12 PAGES", "3 SOLO MISSIONS",
+            "FIRST ECHO", "SECOND ECHO", "LAST ECHO", "STARTER PACK", "CAMPAIGN LOG",
+            "SOLO MISSION 1 OF 3", "SOLO MISSION 2 OF 3", "SOLO MISSION 3 OF 3",
+            "SP-S01 SP-S02 SP-S03 SP-S04 SP-S05 SP-S06",
+        )
+        font = str(C.ROOT / "pack" / "fonts" / "Barlow-Regular.ttf")
+        for i in range(pages):
+            page = doc.new_page(width=w, height=h)
+            page.insert_font(fontname="Barlow", fontfile=font)
+            if i == 0:
+                for n, line in enumerate(lines):
+                    page.insert_text((30, 40 + n * 14), line, fontsize=8, fontname="Barlow")
+                if extra_text:
+                    page.insert_text((30, 280), extra_text, fontsize=8, fontname="Barlow")
+        doc.save(str(path))
+        doc.close()
+
+    @classmethod
+    def _book_root(cls, d):
+        (d / "pack").mkdir(parents=True, exist_ok=True)
+        (d / "pack" / "build_campaign_book.py").write_text(
+            'TOTAL_PAGES = 12\n"The Long Echo" "First Echo" "Second Echo" "Last Echo"\n'
+            '"SP-S01" "SP-S06" "Campaign Log" "Starter Pack" "12 PAGES" "3 SOLO MISSIONS"\n',
+            encoding="utf-8")
+        (d / "campaign_book").mkdir(parents=True, exist_ok=True)
+        (d / "downloads" / "ARCHITECT").mkdir(parents=True, exist_ok=True)
+        (d / "downloads" / "zips").mkdir(parents=True, exist_ok=True)
+        (d / "downloads" / "CREW").mkdir(parents=True, exist_ok=True)
+        (d / "downloads" / "BROADCAST").mkdir(parents=True, exist_ok=True)
+        (d / "downloads" / "CREW" / "crew-base.pdf").write_bytes(b"%PDF-1.4\n")
+        (d / "downloads" / "ARCHITECT" / "architect-extra.pdf").write_bytes(b"%PDF-1.4\n")
+        (d / "downloads" / "BROADCAST" / "broadcast-extra.pdf").write_bytes(b"%PDF-1.4\n")
+        for fn in C.CAMPAIGN_BOOK_FILES:
+            letter = "_Letter_" in fn
+            cls._book_pdf(d / "campaign_book" / fn, letter=letter)
+            shutil.copy(d / "campaign_book" / fn, d / "downloads" / "ARCHITECT" / fn)
+        cls._write_tier_zips(d)
+        return d
+
+    @staticmethod
+    def _write_tier_zips(d, drop=None):
+        zips = d / "downloads" / "zips"
+        members = {
+            "Resonance_CREW_v1.0.zip": ("CREW",),
+            "Resonance_ARCHITECT_v1.0.zip": ("CREW", "ARCHITECT"),
+            "Resonance_BROADCAST_v1.0.zip": ("CREW", "ARCHITECT", "BROADCAST"),
+        }
+        for name, folders in members.items():
+            with zipfile.ZipFile(zips / name, "w") as zf:
+                for folder in folders:
+                    for path in sorted((d / "downloads" / folder).iterdir()):
+                        if path.is_file() and drop != (name, folder + "/" + path.name):
+                            zf.writestr(folder + "/" + path.name, path.read_bytes())
+
+    def test_campaign_book_page_count_zip_member_and_em_dash(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = self._book_root(Path(td))
+            self.assertEqual(C.campaign_book_issues(d), [])
+            # Wrong page count fails.
+            fn = C.CAMPAIGN_BOOK_FILES[0]
+            self._book_pdf(d / "campaign_book" / fn, pages=11)
+            shutil.copy(d / "campaign_book" / fn, d / "downloads" / "ARCHITECT" / fn)
+            issues = C.campaign_book_issues(d)
+            self.assertTrue(any("has 11 pages, expected 12" in i for i in issues), issues)
+            # Restore, then drop one Book Two file from the ARCHITECT ZIP.
+            self._book_pdf(d / "campaign_book" / fn)
+            shutil.copy(d / "campaign_book" / fn, d / "downloads" / "ARCHITECT" / fn)
+            self._write_tier_zips(d, drop=("Resonance_ARCHITECT_v1.0.zip", "ARCHITECT/" + fn))
+            issues = C.campaign_book_issues(d)
+            self.assertTrue(any("Resonance_ARCHITECT_v1.0.zip is missing Campaign Book Two file" in i
+                                for i in issues), issues)
+            # Drop one Book Two file from the BROADCAST ZIP too.
+            self._write_tier_zips(d, drop=("Resonance_BROADCAST_v1.0.zip", "ARCHITECT/" + fn))
+            issues = C.campaign_book_issues(d)
+            self.assertTrue(any("Resonance_BROADCAST_v1.0.zip is missing Campaign Book Two file" in i
+                                for i in issues), issues)
+            # A missing non-book required file also fails.
+            self._write_tier_zips(d, drop=("Resonance_ARCHITECT_v1.0.zip", "ARCHITECT/architect-extra.pdf"))
+            issues = C.campaign_book_issues(d)
+            self.assertTrue(any("Resonance_ARCHITECT_v1.0.zip is missing tier file "
+                                "ARCHITECT/architect-extra.pdf" in i for i in issues), issues)
+            # Em dash inside a Book Two PDF fails.
+            self._write_tier_zips(d)
+            self._book_pdf(d / "campaign_book" / fn, extra_text="Bad \u2014 line")
+            shutil.copy(d / "campaign_book" / fn, d / "downloads" / "ARCHITECT" / fn)
+            issues = C.campaign_book_issues(d)
+            self.assertTrue(any("contains an em dash" in i for i in issues), issues)
+            # Em dash in the builder fails.
+            self._book_pdf(d / "campaign_book" / fn)
+            shutil.copy(d / "campaign_book" / fn, d / "downloads" / "ARCHITECT" / fn)
+            b = d / "pack" / "build_campaign_book.py"
+            b.write_text(b.read_text(encoding="utf-8") + "# bad \u2014 line\n", encoding="utf-8")
+            issues = C.campaign_book_issues(d)
+            self.assertTrue(any("build_campaign_book.py contains an em dash" in i for i in issues), issues)
+
+    def test_campaign_site_counts_and_em_dash(self):
+        self.assertEqual(C.campaign_site_issues(C.PUBLIC), [])
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            for name in ("shops.html", "index.html", "preview.html", "learn.html",
+                         "play.html", "review.html", "thank-you.html"):
+                shutil.copy(C.PUBLIC / name, d / name)
+            self.assertEqual(C.campaign_site_issues(d), [])
+            p = d / "shops.html"
+            p.write_text(p.read_text(encoding="utf-8").replace("Start here", "Start here \u2014", 1),
+                         encoding="utf-8")
+            issues = C.campaign_site_issues(d)
+            self.assertTrue(any("shops.html contains an em dash" in i for i in issues), issues)
+            shutil.copy(C.PUBLIC / "shops.html", p)
+            old = d / "index.html"
+            old.write_text(old.read_text(encoding="utf-8").replace("66 or 74", "54 or 62"),
+                           encoding="utf-8")
+            issues = C.campaign_site_issues(d)
+            self.assertTrue(any("index.html missing updated count" in i for i in issues), issues)
+
+    def test_pdf_checker_fails_page_count_zip_and_dash(self):
+        spec = importlib.util.spec_from_file_location("res_check_pdfs", C.ROOT / "pack" / "check_pdfs.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        with tempfile.TemporaryDirectory() as td:
+            d = self._book_root(Path(td))
+            book_dir = d / "campaign_book"
+            arch_dir = d / "downloads" / "ARCHITECT"
+            zips_dir = d / "downloads" / "zips"
+            self.assertEqual(mod.campaign_package_issues(book_dir, arch_dir, zips_dir, []), [])
+            # page count is checked by check_pdf
+            fn = C.CAMPAIGN_BOOK_FILES[0]
+            bad = d / "Resonance_Campaign_Book_Two_A4_Colour.pdf"
+            self._book_pdf(bad, pages=11)
+            res = mod.check_pdf(str(bad), "campaign_book/bad11.pdf", "campaign_book")
+            self.assertTrue(any("page count 11, expected 12" in e for e in res["errs"]), res["errs"])
+            # missing tier ZIP member
+            self._write_tier_zips(d, drop=("Resonance_ARCHITECT_v1.0.zip", "ARCHITECT/" + fn))
+            errs = mod.campaign_package_issues(book_dir, arch_dir, zips_dir, [])
+            self.assertTrue(any("missing Campaign Book Two file" in e for e in errs), errs)
+            # missing non-book tier file also fails
+            self._write_tier_zips(d, drop=("Resonance_ARCHITECT_v1.0.zip", "CREW/crew-base.pdf"))
+            errs = mod.campaign_package_issues(book_dir, arch_dir, zips_dir, [])
+            self.assertTrue(any("missing tier file CREW/crew-base.pdf" in e for e in errs), errs)
+            # em dash in a changed public file
+            bad_html = d / "shops.html"
+            bad_html.write_text("Bad \u2014 line", encoding="utf-8")
+            self._write_tier_zips(d)
+            errs = mod.campaign_package_issues(book_dir, arch_dir, zips_dir, [bad_html])
+            self.assertTrue(any("contains an em dash" in e for e in errs), errs)
 
 
 if __name__ == "__main__":

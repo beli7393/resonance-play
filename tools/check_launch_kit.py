@@ -70,6 +70,21 @@ STARTER_CARDS = (
     ("SP-S06", "Glass Bell", "H", 4),
 )
 
+# Campaign Book Two: 4 PDFs, 12 pages each, inside ARCHITECT and BROADCAST.
+CAMPAIGN_BOOK_FILES = (
+    "Resonance_Campaign_Book_Two_A4_Colour.pdf",
+    "Resonance_Campaign_Book_Two_A4_LowInk.pdf",
+    "Resonance_Campaign_Book_Two_Letter_Colour.pdf",
+    "Resonance_Campaign_Book_Two_Letter_LowInk.pdf",
+)
+CAMPAIGN_BOOK_PAGES = 12
+CAMPAIGN_BOOK_HASHES = {
+    CAMPAIGN_BOOK_FILES[0]: "a3fa37cfa7ae927b918c49f3d52e6294c35d39340a1b8eef5b05dcd219d4241c",
+    CAMPAIGN_BOOK_FILES[1]: "935e1434e231ea20b72fffb3e953074b83edc04b8d946f67083cfe3911916396",
+    CAMPAIGN_BOOK_FILES[2]: "76c9d364176ddceb6d26346e6f752c02c5b763863a3a4868f0004218f0dd5ab4",
+    CAMPAIGN_BOOK_FILES[3]: "947e4f8bfca3f3528ca190efc76df76522af0e5580a3c89d87056623c360ce71",
+}
+
 CHECKS = 0
 ERRORS = []
 WARNINGS = []
@@ -951,6 +966,155 @@ def shops_starter_issues(shops_html):
     return issues
 
 
+def campaign_book_issues(root=ROOT):
+    """Campaign Book Two PDFs, 12-page count, copies, tier ZIPs and builder dashes."""
+    root = Path(root)
+    issues = []
+    book_dir = root / "campaign_book"
+    arch_dir = root / "downloads" / "ARCHITECT"
+    zips_dir = root / "downloads" / "zips"
+    builder_path = root / "pack" / "build_campaign_book.py"
+    if not builder_path.is_file():
+        issues.append("missing pack/build_campaign_book.py")
+    else:
+        btxt = read(builder_path)
+        for d in find_dashes(btxt):
+            issues.append("pack/build_campaign_book.py contains an " + d)
+        for phrase in ("TOTAL_PAGES = 12", "The Long Echo", "First Echo", "Second Echo", "Last Echo",
+                       "SP-S01", "SP-S06", "Campaign Log", "Starter Pack", "12 PAGES", "3 SOLO MISSIONS"):
+            if phrase not in btxt:
+                issues.append("pack/build_campaign_book.py missing %r" % phrase)
+    try:
+        import pymupdf
+    except Exception as exc:  # pragma: no cover
+        return issues + ["PyMuPDF is not available: %s" % exc]
+    texts = {}
+    for fn in CAMPAIGN_BOOK_FILES:
+        src = book_dir / fn
+        dst = arch_dir / fn
+        if not src.is_file():
+            issues.append("missing campaign_book/" + fn)
+            continue
+        if not dst.is_file():
+            issues.append("missing downloads/ARCHITECT/" + fn)
+        elif dst.read_bytes() != src.read_bytes():
+            issues.append("downloads/ARCHITECT/%s differs from campaign_book/%s" % (fn, fn))
+        try:
+            doc = pymupdf.open(str(src))
+        except Exception as exc:
+            issues.append("%s cannot be opened: %s" % (fn, exc))
+            continue
+        if doc.page_count != CAMPAIGN_BOOK_PAGES:
+            issues.append("%s has %d pages, expected %d" % (fn, doc.page_count, CAMPAIGN_BOOK_PAGES))
+        want_w, want_h = (210.0, 297.0) if "_A4_" in fn else (215.9, 279.4)
+        pw = doc[0].rect.width * 25.4 / 72.0 if doc.page_count else 0.0
+        ph = doc[0].rect.height * 25.4 / 72.0 if doc.page_count else 0.0
+        if abs(pw - want_w) > 0.6 or abs(ph - want_h) > 0.6:
+            issues.append("%s page size is %.1f x %.1f mm, expected %.1f x %.1f" % (fn, pw, ph, want_w, want_h))
+        text = "\n".join(page.get_text() for page in doc)
+        doc.close()
+        texts[fn] = text
+        for d in find_dashes(text):
+            issues.append("%s contains an %s" % (fn, d))
+    main_text = texts.get(CAMPAIGN_BOOK_FILES[0], "")
+    compact = re.sub(r"\s+", "", main_text).upper()
+    for phrase in ("CAMPAIGNBOOKTWO", "THELONGECHO", "FIRSTECHO", "SECONDECHO", "LASTECHO",
+                   "STARTERPACK", "CAMPAIGNLOG", "12PAGES", "3SOLOMISSIONS",
+                   "SOLOMISSION1OF3", "SOLOMISSION2OF3", "SOLOMISSION3OF3"):
+        if phrase not in compact:
+            issues.append("Campaign Book Two PDF text missing %r" % phrase)
+    for code in ("SP-S01", "SP-S02", "SP-S03", "SP-S04", "SP-S05", "SP-S06"):
+        if code not in main_text:
+            issues.append("Campaign Book Two PDF text missing %s" % code)
+    zip_specs = (
+        ("Resonance_CREW_v1.0.zip", ("CREW",), False),
+        ("Resonance_ARCHITECT_v1.0.zip", ("CREW", "ARCHITECT"), True),
+        ("Resonance_BROADCAST_v1.0.zip", ("CREW", "ARCHITECT", "BROADCAST"), True),
+    )
+    downloads_dir = root / "downloads"
+    expected_tiers = {}
+    for folder in ("CREW", "ARCHITECT", "BROADCAST"):
+        folder_path = downloads_dir / folder
+        if not folder_path.is_dir():
+            issues.append("missing downloads/%s for tier ZIP membership check" % folder)
+            expected_tiers[folder] = set()
+        else:
+            expected_tiers[folder] = {
+                "%s/%s" % (folder, p.name) for p in folder_path.iterdir() if p.is_file()
+            }
+    for zip_name, folders, want in zip_specs:
+        zp = zips_dir / zip_name
+        if not zp.is_file():
+            issues.append("missing downloads/zips/" + zip_name)
+            continue
+        try:
+            with zipfile.ZipFile(zp) as zf:
+                members = {n for n in zf.namelist() if not n.endswith("/")}
+        except Exception as exc:
+            issues.append("%s cannot be opened: %s" % (zip_name, exc))
+            continue
+        expected = set().union(*(expected_tiers[f] for f in folders))
+        missing = sorted(expected - members)
+        extra = sorted(members - expected)
+        book_members = {"ARCHITECT/" + fn for fn in CAMPAIGN_BOOK_FILES}
+        for member in missing:
+            if member in book_members and want:
+                issues.append("%s is missing Campaign Book Two file %s" % (zip_name, member))
+            else:
+                issues.append("%s is missing tier file %s" % (zip_name, member))
+        for member in extra:
+            if member in book_members and not want:
+                issues.append("%s should not contain Campaign Book Two file %s" % (zip_name, member))
+            else:
+                issues.append("%s contains unexpected file %s" % (zip_name, member))
+    return issues
+
+
+def campaign_site_issues(public_dir=PUBLIC):
+    """Shops page and public pages carry Book Two, updated counts and no em dash."""
+    public_dir = Path(public_dir)
+    issues = []
+    shops_path = public_dir / "shops.html"
+    if not shops_path.is_file():
+        issues.append("missing public/shops.html")
+    else:
+        shops = read(shops_path)
+        for d in find_dashes(shops):
+            issues.append("shops.html contains an " + d)
+        for phrase in ("Campaign Book Two is in ARCHITECT and BROADCAST",
+                       "12 new pages with 3 story chapters and 3 solo missions",
+                       "51 files: 44 PDFs", "75 files: 68 PDFs",
+                       "Prices are unchanged: ARCHITECT $15, BROADCAST $25",
+                       "Starter Pack"):
+            if phrase not in shops:
+                issues.append("shops.html missing Book Two line %r" % phrase)
+    page_tokens = {
+        "index.html": ("ARCHITECT 66 or 74, BROADCAST 93 or 103", "61 sheets on A4", "69 on US Letter",
+                       "88 sheets on A4", "98 on US Letter", "51 files", "75 files"),
+        "preview.html": ("12 / 12", "66 / 74", "93 / 103", "51 files", "75 files",
+                         "ARCHITECT has 44 PDFs", "BROADCAST has 68 PDFs"),
+        "learn.html": ("ARCHITECT 66 or 74, BROADCAST 93 or 103",),
+        "play.html": ("ARCHITECT 66 or 74, BROADCAST 93 or 103",),
+        "review.html": ("61 sheets on A4", "69 on US Letter", "44 PDFs + 6 SVG + 1 PNG",
+                        "88 sheets on A4", "98 on US Letter", "68 PDFs + 6 SVG + 1 PNG"),
+        "thank-you.html": ("12 pages with 3 story chapters and 3 solo missions",),
+    }
+    for name, tokens in page_tokens.items():
+        p = public_dir / name
+        if not p.is_file():
+            issues.append("missing public/" + name)
+            continue
+        text = read(p)
+        if "\u2014" in text:
+            issues.append("%s contains an em dash" % name)
+        if "Campaign Book Two" not in text:
+            issues.append("%s does not mention Campaign Book Two" % name)
+        for token in tokens:
+            if token not in text:
+                issues.append("%s missing updated count or file line %r" % (name, token))
+    return issues
+
+
 def launch_page_issues(html):
     issues = []
     for d in find_dashes(html):
@@ -1145,6 +1309,21 @@ def run_checks(include_live=False):
         check(False, "STARTER", issue)
     check(not starter_shops, "STARTER", "shops.html Start here path, free Starter Pack card, rules summary card and links")
 
+    # 5c. Campaign Book Two: 12 pages, files in ARCHITECT and BROADCAST ZIPs, no em dash.
+    if (ROOT / "campaign_book").is_dir() and (ROOT / "downloads" / "zips").is_dir():
+        book_issues = campaign_book_issues(ROOT)
+        for issue in book_issues:
+            check(False, "CAMPAIGN", issue)
+        check(not book_issues, "CAMPAIGN", "Campaign Book Two 12 pages, copies, tier ZIPs and builder")
+        for fn, want_sha in CAMPAIGN_BOOK_HASHES.items():
+            p = ROOT / "campaign_book" / fn
+            if p.is_file():
+                check(sha256_bytes(p.read_bytes()) == want_sha, "CAMPAIGN", fn + " SHA-256 matches")
+    site_book_issues = campaign_site_issues(PUBLIC)
+    for issue in site_book_issues:
+        check(False, "CAMPAIGN", issue)
+    check(not site_book_issues, "CAMPAIGN", "Shops and public pages carry Campaign Book Two, counts and no em dash")
+
     # 6. Asset pack ZIP.
     desc = read(PROMO / "asset-pack-description.txt")
     desc_issues = description_issues(desc)
@@ -1185,6 +1364,12 @@ def run_checks(include_live=False):
             ("press/resonance-launch-kit.zip", PRESS / "resonance-launch-kit.zip", "press/resonance-launch-kit.zip"),
             ("shops.html", PUBLIC / "shops.html", "shops.html"),
             ("README.md", PUBLIC / "README.md", "README.md"),
+            ("index.html", PUBLIC / "index.html", "index.html"),
+            ("preview.html", PUBLIC / "preview.html", "preview.html"),
+            ("learn.html", PUBLIC / "learn.html", "learn.html"),
+            ("play.html", PUBLIC / "play.html", "play.html"),
+            ("review.html", PUBLIC / "review.html", "review.html"),
+            ("thank-you.html", PUBLIC / "thank-you.html", "thank-you.html"),
             ("resonance-starter-pack.pdf", PUBLIC / "resonance-starter-pack.pdf", "resonance-starter-pack.pdf"),
             ("resonance-starter-pack-letter.pdf", PUBLIC / "resonance-starter-pack-letter.pdf", "resonance-starter-pack-letter.pdf"),
             ("resonance-starter-rules-summary.pdf", PUBLIC / "resonance-starter-rules-summary.pdf", "resonance-starter-rules-summary.pdf"),

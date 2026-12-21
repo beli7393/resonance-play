@@ -155,9 +155,9 @@ class WholesaleOrderTests(unittest.TestCase):
             self.assertNotIn("\u2013", stdout)
 
             sources = source_files_for(TIER_ORDER)
-            self.assertEqual(len(sources), 71)
+            self.assertEqual(len(sources), 75)
             expected_names = set(sources) | {"licence-note.pdf", "licence-note.txt"}
-            self.assertEqual(len(expected_names), 73)
+            self.assertEqual(len(expected_names), 77)
             actual_names = {path.name for path in out_dir.iterdir()}
             self.assertEqual(actual_names, expected_names)
             self.assertFalse(
@@ -177,9 +177,9 @@ class WholesaleOrderTests(unittest.TestCase):
             )
             self.assertIsNotNone(total)
             expected_total = sum(path.stat().st_size for path in out_dir.iterdir())
-            self.assertEqual(total, (expected_total, 73))
+            self.assertEqual(total, (expected_total, 77))
             self.assertIn(
-                f"Files ready to attach (73 files, {expected_total:,} bytes):", stdout
+                f"Files ready to attach (77 files, {expected_total:,} bytes):", stdout
             )
             for name, size in files.items():
                 self.assertIn(f"- {name} ({size:,} bytes)", stdout)
@@ -198,10 +198,10 @@ class WholesaleOrderTests(unittest.TestCase):
                 "FILES ALLOWED",
                 "CREW tier: 28 PDFs (complete base game).",
                 (
-                    "ARCHITECT tier: CREW tier files plus 12 PDFs, 6 editable SVG "
-                    "files and 1 PNG."
+                    "ARCHITECT tier: CREW tier files plus 16 PDFs, 6 editable SVG "
+                    "files and 1 PNG. Includes Campaign Book Two (4 PDFs)."
                 ),
-                "BROADCAST tier: CREW and ARCHITECT tier files plus 24 PDFs",
+                "BROADCAST tier: CREW and ARCHITECT tier files (including Campaign Book Two) plus 24 PDFs",
                 "No other Resonance tier files are allowed under this licence.",
                 (
                     "One extra demo copy of each tier ordered is allowed for in-store "
@@ -273,7 +273,7 @@ class WholesaleOrderTests(unittest.TestCase):
             expected_names = set(sources) | {"licence-note.pdf", "licence-note.txt"}
             actual_names = {path.name for path in out_dir.iterdir()}
             self.assertEqual(actual_names, expected_names)
-            self.assertEqual(len(actual_names), 47)
+            self.assertEqual(len(actual_names), 51)
             self.assertIn(ZIPS["ARCHITECT"], actual_names)
             self.assertNotIn(ZIPS["CREW"], actual_names)
             self.assertNotIn(ZIPS["BROADCAST"], actual_names)

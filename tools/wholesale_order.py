@@ -87,7 +87,8 @@ TIERS = {
         "zip": "Resonance_ARCHITECT_v1.0.zip",
         "folders": ("CREW", "ARCHITECT"),
         "licence": (
-            "ARCHITECT tier: CREW tier files plus 12 PDFs, 6 editable SVG files and 1 PNG."
+            "ARCHITECT tier: CREW tier files plus 16 PDFs, 6 editable SVG files and "
+            "1 PNG. Includes Campaign Book Two (4 PDFs)."
         ),
     },
     "BROADCAST": {
@@ -96,8 +97,8 @@ TIERS = {
         "zip": "Resonance_BROADCAST_v1.0.zip",
         "folders": ("CREW", "ARCHITECT", "BROADCAST"),
         "licence": (
-            "BROADCAST tier: CREW and ARCHITECT tier files plus 24 PDFs "
-            "(Deep Sky and Designer's Notes)."
+            "BROADCAST tier: CREW and ARCHITECT tier files (including Campaign Book "
+            "Two) plus 24 PDFs (Deep Sky and Designer's Notes)."
         ),
     },
 }
