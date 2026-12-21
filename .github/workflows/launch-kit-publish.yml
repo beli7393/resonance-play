@@ -1,0 +1,61 @@
+name: Publish launch kit, press release and asset pack
+
+on:
+  push:
+    paths:
+      - '.github/workflows/launch-kit-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797837071.478a974961cbbd6b/wkAchxiNSOb6/launch-kit-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          3a97e4ebb7eb131caa4820d1dc14f896023174bc3567f0dd158169b84485664d  README.md
+          aa326d748c99701079be51a0b3010e845a4e2f273d2b3cf4da8215135b9b5475  press/launch-kit.html
+          f03dcb91a021b63177222d91a2f4fffa9ca929d8b5d7e25d02c0ccedb61700b7  press/resonance-launch-kit.zip
+          55763eddb1cb96689bed0b6a90ad00405138658583a6e80b64522a5f03e9aa96  press/resonance-press-release.pdf
+          9f8eca698d0512abef92c3543b3a86431483d3c865be9e3b7e017016fbae49aa  press/resonance-press-release.txt
+          f85785b2b3b4825b334a141ff93cb0589c6f4cc63e2645abdcad888369a639a9  promo/01-discord-with-link.md
+          2224414a5d674766eaaa9012616a740431e91fb98324121b7a79e1cbd324fe7a  promo/02-discord-no-link.md
+          4faf16562c9558870f8a7d323aae3425d6b3dce68420055cee2967b0f88e35a4  promo/03-bluesky.md
+          591647acd9f2bf448a29249e762a8213d11020f101d02e7eda08bcfaca6859af  promo/04-mastodon.md
+          1a61426ce6eb02eaf9f34b31d9be1adbfe905db60b3ec36a33893364b65b313c  promo/05-reddit-safe-comment.md
+          e0a5313cd16ecef3918798d0fc60d5cd411e5c8282a8ce8464c245799fed1ad5  promo/06-print-and-play-forum-post.md
+          c15041420f87f42a13c8bf822bed30bd64e795d77e213911fe09ba8c1d4d2e06  promo/asset-pack-description.txt
+          e8eec6a3bc7d37176c6aaca1491395a2c7b7584c455edc1649563c2cce4d72bd  promo/build_launch_kit.py
+          29f81bb5559c7490fcb7d3850af738d00923443fe911ebd79239eb606f9d3959  promo/launch-plan-2026-12-20.md
+          9f8eca698d0512abef92c3543b3a86431483d3c865be9e3b7e017016fbae49aa  promo/press-release.txt
+          d10958e9e45686bb18b79d10141fd135fae6848fbe414028eeba7ac50c1bac18  shops.html
+          f4f18a2fe76686ee07357d659bfe3c1c0ceab9ae6867fd055b505f6006decdd0  tools/check_launch_kit.py
+          6d350fdc8f2ad35395d7dd78fa63b167bc9bab3785ce5ec4e96510c72ed0b50e  tools/test_check_launch_kit.py
+          HASHES
+      - name: Copy files
+        run: |
+          cp /tmp/publish/README.md /tmp/publish/shops.html "$GITHUB_WORKSPACE/"
+          mkdir -p "$GITHUB_WORKSPACE/press" "$GITHUB_WORKSPACE/promo" "$GITHUB_WORKSPACE/tools"
+          cp /tmp/publish/press/* "$GITHUB_WORKSPACE/press/"
+          cp /tmp/publish/promo/* "$GITHUB_WORKSPACE/promo/"
+          cp /tmp/publish/tools/check_launch_kit.py /tmp/publish/tools/test_check_launch_kit.py "$GITHUB_WORKSPACE/tools/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/launch-kit-publish.yml
+          git add README.md shops.html press promo tools/check_launch_kit.py tools/test_check_launch_kit.py
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add launch kit page, press release, asset pack, promo texts and checker'
+          git push origin HEAD:main
