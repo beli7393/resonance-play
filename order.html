@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Order Resonance today: paid tiers and wholesale copies, step by step</title>
-<meta name="description" content="How to order Resonance today by email: step-by-step paid tier orders (CREW $9, ARCHITECT $15, BROADCAST $25) and wholesale copies (minimum 10, $4.50 / $7.50 / $12.50 each), the reply email and what happens after payment.">
+<title>Order Resonance today: order form, paid tiers and wholesale copies</title>
+<meta name="description" content="Order Resonance today with the order form: paid tiers (CREW $9, ARCHITECT $15, BROADCAST $25) or wholesale copies (minimum 10, $4.50 / $7.50 / $12.50 each). The form opens an order email to mizeandmagic@outlook.com. Payment follows by email.">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/order.html">
 <meta name="theme-color" content="#070D1D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonance">
-<meta property="og:title" content="Order Resonance today: paid tiers and wholesale copies">
-<meta property="og:description" content="Step-by-step order page: paid tiers and wholesale copies, the reply email, and what happens after payment.">
+<meta property="og:title" content="Order Resonance today: order form for paid tiers and wholesale copies">
+<meta property="og:description" content="Use the order form for paid tiers or wholesale copies. The order goes to mizeandmagic@outlook.com by email. Payment follows by email.">
 <meta property="og:url" content="https://beli7393.github.io/resonance-play/order.html">
 <meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Resonance: cooperative sci-fi deck-builder with real cards from the free demo.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Order Resonance today">
-<meta name="twitter:description" content="Paid tiers and wholesale copies, step by step, with the reply email and what happens after payment.">
+<meta name="twitter:title" content="Order Resonance today: order form">
+<meta name="twitter:description" content="Paid tiers and wholesale copies by order form and email. Payment follows by email.">
 <meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
 <meta name="twitter:image:alt" content="Resonance: cooperative sci-fi deck-builder with real cards from the free demo.">
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -159,14 +159,74 @@
 .order-final .final-contact { margin: 14px 0 0; font-size: 14px; color: #B8C4DA; }
 .order-final .final-contact a { color: var(--gold); font-weight: 700; }
 
+/* Order form: clean fallback when no payment link is set. */
+.order-form-section { background: var(--paper); border-bottom: 1px solid var(--line); padding: 74px 0 78px; }
+.order-form-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 22px; align-items: start; }
+.order-form-card { background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 22px 22px 20px; box-shadow: 7px 7px 0 var(--gold); }
+.order-form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.order-field { display: grid; gap: 5px; min-width: 0; }
+.order-field--wide { grid-column: 1 / -1; }
+.order-field > span { font-size: 13.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.order-form-card input, .order-form-card select { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid #B8B09C; border-radius: 12px; background: #FFFDF8; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.3; }
+.order-form-card input:focus-visible, .order-form-card select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--ink); }
+.order-form-card input::placeholder { color: #6B7688; opacity: 1; }
+.order-wholesale { grid-column: 1 / -1; display: grid; gap: 10px; padding: 13px; background: var(--paper-2); border: 2px dashed var(--ink); border-radius: 14px; }
+.order-wholesale[hidden] { display: none !important; }
+.order-wholesale-qty { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.order-wholesale-summary { margin: 0; font-size: 14px; line-height: 1.45; font-weight: 700; color: var(--ink); }
+.order-form-error { grid-column: 1 / -1; margin: 0; padding: 11px 13px; background: #FBE9EC; border: 2px solid #A8325F; border-radius: 12px; color: #7A1739; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.order-form-error[hidden] { display: none !important; }
+.order-form-actions { grid-column: 1 / -1; display: grid; gap: 9px; margin-top: 2px; }
+.order-form-actions .btn { width: 100%; min-height: 52px; }
+.order-form-note { margin: 0; font-size: 13.5px; line-height: 1.5; color: #3E4A60; }
+.order-form-note strong { color: var(--ink); }
+.order-next-card { position: sticky; top: 96px; background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 22px 22px 20px; box-shadow: 7px 7px 0 var(--blue); }
+.order-next-card h3 { margin: 0 0 12px; color: #fff; font-size: clamp(20px, 2vw, 25px); line-height: 1.1; }
+.order-next-list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; counter-reset: nextstep; }
+.order-next-list li { position: relative; padding-left: 38px; color: #DCE4F5; font-size: 14.5px; line-height: 1.5; counter-increment: nextstep; }
+.order-next-list li::before { content: counter(nextstep); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--ink); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.order-next-list strong { color: #fff; }
+.order-next-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 13.5px; line-height: 1.5; color: #B8C4DA; }
+.order-next-note a { color: var(--gold); font-weight: 700; overflow-wrap: anywhere; }
+.order-result { margin-top: 22px; background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 22px; box-shadow: 7px 7px 0 var(--teal); scroll-margin-top: 96px; }
+.order-result[hidden] { display: none !important; }
+.order-result-kicker { margin: 0 0 4px; font-family: "Unbounded", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-d); }
+.order-result h3 { margin: 0 0 8px; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.08; color: var(--ink); outline: none; }
+.order-result-lead { margin: 0 0 14px; font-size: 15.5px; line-height: 1.55; color: #2E3A50; }
+.order-result-lead strong { color: var(--ink); }
+.order-result-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 18px; align-items: start; }
+.order-result .order-steps { margin: 0; }
+.order-result-msg { margin: 0; padding: 14px 15px; background: var(--ink); color: #EDF2FB; border-radius: 13px; border: 1px solid rgba(255, 255, 255, .14); min-width: 0; }
+.order-result-msg p { margin: 0 0 4px; font-size: 13px; line-height: 1.45; color: #C8D3E5; overflow-wrap: anywhere; }
+.order-result-msg p strong { color: var(--gold); }
+.order-result-msg pre { margin: 10px 0 0; padding: 11px 0 0; border-top: 1px solid rgba(255, 255, 255, .16); color: #EDF2FB; font-family: "Instrument Sans", sans-serif; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.order-result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.order-result-actions .btn { flex: 1 1 200px; min-height: 48px; }
+.order-result-status { margin: 10px 0 0; font-size: 13.5px; line-height: 1.45; font-weight: 700; color: var(--ink); }
+.order-result-status:empty { display: none; }
+.order-result-fallback { display: grid; gap: 6px; margin-top: 12px; }
+.order-result-fallback[hidden] { display: none !important; }
+.order-result-fallback span { font-size: 13px; line-height: 1.45; color: #4C586A; }
+.order-result-fallback textarea { width: 100%; min-height: 190px; padding: 11px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
+
 @media (max-width: 1000px) {
   .order-hero .hero-grid { grid-template-columns: 1fr; }
+  .order-form-grid, .order-result-grid { grid-template-columns: 1fr; }
+  .order-next-card { position: static; }
   .order-hero-art { align-items: flex-start; }
   .order-path-grid, .order-reply-grid { grid-template-columns: 1fr; }
   .order-hero-art .real-card-stack { min-height: 300px; margin: 0; }
 }
 @media (max-width: 640px) {
   .order-hero { padding: 26px 0 0; }
+  .order-form-section { padding: 52px 0 56px; }
+  .order-form-card, .order-next-card, .order-result { padding: 18px 16px 17px; border-radius: 17px; }
+  .order-form-card { box-shadow: 5px 5px 0 var(--gold); }
+  .order-next-card { box-shadow: 5px 5px 0 var(--blue); }
+  .order-result { box-shadow: 5px 5px 0 var(--teal); }
+  .order-form-fields { grid-template-columns: 1fr; gap: 11px; }
+  .order-wholesale-qty { grid-template-columns: 1fr; }
+  .order-result-actions .btn { flex: 1 1 100%; }
   .order-hero .hero-grid { gap: 18px; padding-bottom: 30px; }
   .order-hero h1 { font-size: clamp(34px, 11.2vw, 46px); }
   .order-hero .lead { font-size: 16px; line-height: 1.5; margin: 13px 0 16px; }
@@ -224,9 +284,9 @@
       <a class="nav-link" href="learn.html">Learn to play</a>
       <a class="nav-link" href="shops.html">Shops</a>
       <a class="nav-link" href="review.html">Review kit</a>
-      <a class="nav-cta" href="#paths">
+      <a class="nav-cta" href="#order-form">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-        Order steps
+        Order form
       </a>
       <details class="mobile-menu">
         <summary>Menu</summary>
@@ -236,7 +296,7 @@
           <a href="learn.html">Learn to play</a>
           <a href="shops.html">Shops</a>
           <a href="review.html">Review kit</a>
-          <a class="mm-cta" href="#paths">Order steps</a>
+          <a class="mm-cta" href="#order-form">Order form</a>
         </div>
       </details>
     </nav>
@@ -250,9 +310,9 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span>Order today · Paid tiers and wholesale</p>
         <h1>ORDER RESONANCE TODAY</h1>
-        <p class="lead">Two ways to order: a paid tier for your table, or wholesale copies for a game shop. Both start with an email. <strong>No checkout page on the site yet.</strong></p>
+        <p class="lead">Two ways to order: a paid tier for your table, or wholesale copies for a game shop. Use the order form below and <strong>payment follows by email</strong>. No checkout page on the site yet.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#paid">Order a paid tier</a>
+          <a class="btn btn-primary" href="#order-form">Open the order form</a>
           <a class="btn btn-ghost" href="#wholesale">Order wholesale copies</a>
         </div>
         <p class="hero-note">Prices: CREW $9 · ARCHITECT $15 · BROADCAST $25. Wholesale: $4.50 / $7.50 / $12.50 per copy, minimum 10 copies. No timing promise.</p>
@@ -279,6 +339,104 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
         Email an order
       </a>
+    </div>
+  </div>
+</section>
+
+<section class="section order-form-section" id="order-form">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Order form</p>
+      <h2>Start your order here.</h2>
+      <p class="sub">Fill the form and press Open email with my order. Your email app opens with the order ready for mizeandmagic@outlook.com. Payment follows by email.</p>
+    </div>
+    <div class="order-form-grid">
+      <form class="order-form-card" id="order-start-form" action="mailto:mizeandmagic@outlook.com" method="post" enctype="text/plain">
+        <div class="order-form-fields">
+          <label class="order-field order-field--wide" for="order-start-tier">
+            <span>What do you want to order?</span>
+            <select id="order-start-tier" name="tier">
+              <option value="crew" selected>CREW · $9 (one copy)</option>
+              <option value="architect">ARCHITECT · $15 (one copy)</option>
+              <option value="broadcast">BROADCAST · $25 (one copy)</option>
+              <option value="wholesale">Wholesale box · 10+ copies</option>
+            </select>
+          </label>
+          <label class="order-field" for="order-start-name">
+            <span>Your name</span>
+            <input id="order-start-name" name="name" type="text" autocomplete="name" required>
+          </label>
+          <label class="order-field" for="order-start-email">
+            <span>Your email</span>
+            <input id="order-start-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </label>
+          <div class="order-wholesale" id="order-start-wholesale" hidden>
+            <div class="order-wholesale-qty">
+              <label class="order-field" for="order-start-crew">
+                <span>CREW copies · $4.50 each</span>
+                <input id="order-start-crew" name="crew_qty" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+              </label>
+              <label class="order-field" for="order-start-architect">
+                <span>ARCHITECT copies · $7.50 each</span>
+                <input id="order-start-architect" name="architect_qty" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+              </label>
+              <label class="order-field" for="order-start-broadcast">
+                <span>BROADCAST copies · $12.50 each</span>
+                <input id="order-start-broadcast" name="broadcast_qty" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+              </label>
+            </div>
+            <p class="order-wholesale-summary" id="order-start-summary" aria-live="polite">Total: 0 copies. Minimum 10 copies for a wholesale box.</p>
+          </div>
+          <label class="order-field order-field--wide" for="order-start-notes">
+            <span>Anything optional</span>
+            <input id="order-start-notes" name="notes" type="text" autocomplete="off" placeholder="Notes, questions or another tier">
+          </label>
+          <p class="order-form-error" id="order-start-error" role="alert" hidden></p>
+          <div class="order-form-actions">
+            <button class="btn btn-primary" id="order-start-submit" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+              Open email with my order
+            </button>
+            <p class="order-form-note"><strong>Payment follows by email.</strong> This opens a ready-made email to mizeandmagic@outlook.com in your email app. Press Send there. Send no payment until our reply arrives with your total and a payment link.</p>
+          </div>
+        </div>
+      </form>
+      <aside class="order-next-card" aria-label="What happens next">
+        <h3>What happens next</h3>
+        <ol class="order-next-list">
+          <li><strong>Press Send in your email app.</strong> The order goes to mizeandmagic@outlook.com with your name and email address in the message.</li>
+          <li><strong>We reply by email with your total and a payment link.</strong> Payment follows by email. Send no payment until that reply arrives.</li>
+          <li><strong>After you pay, reply to that email with your payment reference.</strong> We match the payment and email your files.</li>
+        </ol>
+        <p class="order-next-note">No account needed. Prefer to write your own email? Write to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order">mizeandmagic@outlook.com</a>.</p>
+      </aside>
+    </div>
+    <div class="order-result" id="order-start-result" hidden>
+      <p class="order-result-kicker">Next steps</p>
+      <h3 id="order-start-result-title" tabindex="-1">Your order email is ready</h3>
+      <p class="order-result-lead">Your email app should open now with this order addressed to <strong>mizeandmagic@outlook.com</strong>. Press Send there. <strong>Payment follows by email.</strong></p>
+      <div class="order-result-grid">
+        <ol class="order-steps order-result-steps">
+          <li><strong>Press Send in your email app.</strong> If no email app opened, press Open the email again below or copy the message into an email to mizeandmagic@outlook.com.</li>
+          <li><strong>We reply by email with your total and a payment link.</strong> Payment follows by email. Send no payment until that reply arrives.</li>
+          <li><strong>After you pay, reply to that email with your payment reference.</strong> We match the payment and email your files.</li>
+        </ol>
+        <div class="order-result-msg">
+          <p><strong>To:</strong> mizeandmagic@outlook.com</p>
+          <p><strong>Subject:</strong> <span id="order-start-subject"></span></p>
+          <pre id="order-start-body" tabindex="0" aria-label="Order email message"></pre>
+        </div>
+      </div>
+      <div class="order-result-actions">
+        <a class="btn btn-primary" id="order-start-mail-again" href="mailto:mizeandmagic@outlook.com">Open the email again</a>
+        <button class="btn btn-outline" type="button" id="order-start-copy">Copy order email</button>
+      </div>
+      <p class="order-result-status" id="order-start-copy-status" role="status" aria-live="polite"></p>
+      <label class="order-result-fallback" id="order-start-fallback-wrap" for="order-start-fallback" hidden>
+        <span>Copy this message into an email to mizeandmagic@outlook.com:</span>
+        <textarea id="order-start-fallback" readonly rows="10"></textarea>
+      </label>
+      <a id="order-start-mail" href="mailto:mizeandmagic@outlook.com" hidden>Open the order email</a>
     </div>
   </div>
 </section>
@@ -326,7 +484,7 @@
         </ul>
         <ol class="order-steps">
           <li><strong>Pick 10 copies or more.</strong> Mix any tiers. Example: 4 CREW + 4 ARCHITECT + 2 BROADCAST = 10 copies and <strong>$73.00 wholesale</strong>. <a href="shops.html#prices">See shop prices and terms</a>.</li>
-          <li><strong>Fill the shop order form or email the same details.</strong> Shop name, contact name, email, phone (optional), shop street address, country, quantities for each tier, and total copies. Form: <a href="resonance-wholesale-order-form.pdf" download>A4 PDF</a> or <a href="resonance-wholesale-order-form-letter.pdf" download>US Letter PDF</a>.</li>
+          <li><strong>Use the order form above and pick Wholesale box, or fill the shop order form PDF or email the same details.</strong> Shop name, contact name, email, phone (optional), shop street address, country, quantities for each tier, and total copies. Form: <a href="resonance-wholesale-order-form.pdf" download>A4 PDF</a> or <a href="resonance-wholesale-order-form-letter.pdf" download>US Letter PDF</a>.</li>
           <li><strong>Email it to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20wholesale%20order">mizeandmagic@outlook.com</a>.</strong> Use subject <strong>Resonance wholesale order</strong>. We reply with your wholesale total and a payment link. Send no payment until that reply arrives.</li>
         </ol>
         <p class="order-zip-line">After payment we email the tier PDFs, licence note, shelf talker and counter taster.</p>
@@ -387,9 +545,10 @@ Anything optional: [for example country]</div>
   <div class="wrap">
     <div class="order-final">
       <h2>Ready to send your order?</h2>
-      <p>Email <strong>mizeandmagic@outlook.com</strong> with your tier or shop order. We reply with your total and a payment link. After payment, reply to that email with your payment reference and tier.</p>
+      <p>Use the <strong>order form</strong> above or email <strong>mizeandmagic@outlook.com</strong> with your tier or shop order. We reply with your total and a payment link. Payment follows by email. After payment, reply to that email with your payment reference and tier.</p>
       <div class="btnrow">
-        <a class="btn btn-primary" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order">
+        <a class="btn btn-primary" href="#order-form">Open the order form</a>
+        <a class="btn btn-ghost" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
           Email a paid order
         </a>
@@ -443,6 +602,203 @@ Anything optional: [for example country]</div>
       if (d) d.open = false;
     });
   }
+})();
+</script>
+<script>
+/* Order form: build the order email, show next steps and copy fallback. */
+(function () {
+  "use strict";
+  var form = document.getElementById("order-start-form");
+  if (!form) return;
+  var tierSelect = document.getElementById("order-start-tier");
+  var nameInput = document.getElementById("order-start-name");
+  var emailInput = document.getElementById("order-start-email");
+  var notesInput = document.getElementById("order-start-notes");
+  var wholesaleWrap = document.getElementById("order-start-wholesale");
+  var crewInput = document.getElementById("order-start-crew");
+  var architectInput = document.getElementById("order-start-architect");
+  var broadcastInput = document.getElementById("order-start-broadcast");
+  var summary = document.getElementById("order-start-summary");
+  var errorEl = document.getElementById("order-start-error");
+  var result = document.getElementById("order-start-result");
+  var resultTitle = document.getElementById("order-start-result-title");
+  var subjectEl = document.getElementById("order-start-subject");
+  var bodyEl = document.getElementById("order-start-body");
+  var mailAgain = document.getElementById("order-start-mail-again");
+  var mailAnchor = document.getElementById("order-start-mail");
+  var copyBtn = document.getElementById("order-start-copy");
+  var copyStatus = document.getElementById("order-start-copy-status");
+  var fallbackWrap = document.getElementById("order-start-fallback-wrap");
+  var fallbackArea = document.getElementById("order-start-fallback");
+  if (!tierSelect || !nameInput || !emailInput || !notesInput || !wholesaleWrap || !result) return;
+
+  var EMAIL = "mizeandmagic@outlook.com";
+  var TIERS = {
+    crew: { name: "CREW", price: 9, zip: "Resonance_CREW_v1.0.zip", files: "28 files: 28 PDFs" },
+    architect: { name: "ARCHITECT", price: 15, zip: "Resonance_ARCHITECT_v1.0.zip", files: "51 files: 44 PDFs, 6 SVG, 1 PNG" },
+    broadcast: { name: "BROADCAST", price: 25, zip: "Resonance_BROADCAST_v1.0.zip", files: "75 files: 68 PDFs, 6 SVG, 1 PNG" }
+  };
+  var WHOLESALE = { crew: 4.5, architect: 7.5, broadcast: 12.5, min: 10 };
+  var lastMessage = "";
+
+  function isWholesale() { return tierSelect.value === "wholesale"; }
+  function qty(input) {
+    if (!input) return 0;
+    var n = parseInt(input.value, 10);
+    return isNaN(n) || n < 0 ? 0 : n;
+  }
+  function money(n) { return "$" + n.toFixed(2); }
+  function wholesaleState() {
+    var crew = qty(crewInput);
+    var architect = qty(architectInput);
+    var broadcast = qty(broadcastInput);
+    return {
+      crew: crew,
+      architect: architect,
+      broadcast: broadcast,
+      copies: crew + architect + broadcast,
+      total: crew * WHOLESALE.crew + architect * WHOLESALE.architect + broadcast * WHOLESALE.broadcast
+    };
+  }
+  function updateSummary() {
+    if (!summary) return;
+    var w = wholesaleState();
+    if (w.copies === 0) {
+      summary.textContent = "Total: 0 copies. Minimum 10 copies for a wholesale box.";
+    } else if (w.copies < WHOLESALE.min) {
+      summary.textContent = "Total: " + w.copies + (w.copies === 1 ? " copy" : " copies") + ". Add " + (WHOLESALE.min - w.copies) + " more to reach the 10-copy minimum.";
+    } else {
+      summary.textContent = "Total: " + w.copies + " copies. Wholesale total: " + money(w.total) + " USD.";
+    }
+  }
+  function syncWholesale() {
+    var wholesale = isWholesale();
+    wholesaleWrap.hidden = !wholesale;
+    notesInput.placeholder = wholesale ? "Shop name, address, questions or another tier" : "Notes, questions or another tier";
+    if (wholesale) updateSummary();
+    if (!wholesale && errorEl) errorEl.hidden = true;
+  }
+  function showError(text, focusEl) {
+    if (errorEl) {
+      errorEl.textContent = text;
+      errorEl.hidden = false;
+    }
+    if (focusEl && focusEl.focus) focusEl.focus();
+  }
+  function buildOrder() {
+    var name = nameInput.value.trim();
+    var email = emailInput.value.trim();
+    var notes = notesInput.value.trim();
+    var subject;
+    var body;
+    if (isWholesale()) {
+      var w = wholesaleState();
+      subject = "Resonance wholesale order";
+      body = [
+        "Hello,", "",
+        "I would like to order a wholesale box.", "",
+        "Name: " + name,
+        "Email: " + email,
+        "CREW copies ($4.50 each): " + w.crew,
+        "ARCHITECT copies ($7.50 each): " + w.architect,
+        "BROADCAST copies ($12.50 each): " + w.broadcast,
+        "Total copies: " + w.copies + " (minimum 10)",
+        "Wholesale total: " + money(w.total) + " USD",
+        "Anything optional: " + notes, "",
+        "Payment follows by email.", "",
+        "Please reply with my wholesale total and a payment link."
+      ].join("\n");
+    } else {
+      var t = TIERS[tierSelect.value] || TIERS.crew;
+      subject = "Resonance order - " + t.name + " ($" + t.price + ")";
+      body = [
+        "Hello,", "",
+        "I would like to order the " + t.name + " pack ($" + t.price + " USD).", "",
+        "Name: " + name,
+        "Email: " + email,
+        "Tier: " + t.name + " · $" + t.price,
+        "ZIP for this tier: " + t.zip + " (" + t.files + ")",
+        "Anything optional: " + notes, "",
+        "Payment follows by email.", "",
+        "Please reply with my total and a payment link."
+      ].join("\n");
+    }
+    return {
+      subject: subject,
+      body: body,
+      href: "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body)
+    };
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (errorEl) errorEl.hidden = true;
+    var name = nameInput.value.trim();
+    var email = emailInput.value.trim();
+    if (!name) {
+      showError("Add your name so we can match the order to your email.", nameInput);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      showError("Add a valid email address so we can reply with your total and payment link.", emailInput);
+      return;
+    }
+    if (isWholesale() && wholesaleState().copies < WHOLESALE.min) {
+      var w = wholesaleState();
+      var need = WHOLESALE.min - w.copies;
+      showError("Wholesale boxes start at 10 copies. Add " + need + " more " + (need === 1 ? "copy" : "copies") + " or choose a paid tier.", crewInput || tierSelect);
+      return;
+    }
+    var order = buildOrder();
+    lastMessage = "To: " + EMAIL + "\nSubject: " + order.subject + "\n\n" + order.body;
+    if (subjectEl) subjectEl.textContent = order.subject;
+    if (bodyEl) bodyEl.textContent = order.body;
+    if (mailAgain) mailAgain.href = order.href;
+    if (mailAnchor) mailAnchor.href = order.href;
+    if (fallbackArea) fallbackArea.value = lastMessage;
+    if (copyStatus) copyStatus.textContent = "";
+    if (fallbackWrap) fallbackWrap.hidden = true;
+    result.hidden = false;
+    if (mailAnchor && mailAnchor.click) {
+      mailAnchor.click();
+    } else {
+      window.location.href = order.href;
+    }
+    if (resultTitle && resultTitle.focus) resultTitle.focus({ preventScroll: true });
+    if (result.scrollIntoView) {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      result.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  });
+
+  tierSelect.addEventListener("change", syncWholesale);
+  form.addEventListener("input", function () {
+    if (errorEl) errorEl.hidden = true;
+    if (isWholesale()) updateSummary();
+  });
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      if (copyStatus) copyStatus.textContent = "";
+      function showFallback(text) {
+        if (fallbackWrap) fallbackWrap.hidden = false;
+        if (fallbackArea) {
+          fallbackArea.focus();
+          fallbackArea.select();
+        }
+        if (copyStatus) copyStatus.textContent = text;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastMessage).then(function () {
+          if (copyStatus) copyStatus.textContent = "Copied. Paste it into an email to mizeandmagic@outlook.com.";
+        }, function () {
+          showFallback("Copy did not work. The message is shown below. Select it and copy it into an email to mizeandmagic@outlook.com.");
+        });
+      } else {
+        showFallback("The message is shown below. Select it and copy it into an email to mizeandmagic@outlook.com.");
+      }
+    });
+  }
+  syncWholesale();
 })();
 </script>
 </body>

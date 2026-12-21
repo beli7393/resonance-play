@@ -160,11 +160,28 @@
 .shops-final .final-contact { margin: 14px 0 0; font-size: 14px; color: #B8C4DA; }
 .shops-final .final-contact a { color: var(--gold); font-weight: 700; }
 
+/* Share kit: one card and one draft post per channel. */
+.launch-share { background: var(--paper); border-bottom: 1px solid var(--line); padding: 74px 0 78px; }
+.launch-share .section-head h2::after { content: ""; display: block; width: 166px; height: 18px; margin-top: 14px; background: var(--signal-wave) left center / contain no-repeat; }
+.share-kit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.share-kit-card { --accent: var(--blue); display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 16px 16px 15px; box-shadow: 5px 5px 0 var(--accent); }
+.share-kit-card--discord { --accent: var(--violet); }
+.share-kit-card--bluesky { --accent: var(--blue); }
+.share-kit-card--reddit { --accent: var(--magenta); }
+.share-kit-card .tag { align-self: flex-start; margin-bottom: 8px; }
+.share-kit-card img { display: block; width: 100%; height: auto; margin: 0 0 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--ink); }
+.share-kit-card h3 { margin: 0 0 4px; font-size: 18px; }
+.share-kit-card p { margin: 0 0 11px; font-size: 13.5px; line-height: 1.45; color: #4C586A; }
+.share-kit-card .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.share-kit-card .card-actions .btn { flex: 1 1 120px; }
+.share-kit-card .file-meta { margin: 9px 0 0; font-size: 12px; line-height: 1.4; color: #5A677C; }
+
 @media (max-width: 1000px) {
   .shops-hero .hero-grid { grid-template-columns: 1fr; }
   .shops-hero-art { justify-content: flex-start; }
   .shop-sheet { transform: none; }
   .launch-file-grid { grid-template-columns: 1fr; }
+  .share-kit-grid { grid-template-columns: 1fr; }
   .shop-price-grid { grid-template-columns: 1fr; }
   .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -181,7 +198,9 @@
   .shops-hero .hero-actions .btn { width: 100%; }
   .shop-sheet { width: 100%; padding: 15px 14px 13px; box-shadow: 6px 6px 0 var(--blue), 0 18px 36px rgba(0, 0, 0, .42); }
   .shop-sticker { right: 2px; top: -19px; font-size: 10px; padding: 6px 10px; }
-  .launch-files, .launch-prices, .launch-posts, .launch-use { padding: 52px 0 56px; }
+  .launch-files, .launch-prices, .launch-posts, .launch-share, .launch-use { padding: 52px 0 56px; }
+  .share-kit-card { padding: 14px 14px 13px; box-shadow: 4px 4px 0 var(--accent); }
+  .share-kit-card .card-actions .btn { flex: 1 1 100%; }
   .shops-final-wrap { padding: 0 0 54px; }
   .shop-tier { padding: 17px 16px 15px; border-radius: 16px; box-shadow: 5px 5px 0 var(--accent); }
   .shop-tier h3 { font-size: 20px; }
@@ -411,6 +430,60 @@
         <h3>BoardGameGeek, Press Releases forum</h3>
         <p>One thread in the Press Releases forum with a title and post text. Answer questions in the same thread. Do not cross-post or bump.</p>
         <p class="rule">Rule followed: BoardGameGeek Guide to Promoting Your Game, Press Releases forum only, one thread.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section launch-share" id="share-kit">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Share kit</p>
+      <h2>Three cards. Three plain posts.</h2>
+      <p class="sub">One share-ready card image and one short draft post for Discord, Bluesky and Reddit. Each card uses real cards from the free demo. Each post is plain and true, with no money promise. Drafts only: nothing was posted. Post from your own account and follow the rules of the place where you post.</p>
+    </div>
+    <div class="share-kit-grid">
+      <article class="share-kit-card share-kit-card--discord">
+        <span class="tag">Discord</span>
+        <img src="share-discord.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Resonance share card for Discord: cooperative sci-fi deck-builder for 1 to 4 players, free 5-page demo and free 2-page Campaign Book Two preview, packs $9, $15 and $25 USD.">
+        <h3>Discord share card</h3>
+        <p>1200 x 630 JPG for a server channel that allows self-promotion. The draft post is 533 characters and names the rules to follow.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="share-discord.jpg" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Open JPG
+          </a>
+          <a class="btn btn-outline btn-sm" href="share-discord.txt">Open post TXT</a>
+        </div>
+        <p class="file-meta">Draft only. Not posted.</p>
+      </article>
+      <article class="share-kit-card share-kit-card--bluesky">
+        <span class="tag">Bluesky</span>
+        <img src="share-bluesky.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Resonance share card for Bluesky: cooperative sci-fi deck-builder for 1 to 4 players, free 5-page demo and free 2-page Campaign Book Two preview, packs $9, $15 and $25 USD.">
+        <h3>Bluesky share card</h3>
+        <p>1200 x 630 JPG for your own Bluesky account. The draft post is 265 characters and names the alt text for the image.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="share-bluesky.jpg" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Open JPG
+          </a>
+          <a class="btn btn-outline btn-sm" href="share-bluesky.txt">Open post TXT</a>
+        </div>
+        <p class="file-meta">Draft only. Not posted.</p>
+      </article>
+      <article class="share-kit-card share-kit-card--reddit">
+        <span class="tag">Reddit</span>
+        <img src="share-reddit.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="Resonance share card for Reddit: cooperative sci-fi deck-builder for 1 to 4 players, free 5-page print demo, free 60-second browser demo and free 2-page Campaign Book Two preview, packs $9, $15 and $25 USD.">
+        <h3>Reddit share card</h3>
+        <p>1080 x 1080 JPG for a subreddit or thread that allows creator posts. The draft has a title, a short body and the rules to follow.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="share-reddit.jpg" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Open JPG
+          </a>
+          <a class="btn btn-outline btn-sm" href="share-reddit.txt">Open post TXT</a>
+        </div>
+        <p class="file-meta">Draft only. Not posted.</p>
       </article>
     </div>
   </div>
