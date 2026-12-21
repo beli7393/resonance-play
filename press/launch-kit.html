@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonance launch kit: press release, assets and ready-made posts</title>
+<meta name="description" content="Resonance launch kit: press release PDF and TXT, asset pack ZIP with box art, board images, logo, three screenshots and a 30-second vertical video, plus ready-made posts for Discord, Bluesky, Mastodon, Reddit and BoardGameGeek.">
+<link rel="canonical" href="https://beli7393.github.io/resonance-play/press/launch-kit.html">
+<meta name="theme-color" content="#070D1D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resonance">
+<meta property="og:title" content="Resonance launch kit: press release, assets and ready-made posts">
+<meta property="og:description" content="Press release PDF and TXT, an asset pack ZIP under 25 MB with web-size images, logo, three screenshots and a 30-second vertical video, plus ready-made posts.">
+<meta property="og:url" content="https://beli7393.github.io/resonance-play/press/launch-kit.html">
+<meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Resonance: cooperative sci-fi deck-builder with real cards from the free demo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Resonance launch kit">
+<meta name="twitter:description" content="Press release, asset pack ZIP under 25 MB, and ready-made posts for Discord, Bluesky, Mastodon, Reddit and BoardGameGeek.">
+<meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<meta name="twitter:image:alt" content="Resonance: cooperative sci-fi deck-builder with real cards from the free demo.">
+<link rel="preload" href="../fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<style>
+/* Launch kit page: same visual language as the Shops page. */
+.launch-page h1, .launch-page h2, .launch-page h3 { font-family: "Unbounded", sans-serif; letter-spacing: -.03em; }
+.shops-hero {
+  position: relative; overflow: hidden; isolation: isolate; padding: 46px 0 0;
+  background:
+    radial-gradient(48% 62% at 78% 46%, rgba(242, 184, 75, .22), transparent 64%),
+    radial-gradient(40% 52% at 100% 4%, rgba(196, 61, 142, .28), transparent 66%),
+    radial-gradient(46% 58% at 2% 100%, rgba(43, 103, 224, .28), transparent 68%),
+    linear-gradient(180deg, #050A18 0%, #070D1D 56%, #0A1027 100%);
+  color: #fff;
+}
+.shops-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background:
+    radial-gradient(52% 70% at 78% 46%, rgba(242, 184, 75, .28), transparent 62%),
+    radial-gradient(44% 58% at 98% 4%, rgba(196, 61, 142, .26), transparent 66%),
+    radial-gradient(44% 56% at 4% 100%, rgba(43, 103, 224, .32), transparent 68%);
+}
+.shops-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; opacity: .65;
+  background-image:
+    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, .8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 46% 68%, rgba(99, 230, 210, .7) 0 1.3px, transparent 1.8px),
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 220px 190px, 310px 260px, 270px 230px, 64px 64px, 64px 64px;
+  background-position: 0 0, 30px 40px, 0 0, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .35) 68%, transparent 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .35) 68%, transparent 96%);
+}
+.shops-hero .hero-grid { align-items: center; gap: 34px; padding-bottom: 46px; }
+.shops-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
+.shops-hero h1 {
+  font-weight: 900; font-size: clamp(33px, 4.9vw, 65px); line-height: .96; letter-spacing: -.045em;
+  margin: 0; color: #fff;
+  text-shadow: .035em .035em 0 rgba(43, 103, 224, .55), .07em .07em 0 rgba(196, 61, 142, .32);
+}
+.shops-hero .lead {
+  font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: #D8E1F2;
+  max-width: 650px; margin: 17px 0 22px;
+}
+.shops-hero .hero-actions { gap: 12px; }
+.shops-hero .hero-note { margin: 15px 0 0; font-size: 14.5px; line-height: 1.5; color: #B8C4DA; }
+.shops-hero-art { position: relative; display: flex; justify-content: center; }
+.shop-sheet {
+  position: relative; width: min(100%, 400px); margin: 0; transform: rotate(-1.4deg);
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 20px;
+  padding: 18px 18px 16px; box-shadow: 10px 10px 0 var(--blue), 0 26px 50px rgba(0, 0, 0, .45);
+  transition: transform .3s ease;
+}
+.shops-hero-art:hover .shop-sheet { transform: rotate(0deg) translateY(-4px); }
+.shop-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.shop-sheet-head strong { font-family: "Unbounded", sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .03em; }
+.shop-sheet-head span { font-size: 11px; font-weight: 700; letter-spacing: .09em; color: var(--teal-d); }
+.shop-sheet-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; padding: 11px 0 10px; border-bottom: 1px solid #DDD4C0; }
+.shop-sheet-row h3 { grid-column: 1 / -1; margin: 0 0 2px; font-size: 15px; letter-spacing: .02em; }
+.shop-sheet-row .ws { font-size: 12px; line-height: 1.2; color: #4C586A; }
+.shop-sheet-row .ws b { display: block; font-family: "Unbounded", sans-serif; font-size: 21px; line-height: 1.15; color: var(--ink); }
+.shop-sheet-row .rt { font-size: 12px; line-height: 1.2; color: #4C586A; text-align: right; }
+.shop-sheet-row .rt b { display: block; font-family: "Unbounded", sans-serif; font-size: 14px; color: var(--ink); }
+.shop-sheet-foot { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; align-items: center; padding-top: 12px; font-size: 12px; font-weight: 700; color: var(--ink); }
+.shop-sheet-foot span:last-child { color: var(--teal-d); }
+.shop-sticker {
+  position: absolute; right: -6px; top: -15px; z-index: 2; margin: 0;
+  background: var(--gold); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px;
+  padding: 7px 13px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 11px; line-height: 1.2;
+  letter-spacing: .03em; white-space: nowrap; transform: rotate(3deg); box-shadow: 3px 3px 0 var(--ink);
+}
+
+.launch-files { background: var(--paper-2); border-bottom: 1px solid var(--line); padding: 74px 0 78px; }
+.launch-files .section-head h2::after,
+.launch-posts .section-head h2::after,
+.launch-use .section-head h2::after,
+.launch-prices .section-head h2::after {
+  content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
+  background: var(--signal-wave) left center / contain no-repeat;
+}
+.launch-file-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; align-items: stretch; }
+.launch-file-grid .file-card { display: flex; flex-direction: column; box-shadow: 6px 6px 0 var(--accent, var(--blue)); }
+.launch-file-grid .file-card .card-actions { margin-top: auto; }
+.launch-file-grid .file-list { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.launch-file-grid .file-list li { position: relative; padding-left: 17px; font-size: 13.5px; line-height: 1.45; color: #3E4A60; }
+.launch-file-grid .file-list li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+.launch-prices { background: var(--paper-2); border-bottom: 1px solid var(--line); padding: 74px 0 78px; }
+.shop-price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.shop-tier {
+  --accent: var(--blue); display: flex; flex-direction: column; background: #fff;
+  border: 2px solid var(--ink); border-top: 7px solid var(--accent); border-radius: 18px;
+  padding: 20px 20px 18px; box-shadow: 6px 6px 0 var(--accent);
+}
+.shop-tier--crew { --accent: var(--blue); }
+.shop-tier--architect { --accent: var(--violet); }
+.shop-tier--broadcast { --accent: var(--magenta); }
+.shop-tier .tag { align-self: flex-start; }
+.shop-tier h3 { margin: 12px 0 4px; font-size: 21px; }
+.shop-tier .what { margin: 0; font-size: 14.5px; line-height: 1.45; color: #3E4A60; }
+.shop-tier .pack-meta { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: #5A677C; }
+.shop-tier .tier-price { margin: 12px 0 0; padding-top: 11px; border-top: 1px solid var(--line); font-family: "Unbounded", sans-serif; font-size: 25px; font-weight: 800; color: var(--ink); }
+.shop-tier .tier-price small { display: block; margin-top: 3px; font-family: "Instrument Sans", sans-serif; font-size: 12px; font-weight: 700; color: #5A677C; }
+
+.launch-posts { padding: 74px 0 78px; }
+.post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.post-card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 17px 18px 16px; box-shadow: 5px 5px 0 var(--ink); }
+.post-card .tag { margin-bottom: 6px; }
+.post-card h3 { margin: 0 0 5px; font-size: 16.5px; line-height: 1.25; }
+.post-card p { margin: 0; font-size: 13.8px; line-height: 1.5; color: #3E4A60; }
+.post-card p + p { margin-top: 7px; }
+.post-card .rule { font-size: 12.5px; color: #5A677C; }
+
+.launch-use { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 74px 0 78px; }
+.launch-use-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.use-card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 17px 18px 16px; box-shadow: 4px 4px 0 var(--ink); }
+.use-card h3 { margin: 0 0 6px; font-size: 16.5px; line-height: 1.3; }
+.use-card p { margin: 0; font-size: 14px; line-height: 1.55; color: #3E4A60; }
+.use-card p + p { margin-top: 8px; }
+.use-card a { color: var(--blue-d); font-weight: 700; }
+
+.shops-final-wrap { padding: 0 0 76px; background: var(--paper-2); }
+.shops-final {
+  position: relative; overflow: hidden; background: linear-gradient(135deg, #0D1730 0%, #111E3D 58%, #1A1740 100%);
+  color: #fff; border: 1px solid rgba(255, 255, 255, .12); border-radius: 26px; padding: 38px 40px;
+  box-shadow: 0 24px 60px rgba(7, 13, 29, .25);
+}
+.shops-final::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 70% at 95% 10%, rgba(115, 80, 232, .32), transparent 65%), radial-gradient(45% 60% at 0% 100%, rgba(43, 103, 224, .24), transparent 65%); }
+.shops-final > * { position: relative; z-index: 1; }
+.shops-final h2 { margin: 0 0 10px; color: #fff; font-size: clamp(24px, 3vw, 36px); }
+.shops-final p { margin: 0 0 18px; max-width: 680px; font-size: 16px; line-height: 1.55; color: #D3DCEA; }
+.shops-final .btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.shops-final .final-contact { margin: 14px 0 0; font-size: 14px; color: #B8C4DA; }
+.shops-final .final-contact a { color: var(--gold); font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .shops-hero .hero-grid { grid-template-columns: 1fr; }
+  .shops-hero-art { justify-content: flex-start; }
+  .shop-sheet { transform: none; }
+  .launch-file-grid { grid-template-columns: 1fr; }
+  .shop-price-grid { grid-template-columns: 1fr; }
+  .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .post-grid { grid-template-columns: 1fr; }
+  .launch-use-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .shops-hero { padding: 26px 0 0; }
+  .shops-hero .hero-grid { gap: 20px; padding-bottom: 30px; }
+  .shops-hero h1 { font-size: clamp(30px, 9vw, 42px); }
+  .shops-hero .lead { font-size: 16px; line-height: 1.5; margin: 13px 0 16px; }
+  .shops-hero .hero-actions { gap: 10px; }
+  .shops-hero .hero-actions .btn { width: 100%; }
+  .shop-sheet { width: 100%; padding: 15px 14px 13px; box-shadow: 6px 6px 0 var(--blue), 0 18px 36px rgba(0, 0, 0, .42); }
+  .shop-sticker { right: 2px; top: -19px; font-size: 10px; padding: 6px 10px; }
+  .launch-files, .launch-prices, .launch-posts, .launch-use { padding: 52px 0 56px; }
+  .shops-final-wrap { padding: 0 0 54px; }
+  .shop-tier { padding: 17px 16px 15px; border-radius: 16px; box-shadow: 5px 5px 0 var(--accent); }
+  .shop-tier h3 { font-size: 20px; }
+  .launch-file-grid .file-card { box-shadow: 4px 4px 0 var(--accent, var(--blue)); }
+  .file-card .card-actions .btn { flex: 1 1 100%; }
+  .post-card, .use-card { padding: 15px 14px 14px; box-shadow: 4px 4px 0 var(--ink); }
+  .shops-final { padding: 24px 18px; border-radius: 20px; }
+  .shops-final .btnrow { flex-direction: column; align-items: stretch; }
+  .shops-final .btnrow .btn { width: 100%; }
+  .shops-final .final-contact { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-sheet { transition: none; }
+}
+</style>
+</head>
+<body class="launch-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#F2B84B" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="#7350E8" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="5" fill="#2B67E0"/>
+        <circle cx="20" cy="20" r="1.8" fill="#fff"/>
+        <circle cx="20" cy="3" r="2" fill="#F2B84B"/>
+      </svg>
+      <span class="brand-text">RESONANCE<small>Launch kit</small></span>
+    </a>
+    <nav aria-label="Launch kit">
+      <a class="nav-link" href="../index.html">Main page</a>
+      <a class="nav-link" href="../shops.html">Shops</a>
+      <a class="nav-link" href="../review.html">Review kit</a>
+      <a class="nav-link" href="launch-kit.html" aria-current="page">Launch kit</a>
+      <a class="nav-cta" href="resonance-launch-kit.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+        Asset pack
+      </a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="../index.html">Main page</a>
+          <a href="../shops.html">Shops</a>
+          <a href="../review.html">Review kit</a>
+          <a href="../learn.html">Learn to play</a>
+          <a href="launch-kit.html" aria-current="page">Launch kit</a>
+          <a class="mm-cta" href="resonance-launch-kit.zip" download>Asset pack</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero shops-hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Press and launch kit</p>
+        <h1>READY-MADE WORDS FOR RESONANCE</h1>
+        <p class="lead">Press release, web-size images, the logo, three screenshots, a 30-second vertical video and ready-made posts for Discord, Bluesky, Mastodon, Reddit and print-and-play forums.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="resonance-launch-kit.zip" download>Download the asset pack (ZIP)</a>
+          <a class="btn btn-ghost" href="resonance-press-release.pdf">Press release (PDF)</a>
+        </div>
+        <p class="hero-note">Free to use for coverage and posts. Free tools only. No income promise. Asset pack under 25 MB.</p>
+      </div>
+      <div class="hero-art shops-hero-art">
+        <div class="shop-sheet">
+          <p class="shop-sticker">Asset pack under 25 MB</p>
+          <div class="shop-sheet-head"><strong>LAUNCH KIT CONTENTS</strong><span>VERSION 1.0</span></div>
+          <div class="shop-sheet-row">
+            <h3>Images and video</h3>
+            <span class="ws">Box art, board, logo<b>12 files</b></span>
+            <span class="rt">Web size<b>3 shots</b></span>
+          </div>
+          <div class="shop-sheet-row">
+            <h3>Words</h3>
+            <span class="ws">Press release<b>PDF + TXT</b></span>
+            <span class="rt">One paragraph<b>Description</b></span>
+          </div>
+          <div class="shop-sheet-row">
+            <h3>Ready-made posts</h3>
+            <span class="ws">Own account or allowed channel<b>6 posts</b></span>
+            <span class="rt">Shorts<b>Under 280</b></span>
+          </div>
+          <div class="shop-sheet-foot"><span>No paid files inside</span><span>20 Dec 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section launch-files" id="files">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Download the kit</p>
+      <h2>Everything in one place.</h2>
+      <p class="sub">Three downloads: the asset pack, the press release as a PDF and the same press release as plain text. All links open files on this page.</p>
+    </div>
+    <div class="launch-file-grid">
+      <article class="file-card file-card--talker">
+        <span class="tag">Asset pack</span>
+        <h3>Resonance launch kit ZIP</h3>
+        <p>One ZIP under 25 MB. Unzip and use the files in posts, articles or a press page. No paid files and no download gate inside.</p>
+        <ul class="file-list">
+          <li>Web-size box art (1080 x 1080 and 1200 x 630)</li>
+          <li>Board images: tile sheet and turn diagram, wide and vertical</li>
+          <li>Logo: vector SVG and 1200 x 360 JPG card</li>
+          <li>Three phone screenshots (720 x 1280)</li>
+          <li>30-second vertical video (720 x 1280, H.264, no audio, captions on screen)</li>
+          <li>One-paragraph description, press release copies and 6 ready-made posts</li>
+          <li>README with the facts to keep true and how to use the files</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="resonance-launch-kit.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Download ZIP
+          </a>
+        </div>
+        <p class="file-meta">ZIP, 22 files, under 25 MB. Built 20 December 2026.</p>
+      </article>
+      <article class="file-card file-card--form">
+        <span class="tag">Press release</span>
+        <h3>Press release: PDF</h3>
+        <p>One A4 page. Names the game, the three tiers, the free taster, the Shops page, the launch kit and the contact email.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="resonance-press-release.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Open PDF
+          </a>
+        </div>
+        <p class="file-meta">A4 PDF, one page. No em dash or en dash.</p>
+      </article>
+      <article class="file-card">
+        <span class="tag">Press release</span>
+        <h3>Press release: plain text</h3>
+        <p>The same press release in plain text, ready to paste into an email or a news form. No formatting and no images.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="resonance-press-release.txt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Open TXT
+          </a>
+          <a class="btn btn-outline btn-sm" href="../resonance-shop-taster.pdf">Free taster: A4 PDF</a>
+        </div>
+        <p class="file-meta">TXT, about 3 KB. Free taster in A4 and US Letter is linked here and on the Shops page.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section launch-prices" id="tiers">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The three packs</p>
+      <h2>What the press release says.</h2>
+      <p class="sub">Print-and-play PDFs in A4 and US Letter, Colour and Low-ink. No box and no shipping. Packs are in USD.</p>
+    </div>
+    <div class="shop-price-grid">
+      <article class="shop-tier shop-tier--crew">
+        <span class="tag">CREW</span>
+        <h3>Crew Pack</h3>
+        <p class="what">The complete base game. 90 card faces, 4 crew boards, 4 tile sheets, tokens, quick reference and a one-crew solo mode.</p>
+        <p class="pack-meta">17-page rulebook (A4) or 18 (US Letter). 28 PDFs.</p>
+        <p class="tier-price">$9 <small>USD</small></p>
+      </article>
+      <article class="shop-tier shop-tier--architect">
+        <span class="tag">ARCHITECT</span>
+        <h3>Architect Pack</h3>
+        <p class="what">Everything in CREW, plus 24 blank card frames, 3 tile template sheets, 6 editable SVGs, 1 PNG and the Maker Guide.</p>
+        <p class="pack-meta">Maker Guide: 8 pages (A4) or 9 (US Letter). Does not add new printed cards.</p>
+        <p class="tier-price">$15 <small>USD</small></p>
+      </article>
+      <article class="shop-tier shop-tier--broadcast">
+        <span class="tag">BROADCAST</span>
+        <h3>Broadcast Pack</h3>
+        <p class="what">CREW and ARCHITECT, plus the Deep Sky expansion (2 crews, 18 station cards, 3 scenarios), Designer's Notes and a group print licence for up to 12 players and free library sessions.</p>
+        <p class="pack-meta">The Deep Sky scenarios are first drafts and have not been playtested at a table.</p>
+        <p class="tier-price">$25 <small>USD</small></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section launch-posts" id="posts">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Ready-made posts</p>
+      <h2>Six places. Each one names its rule.</h2>
+      <p class="sub">All six posts are inside the asset pack ZIP. Each file names its place, the day to post and the posting rule it follows. Short posts stay under 280 characters. Every line is true and none promises income.</p>
+    </div>
+    <div class="post-grid">
+      <article class="post-card">
+        <span class="tag">Discord: with link</span>
+        <h3>Board game servers, self-promotion channel</h3>
+        <p>One message in the channel that allows self-promotion. No direct messages, no @everyone or @here pings. Attach one image with alt text.</p>
+        <p class="rule">Rule followed: server self-promotion channel rule, one post, no pings, no DMs.</p>
+      </article>
+      <article class="post-card">
+        <span class="tag">Discord: no link</span>
+        <h3>Board game or print-and-play servers</h3>
+        <p>One message with no links in the post. The link goes in your profile only if the server allows it, or on request from a person who asks.</p>
+        <p class="rule">Rule followed: server self-promotion channel rule, no links, no DMs, no pings.</p>
+      </article>
+      <article class="post-card">
+        <span class="tag">Bluesky</span>
+        <h3>Your own account</h3>
+        <p>Under 280 characters, with alt text for one attached image. No misleading claims and no Gamefound link before the campaign is live.</p>
+        <p class="rule">Rule followed: own account, 300 grapheme limit, alt text, no misleading claims.</p>
+      </article>
+      <article class="post-card">
+        <span class="tag">Mastodon</span>
+        <h3>Your own account, Public post</h3>
+        <p>Under 280 characters, CamelCase hashtags, alt text for one image. Post from your own account on a server that allows sharing your own work.</p>
+        <p class="rule">Rule followed: own account, Public visibility, CamelCase hashtags, alt text, 500 character default limit.</p>
+      </article>
+      <article class="post-card">
+        <span class="tag">Reddit-safe comment</span>
+        <h3>r/printandplay weekly megathread</h3>
+        <p>A comment in the weekly self-promotion megathread only. Links go to the creator's own site, not Google Drive. No separate post.</p>
+        <p class="rule">Rule followed: r/printandplay Rule 6 (self-promotion in designated threads) and Rule 7 (legitimate source link, creator's own site).</p>
+      </article>
+      <article class="post-card">
+        <span class="tag">Print-and-play forum post</span>
+        <h3>BoardGameGeek, Press Releases forum</h3>
+        <p>One thread in the Press Releases forum with a title and post text. Answer questions in the same thread. Do not cross-post or bump.</p>
+        <p class="rule">Rule followed: BoardGameGeek Guide to Promoting Your Game, Press Releases forum only, one thread.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section launch-use" id="use">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How to use the kit</p>
+      <h2>Free to use. Honest by design.</h2>
+    </div>
+    <div class="launch-use-grid">
+      <article class="use-card">
+        <h3>What you can do</h3>
+        <p>Use the images, video, logo, description and press release to write about Resonance, link to the live page, or announce the game in a place that allows it. Credit Resonance and link to <a href="../index.html">beli7393.github.io/resonance-play/</a> where you can.</p>
+      </article>
+      <article class="use-card">
+        <h3>What to keep true</h3>
+        <p>Resonance is a cooperative sci-fi deck-builder for 1 to 4 players, 45 to 60 minutes (estimate), sold as print-and-play PDFs in A4 and US Letter. Packs: CREW $9, ARCHITECT $15, BROADCAST $25 USD. There is no box and no shipping.</p>
+        <p>The art is simple vector line work made in code. Balance numbers come from a computer simulation, not a large human playtest. The Deep Sky scenarios are first drafts and have not been playtested at a table.</p>
+      </article>
+      <article class="use-card">
+        <h3>What not to do</h3>
+        <p>Do not promise income or sales for anyone. Do not add fake ratings, reviews or awards to the images. Do not claim the game is in a box or shipped, and do not post a Gamefound link before the campaign is live. Gamefound is planned and not open yet.</p>
+      </article>
+      <article class="use-card">
+        <h3>What is inside the ZIP</h3>
+        <p>No paid PDFs, no paid ZIPs and no download gate. The ZIP holds only web-size images, the logo, three screenshots, the 30-second vertical video, the one-paragraph description, the press release and the ready-made posts.</p>
+        <p>Free taster: <a href="../resonance-shop-taster.pdf">A4 PDF</a> and <a href="../resonance-shop-taster-letter.pdf">US Letter PDF</a>. Review kit: <a href="../review.html">review.html</a>. Game shops: <a href="../shops.html">Shops page</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="shops-final-wrap">
+  <div class="wrap">
+    <div class="shops-final">
+      <h2>Get the launch kit.</h2>
+      <p>Download the asset pack, open the press release, or write to <strong>mizeandmagic@outlook.com</strong> with a question. For wholesale terms, use the <a href="../shops.html" style="color:#F2B84B;font-weight:700;">Shops page</a>.</p>
+      <div class="btnrow">
+        <a class="btn btn-primary" href="resonance-launch-kit.zip" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          Download asset pack (ZIP)
+        </a>
+        <a class="btn btn-ghost" href="resonance-press-release.pdf">Press release (PDF)</a>
+        <a class="btn btn-ghost" href="resonance-press-release.txt">Press release (TXT)</a>
+      </div>
+      <p class="final-contact">Questions about the kit or a post? Write to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20launch%20kit">mizeandmagic@outlook.com</a>. Reviewers can use the <a href="../review.html">review kit</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Resonance: Base Game</strong> · digital print-and-play.<br>
+      Press and launch kit.</div>
+    <div><a href="../index.html">Main page</a> · <a href="../shops.html">Shops</a> · <a href="../review.html">Review kit</a> · <a href="../play.html">Play demo</a> · <a href="resonance-press-release.txt">Press release (TXT)</a></div>
+  </div>
+</footer>
+<script>
+/* Mobile menu: close after choosing a link, on outside click or Escape. */
+(function () {
+  "use strict";
+  var menus = document.querySelectorAll(".mobile-menu");
+  if (!menus.length) return;
+  function closeAll(except) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i] !== except) menus[i].open = false;
+    }
+  }
+  for (var i = 0; i < menus.length; i++) {
+    menus[i].addEventListener("toggle", function () {
+      if (this.open) closeAll(this);
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i].open && !menus[i].contains(ev.target)) menus[i].open = false;
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeAll(null);
+  });
+  var links = document.querySelectorAll(".mobile-menu-panel a");
+  for (var j = 0; j < links.length; j++) {
+    links[j].addEventListener("click", function () {
+      var d = this.closest ? this.closest("details") : null;
+      if (d) d.open = false;
+    });
+  }
+})();
+</script>
+</body>
+</html>

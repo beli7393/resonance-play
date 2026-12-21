@@ -6,6 +6,7 @@
 **Look inside the PDFs: https://beli7393.github.io/resonance-play/preview.html**
 **Review and press kit (fact sheet, images, free demos): https://beli7393.github.io/resonance-play/review.html**
 **Wholesale for game shops (prices, terms, order form, shelf talker): https://beli7393.github.io/resonance-play/shops.html**
+**Press and launch kit (press release, assets, ready-made posts): https://beli7393.github.io/resonance-play/press/launch-kit.html**
 **After payment: https://beli7393.github.io/resonance-play/thank-you.html**
 **Free 1-page quick start: https://beli7393.github.io/resonance-play/quick-start.pdf**
 **Free First 10 Minutes sheet (A4): https://beli7393.github.io/resonance-play/first-10-minutes.pdf**
@@ -48,6 +49,10 @@ This public repository holds only the public site files, the three free demo PDF
 - `review.html`: review and press kit page: one-page fact sheet, three images, free demo links, the 30-second how-to-play video, free counter taster, shop flyer and how-to-play sheet cards (A4 and US Letter), exact pack facts and honest notes
 - `review/`: one-page fact sheet PDF and three review images (1080 × 1080, 1080 × 1920 and 1600 × 600 JPEGs)
 - `shops.html`: wholesale page for game shops: two lines on the game, three tiers with wholesale prices and retail margin, minimum order 10 copies with a worked $73.00 example, what each order includes and what is not included, how to order by email with a prefilled mailto template, downloads for the order forms and shelf talkers plus the counter taster, and shop FAQ; no income promise
+- `press/launch-kit.html`: press and launch kit page: download the asset pack ZIP, press release PDF and TXT, the three packs, the six ready-made posts and how to use the kit; linked from the Shops page
+- `press/resonance-press-release.pdf` and `press/resonance-press-release.txt`: one-page A4 press release and plain text copy
+- `press/resonance-launch-kit.zip`: asset pack under 25 MB with web-size box art and board images, the logo, three screenshots, the 30-second vertical video, the one-paragraph description, the press release and six ready-made posts
+- `promo/`: ready-made posts for Discord (with link and no link), Bluesky, Mastodon, Reddit and BoardGameGeek, the two-week launch plan, the press release text, the asset pack description and `build_launch_kit.py`; checked by `tools/check_launch_kit.py` and `tools/test_check_launch_kit.py`
 - `thank-you.html` — after-payment step: asks the buyer to reply to the order email with their payment reference and tier
 - `site.css` — shared styles (self-hosted fonts, responsive layout, motion, the shared Order by email block); `play.html`, `learn.html`, `preview.html` and `thank-you.html` add small inline blocks
 - `fonts/` — Unbounded and Instrument Sans (SIL OFL 1.1) plus licence files

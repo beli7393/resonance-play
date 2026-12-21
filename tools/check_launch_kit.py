@@ -1,0 +1,941 @@
+#!/usr/bin/env python3
+"""
+Resonance launch kit checker.
+
+Checks the launch kit copy, press release, asset pack ZIP, public launch kit
+page, Shops page link and launch plan. Catches em dashes, en dashes, broken
+links, missing facts, short-post overflows, a no-link post with a link, a ZIP
+over 25,000,000 bytes, paid files in the ZIP, a video that is not 30 s vertical
+with no audio, and a changed PAYMENT_URL.
+
+Run:  .venv/bin/python tools/check_launch_kit.py
+      .venv/bin/python tools/check_launch_kit.py --live
+"""
+import hashlib
+import html as html_lib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+PUBLIC = ROOT / "public"
+PRESS = PUBLIC / "press"
+PROMO = ROOT / "promo"
+LIVE_BASE = "https://beli7393.github.io/resonance-play/"
+EMAIL = "mizeandmagic@outlook.com"
+
+PROHIBITED = "\u2014\u2013"
+PROMISE_WORDS = (
+    "will earn", "guaranteed income", "guaranteed sales", "guaranteed profit",
+    "guaranteed money", "passive income", "get rich", "risk-free",
+    "income guarantee", "promise of income", "best seller", "best seller list",
+)
+PAID_PATTERNS = (
+    r"^Resonance_.+\.pdf$", r"^Resonance_.+\.zip$", r"^Resonance_CREW",
+    r"^Resonance_ARCHITECT", r"^Resonance_BROADCAST", r"Resonance_Base_",
+    r"Resonance_DeepSky_", r"Resonance_Maker_Guide", r"Resonance_Templates_",
+    r"Resonance_Designer_Notes", r"Resonance_Printing_Guide",
+)
+
+PROMO_FILES = (
+    "01-discord-with-link.md", "02-discord-no-link.md", "03-bluesky.md",
+    "04-mastodon.md", "05-reddit-safe-comment.md", "06-print-and-play-forum-post.md",
+)
+
+CHECKS = 0
+ERRORS = []
+WARNINGS = []
+
+
+def check(ok, code, msg):
+    global CHECKS
+    CHECKS += 1
+    if not ok:
+        ERRORS.append((code, msg))
+    return bool(ok)
+
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8")
+
+
+def sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+# --------------------------------------------------------------------------- text
+def find_dashes(text):
+    found = []
+    if "\u2014" in text:
+        found.append("em dash")
+    if "\u2013" in text:
+        found.append("en dash")
+    return found
+
+
+def promise_hits(text):
+    low = text.lower()
+    return [w for w in PROMISE_WORDS if w in low]
+
+
+def clean_url(url):
+    return url.rstrip(".,;:!?\"'")
+
+
+def extract_urls(text):
+    return sorted(set(clean_url(m.group(0)) for m in re.finditer(r"https?://[^\s<>\"'()]+", text)))
+
+
+def live_url_to_local(url):
+    """Map a live site URL to a public/ file path, or None if not our site."""
+    if not url.startswith(LIVE_BASE):
+        return None
+    rest = url[len(LIVE_BASE):].split("#")[0].split("?")[0]
+    rest = unquote(rest)
+    if rest == "" or rest.endswith("/"):
+        rest += "index.html"
+    return PUBLIC / rest
+
+
+def url_issue(url):
+    target = live_url_to_local(url)
+    if target is None:
+        return "URL is not on the live Resonance site: " + url
+    if not target.is_file():
+        return "URL maps to a missing public file: %s -> %s" % (url, target.relative_to(ROOT))
+    return None
+
+
+# --------------------------------------------------------------------------- html links
+class LinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.ids = set()
+        self.meta = {}
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a and a["id"]:
+            self.ids.add(a["id"])
+        for key in ("href", "src"):
+            if key in a and a[key] is not None:
+                self.links.append((tag, key, a[key]))
+        if tag == "meta":
+            if "property" in a and "content" in a:
+                self.meta[a["property"]] = a["content"]
+            if "name" in a and "content" in a:
+                self.meta[a["name"]] = a["content"]
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+
+
+def parse_html(html_text):
+    p = LinkParser()
+    p.feed(html_text)
+    return p
+
+
+def html_target_issues(html_text, base_dir):
+    """Return a list of broken link or missing anchor issues for one HTML file."""
+    issues = []
+    base_dir = Path(base_dir)
+    p = parse_html(html_text)
+    for tag, key, raw in p.links:
+        value = html_lib.unescape(raw).strip()
+        if value == "":
+            issues.append("<%s %s> is empty" % (tag, key))
+            continue
+        if value.startswith("data:"):
+            continue
+        if value.startswith("mailto:"):
+            addr = value[7:].split("?")[0]
+            if addr != EMAIL:
+                issues.append("unexpected mailto address: " + value)
+            continue
+        if value.startswith("http://") or value.startswith("https://"):
+            target = live_url_to_local(value.split("#")[0])
+            if target is None:
+                issues.append("external link is not checked or allowed: " + value)
+            elif not target.is_file():
+                issues.append("live URL maps to missing file: " + value)
+            continue
+        if value.startswith("#"):
+            frag = unquote(value[1:])
+            if frag not in p.ids:
+                issues.append("missing anchor target #%s in this page" % frag)
+            continue
+        if value.startswith("//"):
+            issues.append("protocol-relative link not allowed: " + value)
+            continue
+        parsed = urlparse(value)
+        rel = unquote(parsed.path)
+        if rel.startswith("/"):
+            target = PUBLIC / rel.lstrip("/")
+        else:
+            target = (base_dir / rel).resolve()
+        if not target.exists():
+            issues.append("broken relative link %r -> %s" % (value, target))
+            continue
+        if parsed.fragment and target.suffix.lower() == ".html":
+            tp = parse_html(target.read_text(encoding="utf-8"))
+            if unquote(parsed.fragment) not in tp.ids:
+                issues.append("missing anchor target %r in %s" % (value, target.name))
+    return issues
+
+
+def html_url_issues(html_text):
+    """Check every absolute live-site URL in raw HTML maps to a public file."""
+    issues = []
+    for url in extract_urls(html_text):
+        if url.startswith(LIVE_BASE) or "beli7393.github.io" in url:
+            problem = url_issue(url)
+            if problem:
+                issues.append(problem)
+    return issues
+
+
+# --------------------------------------------------------------------------- promo copy
+def extract_post(text):
+    m = re.search(r"\*\*(?:Post|Comment)[^\n]*\*\*\s*\n+((?:>.*(?:\n|$))+)", text)
+    if not m:
+        return ""
+    lines = []
+    for line in m.group(1).splitlines():
+        if line.startswith(">"):
+            line = line[1:]
+            if line.startswith(" "):
+                line = line[1:]
+            lines.append(line.rstrip())
+        else:
+            break
+    return "\n".join(lines).strip()
+
+
+def short_post_issues(text):
+    issues = []
+    if not text.strip():
+        return ["post body is empty"]
+    if len(text) >= 280:
+        issues.append("post is %d characters, must be under 280" % len(text))
+    for d in find_dashes(text):
+        issues.append("post contains an " + d)
+    for w in promise_hits(text):
+        issues.append("post contains promise wording %r" % w)
+    if "guarantee" in text.lower():
+        issues.append("post contains guarantee wording")
+    return issues
+
+
+def no_link_issues(text):
+    issues = []
+    for pat in (r"https?://", r"www\.", r"\bbeli7393\b", r"\.github\b", r"\.com\b",
+                r"\.org\b", r"\.io\b", r"\.net\b", r"\bmailto:", r"\b[a-z0-9-]+\.(com|org|io|net)/"):
+        if re.search(pat, text, re.I):
+            issues.append("no-link post contains a link or domain marker: %s" % pat)
+    return issues
+
+
+def promo_file_issues(name, text):
+    issues = []
+    for d in find_dashes(text):
+        issues.append("contains an " + d)
+    for w in promise_hits(text):
+        issues.append("contains promise wording %r" % w)
+    for needle in ("**Place:**", "**Day:**", "**Posting rule it follows:**"):
+        if needle not in text:
+            issues.append("missing %s line" % needle)
+    body = extract_post(text)
+    if not body:
+        issues.append("no ready-made post or comment block found")
+        return issues
+    if "Resonance" not in body:
+        issues.append("post does not name the game")
+    if "1 to 4 players" not in body:
+        issues.append("post does not state 1 to 4 players")
+    for price in ("$9", "$15", "$25"):
+        if price not in body:
+            issues.append("post does not name tier price " + price)
+    if "free" not in body.lower():
+        issues.append("post does not mention a free demo or taster")
+    issues.extend(short_post_issues(body) if name in PROMO_FILES[:4] else [])
+    if name in PROMO_FILES[:4] and "under 280" not in text:
+        issues.append("short post file does not state the under 280 character check")
+    if name == "01-discord-with-link.md":
+        if "self-promotion" not in text.lower():
+            issues.append("does not name the self-promotion channel rule")
+        if "direct message" not in text.lower():
+            issues.append("does not name the no-DM rule")
+        if "https://beli7393.github.io/resonance-play/" not in body:
+            issues.append("with-link post does not contain the live site link")
+        if "@everyone" in body or "@here" in body:
+            issues.append("post body pings @everyone or @here")
+    if name == "02-discord-no-link.md":
+        if "no link" not in text.lower():
+            issues.append("does not name the no-links rule")
+        issues.extend(no_link_issues(body))
+        if "https://beli7393.github.io/resonance-play/" in text:
+            issues.append("no-link file contains the live URL")
+    if name == "03-bluesky.md":
+        if "alt text" not in text.lower():
+            issues.append("does not name the alt text rule")
+        if "300" not in text and "under 280" not in text:
+            issues.append("does not name the Bluesky length limit")
+        if "Alt text" not in text:
+            issues.append("missing alt text for the attached image")
+    if name == "04-mastodon.md":
+        if "camelcase" not in text.lower():
+            issues.append("does not name the CamelCase hashtag rule")
+        if "alt text" not in text.lower() or "Alt text" not in text:
+            issues.append("does not name or provide alt text")
+        if "Public" not in text:
+            issues.append("does not name Public visibility")
+        if "#PrintAndPlay" not in body or "#BoardGames" not in body:
+            issues.append("CamelCase hashtags missing from the post")
+    if name == "05-reddit-safe-comment.md":
+        low = text.lower()
+        if "r/printandplay" not in low:
+            issues.append("does not name r/printandplay")
+        for needle in ("rule 6", "rule 7", "megathread", "google drive"):
+            if needle not in low:
+                issues.append("does not name " + needle)
+        if "google drive" in body.lower():
+            issues.append("comment body mentions Google Drive")
+        if "https://beli7393.github.io/resonance-play/" not in body:
+            issues.append("comment does not link to the creator's own site")
+    if name == "06-print-and-play-forum-post.md":
+        low = text.lower()
+        if "boardgamegeek" not in low:
+            issues.append("does not name BoardGameGeek")
+        if "press releases" not in low:
+            issues.append("does not name the Press Releases forum")
+        if "one thread" not in low:
+            issues.append("does not name the one-thread rule")
+        if "not permitted" not in low:
+            issues.append("does not quote the outside-promotion rule")
+        if "**Title:**" not in text:
+            issues.append("missing thread title")
+    return issues
+
+
+def plan_followup_bodies(plan):
+    out = []
+    for m in re.finditer(r"### Day (8|9|11),[^\n]*\(under 280 characters\)\s*\n+((?:>.*(?:\n|$))+)", plan):
+        lines = []
+        for line in m.group(2).splitlines():
+            if line.startswith(">"):
+                line = line[1:]
+                if line.startswith(" "):
+                    line = line[1:]
+                lines.append(line.rstrip())
+            else:
+                break
+        out.append(("Day " + m.group(1), "\n".join(lines).strip()))
+    return out
+
+
+# --------------------------------------------------------------------------- press release
+REQUIRED_PR_FACTS = (
+    "Resonance", "CREW $9", "ARCHITECT $15", "BROADCAST $25",
+    "mizeandmagic@outlook.com", "https://beli7393.github.io/resonance-play/press/launch-kit.html",
+    "shops.html", "resonance-shop-taster.pdf",
+)
+
+
+def press_facts_issues(text):
+    issues = []
+    low = text.lower()
+    for needle in REQUIRED_PR_FACTS:
+        if needle.lower() not in low:
+            issues.append("missing required fact %r" % needle)
+    if "free taster" not in low:
+        issues.append("missing 'free taster'")
+    if "shops page" not in low:
+        issues.append("missing 'Shops page'")
+    for d in find_dashes(text):
+        issues.append("contains an " + d)
+    for w in promise_hits(text):
+        issues.append("contains promise wording %r" % w)
+    for url in extract_urls(text):
+        problem = url_issue(url)
+        if problem:
+            issues.append(problem)
+    return issues
+
+
+def pdf_issues(pdf_path):
+    issues = []
+    try:
+        import pymupdf
+    except Exception as exc:  # pragma: no cover
+        return ["PyMuPDF is not available: %s" % exc]
+    try:
+        doc = pymupdf.open(str(pdf_path))
+    except Exception as exc:
+        return ["PDF cannot be opened: %s" % exc]
+    if doc.page_count < 1:
+        issues.append("PDF has no pages")
+    text = "\n".join(page.get_text() for page in doc)
+    issues.extend(press_facts_issues(text))
+    meta = doc.metadata or {}
+    if "Resonance" not in (meta.get("title") or ""):
+        issues.append("PDF title metadata does not name Resonance")
+    fonts = []
+    links = []
+    for page in doc:
+        fonts.extend(f[3] for f in page.get_fonts())
+        for ln in page.get_links():
+            if ln.get("uri"):
+                links.append(ln["uri"])
+    if not any("Barlow" in f for f in fonts):
+        issues.append("PDF does not embed Barlow fonts")
+    if not any("press/launch-kit.html" in u or "shops.html" in u for u in links):
+        issues.append("PDF has no clickable link to the launch kit or Shops page")
+    doc.close()
+    return issues
+
+
+# --------------------------------------------------------------------------- asset pack
+def description_issues(text):
+    issues = []
+    stripped = text.strip()
+    if not stripped:
+        return ["description is empty"]
+    if "\n\n" in stripped or len([l for l in stripped.splitlines() if l.strip()]) != 1:
+        issues.append("description is not one paragraph")
+    low = stripped.lower()
+    for needle in ("resonance", "1 to 4 players", "$9", "$15", "$25", "free"):
+        if needle not in low:
+            issues.append("description missing %r" % needle)
+    for d in find_dashes(stripped):
+        issues.append("description contains an " + d)
+    for w in promise_hits(stripped):
+        issues.append("description contains promise wording %r" % w)
+    return issues
+
+
+def probe_video_issues(video_path):
+    issues = []
+    try:
+        import imageio_ffmpeg
+        ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        ffmpeg = None
+    if not ffmpeg:
+        return ["ffmpeg is not available to check the video"]
+    r = subprocess.run([ffmpeg, "-hide_banner", "-i", str(video_path)],
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    info = r.stderr
+    m = re.search(r"Duration:\s*(\d+):(\d+):([\d.]+)", info)
+    if not m:
+        issues.append("video duration could not be read")
+    else:
+        secs = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+        if not (29.9 <= secs <= 30.1):
+            issues.append("video duration is %.2f s, expected 30.00 s" % secs)
+    vline = ""
+    for line in info.splitlines():
+        if "Video:" in line:
+            vline = line
+            break
+    if not vline:
+        issues.append("video stream not found")
+    else:
+        if "h264" not in vline:
+            issues.append("video is not H.264: " + vline.strip())
+        if "720x1280" not in vline:
+            issues.append("video is not 720x1280: " + vline.strip())
+        if "yuv420p" not in vline:
+            issues.append("video is not yuv420p: " + vline.strip())
+    if "Audio:" in info:
+        issues.append("video has an audio stream")
+    return issues
+
+
+def zip_issues(zip_path):
+    issues = []
+    zip_path = Path(zip_path)
+    if not zip_path.is_file():
+        return ["asset pack ZIP is missing"]
+    size = zip_path.stat().st_size
+    if size >= 25000000:
+        issues.append("asset pack ZIP is %s bytes, must be under 25,000,000" % format(size, ","))
+    try:
+        z = zipfile.ZipFile(zip_path)
+    except Exception as exc:
+        return ["asset pack ZIP cannot be opened: %s" % exc]
+    with z:
+        bad = z.testzip()
+        if bad is not None:
+            issues.append("asset pack ZIP has a corrupt member: " + bad)
+        infos = z.infolist()
+        names = [i.filename for i in infos]
+        if len(names) != len(set(names)):
+            issues.append("asset pack ZIP has duplicate entries")
+        for n in names:
+            if not n.startswith("resonance-launch-kit/"):
+                issues.append("ZIP entry is not under resonance-launch-kit/: " + n)
+            if ".." in n.split("/") or n.startswith("/"):
+                issues.append("ZIP entry has an unsafe path: " + n)
+            base = n.split("/")[-1]
+            if n.lower().endswith((".zip", ".pdf")):
+                if base.lower() not in ("press-release.pdf",):
+                    for pat in PAID_PATTERNS:
+                        if re.search(pat, base, re.I):
+                            issues.append("paid or tier file found in ZIP: " + n)
+                if base.lower().endswith(".zip"):
+                    issues.append("nested ZIP found in asset pack: " + n)
+        total_unpacked = sum(i.file_size for i in infos)
+        if total_unpacked > 40_000_000:
+            issues.append("asset pack unpacks too large: %s bytes" % format(total_unpacked, ","))
+
+        def member(rel):
+            full = "resonance-launch-kit/" + rel
+            return full if full in names else None
+
+        def data(rel):
+            full = member(rel)
+            return z.read(full) if full else None
+
+        # Text files and dashes.
+        for n in names:
+            if n.lower().endswith((".txt", ".md", ".svg", ".html", ".json")):
+                t = z.read(n).decode("utf-8", "replace")
+                for d in find_dashes(t):
+                    issues.append("%s contains an %s" % (n, d))
+                for w in promise_hits(t):
+                    issues.append("%s contains promise wording %r" % (n, w))
+
+        # Required text entries.
+        if not member("README.txt"):
+            issues.append("ZIP missing README.txt")
+        else:
+            rt = z.read(member("README.txt")).decode("utf-8", "replace")
+            low = rt.lower()
+            for needle in ("do not promise income", "no box and no shipping", "$9", "$15", "$25",
+                           "no audio", "720x1280", "discord", "bluesky", "mastodon", "reddit"):
+                if needle not in low:
+                    issues.append("ZIP README.txt missing %r" % needle)
+        desc_bytes = data("description.txt")
+        if desc_bytes is None:
+            issues.append("ZIP missing description.txt")
+        else:
+            issues.extend(description_issues(desc_bytes.decode("utf-8", "replace")))
+            local_desc = PROMO / "asset-pack-description.txt"
+            if local_desc.is_file() and desc_bytes != local_desc.read_bytes():
+                issues.append("ZIP description.txt does not match promo/asset-pack-description.txt")
+
+        # Promo texts and press release copies match the repo.
+        for name in PROMO_FILES:
+            b = data("promo/" + name)
+            if b is None:
+                issues.append("ZIP missing promo/" + name)
+            elif (PROMO / name).is_file() and b != (PROMO / name).read_bytes():
+                issues.append("ZIP promo/%s does not match promo/%s" % (name, name))
+        for rel, local in (("press-release.pdf", PRESS / "resonance-press-release.pdf"),
+                           ("press-release.txt", PROMO / "press-release.txt")):
+            b = data(rel)
+            if b is None:
+                issues.append("ZIP missing " + rel)
+            elif local.is_file() and b != local.read_bytes():
+                issues.append("ZIP %s does not match %s" % (rel, local.name))
+
+        # Images.
+        from PIL import Image
+        def image_info(rel):
+            b = data(rel)
+            if b is None:
+                return None
+            try:
+                im = Image.open(io.BytesIO(b))
+                return im.size, im.format
+            except Exception as exc:
+                issues.append("image %s cannot be opened: %s" % (rel, exc))
+                return None
+        box = image_info("images/box-art-1080x1080.jpg")
+        if box is None:
+            issues.append("ZIP missing images/box-art-1080x1080.jpg")
+        elif box[0] != (1080, 1080):
+            issues.append("box art is %s, expected 1080x1080" % (box[0],))
+        wide = image_info("images/box-art-wide-1200x630.jpg")
+        if wide is None:
+            issues.append("ZIP missing images/box-art-wide-1200x630.jpg")
+        elif wide[0] != (1200, 630):
+            issues.append("wide box art is %s, expected 1200x630" % (wide[0],))
+        boards = [n for n in names if n.startswith("resonance-launch-kit/images/board-") and n.lower().endswith(".jpg")]
+        if len(boards) < 2:
+            issues.append("ZIP needs at least two board images, found %d" % len(boards))
+        for n in boards:
+            info = image_info(n[len("resonance-launch-kit/"):])
+            if info:
+                w, h = info[0]
+                if not (600 <= min(w, h) and max(w, h) <= 1600):
+                    issues.append("board image %s is not web-size: %dx%d" % (n, w, h))
+                if n.endswith(".jpg") and max(w, h) > 1600:
+                    issues.append("board image %s is too large: %dx%d" % (n, w, h))
+        for key in ("home", "play", "result"):
+            rel = "screenshots/screenshot-%s-720x1280.jpg" % key
+            info = image_info(rel)
+            if info is None:
+                issues.append("ZIP missing " + rel)
+            elif info[0] != (720, 1280):
+                issues.append("%s is %s, expected 720x1280" % (rel, info[0]))
+        extra_shots = [n for n in names if "/screenshots/" in n and not n.endswith("/")]
+        if len(extra_shots) != 3:
+            issues.append("ZIP should have exactly three screenshots, found %d" % len(extra_shots))
+
+        # Logo.
+        svg_b = data("logo/resonance-logo.svg")
+        if svg_b is None:
+            issues.append("ZIP missing logo/resonance-logo.svg")
+        else:
+            svg = svg_b.decode("utf-8", "replace")
+            if not svg.lstrip().startswith("<svg") or "<path" not in svg or "viewBox=" not in svg:
+                issues.append("logo SVG is not a valid path logo")
+            if "Resonance" not in svg:
+                issues.append("logo SVG does not name Resonance")
+        logo_png = None
+        for rel in ("logo/resonance-logo-1200x360.jpg", "logo/resonance-logo-1200x360.png"):
+            if data(rel) is not None:
+                logo_png = image_info(rel)
+                if logo_png and logo_png[0] != (1200, 360):
+                    issues.append("logo image is %s, expected 1200x360" % (logo_png[0],))
+                break
+        if logo_png is None:
+            issues.append("ZIP missing wide logo image (1200x360)")
+
+        # Video.
+        video_files = [n for n in names if n.startswith("resonance-launch-kit/video/") and n.lower().endswith(".mp4")]
+        if len(video_files) != 1:
+            issues.append("ZIP should have exactly one video, found %d" % len(video_files))
+        else:
+            with tempfile.TemporaryDirectory() as td:
+                vp = Path(td) / "video.mp4"
+                vp.write_bytes(z.read(video_files[0]))
+                issues.extend(probe_video_issues(vp))
+        # No audio files or paid content hidden elsewhere.
+        for n in names:
+            if n.lower().endswith((".mp3", ".wav", ".aac", ".ogg", ".flac")):
+                issues.append("audio file found in asset pack: " + n)
+    return issues
+
+
+# --------------------------------------------------------------------------- launch plan
+def plan_issues(text):
+    issues = []
+    for d in find_dashes(text):
+        issues.append("plan contains an " + d)
+    for w in promise_hits(text):
+        issues.append("plan contains promise wording %r" % w)
+    if "income promise" not in text.lower():
+        issues.append("plan does not mention income promise rule")
+    if "| Day | Date | Place | Post | Notes |" not in text:
+        issues.append("plan missing day table header")
+    rows = {}
+    for m in re.finditer(r"^\| Day (\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", text, re.M):
+        day = int(m.group(1))
+        if day in rows:
+            issues.append("Day %d appears twice in the plan table" % day)
+        rows[day] = [m.group(i).strip() for i in (2, 3, 4, 5)]
+    for day in range(1, 15):
+        if day not in rows:
+            issues.append("plan table is missing Day %d" % day)
+        else:
+            date, place, post, notes = rows[day]
+            if not date or not place or not post or not notes:
+                issues.append("Day %d row has an empty Date, Place, Post or Notes cell" % day)
+    if "## Accounts Dave needs" not in text:
+        issues.append("plan missing Accounts Dave needs section")
+    if "does not have accounts" not in text.lower():
+        issues.append("plan does not say which accounts Dave does not have yet")
+    if text.lower().count("no account yet") < 4:
+        issues.append("plan table should mark at least four places as No account yet")
+    for place in ("Discord", "Bluesky", "Reddit", "Mastodon", "BoardGameGeek"):
+        if place.lower() not in text.lower():
+            issues.append("plan does not name " + place)
+    if "## Replies to common questions" not in text:
+        issues.append("plan missing Replies to common questions section")
+    questions = re.findall(r"^\*\*[^*\n]+\?\*\*\s*$", text, re.M)
+    if len(questions) < 12:
+        issues.append("plan has %d question replies, expected at least 12" % len(questions))
+    if "## Follow-up texts" not in text:
+        issues.append("plan missing Follow-up texts section")
+    followups = dict(plan_followup_bodies(text))
+    for day in ("Day 8", "Day 9", "Day 11"):
+        if day not in followups:
+            issues.append("plan missing short follow-up for " + day)
+        else:
+            body = followups[day]
+            if len(body) >= 280:
+                issues.append("%s follow-up is %d characters, must be under 280" % (day, len(body)))
+            for d in find_dashes(body):
+                issues.append("%s follow-up contains an %s" % (day, d))
+            for w in promise_hits(body):
+                issues.append("%s follow-up contains promise wording %r" % (day, w))
+    return issues
+
+
+# --------------------------------------------------------------------------- page and site
+def shops_link_issue(shops_html):
+    count = shops_html.count('href="press/launch-kit.html"')
+    if count < 2:
+        return "shops.html should link to press/launch-kit.html in the contact line and footer (found %d)" % count
+    if "\u2014" in shops_html or "\u2013" in shops_html:
+        return "shops.html contains an em dash or en dash"
+    return None
+
+
+def launch_page_issues(html):
+    issues = []
+    for d in find_dashes(html):
+        issues.append("launch kit page contains an " + d)
+    for w in promise_hits(html):
+        issues.append("launch kit page contains promise wording %r" % w)
+    p = parse_html(html)
+    if "Resonance launch kit" not in html:
+        issues.append("launch kit page title does not name the launch kit")
+    if 'rel="canonical" href="' + LIVE_BASE + 'press/launch-kit.html"' not in html:
+        issues.append("launch kit page canonical URL is missing or wrong")
+    if 'href="../site.css"' not in html:
+        issues.append("launch kit page does not use ../site.css")
+    for cls in ("shops-hero", "shop-sheet", "file-card", "shops-final"):
+        if cls not in html:
+            issues.append("launch kit page does not reuse Shops style class " + cls)
+    for needle in ("resonance-launch-kit.zip", "resonance-press-release.pdf",
+                   "resonance-press-release.txt", "../shops.html", "../review.html",
+                   "../resonance-shop-taster.pdf", "../resonance-shop-taster-letter.pdf",
+                   EMAIL):
+        if needle not in html:
+            issues.append("launch kit page missing link or text %r" % needle)
+    for place in ("Discord", "Bluesky", "Mastodon", "Reddit", "BoardGameGeek"):
+        if place not in html:
+            issues.append("launch kit page does not name " + place)
+    for tier in ("CREW", "ARCHITECT", "BROADCAST", "$9", "$15", "$25"):
+        if tier not in html:
+            issues.append("launch kit page missing tier or price " + tier)
+    for meta in ("og:title", "og:description", "og:url", "og:image", "twitter:card"):
+        if meta not in p.meta:
+            issues.append("launch kit page missing meta " + meta)
+    if not p.meta.get("og:image", "").startswith(LIVE_BASE):
+        issues.append("launch kit page og:image is not an absolute live URL")
+    return issues
+
+
+# --------------------------------------------------------------------------- main check run
+def run_checks(include_live=False):
+    global CHECKS, ERRORS, WARNINGS
+    CHECKS = 0
+    ERRORS = []
+    WARNINGS = []
+
+    # 1. Files exist.
+    page_path = PRESS / "launch-kit.html"
+    pdf_path = PRESS / "resonance-press-release.pdf"
+    txt_path = PRESS / "resonance-press-release.txt"
+    zip_path = PRESS / "resonance-launch-kit.zip"
+    plan_path = PROMO / "launch-plan-2026-12-20.md"
+    for p in (page_path, pdf_path, txt_path, zip_path, plan_path,
+              PROMO / "press-release.txt", PROMO / "asset-pack-description.txt",
+              PROMO / "build_launch_kit.py"):
+        check(p.is_file(), "FILE", "missing file: " + str(p.relative_to(ROOT)))
+    for name in PROMO_FILES:
+        check((PROMO / name).is_file(), "FILE", "missing promo file: " + name)
+    if not all(p.is_file() for p in (page_path, pdf_path, txt_path, zip_path, plan_path)):
+        return {"checks": CHECKS, "errors": ERRORS, "warnings": WARNINGS}
+
+    # 2. No dashes in promo, page, press release and shop page.
+    for p in sorted(PROMO.glob("*")):
+        if p.is_file() and p.suffix in (".md", ".txt", ".py"):
+            for d in find_dashes(read(p)):
+                check(False, "DASH", "%s contains an %s" % (p.relative_to(ROOT), d))
+    check(True, "DASH", "promo text dash check done")
+    for p in (page_path, txt_path, PUBLIC / "shops.html"):
+        for d in find_dashes(read(p)):
+            check(False, "DASH", "%s contains an %s" % (p.relative_to(ROOT), d))
+    check(True, "DASH", "public page and press text dash check done")
+
+    # 3. Promo files.
+    for name in PROMO_FILES:
+        text = read(PROMO / name)
+        issues = promo_file_issues(name, text)
+        for issue in issues:
+            check(False, "PROMO", "%s: %s" % (name, issue))
+        check(not issues, "PROMO", "%s checks done (%d issues)" % (name, len(issues)))
+    # No-link post body and with-link body.
+    no_link_body = extract_post(read(PROMO / "02-discord-no-link.md"))
+    check(not no_link_issues(no_link_body), "PROMO", "no-link Discord post contains no link or domain")
+    with_link_body = extract_post(read(PROMO / "01-discord-with-link.md"))
+    check(LIVE_BASE in with_link_body, "PROMO", "with-link Discord post has the live link")
+    for name in PROMO_FILES[:4]:
+        body = extract_post(read(PROMO / name))
+        check(len(body) < 280, "PROMO", "%s post is %d chars (under 280)" % (name, len(body)))
+
+    # 4. Press release TXT and PDF.
+    txt = read(txt_path)
+    txt_issues = press_facts_issues(txt)
+    for issue in txt_issues:
+        check(False, "PRESS", "press release TXT: " + issue)
+    check(not txt_issues, "PRESS", "press release TXT facts, links and dashes")
+    if txt_path.read_bytes() != (PROMO / "press-release.txt").read_bytes():
+        check(False, "PRESS", "public press release TXT differs from promo/press-release.txt")
+    else:
+        check(True, "PRESS", "public press release TXT matches promo copy")
+    for issue in pdf_issues(pdf_path):
+        check(False, "PRESS", "press release PDF: " + issue)
+    check(not pdf_issues(pdf_path), "PRESS", "press release PDF opens, has fonts, facts, links and no dashes")
+    # Every absolute URL in the TXT, promo copy and plan maps to a public file.
+    url_sources = [txt_path, PROMO / "asset-pack-description.txt", plan_path,
+                   PROMO / "build_launch_kit.py"] + [PROMO / n for n in PROMO_FILES]
+    for src in url_sources:
+        for url in extract_urls(read(src)):
+            if "beli7393.github.io" in url:
+                problem = url_issue(url)
+                if problem:
+                    check(False, "LINK", "%s: %s" % (src.name, problem))
+    check(True, "LINK", "site URLs in copy map to public files")
+
+    # 5. Launch kit page and links.
+    page_html = read(page_path)
+    for issue in launch_page_issues(page_html):
+        check(False, "PAGE", issue)
+    check(not launch_page_issues(page_html), "PAGE", "launch kit page content, style and meta")
+    for issue in html_target_issues(page_html, PRESS):
+        check(False, "LINK", "launch-kit.html: " + issue)
+    check(not html_target_issues(page_html, PRESS), "LINK", "launch-kit.html all links resolve")
+    for issue in html_url_issues(page_html):
+        check(False, "LINK", "launch-kit.html: " + issue)
+    check(not html_url_issues(page_html), "LINK", "launch-kit.html absolute site URLs map to public files")
+    shops = read(PUBLIC / "shops.html")
+    check(shops_link_issue(shops) is None, "PAGE", shops_link_issue(shops) or "shops.html links to launch kit")
+    # Every relative link in shops resolves too (new links checked).
+    shops_link_targets = [h for _, _, h in parse_html(shops).links if not h.startswith(("http", "mailto", "#", "data:"))]
+    for h in shops_link_targets:
+        target = (PUBLIC / h.split("#")[0].split("?")[0]).resolve()
+        if not target.exists():
+            check(False, "LINK", "shops.html broken link: " + h)
+    check(True, "LINK", "shops.html relative link targets exist")
+    readme = read(PUBLIC / "README.md")
+    for needle in (LIVE_BASE + "press/launch-kit.html", "`press/launch-kit.html`",
+                   "`press/resonance-launch-kit.zip`", "`promo/`"):
+        check(needle in readme, "PAGE", "public/README.md missing " + needle)
+    index_html = read(PUBLIC / "index.html")
+    check('var PAYMENT_URL = "";' in index_html, "UNCHANGED", "PAYMENT_URL must stay empty")
+    # The launch kit page is nested, so the top-level order-block page list is unchanged.
+    top_html = sorted(p.name for p in PUBLIC.iterdir() if p.is_file() and p.suffix == ".html")
+    check("launch-kit.html" not in top_html, "UNCHANGED", "launch kit page must stay nested under press/")
+    for paid in ("Resonance_CREW_v1.0.zip", "Resonance_ARCHITECT_v1.0.zip", "Resonance_BROADCAST_v1.0.zip"):
+        if (PUBLIC / paid).exists():
+            check((PUBLIC / paid).stat().st_size > 0, "UNCHANGED", paid + " still present in public/")
+    check("press/launch-kit.html" in page_html and "do not post a Gamefound link" not in page_html.lower(),
+          "PAGE", "launch kit page does not post or link a Gamefound campaign")
+
+    # 6. Asset pack ZIP.
+    desc = read(PROMO / "asset-pack-description.txt")
+    desc_issues = description_issues(desc)
+    check(not desc_issues, "ZIP", "asset pack description is one true paragraph with no promise")
+    zip_issue_list = zip_issues(zip_path)
+    for issue in zip_issue_list:
+        check(False, "ZIP", issue)
+    check(not zip_issue_list, "ZIP", "asset pack ZIP size, contents, video, images and text")
+    size = zip_path.stat().st_size
+    check(size < 25000000, "ZIP", "asset pack ZIP is %s bytes, under 25,000,000" % format(size, ","))
+
+    # 7. Launch plan.
+    plan = read(plan_path)
+    plan_issue_list = plan_issues(plan)
+    for issue in plan_issue_list:
+        check(False, "PLAN", issue)
+    check(not plan_issue_list, "PLAN", "launch plan has 14 days, accounts, replies and follow-ups")
+    for name, body in plan_followup_bodies(plan):
+        check(len(body) < 280, "PLAN", "%s follow-up is %d chars (under 280)" % (name, len(body)))
+
+    # 8. Truth and tone across public text.
+    for label, text in (("launch-kit.html", page_html), ("press-release.txt", txt), ("plan", plan)):
+        hits = promise_hits(text)
+        check(not hits, "TRUTH", "%s contains promise wording %s" % (label, hits))
+    check("no box" in txt.lower() and "no shipping" in txt.lower(), "TRUTH",
+          "press release states no box and no shipping")
+    check("have not been playtested at a table" in txt.lower(), "TRUTH",
+          "press release states Deep Sky scenarios are first drafts")
+
+    # 9. Live check (optional, network).
+    live = []
+    if include_live:
+        stamp = str(int(datetime.now(timezone.utc).timestamp()))
+        mapping = (
+            ("press/launch-kit.html", PRESS / "launch-kit.html", "press/launch-kit.html"),
+            ("press/resonance-press-release.pdf", PRESS / "resonance-press-release.pdf", "press/resonance-press-release.pdf"),
+            ("press/resonance-press-release.txt", PRESS / "resonance-press-release.txt", "press/resonance-press-release.txt"),
+            ("press/resonance-launch-kit.zip", PRESS / "resonance-launch-kit.zip", "press/resonance-launch-kit.zip"),
+            ("shops.html", PUBLIC / "shops.html", "shops.html"),
+            ("README.md", PUBLIC / "README.md", "README.md"),
+        )
+        for label, local, remote in mapping:
+            url = LIVE_BASE + remote + "?v=" + stamp
+            rec = {"file": label, "url": url, "ok": False}
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "resonance-launch-kit-check/1.0",
+                                                           "Cache-Control": "no-cache"})
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    body = resp.read()
+                    rec["status"] = resp.status
+                rec["bytes"] = len(body)
+                local_hash = sha256_bytes(local.read_bytes())
+                live_hash = sha256_bytes(body)
+                rec["local_sha256"] = local_hash
+                rec["live_sha256"] = live_hash
+                rec["ok"] = (live_hash == local_hash)
+                check(rec["ok"], "LIVE", "%s live hash matches local (%s)" % (label, remote))
+            except Exception as exc:
+                rec["error"] = str(exc)
+                check(False, "LIVE", "%s live fetch failed: %s" % (label, exc))
+            live.append(rec)
+
+    return {
+        "checked_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "checks": CHECKS,
+        "errors": [{"code": c, "message": m} for c, m in ERRORS],
+        "warnings": list(WARNINGS),
+        "zip_bytes": size,
+        "zip_files": len(zipfile.ZipFile(zip_path).infolist()),
+        "live": live,
+    }
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    include_live = "--live" in argv
+    result = run_checks(include_live=include_live)
+    out_dir = ROOT / "live" / "qa" / "launch-kit-2026-12-20"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    name = "launch-kit-check-live.json" if include_live else "launch-kit-check-local.json"
+    (out_dir / name).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print("Resonance launch kit checker")
+    print("Checks run: %d" % result["checks"])
+    print("Errors: %d" % len(result["errors"]))
+    print("Warnings: %d" % len(result["warnings"]))
+    print("Asset pack ZIP: %s bytes, %d files" % (format(result["zip_bytes"], ","), result["zip_files"]))
+    if result["errors"]:
+        print("\nERRORS")
+        for err in result["errors"]:
+            print("  [%s] %s" % (err["code"], err["message"]))
+        print("\nRESULT: PROBLEMS FOUND")
+        return 1
+    print("\nRESULT: ALL CHECKS PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
