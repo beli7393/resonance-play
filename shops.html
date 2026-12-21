@@ -97,6 +97,43 @@
   letter-spacing: .03em; white-space: nowrap; transform: rotate(3deg); box-shadow: 3px 3px 0 var(--ink);
 }
 
+.shops-start { background: var(--paper); border-bottom: 1px solid var(--line); padding: 26px 0 30px; }
+.start-bar {
+  display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 18px; align-items: stretch;
+  background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px 18px 19px;
+  box-shadow: 6px 6px 0 var(--gold);
+}
+.start-intro { display: flex; flex-direction: column; justify-content: center; }
+.start-intro .kicker { margin: 0 0 4px; color: var(--teal-d); }
+.start-intro h2 { margin: 0 0 6px; font-size: clamp(20px, 2vw, 25px); line-height: 1.08; letter-spacing: -.03em; }
+.start-intro p { margin: 0; font-size: 13.5px; line-height: 1.45; color: #4C586A; }
+.start-path { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.start-step {
+  --accent: var(--blue); position: relative; display: flex; flex-direction: column;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 12px 11px;
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.start-step--rules { --accent: var(--teal); }
+.start-step--pack { --accent: var(--blue); }
+.start-step--taster { --accent: var(--gold); }
+.start-step--tiers { --accent: var(--magenta); }
+.start-step__top { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.start-num {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 1.5px solid var(--ink);
+  color: #fff; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 11px; line-height: 1;
+}
+.start-step h3 { margin: 0; font-size: 14.5px; line-height: 1.15; }
+.start-step p { margin: 0 0 9px; font-size: 12.5px; line-height: 1.42; color: #3E4A60; flex: 1; }
+.start-links { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.start-links a { color: var(--ink); font-size: 12px; font-weight: 800; line-height: 1.3; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.start-links a:hover { color: var(--blue-d); }
+.start-step:not(:last-child)::after {
+  content: ""; position: absolute; right: -13px; top: 50%; width: 8px; height: 8px;
+  border-top: 2.5px solid var(--ink); border-right: 2.5px solid var(--ink);
+  transform: translateY(-50%) rotate(45deg); z-index: 2;
+}
+
 .shops-prices { background: var(--paper-2); border-bottom: 1px solid var(--line); }
 .shops-prices .section-head h2::after,
 .shops-faq .section-head h2::after {
@@ -196,6 +233,8 @@
 .file-card--form { --accent: var(--violet); }
 .file-card--talker { --accent: var(--teal); }
 .file-card--taster { --accent: var(--gold); }
+.file-card--starter { --accent: var(--blue); }
+.file-card--rules { --accent: var(--magenta); }
 .file-card .tag { margin-bottom: 6px; }
 .file-card h3 { margin: 0 0 4px; font-size: 17px; }
 .file-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; color: #4C586A; }
@@ -225,6 +264,8 @@
 .shops-final .final-contact a { color: var(--gold); font-weight: 700; }
 
 @media (max-width: 1000px) {
+  .start-bar { grid-template-columns: 1fr; gap: 14px; }
+  .start-intro h2 { font-size: 23px; }
   .shops-hero .hero-grid { grid-template-columns: 1fr; }
   .shops-hero-art { justify-content: flex-start; }
   .shop-sheet { transform: none; }
@@ -232,6 +273,10 @@
   .shop-tier .what { min-height: 0; }
   .shop-order-grid { grid-template-columns: 1fr; }
   .shop-terms { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .start-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .start-step::after { display: none; }
 }
 @media (max-width: 760px) {
   .shop-min { grid-template-columns: 1fr; gap: 12px; padding: 18px 17px; }
@@ -247,6 +292,11 @@
   .shops-hero .hero-actions .btn { width: 100%; }
   .shop-sheet { width: 100%; padding: 15px 14px 13px; box-shadow: 6px 6px 0 var(--blue), 0 18px 36px rgba(0, 0, 0, .42); }
   .shop-sticker { right: 2px; top: -19px; font-size: 10px; padding: 6px 10px; }
+  .shops-start { padding: 18px 0 22px; }
+  .start-bar { padding: 14px 13px 15px; border-radius: 16px; box-shadow: 4px 4px 0 var(--gold); }
+  .start-intro h2 { font-size: 21px; }
+  .start-path { grid-template-columns: 1fr; gap: 14px; }
+  .start-step { padding: 11px 12px 11px; }
   .shops-prices, .shops-included, .shops-order, .shops-faq { padding: 52px 0 56px; }
   .shops-final-wrap { padding: 0 0 54px; }
   .shop-tier { padding: 17px 16px 15px; border-radius: 16px; box-shadow: 5px 5px 0 var(--accent); }
@@ -323,6 +373,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#prices">See wholesale prices</a>
           <a class="btn btn-ghost" href="#order-forms">Download the order form</a>
+          <a class="btn btn-ghost" href="#start-here">New player? Start here</a>
         </div>
         <p class="hero-note">Print-and-play PDFs. No boxes or shipping. Minimum order 10 copies. Margin at listed retail: 50%.</p>
       </div>
@@ -348,6 +399,40 @@
           <div class="shop-sheet-foot"><span>Margin per copy: $4.50 / $7.50 / $12.50</span><span>Min 10 copies</span></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="shops-start" id="start-here" aria-labelledby="start-here-title">
+  <div class="wrap">
+    <div class="start-bar">
+      <div class="start-intro">
+        <p class="kicker">Start here</p>
+        <h2 id="start-here-title">New to Resonance? Start here.</h2>
+        <p>Four steps in order. Print at home, play in about 5 minutes, and pay nothing until step 4.</p>
+      </div>
+      <ol class="start-path">
+        <li class="start-step start-step--rules">
+          <div class="start-step__top"><span class="start-num" aria-hidden="true">1</span><h3>Rules summary</h3></div>
+          <p>One printable page with every rule for the free demo and Starter Pack.</p>
+          <span class="start-links"><a href="resonance-starter-rules-summary.pdf" download>A4 PDF</a><a href="resonance-starter-rules-summary-letter.pdf" download>US Letter</a></span>
+        </li>
+        <li class="start-step start-step--pack">
+          <div class="start-step__top"><span class="start-num" aria-hidden="true">2</span><h3>Starter Pack</h3></div>
+          <p>Adds 6 extra cards, a 5-minute solo mission and the rules summary.</p>
+          <span class="start-links"><a href="resonance-starter-pack.pdf" download>A4 PDF</a><a href="resonance-starter-pack-letter.pdf" download>US Letter</a></span>
+        </li>
+        <li class="start-step start-step--taster">
+          <div class="start-step__top"><span class="start-num" aria-hidden="true">3</span><h3>Free taster</h3></div>
+          <p>Takes one page: the hook, one round of play and the first-turn steps.</p>
+          <span class="start-links"><a href="resonance-shop-taster.pdf" download>A4 PDF</a><a href="resonance-shop-taster-letter.pdf" download>US Letter</a></span>
+        </li>
+        <li class="start-step start-step--tiers">
+          <div class="start-step__top"><span class="start-num" aria-hidden="true">4</span><h3>Paid tiers</h3></div>
+          <p>Ready for the full game? Choose CREW, ARCHITECT or BROADCAST.</p>
+          <span class="start-links"><a href="#prices">See paid tiers</a></span>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -525,6 +610,38 @@
             </a>
           </div>
           <p class="file-meta">Print at 100%. Uses only free First Signal demo rules and cards. No paid content.</p>
+        </article>
+        <article class="file-card file-card--starter">
+          <span class="tag">Starter Pack · Free</span>
+          <h3>Starter Pack: First Light</h3>
+          <p>Adds 6 extra station cards, a 5-minute solo teaching mission and a one-page rules summary. Uses only free First Signal demo rules and cards. No paid tiers needed.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="resonance-starter-pack.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              A4 PDF
+            </a>
+            <a class="btn btn-outline btn-sm" href="resonance-starter-pack-letter.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              US Letter PDF
+            </a>
+          </div>
+          <p class="file-meta">Print at 100%. 4 pages: cover, 6 cards (SP-S01 to SP-S06), solo mission and rules summary. About 5 minutes solo.</p>
+        </article>
+        <article class="file-card file-card--rules">
+          <span class="tag">Starter rules · Free</span>
+          <h3>One-page rules summary</h3>
+          <p>Every rule for the free First Signal demo and Starter Pack on one printable sheet. Lists the 6 extra cards for quick reference at the table.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="resonance-starter-rules-summary.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              A4 PDF
+            </a>
+            <a class="btn btn-outline btn-sm" href="resonance-starter-rules-summary-letter.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              US Letter PDF
+            </a>
+          </div>
+          <p class="file-meta">Print at 100%. 1 page. Uses only free First Signal demo rules and cards. No paid content.</p>
         </article>
       </div>
     </div>

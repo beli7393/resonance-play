@@ -121,6 +121,74 @@ class LaunchKitCheckerTests(unittest.TestCase):
         self.assertIsNotNone(C.shops_link_issue(shops.replace('href="press/launch-kit.html"', 'href="press/missing.html"')))
         self.assertIn('var PAYMENT_URL = "";', C.read(C.PUBLIC / "index.html"))
 
+    def test_starter_pack_pdfs_cards_and_page_counts(self):
+        for name, kind, paper, pages in C.STARTER_PACK_FILES:
+            path = C.PUBLIC / name
+            self.assertTrue(path.is_file(), name)
+            self.assertEqual(C.starter_pdf_issues(path, kind, paper, pages), [], name)
+        import pymupdf
+        doc = pymupdf.open(str(C.PUBLIC / "resonance-starter-pack.pdf"))
+        txt = "\n".join(page.get_text() for page in doc)
+        doc.close()
+        self.assertEqual(C.starter_card_issues(txt), [])
+        self.assertEqual(C.starter_text_issues(txt, "pack"), [])
+        # Missing one card code must fail the card count.
+        missing = txt.replace("SP-S06", "SP-S0X")
+        issues = C.starter_text_issues(missing, "pack")
+        self.assertTrue(any("card codes" in i for i in issues), issues)
+        self.assertTrue(any("SP-S06" in i for i in issues), issues)
+        # Missing the declared card count must fail.
+        no_count = re.sub(r"6\s*(?:E\s*X\s*T\s*R\s*A\s*C\s*A\s*R\s*D\s*S|EXTRA\s+CARDS)", "", txt, flags=re.I)
+        issues = C.starter_text_issues(no_count, "pack")
+        self.assertTrue(any("6 EXTRA CARDS" in i for i in issues), issues)
+        # A synthetic text with zero cards fails too.
+        self.assertTrue(any("0 Starter Pack card codes" in i for i in C.starter_card_issues("Starter Pack")))
+        # Em dash and paid markers fail.
+        self.assertTrue(any("em dash" in i for i in C.starter_text_issues(txt + "\nBad \u2014 line", "pack")))
+        paid_issues = C.starter_text_issues(txt + "\nARCHITECT $15", "pack")
+        self.assertTrue(any("paid" in i or "tier" in i for i in paid_issues), paid_issues)
+        # Rules summary is one page and lists all 6 cards.
+        ds = pymupdf.open(str(C.PUBLIC / "resonance-starter-rules-summary.pdf"))
+        self.assertEqual(ds.page_count, 1)
+        stxt = ds[0].get_text()
+        ds.close()
+        self.assertEqual(C.starter_card_issues(stxt, require_declared=False), [])
+        broken_st = stxt.replace("SP-S03", "SP-S0X")
+        self.assertTrue(any("card codes" in i for i in C.starter_card_issues(broken_st, require_declared=False)))
+        self.assertTrue(any("em dash" in i for i in C.starter_text_issues(stxt + "\n\u2014", "summary")))
+
+    def test_shops_start_path_starter_cards_and_broken_links(self):
+        shops = C.read(C.PUBLIC / "shops.html")
+        self.assertEqual(C.shops_starter_issues(shops), [])
+        self.assertEqual(C.html_target_issues(shops, C.PUBLIC), [])
+        self.assertEqual(C.html_url_issues(shops), [])
+        # Start here order: rules summary, starter pack, free taster, paid tiers.
+        parser = C.StartPathParser()
+        parser.feed(shops)
+        self.assertEqual([s["headings"][0] for s in parser.steps],
+                         ["Rules summary", "Starter Pack", "Free taster", "Paid tiers"])
+        swapped = shops.replace("<h3>Starter Pack</h3>", "<h3>Free taster</h3>", 1)
+        issues = C.shops_starter_issues(swapped)
+        self.assertTrue(any("order" in i for i in issues), issues)
+        # A broken Starter Pack link fails as a broken link and as a missing download.
+        broken = shops.replace('href="resonance-starter-pack.pdf" download',
+                               'href="resonance-starter-missing.pdf" download')
+        link_issues = C.html_target_issues(broken, C.PUBLIC)
+        self.assertTrue(any("broken relative link" in i and "resonance-starter-missing.pdf" in i for i in link_issues), link_issues)
+        starter_issues = C.shops_starter_issues(broken)
+        self.assertTrue(any("download link for resonance-starter-pack.pdf" in i for i in starter_issues), starter_issues)
+        # Missing the paired Starter Pack free card fails.
+        no_card = shops.replace('<article class="file-card file-card--starter">', '<article class="file-card">')
+        self.assertTrue(any("Starter Pack file card" in i for i in C.shops_starter_issues(no_card)))
+        # An em dash in the Shops page fails both the page guard and the Starter Pack check.
+        dashed = shops.replace("Start here", "Start here \u2014", 1)
+        self.assertIsNotNone(C.shops_link_issue(dashed))
+        self.assertTrue(any("em dash" in i for i in C.shops_starter_issues(dashed)))
+        self.assertIn('href="resonance-starter-rules-summary.pdf" download', shops)
+        self.assertIn('href="resonance-starter-rules-summary-letter.pdf" download', shops)
+        self.assertIn('href="resonance-starter-pack.pdf" download', shops)
+        self.assertIn('href="resonance-starter-pack-letter.pdf" download', shops)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

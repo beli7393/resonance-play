@@ -53,6 +53,23 @@ PROMO_FILES = (
     "04-mastodon.md", "05-reddit-safe-comment.md", "06-print-and-play-forum-post.md",
 )
 
+# Free Starter Pack: file name, kind, paper, page count.
+STARTER_PACK_FILES = (
+    ("resonance-starter-pack.pdf", "pack", "A4", 4),
+    ("resonance-starter-pack-letter.pdf", "pack", "US Letter", 4),
+    ("resonance-starter-rules-summary.pdf", "summary", "A4", 1),
+    ("resonance-starter-rules-summary-letter.pdf", "summary", "US Letter", 1),
+)
+STARTER_CARD_COUNT = 6
+STARTER_CARDS = (
+    ("SP-S01", "Spark Relay", "L", 3),
+    ("SP-S02", "Tide Bell", "L", 4),
+    ("SP-S03", "Mellow Hum", "M", 2),
+    ("SP-S04", "Still Pool", "M", 4),
+    ("SP-S05", "Thin Wire", "H", 3),
+    ("SP-S06", "Glass Bell", "H", 4),
+)
+
 CHECKS = 0
 ERRORS = []
 WARNINGS = []
@@ -407,6 +424,116 @@ def pdf_issues(pdf_path):
     return issues
 
 
+# --------------------------------------------------------------------------- free Starter Pack
+def compact_text(text):
+    return re.sub(r"\s+", "", text)
+
+
+def letters_only(text):
+    """Uppercase letters and digits only, for phrase checks on tracked PDF text."""
+    return re.sub(r"[^A-Z0-9]", "", text.upper())
+
+
+def starter_card_issues(text, require_declared=True):
+    """Check the Starter Pack card count, card codes and card names in PDF text."""
+    issues = []
+    letters = letters_only(text)
+    expected = [c[0] for c in STARTER_CARDS]
+    codes = sorted(set(re.findall(r"SP-S0\d", text.upper())))
+    if len(codes) != STARTER_CARD_COUNT:
+        issues.append("text names %d Starter Pack card codes, expected %d (SP-S01 to SP-S06)" %
+                      (len(codes), STARTER_CARD_COUNT))
+    missing = [c for c in expected if c not in codes]
+    if missing:
+        issues.append("missing Starter Pack card codes: " + ", ".join(missing))
+    extra = [c for c in codes if c not in expected]
+    if extra:
+        issues.append("unexpected Starter Pack card codes: " + ", ".join(extra))
+    for code, name, band, cost in STARTER_CARDS:
+        if letters_only(name) not in letters:
+            issues.append("missing Starter Pack card name %s (%s)" % (name, code))
+    if require_declared and "6EXTRACARDS" not in letters:
+        issues.append("missing the 6 EXTRA CARDS card count")
+    if require_declared and "SPS01TOSPS06" not in letters:
+        issues.append("missing the SP-S01 to SP-S06 card range")
+    return issues
+
+
+def starter_text_issues(text, kind="pack"):
+    """Text-only checks for a Starter Pack or rules summary PDF."""
+    issues = []
+    for d in find_dashes(text):
+        issues.append("contains an " + d)
+    for w in promise_hits(text):
+        issues.append("contains promise wording %r" % w)
+    issues.extend(starter_card_issues(text, require_declared=(kind == "pack")))
+    letters = letters_only(text)
+    compact = compact_text(text).upper()
+    live_compact = LIVE_BASE.rstrip("/").replace("https://", "").upper()
+    if live_compact not in compact:
+        issues.append("missing required content %r" % live_compact)
+    common = ("RESONANCE", "STARTERPACK", "FREEFIRSTSIGNALDEMORULESANDCARDS", "NOPAIDTIERS")
+    if kind == "pack":
+        required = common + (
+            "6EXTRACARDS", "FIRSTLIGHT", "5MINUTES", "18HARMONY", "5ROUNDS", "DISSONANCE",
+            "ONEPAGERULESSUMMARY", "STARTHERE", "SPS01TOSPS06", "NOPAIDTIERSNEEDED",
+        )
+    else:
+        required = common + (
+            "RULESSUMMARY", "ONEPAGE", "THEGOAL", "YOURTURN", "WINANDLOSE",
+            "FREEFIRSTSIGNALDEMO", "18HARMONY", "5ROUNDS", "58", "87", "116",
+            "STARTERPACKCARDS",
+        )
+    for needle in required:
+        if needle not in letters:
+            issues.append("missing required content %r" % needle)
+    for banned in ("$9", "$15", "$25", "DEEPSKY", "MAKERGUIDE", "DESIGNER", "CHAINGUIDE"):
+        if banned in compact:
+            issues.append("contains paid content marker %r" % banned)
+    if re.search(r"\b(chain|architect|broadcast)\b", text, re.I):
+        issues.append("contains a paid rule or tier keyword")
+    return issues
+
+
+def starter_pdf_issues(pdf_path, kind, paper, want_pages):
+    """Open a Starter Pack PDF and check size, page count, page size, fonts and text."""
+    issues = []
+    pdf_path = Path(pdf_path)
+    if not pdf_path.is_file():
+        return ["PDF is missing"]
+    raw = pdf_path.read_bytes()
+    if not raw.startswith(b"%PDF-") or len(raw) < 50000:
+        issues.append("file is not a real PDF of at least 50,000 bytes (%d B)" % len(raw))
+    try:
+        import pymupdf
+    except Exception as exc:  # pragma: no cover
+        return issues + ["PyMuPDF is not available: %s" % exc]
+    try:
+        doc = pymupdf.open(str(pdf_path))
+    except Exception as exc:
+        return issues + ["PDF cannot be opened: %s" % exc]
+    if doc.page_count != want_pages:
+        issues.append("PDF has %d pages, expected %d" % (doc.page_count, want_pages))
+    want_size = (595.28, 841.89) if paper == "A4" else (612.0, 792.0)
+    for i, page in enumerate(doc, start=1):
+        w, h = page.rect.width, page.rect.height
+        if abs(w - want_size[0]) > 1.5 or abs(h - want_size[1]) > 1.5:
+            issues.append("page %d is %.1f x %.1f pt, expected %s (%.1f x %.1f)" %
+                          (i, w, h, paper, want_size[0], want_size[1]))
+    text = "\n".join(page.get_text() for page in doc)
+    issues.extend(starter_text_issues(text, kind))
+    meta = doc.metadata or {}
+    if "Resonance" not in (meta.get("title") or ""):
+        issues.append("PDF title metadata does not name Resonance")
+    fonts = []
+    for page in doc:
+        fonts.extend(f[3] for f in page.get_fonts())
+    if not any("Barlow" in f for f in fonts):
+        issues.append("PDF does not embed Barlow fonts")
+    doc.close()
+    return issues
+
+
 # --------------------------------------------------------------------------- asset pack
 def description_issues(text):
     issues = []
@@ -697,6 +824,133 @@ def shops_link_issue(shops_html):
     return None
 
 
+class StartPathParser(HTMLParser):
+    """Collect the ordered steps of the Shops page Start here path."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_path = False
+        self.ol_depth = 0
+        self.steps = []
+        self.cur = None
+        self.in_h3 = False
+        self.h3_buf = []
+        self.in_a = False
+        self.a_buf = []
+        self.a_href = ""
+        self.a_download = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "ol" and "start-path" in (a.get("class") or "").split():
+            self.in_path = True
+            self.ol_depth = 1
+            return
+        if not self.in_path:
+            return
+        if tag == "ol":
+            self.ol_depth += 1
+        elif tag == "li" and self.ol_depth == 1:
+            self.cur = {"headings": [], "links": []}
+        elif self.cur is not None:
+            if tag == "h3":
+                self.in_h3 = True
+                self.h3_buf = []
+            elif tag == "a":
+                self.in_a = True
+                self.a_buf = []
+                self.a_href = a.get("href", "")
+                self.a_download = "download" in a
+
+    def handle_endtag(self, tag):
+        if not self.in_path:
+            return
+        if tag == "ol":
+            self.ol_depth -= 1
+            if self.ol_depth == 0:
+                self.in_path = False
+            return
+        if self.cur is None:
+            return
+        if tag == "h3" and self.in_h3:
+            self.cur["headings"].append(" ".join("".join(self.h3_buf).split()))
+            self.in_h3 = False
+        elif tag == "a" and self.in_a:
+            self.cur["links"].append({"href": self.a_href, "text": " ".join("".join(self.a_buf).split()),
+                                      "download": self.a_download})
+            self.in_a = False
+        elif tag == "li" and self.ol_depth == 1:
+            self.steps.append(self.cur)
+            self.cur = None
+
+    def handle_data(self, data):
+        if self.in_h3:
+            self.h3_buf.append(data)
+        if self.in_a:
+            self.a_buf.append(data)
+
+
+def shops_starter_issues(shops_html):
+    """Check the Shops page Start here path order, free Starter Pack links and card copy."""
+    issues = []
+    for d in find_dashes(shops_html):
+        issues.append("shops.html contains an " + d)
+    for w in promise_hits(shops_html):
+        issues.append("shops.html contains promise wording %r" % w)
+    ids = parse_html(shops_html).ids
+    if "start-here" not in ids:
+        issues.append("shops.html missing #start-here anchor")
+    parser = StartPathParser()
+    parser.feed(shops_html)
+    expected = (
+        ("rules summary", "resonance-starter-rules-summary.pdf", True),
+        ("starter pack", "resonance-starter-pack.pdf", True),
+        ("free taster", "resonance-shop-taster.pdf", True),
+        ("paid tiers", "#prices", False),
+    )
+    if len(parser.steps) != len(expected):
+        issues.append("Start here path has %d steps, expected 4" % len(parser.steps))
+    order = [step["headings"][0].lower() if step["headings"] else "" for step in parser.steps]
+    if parser.steps and order != [e[0] for e in expected]:
+        issues.append("Start here path order is %r, expected rules summary, starter pack, free taster, paid tiers" % order)
+    for i, ((want_title, want_href, want_download), step) in enumerate(zip(expected, parser.steps), start=1):
+        heads = [h.lower() for h in step["headings"]]
+        if want_title not in heads:
+            issues.append("Start here step %d should be %r (found %r)" % (i, want_title.title(), heads))
+        if not step["links"]:
+            issues.append("Start here step %d has no link" % i)
+            continue
+        first = step["links"][0]
+        if want_href.startswith("#"):
+            if first["href"] != want_href:
+                issues.append("Start here step %d should link %s (found %s)" % (i, want_href, first["href"]))
+        else:
+            if not first["href"].startswith(want_href):
+                issues.append("Start here step %d should link %s (found %s)" % (i, want_href, first["href"]))
+            if want_download and not first["download"]:
+                issues.append("Start here step %d link %s is not a download" % (i, first["href"]))
+    for name, kind, paper, pages in STARTER_PACK_FILES:
+        pat = r'<a\b[^>]*href="%s"[^>]*\bdownload\b' % re.escape(name)
+        if not re.search(pat, shops_html):
+            issues.append("shops.html missing download link for " + name)
+    cards = re.findall(r'<article class="file-card file-card--(form|talker|taster|starter|rules)"', shops_html)
+    for need in ("taster", "starter", "rules"):
+        if need not in cards:
+            issues.append("shops.html missing %s file card" % need)
+    if all(k in cards for k in ("taster", "starter", "rules")):
+        if not (cards.index("taster") < cards.index("starter") < cards.index("rules")):
+            issues.append("Starter Pack and rules summary cards must sit next to the counter taster")
+    m = re.search(r'<article class="file-card file-card--starter">(.*?)</article>', shops_html, re.S)
+    if not m:
+        issues.append("shops.html missing Starter Pack file card")
+    else:
+        txt = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).split()).lower()
+        for phrase in ("adds 6 extra", "solo", "rules summary", "no paid tiers needed"):
+            if phrase not in txt:
+                issues.append("Starter Pack card short line missing %r" % phrase)
+    return issues
+
+
 def launch_page_issues(html):
     issues = []
     for d in find_dashes(html):
@@ -819,13 +1073,15 @@ def run_checks(include_live=False):
     check(not html_url_issues(page_html), "LINK", "launch-kit.html absolute site URLs map to public files")
     shops = read(PUBLIC / "shops.html")
     check(shops_link_issue(shops) is None, "PAGE", shops_link_issue(shops) or "shops.html links to launch kit")
-    # Every relative link in shops resolves too (new links checked).
-    shops_link_targets = [h for _, _, h in parse_html(shops).links if not h.startswith(("http", "mailto", "#", "data:"))]
-    for h in shops_link_targets:
-        target = (PUBLIC / h.split("#")[0].split("?")[0]).resolve()
-        if not target.exists():
-            check(False, "LINK", "shops.html broken link: " + h)
-    check(True, "LINK", "shops.html relative link targets exist")
+    # Every link, anchor, mailto and live-site URL in shops must resolve.
+    shops_target_issues = html_target_issues(shops, PUBLIC)
+    for issue in shops_target_issues:
+        check(False, "LINK", "shops.html: " + issue)
+    check(not shops_target_issues, "LINK", "shops.html links, anchors, mailto and live URLs resolve")
+    shops_url_issues = html_url_issues(shops)
+    for issue in shops_url_issues:
+        check(False, "LINK", "shops.html: " + issue)
+    check(not shops_url_issues, "LINK", "shops.html absolute site URLs map to public files")
     readme = read(PUBLIC / "README.md")
     for needle in (LIVE_BASE + "press/launch-kit.html", "`press/launch-kit.html`",
                    "`press/resonance-launch-kit.zip`", "`promo/`"):
@@ -840,6 +1096,54 @@ def run_checks(include_live=False):
             check((PUBLIC / paid).stat().st_size > 0, "UNCHANGED", paid + " still present in public/")
     check("press/launch-kit.html" in page_html and "do not post a Gamefound link" not in page_html.lower(),
           "PAGE", "launch kit page does not post or link a Gamefound campaign")
+
+    # 5b. Free Starter Pack, one-page rules summary and Shops Start here path.
+    builder_path = ROOT / "pack" / "build_starter_pack.py"
+    check(builder_path.is_file(), "FILE", "missing file: pack/build_starter_pack.py")
+    starter_readme = read(PUBLIC / "README.md")
+    dl_dir = ROOT / "downloads"
+    dl_readme_path = dl_dir / "README.md"
+    dl_readme = read(dl_readme_path) if dl_readme_path.is_file() else ""
+    for name, kind, paper, pages in STARTER_PACK_FILES:
+        ppath = PUBLIC / name
+        if not check(ppath.is_file(), "FILE", "missing public/" + name):
+            continue
+        issues = starter_pdf_issues(ppath, kind, paper, pages)
+        for issue in issues:
+            check(False, "STARTER", "%s: %s" % (name, issue))
+        check(not issues, "STARTER", "%s PDF content, %d cards, %s, %d page(s)" %
+              (name, STARTER_CARD_COUNT, paper, pages))
+        raw = ppath.read_bytes()
+        size_b = len(raw)
+        sha = sha256_bytes(raw)
+        check(raw.startswith(b"%PDF-") and size_b > 50000, "STARTER",
+              "%s is a real PDF (%s B)" % (name, format(size_b, ",")))
+        check(LIVE_BASE + name in starter_readme and ("- `%s`" % name) in starter_readme, "STARTER",
+              "public/README.md missing live URL or artifact line for " + name)
+        if dl_dir.is_dir():
+            dpath = dl_dir / name
+            check(dpath.is_file() and dpath.read_bytes() == raw, "STARTER",
+                  "downloads/%s matches public/%s" % (name, name))
+            row = "| `public/%s` | %s B | `%s` | %s%s |" % (name, format(size_b, ","), sha, LIVE_BASE, name)
+            check(row in dl_readme, "STARTER",
+                  "downloads/README.md free table row for %s is missing or wrong" % name)
+    if builder_path.is_file():
+        btxt = read(builder_path)
+        for d in find_dashes(btxt):
+            check(False, "DASH", "pack/build_starter_pack.py contains an " + d)
+        card_defs = re.findall(r'dict\(id="SP-S0\d"', btxt)
+        check(len(card_defs) == STARTER_CARD_COUNT, "STARTER",
+              "pack/build_starter_pack.py defines %d Starter Pack cards, expected %d" %
+              (len(card_defs), STARTER_CARD_COUNT))
+        check("requests" not in btxt and "urllib" not in btxt and "http://" not in btxt, "STARTER",
+              "pack/build_starter_pack.py makes a network call")
+        for code, nm, band, cost in STARTER_CARDS:
+            check(('id="%s"' % code) in btxt and ('name="%s"' % nm) in btxt, "STARTER",
+                  "builder missing card %s %s" % (code, nm))
+    starter_shops = shops_starter_issues(shops)
+    for issue in starter_shops:
+        check(False, "STARTER", issue)
+    check(not starter_shops, "STARTER", "shops.html Start here path, free Starter Pack card, rules summary card and links")
 
     # 6. Asset pack ZIP.
     desc = read(PROMO / "asset-pack-description.txt")
@@ -881,6 +1185,10 @@ def run_checks(include_live=False):
             ("press/resonance-launch-kit.zip", PRESS / "resonance-launch-kit.zip", "press/resonance-launch-kit.zip"),
             ("shops.html", PUBLIC / "shops.html", "shops.html"),
             ("README.md", PUBLIC / "README.md", "README.md"),
+            ("resonance-starter-pack.pdf", PUBLIC / "resonance-starter-pack.pdf", "resonance-starter-pack.pdf"),
+            ("resonance-starter-pack-letter.pdf", PUBLIC / "resonance-starter-pack-letter.pdf", "resonance-starter-pack-letter.pdf"),
+            ("resonance-starter-rules-summary.pdf", PUBLIC / "resonance-starter-rules-summary.pdf", "resonance-starter-rules-summary.pdf"),
+            ("resonance-starter-rules-summary-letter.pdf", PUBLIC / "resonance-starter-rules-summary-letter.pdf", "resonance-starter-rules-summary-letter.pdf"),
         )
         for label, local, remote in mapping:
             url = LIVE_BASE + remote + "?v=" + stamp
