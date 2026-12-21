@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="site.css">
 <style>
 /* Order page: plain steps, strong hero, real card frames. */
+.order-page [hidden] { display: none !important; }
 .order-page h1, .order-page h2, .order-page h3 { font-family: "Unbounded", sans-serif; letter-spacing: -.03em; }
 .order-hero {
   position: relative; overflow: hidden; isolation: isolate; padding: 44px 0 0;
@@ -86,6 +87,8 @@
 }
 .order-email-inner a.email:hover { color: var(--gold); }
 .order-email-inner .btn { flex: 0 0 auto; }
+.order-pay-bar .order-email-inner { box-shadow: 6px 6px 0 var(--mint); }
+.order-pay-bar .order-email-inner .label { color: var(--mint); }
 
 .order-paths { background: var(--paper); border-bottom: 1px solid var(--line); }
 .order-path-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
@@ -263,6 +266,7 @@
   .order-hero .real-card-stack .real-card { transition: none; }
 }
 </style>
+<script src="payment-config.js"></script>
 </head>
 <body class="order-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -310,9 +314,9 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span>Order today · Paid tiers and wholesale</p>
         <h1>ORDER RESONANCE TODAY</h1>
-        <p class="lead">Two ways to order: a paid tier for your table, or wholesale copies for a game shop. Use the order form below and <strong>payment follows by email</strong>. No checkout page on the site yet.</p>
+        <p class="lead"><span class="order-pay-email-only">Two ways to order: a paid tier for your table, or wholesale copies for a game shop. Use the order form below and <strong>payment follows by email</strong>. No checkout page on the site yet.</span><span class="order-pay-online-only" hidden>Pay online on the shop page, or use the order form below for wholesale copies and email orders. <strong>Payment follows by email</strong> for email orders.</span></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#order-form">Open the order form</a>
+          <a class="btn btn-primary" id="order-hero-pay" href="#order-form">Open the order form</a>
           <a class="btn btn-ghost" href="#wholesale">Order wholesale copies</a>
         </div>
         <p class="hero-note">Prices: CREW $9 · ARCHITECT $15 · BROADCAST $25. Wholesale: $4.50 / $7.50 / $12.50 per copy, minimum 10 copies. No timing promise.</p>
@@ -323,13 +327,13 @@
           <figure class="real-card real-card--mid"><img src="art/card-signal-drum-240.webp" width="240" height="335" alt="" loading="lazy" decoding="async"></figure>
           <figure class="real-card real-card--right"><img src="art/card-echo-chamber-240.webp" width="240" height="335" alt="" loading="lazy" decoding="async"></figure>
         </div>
-        <p class="order-hero-tag">Order by email · <strong>mizeandmagic@outlook.com</strong></p>
+        <p class="order-hero-tag"><span class="order-pay-email-only">Order by email · <strong>mizeandmagic@outlook.com</strong></span><span class="order-pay-online-only" hidden>Pay online or order by email · <strong>mizeandmagic@outlook.com</strong></span></p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="order-email-bar" aria-label="Order email address">
+<section class="order-email-bar order-pay-email-only" aria-label="Order email address">
   <div class="wrap">
     <div class="order-email-inner">
       <p><span class="label">Send your order to this email</span>
@@ -343,12 +347,22 @@
   </div>
 </section>
 
+<section class="order-email-bar order-pay-bar order-pay-online-only" id="order-pay-online" aria-label="Pay online" hidden>
+  <div class="wrap">
+    <div class="order-email-inner">
+      <p><span class="label">Pay online</span>
+        Online checkout is open on the Resonance shop page. Pick CREW ($9), ARCHITECT ($15) or BROADCAST ($25). After you pay, keep your receipt and follow the download steps on the payment page. If you need help, email <a class="email" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20payment%20reference">mizeandmagic@outlook.com</a> with your payment reference and tier. Wholesale copies still use the order form below.</p>
+      <a class="btn btn-primary" id="order-pay-online-link" href="#order-form" target="_blank" rel="noopener">Open the Resonance shop</a>
+    </div>
+  </div>
+</section>
+
 <section class="section order-form-section" id="order-form">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Order form</p>
       <h2>Start your order here.</h2>
-      <p class="sub">Fill the form and press Open email with my order. Your email app opens with the order ready for mizeandmagic@outlook.com. Payment follows by email.</p>
+      <p class="sub">Fill the form and press Open email with my order. Your email app opens with the order ready for mizeandmagic@outlook.com. Payment follows by email.<span class="order-pay-online-only" hidden> Prefer to pay online? Use the shop link above. The form stays open for wholesale copies and email orders.</span></p>
     </div>
     <div class="order-form-grid">
       <form class="order-form-card" id="order-start-form" action="mailto:mizeandmagic@outlook.com" method="post" enctype="text/plain">
@@ -461,11 +475,12 @@
         <ol class="order-steps">
           <li><strong>Pick your tier.</strong> CREW $9 (28 PDFs). ARCHITECT $15 (51 files: 44 PDFs, 6 SVG, 1 PNG, plus Campaign Book Two). BROADCAST $25 (75 files: 68 PDFs, 6 SVG, 1 PNG). <a href="preview.html">Look inside the packs</a> if you want to compare.</li>
           <li><strong>Email your order to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order">mizeandmagic@outlook.com</a>.</strong> Use subject <strong>Resonance order</strong>. Include your tier, your name, your email, and anything optional.</li>
-          <li><strong>Read our reply.</strong> We reply with your total and a payment link. Send no payment until that reply arrives.</li>
+          <li><span class="order-pay-email-only"><strong>Read our reply.</strong> We reply with your total and a payment link. Send no payment until that reply arrives.</span><span class="order-pay-online-only" hidden><strong>Pay on the shop page.</strong> Press Pay online and pick your tier. After payment, email mizeandmagic@outlook.com with your payment reference and tier.</span></li>
         </ol>
         <p class="order-zip-line">After payment we email your ZIP: <strong>Resonance_CREW_v1.0.zip</strong>, <strong>Resonance_ARCHITECT_v1.0.zip</strong> or <strong>Resonance_BROADCAST_v1.0.zip</strong>.</p>
         <div class="order-path-actions">
-          <a class="btn btn-primary" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order&amp;body=Hello%2C%20I%20would%20like%20to%20order%20a%20paid%20tier.%0A%0ATier%20(CREW%20%249%20%2F%20ARCHITECT%20%2415%20%2F%20BROADCAST%20%2425)%3A%20%0AName%3A%20%0AEmail%3A%20%0AAnything%20optional%3A%20%0A%0APlease%20reply%20with%20my%20total%20and%20a%20payment%20link.">
+          <a class="btn btn-primary order-pay-online-only" id="order-paid-pay" href="#order-form" target="_blank" rel="noopener" hidden>Pay online: open the shop</a>
+          <a class="btn btn-primary" id="order-paid-email" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order&amp;body=Hello%2C%20I%20would%20like%20to%20order%20a%20paid%20tier.%0A%0ATier%20(CREW%20%249%20%2F%20ARCHITECT%20%2415%20%2F%20BROADCAST%20%2425)%3A%20%0AName%3A%20%0AEmail%3A%20%0AAnything%20optional%3A%20%0A%0APlease%20reply%20with%20my%20total%20and%20a%20payment%20link.">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
             Email a paid order
           </a>
@@ -504,7 +519,7 @@
     <div class="section-head">
       <p class="kicker">The reply email and after payment</p>
       <h2>Reply to the same email.</h2>
-      <p class="sub">Everything happens by email to <strong>mizeandmagic@outlook.com</strong>. No account and no checkout page on the site yet.</p>
+      <p class="sub"><span class="order-pay-email-only">Everything happens by email to <strong>mizeandmagic@outlook.com</strong>. No account and no checkout page on the site yet.</span><span class="order-pay-online-only" hidden>Email orders still go to <strong>mizeandmagic@outlook.com</strong>. The shop page takes paid orders online. Wholesale copies stay by email.</span></p>
     </div>
     <div class="order-reply-grid">
       <div class="order-reply-card">
@@ -545,8 +560,9 @@ Anything optional: [for example country]</div>
   <div class="wrap">
     <div class="order-final">
       <h2>Ready to send your order?</h2>
-      <p>Use the <strong>order form</strong> above or email <strong>mizeandmagic@outlook.com</strong> with your tier or shop order. We reply with your total and a payment link. Payment follows by email. After payment, reply to that email with your payment reference and tier.</p>
+      <p><span class="order-pay-email-only">Use the <strong>order form</strong> above or email <strong>mizeandmagic@outlook.com</strong> with your tier or shop order. We reply with your total and a payment link. Payment follows by email. After payment, reply to that email with your payment reference and tier.</span><span class="order-pay-online-only" hidden>Pay online on the Resonance shop page, or use the <strong>order form</strong> above for wholesale copies and email orders. After payment, email <strong>mizeandmagic@outlook.com</strong> with your payment reference and tier.</span></p>
       <div class="btnrow">
+        <a class="btn btn-primary order-pay-online-only" id="order-final-pay" href="#order-form" target="_blank" rel="noopener" hidden>Pay online: open the shop</a>
         <a class="btn btn-primary" href="#order-form">Open the order form</a>
         <a class="btn btn-ghost" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
@@ -602,6 +618,35 @@ Anything optional: [for example country]</div>
       if (d) d.open = false;
     });
   }
+})();
+</script>
+<script>
+/* Payment link: PAYMENT_URL in payment-config.js switches paid actions. */
+(function () {
+  "use strict";
+  var url = (typeof window.PAYMENT_URL === "string") ? window.PAYMENT_URL : "";
+  if (!/^https?:\/\//i.test(url)) return;
+  var i;
+  var online = document.querySelectorAll(".order-pay-online-only");
+  var email = document.querySelectorAll(".order-pay-email-only");
+  for (i = 0; i < online.length; i++) online[i].hidden = false;
+  for (i = 0; i < email.length; i++) email[i].hidden = true;
+  var links = [
+    document.getElementById("order-hero-pay"),
+    document.getElementById("order-pay-online-link"),
+    document.getElementById("order-paid-pay"),
+    document.getElementById("order-final-pay")
+  ];
+  for (i = 0; i < links.length; i++) {
+    if (!links[i]) continue;
+    links[i].href = url;
+    links[i].target = "_blank";
+    links[i].rel = "noopener";
+  }
+  var hero = document.getElementById("order-hero-pay");
+  if (hero) hero.textContent = "Pay online: open the shop";
+  var emailBtn = document.getElementById("order-paid-email");
+  if (emailBtn) emailBtn.className = "btn btn-outline";
 })();
 </script>
 <script>

@@ -851,10 +851,11 @@ footer strong { color: var(--gold); }
   and welcome_consent_at_utc (UTC ISO time) for the optional 4-email welcome
   series. No welcome email is sent yet.
 
-  Checkout: set PAYMENT_URL to ONE checkout link (Stripe Payment Link with
-  "Customers choose what to pay", or a PayPal link with a buyer-entered
-  amount) to turn on online checkout. Empty = Email an order buttons open the
-  buyer's email app with a ready-made order message.
+  Checkout: set PAYMENT_URL in payment-config.js to ONE shop or checkout link
+  (recommended: a free Ko-fi Shop page; Stripe Payment Links and PayPal links
+  also work) to turn on online checkout. Empty = Email an order buttons open
+  the buyer's email app with a ready-made order message. Both index.html and
+  order.html load payment-config.js. Steps: PAYMENT_STEPS.md.
   Never put paid files in public/.
 -->
 </head>
@@ -1330,7 +1331,7 @@ footer strong { color: var(--gold); }
     </div>
 
     <div id="order-info" class="order-info">
-      <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, enter your tier amount ($9 CREW, $15 ARCHITECT or $25 BROADCAST) and the email address where you want your files. <strong>After you pay:</strong> email <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20payment%20reference">mizeandmagic@outlook.com</a> with your payment reference and tier. I email the PDFs after payment.</p>
+      <p id="pay-online" hidden><strong>Online checkout is open.</strong> Press <em>Buy</em> on a tier. On the payment page, pick the matching pack or enter the amount: $9 CREW, $15 ARCHITECT or $25 BROADCAST. <strong>After you pay:</strong> keep your receipt and follow the download steps on the payment page. If you need help, email <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20payment%20reference">mizeandmagic@outlook.com</a> with your payment reference and tier.</p>
       <p id="pay-email"><strong>Email an order.</strong> Press an order button to open your email app with a ready-made message to <a id="order-email-link" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order&amp;body=Hello%2C%20I%20would%20like%20to%20order%20a%20Resonance%20pack.%0A%0ATier%20(CREW%20%249%20%2F%20ARCHITECT%20%2415%20%2F%20BROADCAST%20%2425)%3A%20%0AName%3A%20%0AOrder%20details%3A%20%0A%0APlease%20reply%20with%20a%20payment%20link%2C%20then%20email%20the%20PDFs%20after%20payment.">mizeandmagic@outlook.com</a>. You get a reply with a payment link, then the PDFs by email after payment. <strong>After you pay:</strong> reply to the order email with your payment reference and tier so I can match it and send your files.</p>
       <div class="order-now" id="order-now">
         <h3 class="order-now-title">Order by email</h3>
@@ -1631,6 +1632,7 @@ footer strong { color: var(--gold); }
   </div>
 </footer>
 
+<script src="payment-config.js"></script>
 <script>
 /* ---------------------------------------------------------------------------
    Resonance page script. One config block below; no external scripts load
@@ -1640,18 +1642,16 @@ footer strong { color: var(--gold); }
                   and the order-by-email links. Signups go through the sendm8
                   form below.
 
-   PAYMENT_URL    ONE checkout link turns on online checkout. One link is
-                  either Stripe or PayPal. Recommended: a Stripe Payment Link
-                  with "Customers choose what to pay" (Stripe Dashboard ->
-                  Payment Links -> New -> Customers choose what to pay). A
-                  PayPal payment link must let the buyer enter the amount (no
-                  preset amount). Stripe links get
+   PAYMENT_URL    ONE shop or checkout link turns on online checkout. The
+                  value lives in payment-config.js so the home page and the
+                  order page share it. Recommended: a free Ko-fi Shop page
+                  (for example https://ko-fi.com/yourname/shop) with three
+                  digital items: CREW $9, ARCHITECT $15, BROADCAST $25.
+                  Stripe Payment Links and PayPal links also work. When the
+                  link is on stripe.com, Buy buttons add
                   ?client_reference_id=resonance-<tier>.
-                  In the Stripe link's After payment settings, choose
-                  Redirect to your website and enter
-                  https://beli7393.github.io/resonance-play/thank-you.html
-                  so the buyer sees the payment-reference step.
                   Leave empty to show the order-by-email path instead.
+                  Steps: PAYMENT_STEPS.md.
 
    Signup form    Posts JSON to SIGNUP_ENDPOINT (sendm8, free, no account,
                   200 signups a month). The form was confirmed once by email;
@@ -1661,7 +1661,7 @@ footer strong { color: var(--gold); }
                   and update SIGNUP_ENDPOINT and the form action together.
 --------------------------------------------------------------------------- */
 var CONTACT_EMAIL = "mizeandmagic@outlook.com";
-var PAYMENT_URL = "";
+var PAYMENT_URL = (typeof window.PAYMENT_URL === "string") ? window.PAYMENT_URL : "";
 var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
 
 (function () {
