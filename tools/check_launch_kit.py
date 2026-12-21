@@ -85,6 +85,26 @@ CAMPAIGN_BOOK_HASHES = {
     CAMPAIGN_BOOK_FILES[3]: "947e4f8bfca3f3528ca190efc76df76522af0e5580a3c89d87056623c360ce71",
 }
 
+# Free two-page Campaign Book Two preview: file, paper size, size and SHA-256.
+PREVIEW_FILES = (
+    ("resonance-campaign-book-two-preview.pdf", "A4", 175372,
+     "c275b2b1294874537f91f5bc13051fb19a3f1459da4bc3f0e70470c8d95af712"),
+    ("resonance-campaign-book-two-preview-letter.pdf", "US Letter", 175403,
+     "80b6b111c815ae8b5f52b2329a4e9c9b366b0c4aaeb6b1c0d7bbeed274ad6a0d"),
+)
+PREVIEW_PAGES = 2
+PREVIEW_IMAGES = (
+    ("previews/book-two-preview-1.webp", 600, 848),
+    ("previews/book-two-preview-2.webp", 600, 848),
+)
+ORDER_PAGE = "order.html"
+TIMING_WORDS = (
+    "within ", "24 hours", "48 hours", "one business day", "same day",
+    "instant", "immediately", "right away", "as soon as", "by return",
+    "fast delivery", "quick delivery", "will arrive", "will send", "will reply",
+    "turnaround",
+)
+
 CHECKS = 0
 ERRORS = []
 WARNINGS = []
@@ -915,6 +935,8 @@ def shops_starter_issues(shops_html):
     ids = parse_html(shops_html).ids
     if "start-here" not in ids:
         issues.append("shops.html missing #start-here anchor")
+    if "book-two-preview" not in ids:
+        issues.append("shops.html missing #book-two-preview anchor")
     parser = StartPathParser()
     parser.feed(shops_html)
     expected = (
@@ -948,6 +970,20 @@ def shops_starter_issues(shops_html):
         pat = r'<a\b[^>]*href="%s"[^>]*\bdownload\b' % re.escape(name)
         if not re.search(pat, shops_html):
             issues.append("shops.html missing download link for " + name)
+    for name, _paper, _size, _sha in PREVIEW_FILES:
+        pat = r'<a\b[^>]*href="%s"[^>]*\bdownload\b' % re.escape(name)
+        if len(re.findall(pat, shops_html)) < 2:
+            issues.append("shops.html missing free preview download links for " + name)
+    preview_card = re.search(r'<article class="file-card file-card--preview">(.*?)</article>', shops_html, re.S)
+    if not preview_card:
+        issues.append("shops.html missing Campaign Book Two preview file card")
+    else:
+        txt = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", preview_card.group(1))).split()).lower()
+        for phrase in ("campaign book two", "2-page preview", "first echo", "a4 pdf", "us letter pdf"):
+            if phrase not in txt:
+                issues.append("Campaign Book Two preview file card missing %r" % phrase)
+    if shops_html.count('previews/book-two-preview-1.webp') < 1 or shops_html.count('previews/book-two-preview-2.webp') < 1:
+        issues.append("shops.html missing the two real preview page images")
     cards = re.findall(r'<article class="file-card file-card--(form|talker|taster|starter|rules)"', shops_html)
     for need in ("taster", "starter", "rules"):
         if need not in cards:
@@ -963,6 +999,202 @@ def shops_starter_issues(shops_html):
         for phrase in ("adds 6 extra", "solo", "rules summary", "no paid tiers needed"):
             if phrase not in txt:
                 issues.append("Starter Pack card short line missing %r" % phrase)
+    return issues
+
+
+def book_two_preview_pdf_issues(pdf_path, paper):
+    """Check one free two-page Campaign Book Two preview PDF."""
+    issues = []
+    pdf_path = Path(pdf_path)
+    if not pdf_path.is_file():
+        return ["PDF is missing"]
+    raw = pdf_path.read_bytes()
+    if not raw.startswith(b"%PDF-") or len(raw) < 50000:
+        issues.append("file is not a real PDF of at least 50,000 bytes (%d B)" % len(raw))
+    try:
+        import pymupdf
+    except Exception as exc:  # pragma: no cover
+        return issues + ["PyMuPDF is not available: %s" % exc]
+    try:
+        doc = pymupdf.open(str(pdf_path))
+    except Exception as exc:
+        return issues + ["PDF cannot be opened: %s" % exc]
+    if doc.page_count != PREVIEW_PAGES:
+        issues.append("PDF has %d pages, expected %d" % (doc.page_count, PREVIEW_PAGES))
+    want_size = (595.28, 841.89) if paper == "A4" else (612.0, 792.0)
+    links_per_page = []
+    fonts_used = set()
+    for i, page in enumerate(doc, start=1):
+        w, h = page.rect.width, page.rect.height
+        if abs(w - want_size[0]) > 1.5 or abs(h - want_size[1]) > 1.5:
+            issues.append("page %d is %.1f x %.1f pt, expected %s (%.1f x %.1f)" %
+                          (i, w, h, paper, want_size[0], want_size[1]))
+        links_per_page.append([ln.get("uri") for ln in page.get_links() if ln.get("uri")])
+        for block in page.get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                for span in line.get("spans", []):
+                    fonts_used.add(span.get("font", ""))
+    text = "\n".join(page.get_text() for page in doc)
+    for d in find_dashes(text):
+        issues.append("contains an " + d)
+    for w in promise_hits(text):
+        issues.append("contains promise wording %r" % w)
+    letters = letters_only(text)
+    for needle in ("RESONANCE", "BOOKTWO", "THELONGECHO", "FIRSTECHO", "FREE2PAGEPREVIEW",
+                   "PAGES1AND5OF12", "FULLBOOK", "SHOPSHTML", "BELI7393GITHUBIO", "SOLOMISSION1OF3"):
+        if needle not in letters:
+            issues.append("missing required preview content %r" % needle)
+    meta = doc.metadata or {}
+    title = meta.get("title") or ""
+    for needle in ("Resonance", "Campaign Book Two", "Free 2-Page Preview"):
+        if needle not in title:
+            issues.append("PDF title metadata missing %r" % needle)
+    if len(doc.get_toc()) != PREVIEW_PAGES:
+        issues.append("PDF has %d bookmarks, expected %d" % (len(doc.get_toc()), PREVIEW_PAGES))
+    if not fonts_used or any("Barlow" not in f for f in fonts_used):
+        issues.append("PDF uses non-Barlow fonts: %s" % sorted(fonts_used))
+    want_link = LIVE_BASE + "shops.html"
+    for i, links in enumerate(links_per_page, start=1):
+        if want_link not in links:
+            issues.append("page %d has no clickable Shops link" % i)
+    doc.close()
+    return issues
+
+
+def order_page_issues(html, base_dir=PUBLIC):
+    """Check the plain order steps page: two paths, reply email, after payment, no promises."""
+    issues = []
+    html = html or ""
+    base_dir = Path(base_dir)
+    for d in find_dashes(html):
+        issues.append("order.html contains an " + d)
+    for w in promise_hits(html):
+        issues.append("order.html contains promise wording %r" % w)
+    raw_text = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S | re.I)
+    visible = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", raw_text)).split())
+    low = visible.lower()
+    for w in TIMING_WORDS:
+        if w in low:
+            issues.append("order.html contains timing wording %r" % w)
+    p = parse_html(html)
+    for anchor in ("main", "paths", "paid", "wholesale", "after-payment"):
+        if anchor not in p.ids:
+            issues.append("order.html missing #%s anchor" % anchor)
+    required = (
+        "<title>Order Resonance today: paid tiers and wholesale copies, step by step</title>",
+        'rel="canonical" href="' + LIVE_BASE + 'order.html"',
+        'name="description"',
+        'property="og:title"',
+        'property="og:url" content="' + LIVE_BASE + 'order.html"',
+        'name="twitter:card"',
+        'href="site.css"',
+        '<a class="skip" href="#main">Skip to content</a>',
+    )
+    for needle in required:
+        if needle not in html:
+            issues.append("order.html missing required markup %r" % needle)
+    if "class=\"order-now\"" in html or "<form" in html:
+        issues.append("order.html must not contain a form or the consumer order block")
+    if "class=\"order-steps\"" not in html or html.count('class="order-steps"') < 3:
+        issues.append("order.html needs the paid steps, wholesale steps and reply steps")
+    if 'class="order-after-list"' not in html or 'class="order-template"' not in html:
+        issues.append("order.html missing the reply email template or after-payment list")
+    for phrase in (
+        "ORDER RESONANCE TODAY", "CREW $9", "ARCHITECT $15", "BROADCAST $25",
+        "$4.50", "$7.50", "$12.50", "50% margin at listed retail", "$73.00 wholesale",
+        "minimum 10 copies", "No physical box and no shipping", "No checkout page on the site yet",
+        "Resonance order", "Resonance wholesale order", "payment link", "payment reference",
+        "reply email", "Reply to the same email", "What happens after payment",
+        "licence note", "shelf talker", "counter taster",
+        "Resonance_CREW_v1.0.zip", "Resonance_ARCHITECT_v1.0.zip", "Resonance_BROADCAST_v1.0.zip",
+        "51 files: 44 PDFs, 6 SVG, 1 PNG", "75 files: 68 PDFs, 6 SVG, 1 PNG",
+        "Paid tier · One copy", "Wholesale · Game shop", "Order a wholesale box",
+    ):
+        if phrase not in visible:
+            issues.append("order.html missing required copy %r" % phrase)
+    if html.count(EMAIL) < 6:
+        issues.append("order.html names the order and reply email fewer than 6 times")
+    for issue in html_target_issues(html, base_dir):
+        issues.append("order.html: " + issue)
+    return issues
+
+
+def book_two_preview_site_issues(public_dir=PUBLIC, downloads_dir=ROOT / "downloads"):
+    """Check the free preview files, copies, web page images, builder and README rows."""
+    public_dir = Path(public_dir)
+    downloads_dir = Path(downloads_dir)
+    issues = []
+    builder = ROOT / "pack" / "build_book_two_preview.py"
+    if not builder.is_file():
+        issues.append("missing pack/build_book_two_preview.py")
+    else:
+        btxt = read(builder)
+        for d in find_dashes(btxt):
+            issues.append("pack/build_book_two_preview.py contains an " + d)
+        if "requests" in btxt or "urllib" in btxt or "http://" in btxt:
+            issues.append("pack/build_book_two_preview.py makes a network call")
+        for phrase in ("FREE 2-PAGE PREVIEW", "First Echo", "The Long Echo", "resonance-campaign-book-two-preview.pdf"):
+            if phrase not in btxt:
+                issues.append("pack/build_book_two_preview.py missing %r" % phrase)
+    public_readme = read(public_dir / "README.md") if (public_dir / "README.md").is_file() else ""
+    downloads_readme = read(downloads_dir / "README.md") if (downloads_dir / "README.md").is_file() else ""
+    zips_dir = downloads_dir / "zips"
+    zip_names = []
+    if zips_dir.is_dir():
+        for zp in sorted(zips_dir.glob("*.zip")):
+            try:
+                with zipfile.ZipFile(zp) as zf:
+                    zip_names.extend(os.path.basename(n).lower() for n in zf.namelist())
+            except Exception as exc:
+                issues.append("%s cannot be opened: %s" % (zp.name, exc))
+    for name, paper, want_size, want_sha in PREVIEW_FILES:
+        ppath = public_dir / name
+        dpath = downloads_dir / name
+        if not ppath.is_file():
+            issues.append("missing public/" + name)
+            continue
+        raw = ppath.read_bytes()
+        size_b = len(raw)
+        sha = sha256_bytes(raw)
+        if size_b != want_size:
+            issues.append("%s is %s B, expected %s B" % (name, format(size_b, ","), format(want_size, ",")))
+        if sha != want_sha:
+            issues.append("%s SHA-256 changed (%s)" % (name, sha))
+        if not dpath.is_file() or dpath.read_bytes() != raw:
+            issues.append("downloads/%s does not match public/%s" % (name, name))
+        for issue in book_two_preview_pdf_issues(ppath, paper):
+            issues.append("%s: %s" % (name, issue))
+        if LIVE_BASE + name not in public_readme or ("- `%s`" % name) not in public_readme:
+            issues.append("public/README.md missing live URL or artifact line for " + name)
+        row = "| `public/%s` | %s B | `%s` | %s%s |" % (name, format(size_b, ","), sha, LIVE_BASE, name)
+        if row not in downloads_readme:
+            issues.append("downloads/README.md free table row for %s is missing or wrong" % name)
+        if name.lower() in zip_names:
+            issues.append("free preview %s is inside a paid ZIP" % name)
+    for rel, want_w, want_h in PREVIEW_IMAGES:
+        img_path = public_dir / rel
+        if not img_path.is_file():
+            issues.append("missing public/" + rel)
+            continue
+        raw = img_path.read_bytes()
+        if not raw.startswith(b"RIFF") or raw[8:12] != b"WEBP" or len(raw) < 10000:
+            issues.append("%s is not a real WebP of at least 10,000 bytes (%d B)" % (rel, len(raw)))
+            continue
+        try:
+            from PIL import Image
+            with Image.open(img_path) as im:
+                if im.size != (want_w, want_h):
+                    issues.append("%s is %dx%d, expected %dx%d" % (rel, im.size[0], im.size[1], want_w, want_h))
+        except Exception as exc:
+            issues.append("%s cannot be opened: %s" % (rel, exc))
+    shops_path = public_dir / "shops.html"
+    if shops_path.is_file():
+        shops = read(shops_path)
+        if 'id="book-two-preview"' not in shops or 'class="book-two-section"' not in shops:
+            issues.append("shops.html missing the Campaign Book Two preview section")
+        for rel, _w, _h in PREVIEW_IMAGES:
+            if rel not in shops:
+                issues.append("shops.html does not show " + rel)
     return issues
 
 
@@ -1098,6 +1330,7 @@ def campaign_site_issues(public_dir=PUBLIC):
         "review.html": ("61 sheets on A4", "69 on US Letter", "44 PDFs + 6 SVG + 1 PNG",
                         "88 sheets on A4", "98 on US Letter", "68 PDFs + 6 SVG + 1 PNG"),
         "thank-you.html": ("12 pages with 3 story chapters and 3 solo missions",),
+        "order.html": ("Campaign Book Two", "$9", "$15", "$25", "$4.50", "$7.50", "$12.50"),
     }
     for name, tokens in page_tokens.items():
         p = public_dir / name
@@ -1179,7 +1412,7 @@ def run_checks(include_live=False):
             for d in find_dashes(read(p)):
                 check(False, "DASH", "%s contains an %s" % (p.relative_to(ROOT), d))
     check(True, "DASH", "promo text dash check done")
-    for p in (page_path, txt_path, PUBLIC / "shops.html"):
+    for p in (page_path, txt_path, PUBLIC / "shops.html", PUBLIC / "order.html"):
         for d in find_dashes(read(p)):
             check(False, "DASH", "%s contains an %s" % (p.relative_to(ROOT), d))
     check(True, "DASH", "public page and press text dash check done")
@@ -1324,6 +1557,27 @@ def run_checks(include_live=False):
         check(False, "CAMPAIGN", issue)
     check(not site_book_issues, "CAMPAIGN", "Shops and public pages carry Campaign Book Two, counts and no em dash")
 
+    # 5d. Free Campaign Book Two preview and the plain order steps page.
+    preview_issues = book_two_preview_site_issues(PUBLIC, ROOT / "downloads")
+    for issue in preview_issues:
+        check(False, "PREVIEW", issue)
+    check(not preview_issues, "PREVIEW", "free Campaign Book Two preview PDFs, web images, builder and README rows")
+    for name, paper, _size, _sha in PREVIEW_FILES:
+        p = PUBLIC / name
+        if p.is_file():
+            check(not book_two_preview_pdf_issues(p, paper), "PREVIEW",
+                  "%s two pages, %s, Barlow fonts, Shops link, no dashes" % (name, paper))
+    order_html = read(PUBLIC / ORDER_PAGE)
+    order_issues = order_page_issues(order_html, PUBLIC)
+    for issue in order_issues:
+        check(False, "ORDERPAGE", issue)
+    check(not order_issues, "ORDERPAGE", "order.html two paths, reply email, after payment, no timing promise")
+    if not (PUBLIC / ORDER_PAGE).is_file():
+        check(False, "ORDERPAGE", "missing public/order.html")
+    for page in ("index.html", "learn.html", "preview.html", "play.html", "review.html", "thank-you.html", "shops.html"):
+        check('href="order.html"' in read(PUBLIC / page), "ORDERPAGE",
+              page + " links to order.html in its navigation or footer")
+
     # 6. Asset pack ZIP.
     desc = read(PROMO / "asset-pack-description.txt")
     desc_issues = description_issues(desc)
@@ -1363,6 +1617,9 @@ def run_checks(include_live=False):
             ("press/resonance-press-release.txt", PRESS / "resonance-press-release.txt", "press/resonance-press-release.txt"),
             ("press/resonance-launch-kit.zip", PRESS / "resonance-launch-kit.zip", "press/resonance-launch-kit.zip"),
             ("shops.html", PUBLIC / "shops.html", "shops.html"),
+            ("order.html", PUBLIC / "order.html", "order.html"),
+            ("site.css", PUBLIC / "site.css", "site.css"),
+            ("sitemap.xml", PUBLIC / "sitemap.xml", "sitemap.xml"),
             ("README.md", PUBLIC / "README.md", "README.md"),
             ("index.html", PUBLIC / "index.html", "index.html"),
             ("preview.html", PUBLIC / "preview.html", "preview.html"),
@@ -1374,6 +1631,10 @@ def run_checks(include_live=False):
             ("resonance-starter-pack-letter.pdf", PUBLIC / "resonance-starter-pack-letter.pdf", "resonance-starter-pack-letter.pdf"),
             ("resonance-starter-rules-summary.pdf", PUBLIC / "resonance-starter-rules-summary.pdf", "resonance-starter-rules-summary.pdf"),
             ("resonance-starter-rules-summary-letter.pdf", PUBLIC / "resonance-starter-rules-summary-letter.pdf", "resonance-starter-rules-summary-letter.pdf"),
+            ("resonance-campaign-book-two-preview.pdf", PUBLIC / "resonance-campaign-book-two-preview.pdf", "resonance-campaign-book-two-preview.pdf"),
+            ("resonance-campaign-book-two-preview-letter.pdf", PUBLIC / "resonance-campaign-book-two-preview-letter.pdf", "resonance-campaign-book-two-preview-letter.pdf"),
+            ("previews/book-two-preview-1.webp", PUBLIC / "previews" / "book-two-preview-1.webp", "previews/book-two-preview-1.webp"),
+            ("previews/book-two-preview-2.webp", PUBLIC / "previews" / "book-two-preview-2.webp", "previews/book-two-preview-2.webp"),
         )
         for label, local, remote in mapping:
             url = LIVE_BASE + remote + "?v=" + stamp

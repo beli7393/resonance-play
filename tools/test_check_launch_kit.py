@@ -295,7 +295,7 @@ class LaunchKitCheckerTests(unittest.TestCase):
         self.assertEqual(C.campaign_site_issues(C.PUBLIC), [])
         with tempfile.TemporaryDirectory() as td:
             d = Path(td)
-            for name in ("shops.html", "index.html", "preview.html", "learn.html",
+            for name in ("shops.html", "order.html", "index.html", "preview.html", "learn.html",
                          "play.html", "review.html", "thank-you.html"):
                 shutil.copy(C.PUBLIC / name, d / name)
             self.assertEqual(C.campaign_site_issues(d), [])
@@ -341,6 +341,61 @@ class LaunchKitCheckerTests(unittest.TestCase):
             self._write_tier_zips(d)
             errs = mod.campaign_package_issues(book_dir, arch_dir, zips_dir, [bad_html])
             self.assertTrue(any("contains an em dash" in e for e in errs), errs)
+
+    def test_book_two_preview_pdfs_web_images_and_shops_card(self):
+        for name, paper, _size, _sha in C.PREVIEW_FILES:
+            self.assertEqual(C.book_two_preview_pdf_issues(C.PUBLIC / name, paper), [], name)
+            self.assertIn('href="%s" download' % name, C.read(C.PUBLIC / "shops.html"))
+        self.assertEqual(C.book_two_preview_site_issues(C.PUBLIC, C.ROOT / "downloads"), [])
+        with tempfile.TemporaryDirectory() as td:
+            bad = Path(td) / "one-page-preview.pdf"
+            import pymupdf
+            doc = pymupdf.open(str(C.PUBLIC / "resonance-campaign-book-two-preview.pdf"))
+            doc.select([0])
+            doc.save(str(bad))
+            doc.close()
+            issues = C.book_two_preview_pdf_issues(bad, "A4")
+            self.assertTrue(any("has 1 pages, expected 2" in i for i in issues), issues)
+            dashed = Path(td) / "dashed-preview.pdf"
+            doc = pymupdf.open(str(C.PUBLIC / "resonance-campaign-book-two-preview.pdf"))
+            doc[0].insert_text((40, 50), "Bad \u2014 line", fontsize=8, fontname="Barlow",
+                               fontfile=str(C.ROOT / "pack/fonts/Barlow-Regular.ttf"))
+            doc.save(str(dashed))
+            doc.close()
+            issues = C.book_two_preview_pdf_issues(dashed, "A4")
+            self.assertTrue(any("em dash" in i for i in issues), issues)
+        shops = C.read(C.PUBLIC / "shops.html")
+        no_card = shops.replace('<article class="file-card file-card--preview">', '<article class="file-card">')
+        self.assertTrue(any("preview file card" in i for i in C.shops_starter_issues(no_card)),
+                        C.shops_starter_issues(no_card))
+        no_anchor = shops.replace('id="book-two-preview"', 'id="preview"', 1)
+        self.assertTrue(any("book-two-preview" in i for i in C.shops_starter_issues(no_anchor)),
+                        C.shops_starter_issues(no_anchor))
+        no_link = shops.replace('href="resonance-campaign-book-two-preview.pdf" download',
+                                'href="resonance-campaign-missing.pdf" download')
+        self.assertTrue(any("preview download links" in i for i in C.shops_starter_issues(no_link)),
+                        C.shops_starter_issues(no_link))
+
+    def test_order_page_steps_email_after_payment_and_timing(self):
+        order_html = C.read(C.PUBLIC / "order.html")
+        self.assertEqual(C.order_page_issues(order_html, C.PUBLIC), [])
+        self.assertEqual(C.html_target_issues(order_html, C.PUBLIC), [])
+        self.assertEqual(C.html_url_issues(order_html), [])
+        for page in ("index.html", "learn.html", "preview.html", "play.html", "review.html",
+                     "thank-you.html", "shops.html"):
+            self.assertIn('href="order.html"', C.read(C.PUBLIC / page), page)
+        missing_email = order_html.replace("mizeandmagic@outlook.com", "wrong@example.com")
+        issues = C.order_page_issues(missing_email, C.PUBLIC)
+        self.assertTrue(any("order and reply email" in i for i in issues) or
+                        any("unexpected mailto address" in i for i in issues), issues)
+        timed = order_html.replace("We match the payment and email your files.",
+                                   "We match the payment and email your files within 24 hours.")
+        issues = C.order_page_issues(timed, C.PUBLIC)
+        self.assertTrue(any("timing wording" in i for i in issues), issues)
+        dashed = order_html.replace("ORDER RESONANCE TODAY", "ORDER RESONANCE TODAY \u2014", 1)
+        self.assertTrue(any("em dash" in i for i in C.order_page_issues(dashed, C.PUBLIC)))
+        no_after = order_html.replace('id="after-payment"', 'id="after"', 1)
+        self.assertTrue(any("#after-payment" in i for i in C.order_page_issues(no_after, C.PUBLIC)))
 
 
 if __name__ == "__main__":

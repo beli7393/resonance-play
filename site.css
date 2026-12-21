@@ -717,6 +717,67 @@ main > section { position: relative; }
   .order-now .order-now-fallback { font-size: 14px; }
 }
 
+/* Display pass, December 2026: stronger section headings, clearer kickers,
+   real card frames and cleaner phone spacing across the free pages. */
+.section-head { max-width: 840px; margin-bottom: 46px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px;
+  padding: 6px 12px; border: 1px solid rgba(7, 13, 29, .16); border-radius: 999px;
+  background: rgba(7, 13, 29, .05); color: var(--ink);
+  font-family: "Unbounded", sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: .075em; line-height: 1.2; text-transform: uppercase;
+}
+.kicker::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: var(--gold); box-shadow: 0 0 0 2px rgba(242, 184, 75, .22);
+}
+.section-dark .kicker { color: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); }
+h2 { font-size: clamp(34px, 4.8vw, 64px); line-height: .96; letter-spacing: -.045em; }
+.sub { font-size: 19px; line-height: 1.58; max-width: 760px; }
+.section-head h2::after {
+  content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
+  background: var(--signal-wave) left center / contain no-repeat;
+}
+.card-fan img {
+  padding: 5px; background: #fff; border: 1px solid rgba(7, 13, 29, .18);
+}
+.real-card {
+  margin: 0; padding: 5px; background: #fff;
+  border: 1px solid rgba(7, 13, 29, .2); border-radius: 14px;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, .44), 0 0 0 1px rgba(255, 255, 255, .18);
+}
+.real-card img { width: 100%; height: auto; border-radius: 9px; }
+.real-card-stack {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: min(100%, 440px); min-height: 360px; margin: 0 auto;
+}
+.real-card-stack .real-card {
+  position: absolute; width: clamp(132px, 14vw, 176px);
+  transition: transform .25s ease;
+}
+.real-card-stack .real-card--left { transform: translate(-72%, -4%) rotate(-12deg); z-index: 1; }
+.real-card-stack .real-card--mid { transform: translate(-4%, -10%) rotate(1deg); z-index: 3; }
+.real-card-stack .real-card--right { transform: translate(58%, 2%) rotate(11deg); z-index: 2; }
+.real-card-stack:hover .real-card--left { transform: translate(-78%, -6%) rotate(-14deg); }
+.real-card-stack:hover .real-card--mid { transform: translate(-4%, -14%) rotate(0deg); }
+.real-card-stack:hover .real-card--right { transform: translate(64%, 0) rotate(13deg); }
+
+@media (max-width: 640px) {
+  .section { padding: 58px 0; }
+  .section-head { margin-bottom: 30px; }
+  .section-head h2::after { width: 132px; height: 15px; margin-top: 11px; }
+  .kicker { margin-bottom: 11px; padding: 5px 10px; font-size: 10.5px; }
+  .sub { font-size: 16px; line-height: 1.55; margin-top: 12px; }
+  h2 { font-size: clamp(31px, 8.4vw, 38px); }
+  .real-card-stack { min-height: 290px; width: min(100%, 320px); }
+  .real-card-stack .real-card { width: clamp(104px, 30vw, 132px); }
+  .real-card-stack .real-card--left { transform: translate(-54%, -3%) rotate(-11deg); }
+  .real-card-stack .real-card--right { transform: translate(48%, 3%) rotate(10deg); }
+  .real-card-stack:hover .real-card--left { transform: translate(-54%, -3%) rotate(-11deg); }
+  .real-card-stack:hover .real-card--mid { transform: translate(-4%, -10%) rotate(1deg); }
+  .real-card-stack:hover .real-card--right { transform: translate(48%, 3%) rotate(10deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }

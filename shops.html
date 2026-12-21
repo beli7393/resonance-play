@@ -72,8 +72,15 @@
 .shops-hero .hero-actions { gap: 12px; }
 .shops-hero .hero-note { margin: 15px 0 0; font-size: 14.5px; line-height: 1.5; color: #B8C4DA; }
 .shops-hero-art { position: relative; display: flex; justify-content: center; }
+.shops-card-peek { position: absolute; left: 6px; top: -12px; width: 190px; height: 250px; z-index: 0; pointer-events: none; }
+.shops-card-peek .real-card { position: absolute; width: 112px; }
+.shops-card-peek .real-card--a { left: 0; top: 0; transform: rotate(-13deg); }
+.shops-card-peek .real-card--b { left: 70px; top: 32px; transform: rotate(5deg); }
+.hero-quicklinks { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font-size: 14px; line-height: 1.45; }
+.hero-quicklinks a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.hero-quicklinks a:hover { color: #fff; }
 .shop-sheet {
-  position: relative; width: min(100%, 400px); margin: 0; transform: rotate(-1.4deg);
+  position: relative; z-index: 1; width: min(100%, 400px); margin: 0; transform: rotate(-1.4deg);
   background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 20px;
   padding: 18px 18px 16px; box-shadow: 10px 10px 0 var(--blue), 0 26px 50px rgba(0, 0, 0, .45);
   transition: transform .3s ease;
@@ -133,6 +140,51 @@
   border-top: 2.5px solid var(--ink); border-right: 2.5px solid var(--ink);
   transform: translateY(-50%) rotate(45deg); z-index: 2;
 }
+
+/* Campaign Book Two free preview section */
+.book-two-section {
+  position: relative; overflow: hidden; isolation: isolate; padding: 76px 0 82px;
+  background:
+    radial-gradient(46% 62% at 92% 8%, rgba(242, 184, 75, .18), transparent 64%),
+    radial-gradient(52% 68% at 4% 100%, rgba(43, 103, 224, .3), transparent 66%),
+    linear-gradient(135deg, #091126 0%, #0D1730 56%, #171534 100%);
+  color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+.book-two-section::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background-image: radial-gradient(circle at 22% 28%, rgba(255, 255, 255, .7) 0 1px, transparent 1.6px), radial-gradient(circle at 74% 14%, rgba(99, 230, 210, .7) 0 1.2px, transparent 1.7px);
+  background-size: 260px 220px, 320px 270px; pointer-events: none;
+}
+.book-two-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 42px; align-items: center; }
+.book-two-section .kicker { color: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .24); }
+.book-two-section h2 { margin: 0; color: #fff; font-size: clamp(32px, 4.2vw, 56px); line-height: .98; text-shadow: .035em .035em 0 rgba(43, 103, 224, .4), .07em .07em 0 rgba(196, 61, 142, .24); }
+.book-two-section .sub { margin: 16px 0 0; color: #D5DEEC; font-size: clamp(16px, 1.5vw, 18.5px); }
+.book-two-points { list-style: none; display: grid; gap: 9px; margin: 20px 0 0; padding: 0; }
+.book-two-points li { position: relative; padding-left: 24px; font-size: 15.5px; line-height: 1.5; color: #C8D3E5; }
+.book-two-points li::before { content: ""; position: absolute; left: 0; top: .46em; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(242, 184, 75, .18); }
+.book-two-points strong { color: #fff; }
+.book-two-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.book-two-actions .btn { min-height: 48px; }
+.book-two-section .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .05); }
+.book-two-section .btn-ghost:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.book-two-note { margin: 13px 0 0; font-size: 13.5px; line-height: 1.5; color: #B8C4DA; }
+.book-two-note a { color: var(--gold); font-weight: 700; }
+.book-two-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; padding: 8px 6px 18px; }
+.real-page-frame {
+  position: relative; margin: 0; padding: 9px 9px 7px; background: #FBF6E9; color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: 7px 7px 0 var(--gold), 0 24px 48px rgba(0, 0, 0, .44);
+  transition: transform .25s ease;
+}
+.real-page-frame--cover { transform: rotate(-2.1deg); }
+.real-page-frame--mission { transform: rotate(2.1deg) translateY(16px); }
+.real-page-frame:hover { transform: rotate(0deg) translateY(-2px); }
+.real-page-frame figcaption {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 0 7px; padding: 3px 8px;
+  background: var(--ink); color: var(--gold); border-radius: 999px;
+  font-family: "Unbounded", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .03em; line-height: 1.2;
+}
+.real-page-frame img { width: 100%; height: auto; border-radius: 4px; border: 1px solid rgba(7, 13, 29, .18); }
 
 .shops-prices { background: var(--paper-2); border-bottom: 1px solid var(--line); }
 .shops-prices .section-head h2::after,
@@ -235,6 +287,7 @@
 .file-card--taster { --accent: var(--gold); }
 .file-card--starter { --accent: var(--blue); }
 .file-card--rules { --accent: var(--magenta); }
+.file-card--preview { --accent: var(--gold); }
 .file-card .tag { margin-bottom: 6px; }
 .file-card h3 { margin: 0 0 4px; font-size: 17px; }
 .file-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; color: #4C586A; }
@@ -264,6 +317,9 @@
 .shops-final .final-contact a { color: var(--gold); font-weight: 700; }
 
 @media (max-width: 1000px) {
+  .shops-card-peek { display: none; }
+  .book-two-grid { grid-template-columns: 1fr; gap: 28px; }
+  .book-two-pages { width: min(100%, 560px); margin: 0 auto; }
   .start-bar { grid-template-columns: 1fr; gap: 14px; }
   .start-intro h2 { font-size: 23px; }
   .shops-hero .hero-grid { grid-template-columns: 1fr; }
@@ -298,6 +354,19 @@
   .start-path { grid-template-columns: 1fr; gap: 14px; }
   .start-step { padding: 11px 12px 11px; }
   .shops-prices, .shops-included, .shops-order, .shops-faq { padding: 52px 0 56px; }
+  .book-two-section { padding: 52px 0 58px; }
+  .book-two-grid { gap: 22px; }
+  .book-two-section h2 { font-size: clamp(29px, 8.6vw, 38px); }
+  .book-two-section .sub { font-size: 15.5px; line-height: 1.5; margin-top: 12px; }
+  .book-two-points { margin-top: 16px; gap: 7px; }
+  .book-two-points li { font-size: 14.5px; }
+  .book-two-actions { margin-top: 18px; gap: 9px; }
+  .book-two-actions .btn { width: 100%; }
+  .book-two-pages { gap: 10px; padding: 4px 3px 14px; }
+  .real-page-frame { padding: 6px 6px 5px; border-radius: 9px; box-shadow: 4px 4px 0 var(--gold), 0 16px 30px rgba(0, 0, 0, .4); }
+  .real-page-frame--mission { transform: rotate(2.1deg) translateY(10px); }
+  .real-page-frame figcaption { font-size: 10.5px; padding: 3px 6px; margin-bottom: 5px; }
+  .hero-quicklinks { font-size: 13.5px; gap: 0 16px; margin-top: 4px; }
   .shops-final-wrap { padding: 0 0 54px; }
   .shop-tier { padding: 17px 16px 15px; border-radius: 16px; box-shadow: 5px 5px 0 var(--accent); }
   .shop-tier h3 { font-size: 20px; }
@@ -343,9 +412,9 @@
       <a class="nav-link" href="learn.html">Learn to play</a>
       <a class="nav-link" href="shops.html" aria-current="page">Shops</a>
       <a class="nav-link" href="review.html">Review kit</a>
-      <a class="nav-cta" href="#order">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
-        Order form
+      <a class="nav-cta" href="order.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+        Order today
       </a>
       <details class="mobile-menu">
         <summary>Menu</summary>
@@ -376,8 +445,16 @@
           <a class="btn btn-ghost" href="#start-here">New player? Start here</a>
         </div>
         <p class="hero-note">Print-and-play PDFs. No boxes or shipping. Minimum order 10 copies. Margin at listed retail: 50%.</p>
+        <div class="hero-quicklinks">
+          <a href="#book-two-preview">New: Campaign Book Two free preview</a>
+          <a href="order.html">How to order today</a>
+        </div>
       </div>
       <div class="hero-art shops-hero-art">
+        <div class="shops-card-peek" aria-hidden="true">
+          <figure class="real-card real-card--a"><img src="art/card-signal-drum-240.webp" width="240" height="335" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="real-card real-card--b"><img src="art/card-echo-chamber-240.webp" width="240" height="335" alt="" loading="lazy" decoding="async"></figure>
+        </div>
         <div class="shop-sheet">
           <p class="shop-sticker">50% margin at retail</p>
           <div class="shop-sheet-head"><strong>SHOP PRICE SHEET</strong><span>USD · PER COPY</span></div>
@@ -433,6 +510,45 @@
           <span class="start-links"><a href="#prices">See paid tiers</a></span>
         </li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<section class="book-two-section" id="book-two-preview" aria-labelledby="book-two-title">
+  <div class="signal-rail" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="book-two-grid">
+      <div class="book-two-copy">
+        <p class="kicker">New book · Free preview</p>
+        <h2 id="book-two-title">See Campaign Book Two before you pay.</h2>
+        <p class="sub">Two real pages from the new 12-page book: the cover and the First Echo solo mission. Download the free 2-page PDF, print at 100%, and try the mission with the free Starter Pack cards.</p>
+        <ul class="book-two-points">
+          <li><strong>Cover and mission 1 of 3.</strong> Real pages from Campaign Book Two: The Long Echo.</li>
+          <li><strong>A4 and US Letter.</strong> One free PDF, two paper sizes.</li>
+          <li><strong>Full book:</strong> 12 pages, in ARCHITECT and BROADCAST. Prices unchanged.</li>
+        </ul>
+        <div class="book-two-actions">
+          <a class="btn btn-primary" href="resonance-campaign-book-two-preview.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Download A4 PDF
+          </a>
+          <a class="btn btn-ghost" href="resonance-campaign-book-two-preview-letter.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Download US Letter PDF
+          </a>
+        </div>
+        <p class="book-two-note">Free 2-page preview. No signup. Paid tier or shop order? <a href="order.html">See the order steps</a>.</p>
+      </div>
+      <div class="book-two-pages">
+        <figure class="real-page-frame real-page-frame--cover">
+          <figcaption>Page 1 · Cover</figcaption>
+          <img src="previews/book-two-preview-1.webp" width="600" height="848" alt="Cover of Campaign Book Two: The Long Echo, page 1 of the free two-page preview." loading="lazy" decoding="async">
+        </figure>
+        <figure class="real-page-frame real-page-frame--mission">
+          <figcaption>Page 5 · First Echo</figcaption>
+          <img src="previews/book-two-preview-2.webp" width="600" height="848" alt="First Echo solo mission page, page 5 of the free Campaign Book Two preview." loading="lazy" decoding="async">
+        </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -612,6 +728,22 @@
           </div>
           <p class="file-meta">Print at 100%. Uses only free First Signal demo rules and cards. No paid content.</p>
         </article>
+        <article class="file-card file-card--preview">
+          <span class="tag">Book Two preview · Free</span>
+          <h3>Campaign Book Two: free 2-page preview</h3>
+          <p>See the new book before you pay: the cover and the First Echo solo mission from Campaign Book Two: The Long Echo. Real pages in the same style as the full book.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="resonance-campaign-book-two-preview.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              A4 PDF
+            </a>
+            <a class="btn btn-outline btn-sm" href="resonance-campaign-book-two-preview-letter.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+              US Letter PDF
+            </a>
+          </div>
+          <p class="file-meta">Print at 100%. 2 pages: cover and First Echo solo mission. No signup. Full 12-page book in ARCHITECT and BROADCAST.</p>
+        </article>
         <article class="file-card file-card--starter">
           <span class="tag">Starter Pack · Free</span>
           <h3>Starter Pack: First Light</h3>
@@ -698,6 +830,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
           Order form: A4 PDF
         </a>
+        <a class="btn btn-ghost" href="order.html">Paid and wholesale order steps</a>
       </div>
       <p class="final-contact">Questions about stock or the order form? Write to <a href="mailto:mizeandmagic@outlook.com?subject=Resonance%20wholesale%20question">mizeandmagic@outlook.com</a>. Reviewers can use the <a href="review.html">review kit</a>. Press and launch kit: <a href="press/launch-kit.html">launch kit</a>.</p>
     </div>
@@ -709,7 +842,7 @@
   <div class="wrap">
     <div><strong>Resonance: Base Game</strong> · digital print-and-play.<br>
       Wholesale for game shops.</div>
-    <div><a href="index.html">Main page</a> · <a href="learn.html">Learn to play</a> · <a href="preview.html">Look inside</a> · <a href="review.html">Review kit</a> · <a href="press/launch-kit.html">Launch kit</a> · <a href="play.html">Play demo</a></div>
+    <div><a href="index.html">Main page</a> · <a href="order.html">How to order</a> · <a href="learn.html">Learn to play</a> · <a href="preview.html">Look inside</a> · <a href="review.html">Review kit</a> · <a href="press/launch-kit.html">Launch kit</a> · <a href="play.html">Play demo</a></div>
   </div>
 </footer>
 <script>
