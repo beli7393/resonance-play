@@ -1,0 +1,51 @@
+name: Publish free Starter Pack and Shops Start here path
+
+on:
+  push:
+    paths:
+      - '.github/workflows/starter-pack-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797839619.fa0da589b61ea1ef/wMAmhPI6UPiW/starter-pack-bundle.zip' -o /tmp/publish.zip
+          mkdir -p /tmp/publish
+          unzip -q /tmp/publish.zip -d /tmp/publish
+          cd /tmp/publish
+          sha256sum -c <<'HASHES'
+          035edb980fc325e68b6dc021b340456de42d16690e14a0579ad78490bac7a5ed  README.md
+          652fb982000e4773c71bb8213f410b2fff22a2d5eb738e2762c66507b57c078f  pack/build_starter_pack.py
+          732090ccd51ed0a9fe8f428a3c0120b2442996d8ead0c25deba42b75f29d413c  resonance-starter-pack-letter.pdf
+          2a4d5843d95f4bb485bb47dce3baee3a79213ea1ad2eda2c5e05666524c09edd  resonance-starter-pack.pdf
+          658150534795075992e15abfff348ecd4ab413741dbde1d36bbe9ea1ff14857e  resonance-starter-rules-summary-letter.pdf
+          7054821cc658690150a1c6d8bc880c9237bd2dad199a16f80d8c9bbc673094f4  resonance-starter-rules-summary.pdf
+          22f47efe7b0b51600cab59f04ae3d9c27f411231d8b3a52b6c12291d984f0019  shops.html
+          7ae544b54577c9c88b3639a52992e6793fa3f71e016e6df18db1c38aae9de1ce  tools/check_launch_kit.py
+          5715ea4c7d096d9aa02c5b6fdc3259e549c81adeec61b0c85363d030b42dcdb6  tools/test_check_launch_kit.py
+          HASHES
+      - name: Copy files
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/tools" "$GITHUB_WORKSPACE/pack"
+          cp /tmp/publish/README.md /tmp/publish/shops.html /tmp/publish/resonance-starter-pack.pdf /tmp/publish/resonance-starter-pack-letter.pdf /tmp/publish/resonance-starter-rules-summary.pdf /tmp/publish/resonance-starter-rules-summary-letter.pdf "$GITHUB_WORKSPACE/"
+          cp /tmp/publish/tools/check_launch_kit.py /tmp/publish/tools/test_check_launch_kit.py "$GITHUB_WORKSPACE/tools/"
+          cp /tmp/publish/pack/build_starter_pack.py "$GITHUB_WORKSPACE/pack/"
+      - name: Commit files and remove workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/starter-pack-publish.yml
+          git add README.md shops.html resonance-starter-pack.pdf resonance-starter-pack-letter.pdf resonance-starter-rules-summary.pdf resonance-starter-rules-summary-letter.pdf tools/check_launch_kit.py tools/test_check_launch_kit.py pack/build_starter_pack.py
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add free Starter Pack, rules summary and Shops Start here path'
+          git push origin HEAD:main
