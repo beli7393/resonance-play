@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Review Resonance: free press kit, demos and honest notes</title>
-<meta name="description" content="Free review kit for Resonance: one-page fact sheet, three images, free demos, exact pack facts and honest notes for reviewers.">
+<meta name="description" content="Free review kit for Resonance: one-page fact sheet, three images, a vertical video, free demos, exact pack facts and honest notes for reviewers.">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/review.html">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonance">
 <meta property="og:title" content="Review Resonance: free press kit, demos and honest notes">
-<meta property="og:description" content="Free review kit for Resonance: one-page fact sheet, three images, free demos, exact pack facts and honest notes for reviewers.">
+<meta property="og:description" content="Free review kit for Resonance: one-page fact sheet, three images, a vertical video, free demos, exact pack facts and honest notes for reviewers.">
 <meta property="og:url" content="https://beli7393.github.io/resonance-play/review.html">
 <meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-share-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Resonance share card: RESONANCE, a cooperative sci-fi deck-builder for 1 to 4 players, with real Deep Sky expansion cards and First Signal station cards.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Review Resonance: free press kit, demos and honest notes">
-<meta name="twitter:description" content="Free review kit for Resonance: one-page fact sheet, three images, free demos, exact pack facts and honest notes for reviewers.">
+<meta name="twitter:description" content="Free review kit for Resonance: one-page fact sheet, three images, a vertical video, free demos, exact pack facts and honest notes for reviewers.">
 <meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-share-1200x630.jpg">
 <meta name="twitter:image:alt" content="Resonance share card: RESONANCE, a cooperative sci-fi deck-builder for 1 to 4 players, with real Deep Sky expansion cards and First Signal station cards.">
 <meta name="theme-color" content="#070D1D">
@@ -33,7 +33,7 @@
       "@id": "https://beli7393.github.io/resonance-play/review.html#page",
       "url": "https://beli7393.github.io/resonance-play/review.html",
       "name": "Review Resonance: free press kit, demos and honest notes",
-      "description": "Free review kit for Resonance: one-page fact sheet, three images, free demos, exact pack facts and honest notes for reviewers.",
+      "description": "Free review kit for Resonance: one-page fact sheet, three images, a vertical video, free demos, exact pack facts and honest notes for reviewers.",
       "isPartOf": {
         "@type": "WebSite",
         "@id": "https://beli7393.github.io/resonance-play/#website",
@@ -227,7 +227,9 @@
 }
 .factsheet p { margin: 0; font-size: 15px; line-height: 1.5; color: #3E4A60; }
 .factsheet .btn { flex: none; }
-.assets-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.assets-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; margin-bottom: 22px; }
+.factsheet .card-actions { margin-top: 0; padding-top: 0; flex: none; }
+.factsheet .card-actions .btn { flex: none; }
 .asset-card {
   --accent: var(--blue);
   display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink);
@@ -461,7 +463,7 @@ footer strong { color: var(--gold); }
             Play the 60-second demo
           </a>
         </div>
-        <p class="review-hero-note">Free to download. One-page fact sheet and three images made for reviews, videos and articles.</p>
+        <p class="review-hero-note">Free to download. One-page fact sheet, three images and a vertical social video made for reviews, videos and articles.</p>
       </div>
       <div class="hero-art">
         <div class="review-cover">
@@ -558,15 +560,15 @@ footer strong { color: var(--gold); }
       <article class="demo-card demo-card--blue">
         <span class="tag">30-second video</span>
         <h3>Watch a real turn in 30 seconds</h3>
-        <p>Landscape 1080p video with captions on screen and no audio. It lays out the free First Signal demo, plays a four-card turn with real demo cards and shows how winning works. No paid content.</p>
-        <video class="demo-video" controls preload="none" playsinline width="1920" height="1080" poster="resonance-how-to-play-poster.jpg" aria-label="30-second Resonance how-to-play video, captions on screen, no audio">
-          <source src="resonance-how-to-play-30s-1080p.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="resonance-how-to-play-30s-1080p.mp4" download>Download the video (MP4)</a>.
+        <p>Landscape 720p video with captions on screen and no audio. It lays out the free First Signal demo, plays a four-card turn with real demo cards and shows how winning works. No paid content.</p>
+        <video class="demo-video" controls preload="none" playsinline width="1280" height="720" poster="resonance-how-to-play-poster-720.webp" aria-label="30-second Resonance how-to-play video, captions on screen, no audio">
+          <source src="resonance-how-to-play-30s-720p.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="resonance-how-to-play-30s-720p.mp4" download>Download the video (MP4, 720p)</a>.
         </video>
         <div class="card-actions">
-          <a class="btn btn-primary btn-sm" href="resonance-how-to-play-30s-1080p.mp4" download>
+          <a class="btn btn-primary btn-sm" href="resonance-how-to-play-30s-720p.mp4" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
-            30-second video: MP4
+            30-second video: MP4 (720p)
           </a>
         </div>
       </article>
@@ -649,7 +651,7 @@ footer strong { color: var(--gold); }
     <div class="section-head">
       <p class="kicker">Review assets</p>
       <h2>Ready-to-use facts and images</h2>
-      <p class="sub">A one-page fact sheet and three images made from real sample cards and frames. Made for reviews, videos, articles and posts about Resonance.</p>
+      <p class="sub">A one-page fact sheet, three images and a vertical social video made from real sample cards and frames. Made for reviews, videos, articles and posts about Resonance.</p>
     </div>
     <article class="factsheet">
       <div class="factsheet-icon" aria-hidden="true">PDF</div>
@@ -702,6 +704,23 @@ footer strong { color: var(--gold); }
         </a>
       </article>
     </div>
+    <article class="factsheet">
+      <div class="factsheet-icon" aria-hidden="true">MP4</div>
+      <div class="factsheet-copy">
+        <h3>Vertical social video</h3>
+        <p>30-second 720 × 1280 silent loop made from four real Resonance boards (2.0 MB), with a 72 KB WebP poster. Made for stories, shorts and phone posts.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary btn-sm" href="review/Resonance_Vertical_30s_720x1280.mp4" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          Download video (MP4)
+        </a>
+        <a class="btn btn-outline btn-sm" href="review/Resonance_Vertical_30s_poster_720x1280.webp" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          Download poster (WebP)
+        </a>
+      </div>
+    </article>
     <p class="review-more">Want everything on one page? The <a href="press/reviewers.html">reviewer page</a> puts the fact sheet, free demo, First Signal, starter pack, free review copy request and 3 press images together.</p>
   </div>
 </section>

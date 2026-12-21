@@ -138,7 +138,12 @@ PAGE_SHARE_BY_PAGE = {
 PAGE_SHARE_IMAGES = (PAGE_SHARE_IMAGE,) + tuple(PAGE_SHARE_BY_PAGE.values())
 SHARE_MAX_BYTES = 200000
 PRINT_GUIDE_PAGES = ("index.html", "learn.html", "preview.html", "play.html", "review.html", "shops.html", "order.html")
-KEPT_SHARE_IMAGES = ("preview-cover.jpg",)
+# Required by the site/README but deliberately kept as legacy downloads.
+KEPT_ASSETS = (
+    "preview-cover.jpg",
+    "resonance-how-to-play-30s-1080p.mp4",
+    "resonance-how-to-play-poster.jpg",
+)
 TERMS_PAGE = "terms.html"
 TERMS_PHRASES = (
     "download link by email",
@@ -790,7 +795,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
             continue
         if path.suffix.lower() not in ASSET_SUFFIXES:
             continue
-        if path.name in corpus or rel in KEPT_SHARE_IMAGES:
+        if path.name in corpus or rel in KEPT_ASSETS:
             continue
         unused.append(rel)
     check(not unused, "UNUSED", "unused assets: " + ", ".join(unused))
