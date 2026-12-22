@@ -70,6 +70,10 @@ REQUIRED = (
     "resonance-how-to-play-poster.jpg",
     "resonance-how-to-play-30s-1080p.mp4",
     "resonance-og-1200x630.jpg",
+    "resonance-demo-1200x630.jpg",
+    "resonance-bundle-crew-1200x630.jpg",
+    "resonance-bundle-architect-1200x630.jpg",
+    "resonance-bundle-broadcast-1200x630.jpg",
     "preview-cover.jpg",
     "resonance-shelf-talker-a5.pdf",
     "resonance-shelf-talker-a6.pdf",
@@ -98,6 +102,54 @@ ZIP_PREFIXES = (
     "resonance-launch-kit/promo/",
 )
 ORDER_PAGES = ("index.html", "learn.html", "preview.html", "play.html", "review.html", "shops.html", "thank-you.html")
+SHARE_IMAGES = (
+    "resonance-og-1200x630.jpg",
+    "resonance-demo-1200x630.jpg",
+    "resonance-bundle-crew-1200x630.jpg",
+    "resonance-bundle-architect-1200x630.jpg",
+    "resonance-bundle-broadcast-1200x630.jpg",
+)
+SHARE_SIZE = (1200, 630)
+TITLE_LEN = (20, 75)
+DESC_LEN = (50, 320)
+LAUNCH_DOCS = ("docs/launch/press-kit.md", "docs/launch/free-listings.md")
+
+
+def jpeg_size(path: Path) -> tuple[int, int] | None:
+    """Return (width, height) from a JPEG SOF marker, or None. Stdlib only."""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if len(data) < 4 or data[:2] != b"\xff\xd8":
+        return None
+    i = 2
+    n = len(data)
+    while i + 4 <= n:
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        while i < n and data[i] == 0xFF:
+            i += 1
+        if i >= n:
+            break
+        marker = data[i]
+        i += 1
+        if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+            continue
+        if marker == 0xDA or i + 2 > n:
+            break
+        seglen = int.from_bytes(data[i:i + 2], "big")
+        if seglen < 2:
+            break
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            if i + 7 > n:
+                break
+            height = int.from_bytes(data[i + 3:i + 5], "big")
+            width = int.from_bytes(data[i + 5:i + 7], "big")
+            return (width, height)
+        i += seglen
+    return None
 
 
 class PageParser(HTMLParser):
@@ -108,6 +160,21 @@ class PageParser(HTMLParser):
         self.has_title = False
         self.has_description = False
         self.has_site_css = False
+        self.title_parts: list[str] = []
+        self.in_title = False
+        self.description = ""
+        self.canonical = ""
+        self.robots = ""
+        self.meta: dict[str, str] = {}
+        self.meta_dupes: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title_parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
 
     def handle_starttag(self, tag: str, attrs) -> None:
         d = {k: (v or "") for k, v in attrs}
@@ -117,8 +184,21 @@ class PageParser(HTMLParser):
             self.ids.add(d["name"])
         if tag == "title":
             self.has_title = True
-        if tag == "meta" and d.get("name") == "description" and d.get("content"):
-            self.has_description = True
+            self.in_title = True
+        if tag == "meta":
+            key = (d.get("property") or d.get("name") or "").strip().lower()
+            content = (d.get("content") or "").strip()
+            if key:
+                if key in self.meta and self.meta[key] != content:
+                    self.meta_dupes.append(key)
+                self.meta[key] = content
+            if key == "description" and content:
+                self.has_description = True
+                self.description = content
+            if key == "robots":
+                self.robots = content
+        if tag == "link" and "canonical" in d.get("rel", "").split():
+            self.canonical = (d.get("href") or "").strip()
         if tag == "link" and "stylesheet" in d.get("rel", "").split():
             href = d.get("href", "")
             self.refs.append((tag, "href", href))
@@ -257,19 +337,50 @@ def run_checks(root: Path | str = ROOT) -> dict:
         check((root / unquote(url)).is_file(), "LINK", "site.css: missing url(): " + url)
     check("@import" not in css, "EXTERNAL", "site.css: @import is not allowed")
 
-    # 5. Sitemap.
-    locs = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", texts.get("sitemap.xml", ""))
-    check(len(locs) >= 7, "SITEMAP", "sitemap.xml has fewer than 7 entries")
+    # 5. Sitemap and robots.txt.
+    sitemap_xml = texts.get("sitemap.xml", "")
+    locs = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", sitemap_xml)
+    check(len(locs) >= 9, "SITEMAP", "sitemap.xml has fewer than 9 entries")
+    check(len(locs) == len(set(locs)), "SITEMAP", "sitemap.xml has duplicate URLs")
+    lastmods = re.findall(r"<lastmod>\s*([^<]+?)\s*</lastmod>", sitemap_xml)
+    check(len(lastmods) == len(locs), "SITEMAP", "every sitemap URL needs one lastmod date")
+    for date in lastmods:
+        check(re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) is not None, "SITEMAP", "bad sitemap lastmod date: " + date)
     seen: set[str] = set()
     for loc in locs:
         target = site_target(loc)
         if target is None:
             check(False, "SITEMAP", "sitemap URL is outside the live site: " + loc)
             continue
+        if target in seen:
+            check(False, "SITEMAP", "sitemap lists the same file twice: " + loc)
         seen.add(target)
         check((root / target).is_file(), "SITEMAP", "sitemap URL points to a missing file: " + loc)
-    for page in ("index.html", "play.html", "order.html", "shops.html"):
+    for page in (
+        "index.html",
+        "play.html",
+        "order.html",
+        "shops.html",
+        "learn.html",
+        "preview.html",
+        "review.html",
+        "press/launch-kit.html",
+        "press/launch-pack.html",
+    ):
         check(page in seen, "SITEMAP", "sitemap.xml is missing " + page)
+    robots = read("robots.txt") if (root / "robots.txt").is_file() else ""
+    check(re.search(r"(?mi)^User-agent:\s*\*\s*$", robots) is not None, "ROBOTS", "robots.txt has no User-agent: *")
+    check(re.search(r"(?mi)^Allow:\s*/\s*$", robots) is not None, "ROBOTS", "robots.txt does not have Allow: /")
+    check(
+        re.search(r"(?mi)^Sitemap:\s*" + re.escape(SITE + "sitemap.xml") + r"\s*$", robots) is not None,
+        "ROBOTS",
+        "robots.txt has no Sitemap line for the live sitemap",
+    )
+    check(
+        re.search(r"(?mi)^Disallow:\s*/thank-you\.html\s*$", robots) is not None,
+        "ROBOTS",
+        "robots.txt should disallow /thank-you.html",
+    )
 
     # 6. Service worker cache list.
     sw = texts.get("sw.js", "")
@@ -457,6 +568,134 @@ def run_checks(root: Path | str = ROOT) -> dict:
                 "HERO-PHONE",
                 "index.html hero at %d px: eyebrow text does not fit on one line" % width,
             )
+
+    # 12. Real, unique titles and descriptions, and matching Open Graph / Twitter tags.
+    title_seen: dict[str, str] = {}
+    desc_seen: dict[str, str] = {}
+    social_keys = (
+        "og:type", "og:site_name", "og:title", "og:description", "og:url", "og:image",
+        "og:image:type", "og:image:width", "og:image:height", "og:image:alt",
+        "twitter:card", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt",
+    )
+    for rel in html_files:
+        p = parsed[rel]
+        title = " ".join("".join(p.title_parts).split())
+        desc = " ".join(p.description.split())
+        check(
+            TITLE_LEN[0] <= len(title) <= TITLE_LEN[1],
+            "TITLE",
+            "%s: title length %d is outside %d to %d characters: %r" % (rel, len(title), TITLE_LEN[0], TITLE_LEN[1], title),
+        )
+        check(
+            DESC_LEN[0] <= len(desc) <= DESC_LEN[1],
+            "TITLE",
+            "%s: meta description length %d is outside %d to %d characters" % (rel, len(desc), DESC_LEN[0], DESC_LEN[1]),
+        )
+        check(title.lower() not in ("untitled", "home", "page", "resonance"), "TITLE", rel + ": title is not a real page title")
+        if title in title_seen:
+            check(False, "TITLE", "%s: duplicate title also used by %s" % (rel, title_seen[title]))
+        else:
+            title_seen[title] = rel
+        if desc in desc_seen:
+            check(False, "TITLE", "%s: duplicate meta description also used by %s" % (rel, desc_seen[desc]))
+        else:
+            desc_seen[desc] = rel
+        meta = p.meta
+        for key in social_keys:
+            check(bool(meta.get(key, "").strip()), "SOCIAL", "%s: missing %s meta tag" % (rel, key))
+        check(meta.get("og:title", "") == title, "SOCIAL", rel + ": og:title does not match <title>")
+        check(meta.get("twitter:title", "") == title, "SOCIAL", rel + ": twitter:title does not match <title>")
+        check(meta.get("og:description", "") == desc, "SOCIAL", rel + ": og:description does not match meta description")
+        check(meta.get("twitter:description", "") == desc, "SOCIAL", rel + ": twitter:description does not match meta description")
+        check(meta.get("twitter:card", "") == "summary_large_image", "SOCIAL", rel + ": twitter:card is not summary_large_image")
+        check(p.canonical.startswith(SITE), "SOCIAL", rel + ": canonical link is missing or outside the live site")
+        check(meta.get("og:url", "") == p.canonical, "SOCIAL", rel + ": og:url does not match canonical")
+        check(meta.get("og:image", "") == meta.get("twitter:image", ""), "SOCIAL", rel + ": og:image and twitter:image differ")
+        alt = meta.get("og:image:alt", "").strip()
+        check(
+            alt == meta.get("twitter:image:alt", "").strip() and len(alt) >= 20,
+            "SOCIAL",
+            rel + ": og:image:alt and twitter:image:alt must match and be descriptive",
+        )
+        check(meta.get("og:image:type", "") == "image/jpeg", "SOCIAL", rel + ": og:image:type is not image/jpeg")
+        check(
+            meta.get("og:image:width", "") == "1200" and meta.get("og:image:height", "") == "630",
+            "SOCIAL",
+            rel + ": og:image:width/height are not 1200/630",
+        )
+        img = meta.get("og:image", "")
+        target = site_target(img)
+        if check(target is not None, "SOCIAL", rel + ": og:image is not an absolute live-site URL: " + img):
+            check((root / target).is_file(), "SOCIAL", rel + ": og:image points to a missing file: " + img)
+        check(not p.meta_dupes, "SOCIAL", rel + ": duplicate meta tags with different values: " + ", ".join(sorted(set(p.meta_dupes))))
+
+    # 13. Five share images are real 1200 x 630 JPEGs, mapped correctly and shown on the launch kit.
+    for rel in SHARE_IMAGES + ("preview-cover.jpg",):
+        path = root / rel
+        if not check(path.is_file(), "SHARE", "missing share image: " + rel):
+            continue
+        size = jpeg_size(path)
+        check(size == SHARE_SIZE, "SHARE", "%s: expected a 1200 x 630 JPEG, got %s" % (rel, size))
+    expected_share = {
+        "index.html": "resonance-og-1200x630.jpg",
+        "play.html": "resonance-demo-1200x630.jpg",
+        "preview.html": "preview-cover.jpg",
+    }
+    for rel, name in expected_share.items():
+        got = parsed[rel].meta.get("og:image", "") if rel in parsed else ""
+        check(got == SITE + name, "SHARE", "%s: og:image should be %s%s, got %s" % (rel, SITE, name, got))
+    launch_kit = texts.get("press/launch-kit.html", "")
+    for name in SHARE_IMAGES:
+        check('src="../' + name + '"' in launch_kit, "SHARE", "press/launch-kit.html does not show share image " + name)
+
+    # 14. Launch docs: the one-page press kit and the free listings draft.
+    for doc in LAUNCH_DOCS:
+        check((root / doc).is_file(), "DOCS", "missing launch doc: " + doc)
+    press_kit_path = root / "docs/launch/press-kit.md"
+    if press_kit_path.is_file():
+        pk = press_kit_path.read_text(encoding="utf-8", errors="replace")
+        for needle in (
+            EMAIL,
+            SITE + "play.html",
+            "first-signal-cards-1200.jpg",
+            "base-game-pages-1200.jpg",
+            "deepsky-demo-pages-1200.jpg",
+            "$9",
+            "$15",
+            "$25",
+            "First Signal",
+            "Deep Sky",
+        ):
+            check(needle in pk, "DOCS", "press-kit.md is missing: " + needle)
+        for name in SHARE_IMAGES:
+            check(name in pk, "DOCS", "press-kit.md does not list share image: " + name)
+        m = re.search(r"^##\s+What is Resonance\?\s*$(.*?)(?=^##\s|\Z)", pk, re.M | re.S)
+        if check(m is not None, "DOCS", "press-kit.md has no '## What is Resonance?' section"):
+            words = re.findall(r"[A-Za-z0-9]+(?:[-\u2019'][A-Za-z0-9]+)*", m.group(1))
+            check(len(words) == 40, "DOCS", "press-kit.md 'What is Resonance?' must be exactly 40 words, found %d" % len(words))
+    listings_path = root / "docs/launch/free-listings.md"
+    if listings_path.is_file():
+        fl = listings_path.read_text(encoding="utf-8", errors="replace")
+        for needle in (
+            "## Ready-to-paste Discord post",
+            "## itch.io draft body",
+            "### 1. itch.io",
+            "### 2. BoardGameGeek",
+            "### 3. PnPFinder",
+            SITE + "play.html",
+            SITE + "order.html",
+            "no fee and no card",
+        ):
+            check(needle in fl, "DOCS", "free-listings.md is missing: " + needle)
+
+    # 15. Sitemap lists every indexable page and no noindex page.
+    indexable = {rel for rel in html_files if "noindex" not in parsed[rel].robots.lower()}
+    for rel in sorted(indexable):
+        check(rel in seen, "SITEMAP", "sitemap.xml is missing indexable page: " + rel)
+    for rel in sorted(set(html_files) - indexable):
+        check(rel not in seen, "SITEMAP", "sitemap.xml must not list noindex page: " + rel)
+    check("thank-you.html" in html_files and "noindex" in parsed["thank-you.html"].robots.lower(), "SITEMAP", "thank-you.html must stay noindex")
+    check("thank-you.html" not in seen, "SITEMAP", "sitemap.xml must not list thank-you.html")
 
     return {"checks": checks, "errors": errors}
 
