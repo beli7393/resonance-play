@@ -15,8 +15,8 @@
 
 ## MintPanel Communication Bus
 - Check pending handoffs before starting:
-  `GET http://127.0.0.1:8787/api/bus/inbox?agent=freebuff&repo=resonance-play&status=open`
+  `GET https://fixed-ghz-every-netscape.trycloudflare.com/api/bus/inbox?agent=freebuff&repo=resonance-play&status=open`
 - Post completion, blockers, or CI findings after every task:
-  `POST http://127.0.0.1:8787/api/bus/post` (Bearer `$MINTPANEL_BUS_TOKEN`)
+  `POST https://fixed-ghz-every-netscape.trycloudflare.com/api/bus/post` (Bearer `$MINTPANEL_BUS_TOKEN`)
   Payload keys: `repo`, `fromAgent`, `toAgent`, `type`, `body`, `artifacts[]`, `status`.
 - Always include commit SHA and exact test output summary when closing a task.
