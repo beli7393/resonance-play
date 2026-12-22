@@ -40,6 +40,22 @@ SITEMAP_PAGES = (
     "press/launch-kit.html",
     "press/launch-pack.html",
 )
+A11Y_JS_FIXTURE = (
+    'var MOTION_KEY = "resonance-reduce-motion";\n'
+    'var CONTRAST_KEY = "resonance-high-contrast";\n'
+    'var root = document.documentElement;\n'
+    'var saved = localStorage.getItem(MOTION_KEY); localStorage.setItem(CONTRAST_KEY, "1");\n'
+    'root.setAttribute("data-reduce-motion", "false"); root.setAttribute("data-contrast", "normal");\n'
+    '// aria-checked prefers-reduced-motion\n'
+    'window.ResonanceA11y = { motionOff: function () { return false; } };\n'
+)
+A11Y_BAR = (
+    '<div class="a11y-bar" role="region" aria-label="Display settings">'
+    '<div class="a11y-switches">'
+    '<button type="button" class="a11y-switch" id="motion-toggle" role="switch" aria-checked="false" data-a11y-switch="motion">Reduce motion</button>'
+    '<button type="button" class="a11y-switch" id="contrast-toggle" role="switch" aria-checked="false" data-a11y-switch="contrast">High contrast</button>'
+    '</div></div>'
+)
 PRESS_KIT_TEXT = """# Resonance press kit
 
 ## What is Resonance?
@@ -138,8 +154,12 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
         '<meta name="twitter:description" content="' + desc + '">'
         '<meta name="twitter:image" content="' + C.SITE + img + '">'
         '<meta name="twitter:image:alt" content="' + alt + '">'
-        '<link rel="stylesheet" href="' + prefix + 'site.css"></head>'
-        '<body><main id="main"><a href="#main">Top</a>'
+        '<link rel="stylesheet" href="' + prefix + 'site.css">'
+        + ('<style>html[data-reduce-motion="true"] { scroll-behavior: auto; } html[data-contrast="high"] { background: #fff; }</style>'
+           '<script src="' + prefix + 'a11y.js"></script>' if rel in ("index.html", "play.html") else "")
+        + '</head>'
+        '<body>' + (A11Y_BAR if rel in ("index.html", "play.html") else "")
+        + '<main id="main"><a href="#main">Top</a>'
         '<a href="' + prefix + 'index.html">Home</a>'
         '<a href="' + prefix + 'order.html">Order</a>'
         + extra
@@ -156,6 +176,8 @@ def make_site(root: Path) -> None:
             continue
         if rel == ZIP_NAME:
             make_zip(path)
+        elif rel == "a11y.js":
+            path.write_text(A11Y_JS_FIXTURE, encoding="utf-8")
         elif rel in C.SHARE_IMAGES or rel == "preview-cover.jpg":
             path.write_bytes(jpeg_stub())
         else:
@@ -206,12 +228,15 @@ def make_site(root: Path) -> None:
         (root / rel).write_text(page(depth, rel, extra), encoding="utf-8")
     (root / "site.css").write_text(
         '@font-face { src: url("fonts/unbounded-latin.woff2") format("woff2"); }\nbody { color: #000; }\n'
-        '@media (max-width: 640px) { .hero-actions .btn { width: 100%; } }\n',
+        '@media (max-width: 640px) { .hero-actions .btn { width: 100%; } }\n'
+        'html[data-reduce-motion="true"] { scroll-behavior: auto; }\n'
+        'html[data-contrast="high"] { --gold: #FFE066; --mint: #8CFFEA; }\n'
+        '.a11y-switch { min-height: 44px; }\n.a11y-switches { gap: 8px; }\n',
         encoding="utf-8",
     )
     (root / "sw.js").write_text(
         'var CACHE = "resonance-offline-v1";\n'
-        'var CORE = ["./", "index.html", "site.css", "order.html", "play.html"];\n',
+        'var CORE = ["./", "a11y.js", "index.html", "site.css", "order.html", "play.html"];\n',
         encoding="utf-8",
     )
     (root / "sitemap.xml").write_text(
@@ -483,6 +508,87 @@ class CheckSiteTests(unittest.TestCase):
         messages = self.messages(result)
         self.assertIn("DOCS", self.codes(result))
         self.assertIn("missing launch doc: docs/launch/free-listings.md", messages)
+
+    def test_a11y_motion_switch_removed_detected(self) -> None:
+        path = self.root / "index.html"
+        text = path.read_text(encoding="utf-8")
+        old = (
+            '<button type="button" class="a11y-switch" id="motion-toggle" role="switch" '
+            'aria-checked="false" data-a11y-switch="motion">Reduce motion</button>'
+        )
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, ""), encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("A11Y", self.codes(result))
+        self.assertIn("motion-toggle", messages)
+        self.assertIn("Reduce motion", messages)
+
+    def test_a11y_contrast_switch_role_detected(self) -> None:
+        path = self.root / "play.html"
+        text = path.read_text(encoding="utf-8")
+        old = 'id="contrast-toggle" role="switch" aria-checked="false"'
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, 'id="contrast-toggle" aria-checked="false"'), encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("A11Y", self.codes(result))
+        self.assertIn("contrast-toggle", messages)
+        self.assertIn("High contrast", messages)
+
+    def test_a11y_script_and_css_rules_detected(self) -> None:
+        play = self.root / "play.html"
+        text = play.read_text(encoding="utf-8")
+        self.assertIn('<script src="a11y.js"></script>', text)
+        play.write_text(text.replace('<script src="a11y.js"></script>', ""), encoding="utf-8")
+        css = self.root / "site.css"
+        css.write_text(
+            css.read_text(encoding="utf-8").replace('html[data-contrast="high"] { --gold: #FFE066; --mint: #8CFFEA; }\n', ""),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("A11Y", self.codes(result))
+        self.assertIn("play.html: does not load a11y.js", messages)
+        self.assertIn("site.css: missing html[data-contrast=\"high\"] CSS rules", messages)
+
+    def test_a11y_storage_keys_detected(self) -> None:
+        path = self.root / "a11y.js"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("resonance-reduce-motion", text)
+        path.write_text(text.replace("resonance-reduce-motion", "motion"), encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("A11Y", self.codes(result))
+        self.assertIn("Reduce motion storage key", messages)
+
+    def test_a11y_switch_touch_size_detected(self) -> None:
+        css = self.root / "site.css"
+        text = css.read_text(encoding="utf-8")
+        self.assertIn(".a11y-switch { min-height: 44px; }", text)
+        text = text.replace(".a11y-switch { min-height: 44px; }", ".a11y-switch { min-height: 30px; }")
+        text = text.replace(".a11y-switches { gap: 8px; }", ".a11y-switches { gap: 2px; }")
+        css.write_text(text, encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("A11Y", self.codes(result))
+        self.assertIn("at least 44px high", messages)
+        self.assertIn("8px gap", messages)
+
+    def test_a11y_service_worker_and_high_contrast_tokens_detected(self) -> None:
+        sw = self.root / "sw.js"
+        text = sw.read_text(encoding="utf-8")
+        self.assertIn('"a11y.js"', text)
+        sw.write_text(text.replace('"a11y.js", ', ""), encoding="utf-8")
+        css = self.root / "site.css"
+        text = css.read_text(encoding="utf-8")
+        css.write_text(text.replace("--gold: #FFE066; --mint: #8CFFEA;", "--gold: #EEE; --mint: #EEE;"), encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("A11Y", self.codes(result))
+        self.assertIn("sw.js CORE list must include a11y.js", messages)
+        self.assertIn("amber token must stay #FFE066", messages)
+        self.assertIn("mint token must stay #8CFFEA", messages)
 
 
 if __name__ == "__main__":

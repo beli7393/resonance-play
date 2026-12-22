@@ -975,7 +975,7 @@
   .play-hero-actions .btn { width: 100%; min-height: 48px; padding: 10px 16px; font-size: 14.5px; }
   .play-start { min-height: 56px; padding: 10px 16px; }
   .play-bundles { margin-top: 14px; }
-  .play-bundle-row { gap: 6px; }
+  .play-bundle-row { gap: 8px; }
   .bundle-chip { min-height: 48px; padding: 6px 9px 7px; border-radius: 10px; }
   .bundle-chip span { font-size: 10px; letter-spacing: .08em; }
   .bundle-chip strong { font-size: 16px; }
@@ -1015,7 +1015,7 @@
   .attune-badge { font-size: 10.5px; padding: 2px 5px; }
   .attune-badge.is-pick { font-size: 10.5px; padding: 3px 7px; }
   .coach { font-size: 12.5px; padding: 8px 10px; margin-top: 8px; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .card { padding: 9px 8px 9px; border-radius: 12px; box-shadow: 2px 2px 0 rgba(7, 13, 29, .16); }
   .card h4 { font-size: 13px; }
   .card-eff { font-size: 12.5px; line-height: 1.32; }
@@ -1072,7 +1072,7 @@
   .play-footer { padding: 22px 0 28px; }
   .family-bar { padding: 10px 13px 0; }
   .family-bar-label { font-size: 11px; }
-  .family-options { gap: 6px; }
+  .family-options { gap: 8px; }
   .family-btn { padding: 7px 8px; min-height: 46px; border-radius: 10px; box-shadow: 2px 2px 0 var(--acc); }
   .family-name { font-size: 12px; }
   .family-sub { font-size: 11.5px; }
@@ -1096,11 +1096,11 @@
   .flow { padding: 10px 11px 0; }
   .turn-area { padding: 11px 11px 13px; }
   .attune-panel.is-locked .attune-grid { display: none; }
-  .attune-grid { gap: 6px; }
+  .attune-grid { gap: 8px; }
   .attune-btn { padding: 9px 8px 9px; }
   .attune-title { font-size: 13px; }
   .attune-desc { font-size: 12.5px; }
-  .cards { gap: 6px; }
+  .cards { gap: 8px; }
   .card { padding: 8px 7px 8px; }
   .card h4 { font-size: 13px; }
   .card-eff { font-size: 12.5px; }
@@ -1126,7 +1126,157 @@
   .play-hero h1 { text-shadow: 0 .02em 0 #3A78F2, 0 .04em 0 #7350E8, 0 .06em 0 #C43D8E, 0 .085em .06em rgba(1, 4, 12, .8), 0 0 .4em rgba(99, 230, 210, .14); }
   .recap-card { box-shadow: 3px 3px 0 var(--acc), 0 12px 22px -18px var(--acc); }
 }
+/* ---------- Reduce motion switch (play) ---------- */
+html[data-reduce-motion="true"] .play-orbit .ring,
+html[data-reduce-motion="true"] .play-hero-waves,
+html[data-reduce-motion="true"] .play-fan .pf-card,
+html[data-reduce-motion="true"] .attune-btn.is-wrong { animation: none !important; }
+html[data-reduce-motion="true"] .play-fan .pf-card { transition: none !important; }
+html[data-reduce-motion="true"] .meter i,
+html[data-reduce-motion="true"] .pips i { transition: none !important; }
+html[data-reduce-motion="true"] .attune-btn:hover:not(:disabled),
+html[data-reduce-motion="true"] .family-btn:hover,
+html[data-reduce-motion="true"] .btn:hover { transform: none !important; }
+
+/* Visible focus rings on dark play surfaces. */
+.play-hero :focus-visible,
+.share-invite-panel :focus-visible,
+.quick5-panel :focus-visible,
+.demo-share--result :focus-visible,
+.score-card :focus-visible,
+.shell-top :focus-visible,
+.hud :focus-visible { outline-color: var(--gold); }
+.result-main h2:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.end-form input[type=email]:focus-visible,
+.share-fallback-text:focus-visible,
+.demo-share-text:focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 2px !important; }
+
+/* ---------- High contrast mode (play) ---------- */
+html[data-contrast="high"] .play-edition,
+html[data-contrast="high"] .play-edition span { color: #FFE066 !important; }
+html[data-contrast="high"] .play-hero h1,
+html[data-contrast="high"] .play-hero h1 .play-name { color: #fff !important; }
+html[data-contrast="high"] .play-hero h1 .play-hook > span { color: #FFE066 !important; }
+html[data-contrast="high"] .play-hero .lead { color: #fff !important; }
+html[data-contrast="high"] .play-hero .lead strong { color: #FFE066 !important; }
+html[data-contrast="high"] .play-facts li { background: #000 !important; border: 2px solid #fff !important; color: #fff !important; }
+html[data-contrast="high"] .play-facts strong { color: #FFE066 !important; }
+html[data-contrast="high"] .play-hero-meta,
+html[data-contrast="high"] .play-hero-note,
+html[data-contrast="high"] .play-bundles-label,
+html[data-contrast="high"] .play-bundles-label span { color: #fff !important; }
+html[data-contrast="high"] .play-hero-meta a { color: #FFE066 !important; }
+html[data-contrast="high"] .demo-shell { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .crew-tag { background: #8CFFEA !important; color: #000 !important; }
+html[data-contrast="high"] .shell-round,
+html[data-contrast="high"] .shell-round span:last-child,
+html[data-contrast="high"] .shell-crew { color: #fff !important; }
+html[data-contrast="high"] .shell-restart { background: #000 !important; color: #fff !important; border: 2px solid #fff !important; }
+html[data-contrast="high"] .shell-restart:hover { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .family-bar,
+html[data-contrast="high"] .flow { background: #fff !important; }
+html[data-contrast="high"] .family-bar-label { color: #000 !important; }
+html[data-contrast="high"] .flow li { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .flow li.is-current { background: #000 !important; color: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .flow li.is-current span { background: #FFE066 !important; color: #000 !important; }
+html[data-contrast="high"] .flow li.is-done { background: #E6FFF8 !important; color: #003D37 !important; border-color: #000 !important; }
+html[data-contrast="high"] .flow li.is-done span { background: #003D37 !important; color: #fff !important; }
+html[data-contrast="high"] .flow li.is-next { background: #fff !important; color: #000 !important; }
+html[data-contrast="high"] .flow li.is-next span { background: #F2F2F2 !important; color: #000 !important; }
+html[data-contrast="high"] .card-key { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .card-key .key-band { background: #F2F2F2 !important; }
+html[data-contrast="high"] .card-key .key-low { color: #0A3D91 !important; }
+html[data-contrast="high"] .card-key .key-mid { color: #4B2DB8 !important; }
+html[data-contrast="high"] .card-key .key-high { color: #8A235E !important; }
+html[data-contrast="high"] .phase-num { background: #000 !important; color: #FFE066 !important; }
+html[data-contrast="high"] .phase-desc,
+html[data-contrast="high"] .zone-hint,
+html[data-contrast="high"] .attune-desc,
+html[data-contrast="high"] .card-eff,
+html[data-contrast="high"] .result-lead,
+html[data-contrast="high"] .result-note,
+html[data-contrast="high"] .result-foot p,
+html[data-contrast="high"] .share-feedback,
+html[data-contrast="high"] .log-note,
+html[data-contrast="high"] .log-why,
+html[data-contrast="high"] .recap-head p:last-child,
+html[data-contrast="high"] .recap-card p,
+html[data-contrast="high"] .recap-foot p { color: #1F2430 !important; }
+html[data-contrast="high"] .attune-btn { background: #fff !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .attune-btn.is-chosen { background: #E6FFF8 !important; }
+html[data-contrast="high"] .attune-btn.is-dimmed { opacity: 1 !important; border-style: dashed !important; }
+html[data-contrast="high"] .attune-badge { background: #000 !important; color: #FFE066 !important; border: 1px solid #FFE066 !important; }
+html[data-contrast="high"] .attune-badge.is-pick { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .attune-btn.is-chosen::after { color: #003D37 !important; }
+html[data-contrast="high"] .attune-btn--harmony.is-chosen::after { color: #5C3B00 !important; }
+html[data-contrast="high"] .family-btn { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .family-btn.is-active { background: #000 !important; color: #fff !important; }
+html[data-contrast="high"] .family-btn.is-active .family-name { color: #FFE066 !important; }
+html[data-contrast="high"] .family-btn.is-active .family-sub { color: #fff !important; }
+
+html[data-contrast="high"] .play-fan .pf-card { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .play-fan .card-eff { color: #1F2430 !important; }
+html[data-contrast="high"] .cards .card { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .cards .card.is-target { background: #FFF3CC !important; border-color: #000 !important; }
+html[data-contrast="high"] .cards .card.is-dim { opacity: 1 !important; border-style: dashed !important; }
+html[data-contrast="high"] .cards .card.is-bought { opacity: 1 !important; filter: none !important; background: #F2F2F2 !important; border-style: dotted !important; }
+html[data-contrast="high"] .card-cost { background: #000 !important; color: #fff !important; }
+html[data-contrast="high"] .card-cost.is-free { background: #F2F2F2 !important; color: #000 !important; }
+html[data-contrast="high"] .btn-game:disabled { opacity: 1 !important; background: #E6E6E6 !important; color: #3A3A3A !important; border-color: #000 !important; }
+html[data-contrast="high"] .buy-area { background: #FFF3CC !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .buy-area .zone-hint { color: #000 !important; }
+html[data-contrast="high"] .hand-done { background: #fff !important; border-color: #000 !important; color: #000 !important; }
+html[data-contrast="high"] .log-panel { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .play-log li { background: #F7F7F7 !important; border-left-color: #000 !important; }
+html[data-contrast="high"] .log-gain .g-har { color: #5C3B00 !important; }
+html[data-contrast="high"] .log-gain .g-sig { color: #003D37 !important; }
+html[data-contrast="high"] .result-main .kicker,
+html[data-contrast="high"] .share-box .kicker,
+html[data-contrast="high"] .end-box .kicker,
+html[data-contrast="high"] .recap-head .kicker { background: #000 !important; color: #FFE066 !important; border-color: #000 !important; }
+html[data-contrast="high"] .share-box { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .share-preview { background: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .end-box { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .end-box p,
+html[data-contrast="high"] .end-box label,
+html[data-contrast="high"] .end-fine { color: #1F2430 !important; }
+html[data-contrast="high"] .end-box h3 { color: #000 !important; }
+html[data-contrast="high"] .end-form input,
+html[data-contrast="high"] .share-fallback-text,
+html[data-contrast="high"] .demo-share-text { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .end-form button { background: #000 !important; color: #fff !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .pack-prices li { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .end-more { color: #1F2430 !important; }
+html[data-contrast="high"] .end-fine a,
+html[data-contrast="high"] .end-more a,
+html[data-contrast="high"] .result-foot a,
+html[data-contrast="high"] .recap-links a { color: #0A3D91 !important; }
+html[data-contrast="high"] .share-invite .demo-share-feedback,
+html[data-contrast="high"] .demo-share--result .demo-share-feedback { color: #8CFFEA !important; }
+html[data-contrast="high"] .share-invite .demo-share-feedback.is-ok,
+html[data-contrast="high"] .demo-share--result .demo-share-feedback.is-ok { color: #FFE066 !important; }
+html[data-contrast="high"] .demo-share-fallback label { color: #fff !important; }
+html[data-contrast="high"] .quick5-lead { color: #fff !important; }
+html[data-contrast="high"] .quick5-stamp { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .quick5-steps li { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .quick5-steps strong { color: #000 !important; }
+html[data-contrast="high"] .quick5-num { background: #000 !important; color: #FFE066 !important; border: 1px solid #000 !important; }
+html[data-contrast="high"] .quick5-start { background: #8CFFEA !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .quick5-order,
+html[data-contrast="high"] .quick5-pack { background: #000 !important; color: #FFE066 !important; border-color: #FFE066 !important; }
+html[data-contrast="high"] .quick5-order:hover,
+html[data-contrast="high"] .quick5-pack:hover { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .quick5-note { color: #fff !important; }
+html[data-contrast="high"] .recap-card { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .play-footer a,
+html[data-contrast="high"] .play-footer p { color: #fff !important; }
+html[data-contrast="high"] .play-footer strong { color: #FFE066 !important; }
+html[data-contrast="high"] .play-hero .btn-ghost { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html[data-contrast="high"] .share-invite-panel .btn-primary,
+html[data-contrast="high"] .demo-share--result .btn-primary,
+html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !important; color: #000 !important; border-color: #FFE066 !important; }
 </style>
+<script src="a11y.js"></script>
 </head>
 <body class="play-page">
 <a class="skip" href="#game">Skip to the demo</a>
@@ -1165,6 +1315,22 @@
     </nav>
   </div>
 </header>
+
+<div class="a11y-bar" role="region" aria-label="Display settings">
+  <div class="wrap a11y-bar-inner">
+    <span class="a11y-bar-label">Display</span>
+    <div class="a11y-switches">
+      <button type="button" class="a11y-switch" id="motion-toggle" role="switch" aria-checked="false" data-a11y-switch="motion">
+        <span class="a11y-switch-box" aria-hidden="true"></span>
+        <span>Reduce motion</span>
+      </button>
+      <button type="button" class="a11y-switch" id="contrast-toggle" role="switch" aria-checked="false" data-a11y-switch="contrast">
+        <span class="a11y-switch-box" aria-hidden="true"></span>
+        <span>High contrast</span>
+      </button>
+    </div>
+  </div>
+</div>
 
 <main id="main">
 <section class="play-hero">
@@ -1237,7 +1403,7 @@
           See the bundles from $9
         </a>
       </div>
-      <div class="play-bundles" aria-label="Paid packs">
+      <div class="play-bundles" role="group" aria-label="Paid packs">
         <span class="play-bundles-label">Full game PDFs <span>68 PDFs · 392 pages</span></span>
         <div class="play-bundle-row">
           <a class="bundle-chip bundle-chip--crew" href="index.html#tiers"><span>CREW</span><strong>$9</strong></a>
@@ -1423,7 +1589,7 @@
   <div class="wrap">
     <div class="demo-shell" id="demo-shell">
       <div class="shell-top">
-        <div class="shell-round" aria-label="Round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
+        <div class="shell-round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
         <div class="shell-crew"><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
         <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
       </div>
@@ -1794,7 +1960,7 @@
     var cost = el("span", "card-cost" + (c.cost === null || c.cost === undefined ? " is-free" : ""));
     if (c.cost === null || c.cost === undefined) {
       cost.textContent = "FREE";
-      cost.setAttribute("aria-label", "No Signal cost");
+      cost.appendChild(el("span", "sr-only", " no Signal cost"));
     } else {
       var num = document.createTextNode(String(c.cost));
       cost.appendChild(num);
@@ -2711,12 +2877,15 @@
   var gameLinks = document.querySelectorAll('a[href="#game"]');
   for (var gl = 0; gl < gameLinks.length; gl++) {
     gameLinks[gl].addEventListener("click", function (ev) {
-      if (!isSmallPhone()) return;
+      var firstControl = $("pick-crew");
+      if (!firstControl) return;
       ev.preventDefault();
-      revealPhaseTop();
+      if (isSmallPhone()) revealPhaseTop();
+      else scrollGameToTop();
       if (window.history && history.replaceState) {
         try { history.replaceState(null, "", "#game"); } catch (e) {}
       }
+      firstControl.focus({ preventScroll: true });
     });
   }
   var pickCrewBtn = $("pick-crew");

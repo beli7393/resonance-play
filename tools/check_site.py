@@ -29,6 +29,7 @@ REQUIRED = (
     "review.html",
     "shops.html",
     "thank-you.html",
+    "a11y.js",
     "site.css",
     "sw.js",
     "sitemap.xml",
@@ -687,6 +688,93 @@ def run_checks(root: Path | str = ROOT) -> dict:
             "no fee and no card",
         ):
             check(needle in fl, "DOCS", "free-listings.md is missing: " + needle)
+
+    # 16. Accessibility switches: Reduce motion and High contrast.
+    a11y_js = read("a11y.js") if (root / "a11y.js").is_file() else ""
+    for needle, label in (
+        ("resonance-reduce-motion", "Reduce motion storage key"),
+        ("resonance-high-contrast", "High contrast storage key"),
+        ("localStorage", "localStorage save/restore"),
+        ("data-reduce-motion", "data-reduce-motion attribute"),
+        ("data-contrast", "data-contrast attribute"),
+        ("ResonanceA11y", "ResonanceA11y API"),
+        ("motionOff", "motionOff helper"),
+        ("prefers-reduced-motion", "prefers-reduced-motion default"),
+        ("aria-checked", "aria-checked switch state"),
+    ):
+        check(needle in a11y_js, "A11Y", "a11y.js is missing the %s" % label)
+    for page in ("index.html", "play.html"):
+        html = texts.get(page, "")
+        check(
+            re.search(r'<script\s+src="a11y\.js"\s*>\s*</script>', html) is not None,
+            "A11Y",
+            page + ": does not load a11y.js",
+        )
+        bar = re.search(r'<div\b[^>]*class="a11y-bar"[^>]*>', html)
+        check(
+            bar is not None and 'role="region"' in bar.group(0) and 'aria-label="Display settings"' in bar.group(0),
+            "A11Y",
+            page + ": missing the Display settings landmark bar",
+        )
+        for sw_id, kind, label in (
+            ("motion-toggle", "motion", "Reduce motion"),
+            ("contrast-toggle", "contrast", "High contrast"),
+        ):
+            m = re.search(r'<button\b[^>]*id="%s"[^>]*>' % sw_id, html)
+            ok = False
+            if m:
+                tag = m.group(0)
+                ok = all(
+                    attr in tag
+                    for attr in (
+                        'type="button"',
+                        'role="switch"',
+                        'aria-checked="false"',
+                        'data-a11y-switch="%s"' % kind,
+                    )
+                )
+            check(ok, "A11Y", page + ": missing the %s switch button (id=%s)" % (label, sw_id))
+            check(
+                html.count('data-a11y-switch="%s"' % kind) == 1,
+                "A11Y",
+                page + ": expected exactly one %s switch" % label,
+            )
+        check(
+            'id="motion-toggle"' in html and 'id="contrast-toggle"' in html
+            and html.find('id="motion-toggle"') < html.find('id="contrast-toggle"'),
+            "A11Y",
+            page + ": Reduce motion switch must come before High contrast switch",
+        )
+    play_html = texts.get("play.html", "")
+    play_inline_css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", play_html, re.S | re.I))
+    for rel, source in (("site.css", css), ("index.html", inline_css), ("play.html", play_inline_css)):
+        check(
+            'html[data-reduce-motion="true"]' in source,
+            "A11Y",
+            rel + ': missing html[data-reduce-motion="true"] CSS rules',
+        )
+        check(
+            'html[data-contrast="high"]' in source,
+            "A11Y",
+            rel + ': missing html[data-contrast="high"] CSS rules',
+        )
+    check(
+        re.search(r"\.a11y-switch\s*\{[^}]*min-height:\s*44px", css, re.S) is not None,
+        "A11Y",
+        "site.css: .a11y-switch must be at least 44px high",
+    )
+    check(
+        re.search(r"\.a11y-switches\s*\{[^}]*gap:\s*8px", css, re.S) is not None,
+        "A11Y",
+        "site.css: .a11y-switches needs an 8px gap",
+    )
+    sw_core_match = re.search(r"var CORE = \[(.*?)\];", sw, re.S)
+    sw_core = re.findall(r'"([^"]*)"', sw_core_match.group(1)) if sw_core_match else []
+    check("a11y.js" in sw_core, "A11Y", "sw.js CORE list must include a11y.js")
+    hc_tokens = re.search(r'html\[data-contrast="high"\]\s*\{(.*?)\}', css, re.S)
+    hc_block = hc_tokens.group(1) if hc_tokens else ""
+    check("--gold: #FFE066" in hc_block, "A11Y", "high contrast amber token must stay #FFE066")
+    check("--mint: #8CFFEA" in hc_block, "A11Y", "high contrast mint token must stay #8CFFEA")
 
     # 15. Sitemap lists every indexable page and no noindex page.
     indexable = {rel for rel in html_files if "noindex" not in parsed[rel].robots.lower()}
