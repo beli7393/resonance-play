@@ -72,6 +72,28 @@ def make_site(root: Path) -> None:
         extra = links if rel == "index.html" else ""
         if rel == "press/launch-kit.html":
             extra = '<a href="resonance-launch-kit.zip">ZIP</a>'
+        if rel == "index.html":
+            extra += (
+                '<span id="tiers"></span>'
+                '<section class="hero"><p class="eyebrow"><span class="dot"></span>Cooperative</p>'
+                '<span class="hero-tier hero-tier--crew"><span>CREW</span><strong>$9</strong></span>'
+                '<span class="hero-tier hero-tier--architect"><span>ARCHITECT</span><strong>$15</strong></span>'
+                '<span class="hero-tier hero-tier--broadcast"><span>BROADCAST</span><strong>$25</strong></span>'
+                '<div class="hero-actions"><a class="btn" href="#tiers">Play</a></div></section>'
+                "<style>\n"
+                ".hero .hero-hook > span { display: block; white-space: nowrap; }\n"
+                ".hero .eyebrow { border-radius: 999px; }\n"
+                "@media (max-width: 640px) {\n"
+                "  .hero .hero-hook { font-size: clamp(24px, 7vw, 38px); }\n"
+                "  .hero-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }\n"
+                "  .hero-tier { min-width: 0; }\n"
+                "  .hero-tier span { font-size: 10px; letter-spacing: .08em; }\n"
+                "}\n"
+                "@media (max-width: 520px) {\n"
+                "  .hero .eyebrow { border-radius: 16px; }\n"
+                "}\n"
+                "</style>"
+            )
         if rel == "order.html":
             extra += "CREW $9 ARCHITECT $15 BROADCAST $25 " + C.EMAIL
             extra += " Resonance_CREW_v1.0.zip Resonance_ARCHITECT_v1.0.zip Resonance_BROADCAST_v1.0.zip "
@@ -80,7 +102,8 @@ def make_site(root: Path) -> None:
             extra += '<script src="%spayment-config.js"></script>' % depth
         (root / rel).write_text(page(depth, extra), encoding="utf-8")
     (root / "site.css").write_text(
-        '@font-face { src: url("fonts/unbounded-latin.woff2") format("woff2"); }\nbody { color: #000; }\n',
+        '@font-face { src: url("fonts/unbounded-latin.woff2") format("woff2"); }\nbody { color: #000; }\n'
+        '@media (max-width: 640px) { .hero-actions .btn { width: 100%; } }\n',
         encoding="utf-8",
     )
     (root / "sw.js").write_text(
@@ -202,6 +225,39 @@ class CheckSiteTests(unittest.TestCase):
         messages = " ".join(error["message"] for error in result["errors"])
         self.assertIn("ZIP", self.codes(result))
         self.assertIn("README.txt", messages)
+
+    def test_hero_phone_hook_wrap_detected(self) -> None:
+        path = self.root / "index.html"
+        path.write_text(
+            path.read_text(encoding="utf-8").replace(
+                "font-size: clamp(24px, 7vw, 38px);", "font-size: clamp(26px, 8.4vw, 38px);"
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        messages = " ".join(error["message"] for error in result["errors"])
+        self.assertIn("HERO-PHONE", self.codes(result))
+        self.assertIn("360 px", messages)
+        self.assertIn("390 px", messages)
+        self.assertNotIn("640 px", messages)
+
+    def test_hero_phone_chip_and_stack_rules_detected(self) -> None:
+        path = self.root / "index.html"
+        text = path.read_text(encoding="utf-8")
+        text = text.replace("white-space: nowrap;", "")
+        text = text.replace("min-width: 0;", "")
+        path.write_text(text, encoding="utf-8")
+        css = self.root / "site.css"
+        css.write_text(
+            css.read_text(encoding="utf-8").replace(".hero-actions .btn { width: 100%; }", ""),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        messages = " ".join(error["message"] for error in result["errors"])
+        self.assertIn("HERO-PHONE", self.codes(result))
+        self.assertIn("nowrap", messages)
+        self.assertIn("shrinkable columns", messages)
+        self.assertIn("stacked full width", messages)
 
     def test_unused_asset_detected(self) -> None:
         (self.root / "art").mkdir(exist_ok=True)

@@ -346,6 +346,118 @@ def run_checks(root: Path | str = ROOT) -> dict:
         unused.append(rel)
     check(not unused, "UNUSED", "unused assets: " + ", ".join(unused))
 
+    # 11. Home hero at phone widths (360, 390, 640 px).
+    # Static checks on HTML and CSS: no browser is needed. Widths use
+    # conservative glyph estimates for Unbounded and Instrument Sans.
+    index_html = texts.get("index.html", "")
+    inline_css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", index_html, re.S | re.I))
+    home_css = inline_css + "\n" + css
+
+    def media_blocks(source: str, width: int) -> str:
+        chunks = []
+        for m in re.finditer(r"@media\s*\(\s*max-width\s*:\s*(\d+)px\s*\)\s*\{", source):
+            if int(m.group(1)) < width:
+                continue
+            depth = 1
+            i = m.end()
+            while i < len(source) and depth:
+                if source[i] == "{":
+                    depth += 1
+                elif source[i] == "}":
+                    depth -= 1
+                i += 1
+            chunks.append(source[m.end():i - 1])
+        return "\n".join(chunks)
+
+    def active_css(width: int) -> str:
+        return home_css + "\n" + media_blocks(home_css, width)
+
+    def rule_bodies(source: str, selector: str) -> list[str]:
+        pattern = r"(?:^|[}{])\s*" + re.escape(selector) + r"\s*\{([^}]*)\}"
+        return re.findall(pattern, source, re.S)
+
+    def last_prop(source: str, selector: str, prop: str) -> str:
+        value = ""
+        for body in rule_bodies(source, selector):
+            for m in re.finditer(r"(?:^|;)\s*" + re.escape(prop) + r"\s*:\s*([^;]+)", body):
+                value = m.group(1).strip()
+        return value
+
+    def px_value(value: str, width: int) -> float:
+        m = re.match(r"clamp\(\s*([\d.]+)px\s*,\s*([\d.]+)vw\s*,\s*([\d.]+)px\s*\)", value)
+        if m:
+            low, vw, high = (float(x) for x in m.groups())
+            return max(low, min(vw * width / 100.0, high))
+        m = re.match(r"([\d.]+)px$", value)
+        return float(m.group(1)) if m else 0.0
+
+    hero_tiers_ok = all(
+        needle in index_html
+        for needle in ("hero-tier--crew", "hero-tier--architect", "hero-tier--broadcast", "$9", "$15", "$25")
+    )
+    check(
+        hero_tiers_ok,
+        "HERO-PHONE",
+        "index.html hero is missing one of the three bundle chips (CREW $9, ARCHITECT $15, BROADCAST $25)",
+    )
+    for width in (360, 390, 640):
+        source = active_css(width)
+        avail = width - 36.0  # .wrap has 18 px side padding at phone widths
+        font_px = px_value(last_prop(source, ".hero .hero-hook", "font-size"), width)
+        hook_px = 17 * 0.70 * font_px  # "SURVIVE THE WAVE." with letter-spacing
+        check(
+            font_px > 0 and hook_px <= avail,
+            "HERO-PHONE",
+            "index.html hero at %d px: hook line does not fit on one line "
+            "(font %.1f px, estimated %.0f px > %.0f px available)" % (width, font_px, hook_px, avail),
+        )
+        check(
+            "nowrap" in last_prop(source, ".hero .hero-hook > span", "white-space"),
+            "HERO-PHONE",
+            "index.html hero at %d px: .hero .hero-hook > span has no white-space: nowrap guard" % width,
+        )
+        tiers_css = " ".join(rule_bodies(source, ".hero-tiers"))
+        chip_css = " ".join(rule_bodies(source, ".hero-tier"))
+        check(
+            "repeat(3, minmax(0, 1fr))" in tiers_css and "min-width: 0" in chip_css,
+            "HERO-PHONE",
+            "index.html hero at %d px: bundle chips are not three equal shrinkable columns" % width,
+        )
+        chip_font = px_value(last_prop(source, ".hero-tier span", "font-size"), width)
+        ls_m = re.match(r"([\d.]+)em$", last_prop(source, ".hero-tier span", "letter-spacing"))
+        ls_em = float(ls_m.group(1)) if ls_m else 0.0
+        label_px = 9 * (0.72 + ls_em) * chip_font  # "ARCHITECT" in Unbounded 600
+        chip_inner = (width - 36.0 - 16.0) / 3.0 - 18.0 - 2.0
+        check(
+            chip_font > 0 and label_px <= chip_inner,
+            "HERO-PHONE",
+            "index.html hero at %d px: ARCHITECT chip label overflows its column "
+            "(estimated %.0f px > %.0f px)" % (width, label_px, chip_inner),
+        )
+        actions_ok = any("width: 100%" in body for body in rule_bodies(source, ".hero-actions .btn"))
+        check(
+            actions_ok,
+            "HERO-PHONE",
+            "index.html hero at %d px: hero buttons are not stacked full width" % width,
+        )
+        if width < 520:
+            radius_raw = last_prop(source, ".hero .eyebrow", "border-radius")
+            radius_m = re.match(r"([\d.]+)px$", radius_raw)
+            radius_ok = radius_m is not None and float(radius_m.group(1)) <= 20.0
+            check(
+                radius_ok,
+                "HERO-PHONE",
+                "index.html hero at %d px: wrapped eyebrow has no small border-radius (got %s)"
+                % (width, radius_raw or "unset"),
+            )
+        else:
+            eyebrow_px = 91 * 0.50 * 12.0 + 22.0
+            check(
+                eyebrow_px <= avail,
+                "HERO-PHONE",
+                "index.html hero at %d px: eyebrow text does not fit on one line" % width,
+            )
+
     return {"checks": checks, "errors": errors}
 
 
