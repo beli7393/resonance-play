@@ -61,25 +61,24 @@ A11Y_BAR = (
 )
 DAILY_JS_FIXTURE = (
     'var STREAK_KEY = "resonance-streak";\n'
+    'var MISSION_BEST_KEY = "resonance-mission-bests";\n'
+    'var THEME_IDS = ["speed", "defence", "combo", "risk"];\n'
+    'var THEMES = [{ id: "speed", label: "Speed" }, { id: "defence", label: "Defence" }, { id: "combo", label: "Combo" }, { id: "risk", label: "Risk" }];\n'
     'var STARTER_MISSIONS = [\n'
-    '  {\n'
-    '    id: "crew-watch",\n'
-    '    title: "Helmsman Watch",\n'
-    '    task: "Win as CREW (Helmsman) with 70 Harmony.",\n'
-    '    starter: true,\n'
-    '    family: "crew",\n'
-    '    finalAttune: null\n'
-    '  },\n'
-    '  {\n'
-    '    id: "architect-watch",\n'
-    '    title: "Astronomer Watch",\n'
-    '    task: "Win as ARCHITECT (Astronomer) with 70 Harmony.",\n'
-    '    starter: true,\n'
-    '    family: "architect",\n'
-    '    finalAttune: null\n'
-    '  }\n'
+    '  { id: "flash-finish", title: "Flash Finish", task: "Win.", theme: "speed", starter: true, family: null, finalAttune: null },\n'
+    '  { id: "signal-finish", title: "Signal Finish", task: "Win.", theme: "speed", starter: true, family: null, finalAttune: "signal" },\n'
+    '  { id: "helmsman-dash", title: "Helmsman Dash", task: "Win.", theme: "speed", starter: true, family: "crew", finalAttune: null },\n'
+    '  { id: "architect-watch", title: "Astronomer Watch", task: "Win.", theme: "defence", starter: true, family: "architect", finalAttune: null },\n'
+    '  { id: "crew-watch", title: "Helmsman Watch", task: "Win.", theme: "defence", starter: true, family: "crew", finalAttune: null },\n'
+    '  { id: "hold-line", title: "Hold the Line", task: "Win.", theme: "defence", starter: true, family: null, finalAttune: null },\n'
+    '  { id: "twin-current", title: "Twin Current", task: "Win.", theme: "combo", starter: true, family: "crew", finalAttune: null },\n'
+    '  { id: "star-lattice", title: "Star Lattice", task: "Win.", theme: "combo", starter: true, family: "architect", finalAttune: null },\n'
+    '  { id: "deep-chain", title: "Deep Chain", task: "Win.", theme: "combo", starter: true, family: null, finalAttune: null },\n'
+    '  { id: "harmony-finish", title: "Harmony Finish", task: "Win.", theme: "risk", starter: true, family: null, finalAttune: "harmony" },\n'
+    '  { id: "calm-nerves", title: "Calm Nerves", task: "Win.", theme: "risk", starter: true, family: "crew", finalAttune: "harmony" },\n'
+    '  { id: "narrow-edge", title: "Narrow Edge", task: "Win.", theme: "risk", starter: true, family: "architect", finalAttune: "signal" }\n'
     '];\n'
-    'var STARTER_MISSION_IDS = ["crew-watch", "architect-watch"];\n'
+    'var STARTER_MISSION_IDS = ["flash-finish", "signal-finish", "helmsman-dash", "architect-watch", "crew-watch", "hold-line", "twin-current", "star-lattice", "deep-chain", "harmony-finish", "calm-nerves", "narrow-edge"];\n'
     'var FREE_DEMO_CARD_CODES = ["H1", "B01"];\n'
     'function guardStarterMission(candidate) {\n'
     '  if (STARTER_MISSION_IDS.indexOf(candidate) === -1) return null;\n'
@@ -88,13 +87,21 @@ DAILY_JS_FIXTURE = (
     'function missionUsesPaidContent(mission) { return !!mission && mission.starter === true; }\n'
     'function missionForDate(dateKey) { return STARTER_MISSIONS[dateSeed(dateKey) % STARTER_MISSION_IDS.length]; }\n'
     '// Math.imul evaluateMission recordPlay displayStreak lastPlayed countdownText formatDateLabel\n'
+    '// themeForDate sanitizeMissionBests readMissionBests writeMissionBests recordMissionBest formatMissionBest blueskyShareText discordShareText\n'
 )
 DAILY_HTML = (
     '<section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">'
+    '<span id="daily-theme">Speed week</span>'
     '<time id="daily-date" datetime=""></time><h2 id="daily-title">Daily</h2>'
     '<p id="daily-task">Win as CREW.</p><span id="daily-status">Free starter mission</span>'
-    '<span id="daily-countdown"></span><p id="daily-streak"></p><p id="daily-return"></p></section>'
+    '<span id="daily-countdown"></span><p id="daily-streak"></p>'
+    '<p class="daily-best" id="daily-best">Personal best: none yet.</p>'
+    '<p id="daily-return"></p>'
+    '<a class="btn btn-outline btn-sm" id="share-bluesky-btn" href="https://bsky.app/intent/compose?text=" target="_blank" rel="noopener">Share on Bluesky</a>'
+    '<button class="btn btn-outline btn-sm" id="share-discord-btn" type="button">Copy Discord text</button>'
+    '</section>'
     '<p class="daily-result" id="res-daily"></p>'
+    '<p class="result-best" id="res-best">Personal best: none yet.</p>'
 )
 NODE = shutil.which("node")
 PRESS_KIT_TEXT = """# Resonance press kit
@@ -201,8 +208,12 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
         if rel == "play.html":
             head_extra += (
                 ' .daily-mission { background: #070D1D; }'
+                ' .daily-best { color: #BFE9E2; }'
+                ' .result-best { color: #1F2430; }'
                 ' html[data-contrast="high"] .daily-mission { background: #000 !important; }'
                 ' html[data-contrast="high"] .daily-result { background: #000 !important; }'
+                ' html[data-contrast="high"] .daily-best { color: #FFE066 !important; }'
+                ' html[data-contrast="high"] .result-best { color: #1F2430 !important; }'
             )
         head_extra += '</style>'
         if rel == "play.html":
@@ -299,7 +310,10 @@ def make_site(root: Path) -> None:
             extra += '<script id="demo-data" type="application/json">{"cards":{"H1":{},"B01":{}}}</script>'
             extra += (
                 '<script>/* ResonanceDaily daily.missionForDate daily.evaluateMission daily.recordPlay '
-                'daily.countdownText daily.streakText */\n'
+                'daily.countdownText daily.streakText daily.themeForDate daily.readMissionBests '
+                'daily.recordMissionBest daily.writeMissionBests daily.formatMissionBest '
+                'daily.blueskyShareText daily.discordShareText */\n'
+                'function updateBlueskyShareLink() { return "https://bsky.app/intent/compose?text="; }\n'
                 'function shareLineText() {\n'
                 '  return state.win.missionTitle + formatDateLabel;\n'
                 '  }\n'
@@ -717,8 +731,9 @@ class CheckSiteTests(unittest.TestCase):
     def test_daily_seed_shared_and_bounded(self) -> None:
         out = self.run_daily_js("""
           const seeded = [];
-          for (let d = 1; d <= 31; d++) {
-            const m = daily.missionForDate("2026-12-" + String(d).padStart(2, "0"));
+          for (let i = 0; i < 366; i++) {
+            const key = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
+            const m = daily.missionForDate(key);
             seeded.push(m && m.id);
           }
           const invalid = ["2026-02-30", "today", "2026-12-22?mission=deepsky", "", null].map(daily.missionForDate);
@@ -734,6 +749,8 @@ class CheckSiteTests(unittest.TestCase):
           const frozen = Object.isFrozen(daily.STARTER_MISSIONS) && Object.isFrozen(daily.STARTER_MISSIONS[0]);
           let pushFailed = false;
           try { daily.STARTER_MISSIONS.push({ id: "paid" }); } catch (e) { pushFailed = true; }
+          const byId = id => daily.STARTER_MISSIONS.find(m => m.id === id);
+          const base = { win: true, family: "crew", finalAttune: "signal", harmony: 70, dissonance: 6, score: 3, rounds: 7, bought: 6, chains: 22, finalTurnCards: 10, finalTurnHarmony: 26 };
           console.log(JSON.stringify({
             known: [20, 21, 22, 23].map(d => daily.missionForDate("2026-12-" + d).id),
             seedKnown: daily.dateSeed("2026-12-22"),
@@ -750,22 +767,22 @@ class CheckSiteTests(unittest.TestCase):
             frozen: frozen,
             pushFailed: pushFailed,
             countAfterPush: daily.STARTER_MISSIONS.length,
-            evalCrewPass: daily.evaluateMission(daily.missionForDate("2026-12-22"), { win: true, family: "crew", finalAttune: "signal", harmony: 70 }),
-            evalCrewFail: daily.evaluateMission(daily.missionForDate("2026-12-22"), { win: true, family: "architect", finalAttune: "signal", harmony: 70 }),
-            evalHarmonyPass: daily.evaluateMission(daily.missionForDate("2026-12-23"), { win: true, family: "crew", finalAttune: "harmony", harmony: 70 }),
-            evalHarmonyFail: daily.evaluateMission(daily.missionForDate("2026-12-23"), { win: true, family: "crew", finalAttune: "signal", harmony: 70 }),
-            evalLowHarmony: daily.evaluateMission(daily.missionForDate("2026-12-22"), { win: true, family: "crew", finalAttune: "signal", harmony: 69 }),
-            evalPaidMission: daily.evaluateMission({ id: "deepsky-watch", starter: true, family: "crew", finalAttune: null, title: "Deep Sky", task: "x" }, { win: true, family: "crew", finalAttune: "signal", harmony: 70 }),
+            evalCrewPass: daily.evaluateMission(byId("crew-watch"), base),
+            evalCrewFail: daily.evaluateMission(byId("crew-watch"), { ...base, family: "architect" }),
+            evalHarmonyPass: daily.evaluateMission(byId("harmony-finish"), { ...base, finalAttune: "harmony" }),
+            evalHarmonyFail: daily.evaluateMission(byId("harmony-finish"), base),
+            evalLowHarmony: daily.evaluateMission(byId("crew-watch"), { ...base, harmony: 69 }),
+            evalPaidMission: daily.evaluateMission({ id: "deepsky-watch", starter: true, family: "crew", finalAttune: null, title: "Deep Sky", task: "x" }, base),
             freeCards: daily.FREE_DEMO_CARD_CODES.length,
             paidCardInGuard: daily.FREE_DEMO_CARD_CODES.some(c => /^D[0-9]/.test(c))
           }));
         """)
-        self.assertEqual(out["known"], ["signal-finish", "architect-watch", "crew-watch", "harmony-finish"])
+        self.assertEqual(out["known"], ["helmsman-dash", "architect-watch", "crew-watch", "hold-line"])
         self.assertEqual(out["seedKnown"], 1176776296)
         self.assertTrue(out["seedRepeat"])
         self.assertTrue(out["seedDiffers"])
         self.assertTrue(out["repeatSame"])
-        self.assertEqual(out["allowed"], ["crew-watch", "architect-watch", "signal-finish", "harmony-finish"])
+        self.assertEqual(out["allowed"], ["flash-finish", "signal-finish", "helmsman-dash", "architect-watch", "crew-watch", "hold-line", "twin-current", "star-lattice", "deep-chain", "harmony-finish", "calm-nerves", "narrow-edge"])
         self.assertTrue(out["allAllowed"])
         self.assertTrue(out["coversAll"])
         self.assertEqual(out["invalid"], [None, None, None, None, None])
@@ -774,7 +791,7 @@ class CheckSiteTests(unittest.TestCase):
         self.assertEqual(out["paidFlags"], [True, True, True, True, True])
         self.assertTrue(out["frozen"])
         self.assertTrue(out["pushFailed"])
-        self.assertEqual(out["countAfterPush"], 4)
+        self.assertEqual(out["countAfterPush"], 12)
         self.assertTrue(out["evalCrewPass"])
         self.assertFalse(out["evalCrewFail"])
         self.assertTrue(out["evalHarmonyPass"])
@@ -974,6 +991,317 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("missing the daily countdown function", messages)
         self.assertIn("missing daily countdown", messages)
         self.assertIn("missing streak saving (daily.recordPlay)", messages)
+
+    def test_daily_new_missions_cannot_require_paid_card_or_pack(self) -> None:
+        out = self.run_daily_js("""
+          const outcomes = [
+            { win: true, family: "crew", finalAttune: "signal", harmony: 70, dissonance: 6, score: 3, rounds: 7, bought: 6, chains: 22, finalTurnCards: 10, finalTurnHarmony: 26,
+              cards: ["A1","A2","B01","B02","H1","H2","S03","S05","S06","S07","S09","S11","S12","S13","S14","S15","S17","S19","S22","S32","S33","S34","S36"] },
+            { win: true, family: "crew", finalAttune: "harmony", harmony: 70, dissonance: 6, score: 3, rounds: 7, bought: 6, chains: 21, finalTurnCards: 9, finalTurnHarmony: 26,
+              cards: ["A1","A2","B01","B02","H1","H2","S03","S05","S06","S07","S09","S11","S12","S13","S14","S15","S17","S19","S22","S32","S33","S34","S36"] },
+            { win: true, family: "architect", finalAttune: "signal", harmony: 70, dissonance: 6, score: 3, rounds: 7, bought: 6, chains: 25, finalTurnCards: 10, finalTurnHarmony: 19,
+              cards: ["A1","A2","B01","B02","H1","H2","S03","S05","S06","S07","S09","S11","S12","S13","S14","S15","S17","S19","S22","S32","S33","S34","S36"] },
+            { win: true, family: "architect", finalAttune: "harmony", harmony: 70, dissonance: 6, score: 3, rounds: 7, bought: 6, chains: 24, finalTurnCards: 9, finalTurnHarmony: 19,
+              cards: ["A1","A2","B01","B02","H1","H2","S03","S05","S06","S07","S09","S11","S12","S13","S14","S15","S17","S19","S22","S32","S33","S34","S36"] }
+          ];
+          const themeCounts = {};
+          const allowedKeys = ["id", "title", "task", "starter", "theme", "family", "finalAttune", "minFinalTurnCards", "minFinalTurnHarmony", "minChains", "maxDissonance"];
+          const summaries = daily.STARTER_MISSIONS.map(m => {
+            themeCounts[m.theme] = (themeCounts[m.theme] || 0) + 1;
+            return {
+              id: m.id,
+              theme: m.theme,
+              free: !daily.missionUsesPaidContent(m),
+              guarded: !!daily.guardStarterMission(m),
+              keysAllowed: Object.keys(m).every(k => allowedKeys.includes(k)),
+              cleanText: !/broadcast|deep\s*sky|paid|pack|campaign|template|unlock/i.test([m.id, m.title, m.task].join(" ")),
+              reachable: outcomes.some(o => daily.evaluateMission(m, o))
+            };
+          });
+          const outcomesOnFreeCards = outcomes.every(o => o.cards.every(c => daily.FREE_DEMO_CARD_CODES.includes(c)));
+          const base = daily.STARTER_MISSIONS[0];
+          const injected = [
+            Object.assign({}, base, { cards: ["D01"] }),
+            Object.assign({}, base, { pack: "broadcast" }),
+            Object.assign({}, base, { unlock: ["D01"] }),
+            Object.assign({}, base, { minCards: 1 })
+          ].map(m => daily.missionUsesPaidContent(m) && daily.guardStarterMission(m) === null);
+          console.log(JSON.stringify({
+            poolSize: daily.STARTER_MISSIONS.length,
+            ids: daily.STARTER_MISSIONS.map(m => m.id),
+            themeIds: daily.THEME_IDS,
+            themeCounts: themeCounts,
+            summaries: summaries,
+            outcomesOnFreeCards: outcomesOnFreeCards,
+            freeCardCount: daily.FREE_DEMO_CARD_CODES.length,
+            injected: injected,
+            poolVersion: daily.POOL_VERSION
+          }));
+        """)
+        self.assertEqual(out["poolSize"], 12)
+        self.assertEqual(len(set(out["ids"])), 12)
+        self.assertEqual(out["themeIds"], ["speed", "defence", "combo", "risk"])
+        self.assertEqual(out["themeCounts"], {"speed": 3, "defence": 3, "combo": 3, "risk": 3})
+        self.assertTrue({"crew-watch", "architect-watch", "signal-finish", "harmony-finish"}.issubset(set(out["ids"])))
+        for summary in out["summaries"]:
+            self.assertTrue(summary["free"], summary["id"])
+            self.assertTrue(summary["guarded"], summary["id"])
+            self.assertTrue(summary["keysAllowed"], summary["id"])
+            self.assertTrue(summary["cleanText"], summary["id"])
+            self.assertTrue(summary["reachable"], summary["id"])
+        self.assertTrue(out["outcomesOnFreeCards"])
+        self.assertEqual(out["freeCardCount"], 23)
+        self.assertEqual(out["injected"], [True, True, True, True])
+        self.assertEqual(out["poolVersion"], 2)
+
+    def test_daily_personal_best_saved_per_mission(self) -> None:
+        out = self.run_daily_js("""
+          let saved = {};
+          const mem = {
+            getItem(k) { return Object.prototype.hasOwnProperty.call(saved, k) ? saved[k] : null; },
+            setItem(k, v) { saved[k] = String(v); }
+          };
+          function setSaved(obj) {
+            saved = {};
+            Object.keys(obj).forEach(k => { saved[k] = typeof obj[k] === "string" ? obj[k] : JSON.stringify(obj[k]); });
+          }
+          setSaved({});
+          const key = daily.MISSION_BEST_KEY;
+          const fresh = daily.readMissionBests(mem);
+          const first = daily.writeMissionBests(mem, daily.recordMissionBest(fresh, "crew-watch", { score: 3, rounds: 7 }));
+          const keysAfterFirstWrite = Object.keys(saved).sort();
+          const firstStored = saved[key];
+          const readFirst = daily.readMissionBests(mem);
+          const improved = daily.recordMissionBest(readFirst, "crew-watch", { score: 4, rounds: 9 });
+          const fewer = daily.recordMissionBest(improved, "crew-watch", { score: 2, rounds: 6 });
+          const tie = daily.recordMissionBest(fewer, "crew-watch", { score: 4, rounds: 6 });
+          const other = daily.recordMissionBest(tie, "flash-finish", { score: 5, rounds: 7 });
+          const unknown = daily.recordMissionBest(other, "paid-mission", { score: 9, rounds: 1 });
+          const badResult = daily.recordMissionBest(other, "crew-watch", { score: "x", rounds: 5 });
+          setSaved({
+            [key]: {
+              "crew-watch": { score: 5, turns: 8 },
+              "not-a-mission": { score: 9, turns: 1 },
+              "flash-finish": { score: "x", turns: 2 },
+              "deep-chain": { score: 4, turns: 0 }
+            },
+            "resonance-streak": { lastPlayed: "2026-12-21", current: 3, best: 5 }
+          });
+          const beforeStreak = saved["resonance-streak"];
+          const sanitized = daily.readMissionBests(mem);
+          const writtenSanitized = daily.writeMissionBests(mem, sanitized);
+          const afterStreak = saved["resonance-streak"];
+          const readSanitized = JSON.parse(saved[key]);
+          saved = { [key]: "{bad json" };
+          const badJson = daily.readMissionBests(mem);
+          const throwing = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
+          const throwRead = daily.readMissionBests(throwing);
+          const throwWrite = daily.writeMissionBests(throwing, first);
+          console.log(JSON.stringify({
+            key: key,
+            separateKey: key !== daily.STREAK_KEY,
+            fresh: fresh,
+            first: first,
+            keysAfterFirstWrite: keysAfterFirstWrite,
+            firstStored: firstStored,
+            readFirst: readFirst,
+            improved: improved,
+            fewer: fewer,
+            tie: tie,
+            other: other,
+            unknown: unknown,
+            badResult: badResult,
+            sanitized: sanitized,
+            writtenSanitized: writtenSanitized,
+            beforeStreak: beforeStreak,
+            afterStreak: afterStreak,
+            readSanitized: readSanitized,
+            badJson: badJson,
+            throwRead: throwRead,
+            throwWrite: throwWrite,
+            textNone: daily.formatMissionBest(null, 9),
+            textFirst: daily.formatMissionBest({ score: 3, turns: 7 }, 9),
+            textTie: daily.formatMissionBest(tie["crew-watch"], 9),
+            textOneTurn: daily.formatMissionBest({ score: 9, turns: 1 }, 9)
+          }));
+        """)
+        self.assertEqual(out["key"], "resonance-mission-bests")
+        self.assertTrue(out["separateKey"])
+        self.assertEqual(out["fresh"], {})
+        self.assertEqual(out["first"], {"crew-watch": {"score": 3, "turns": 7}})
+        self.assertEqual(out["keysAfterFirstWrite"], ["resonance-mission-bests"])
+        self.assertEqual(json.loads(out["firstStored"]), out["first"])
+        self.assertEqual(out["readFirst"], out["first"])
+        self.assertEqual(out["improved"], {"crew-watch": {"score": 4, "turns": 7}})
+        self.assertEqual(out["fewer"], {"crew-watch": {"score": 4, "turns": 6}})
+        self.assertEqual(out["tie"], {"crew-watch": {"score": 4, "turns": 6}})
+        self.assertEqual(out["other"], {"crew-watch": {"score": 4, "turns": 6}, "flash-finish": {"score": 5, "turns": 7}})
+        self.assertEqual(out["unknown"], out["other"])
+        self.assertEqual(out["badResult"], out["other"])
+        self.assertEqual(out["sanitized"], {"crew-watch": {"score": 5, "turns": 8}})
+        self.assertEqual(out["writtenSanitized"], {"crew-watch": {"score": 5, "turns": 8}})
+        self.assertEqual(out["beforeStreak"], out["afterStreak"])
+        self.assertEqual(out["readSanitized"], out["sanitized"])
+        self.assertEqual(out["badJson"], {})
+        self.assertEqual(out["throwRead"], {})
+        self.assertEqual(out["throwWrite"], out["first"])
+        self.assertEqual(out["textNone"], "Personal best: none yet.")
+        self.assertEqual(out["textFirst"], "Personal best: 3/9 score · 7 turns")
+        self.assertEqual(out["textTie"], "Personal best: 4/9 score · 6 turns")
+        self.assertEqual(out["textOneTurn"], "Personal best: 9/9 score · 1 turn")
+
+    def test_daily_bluesky_and_discord_share_text(self) -> None:
+        out = self.run_daily_js("""
+          const url = "https://beli7393.github.io/resonance-play/play.html";
+          const pass = {
+            score: 3, scoreMax: 9, crewName: "Helmsman", familyLabel: "CREW",
+            harmony: 70, harmonyGoal: 70, dissonance: 6, dissonanceLimit: 9, rounds: 7,
+            missionTitle: "Helmsman Watch", missionPassed: true, dateLabel: "22 Dec 2026",
+            streakCurrent: 4, streakBest: 7
+          };
+          const fail = {
+            score: 1, scoreMax: 9, crewName: "Astronomer", familyLabel: "ARCHITECT",
+            harmony: 70, harmonyGoal: 70, dissonance: 8, dissonanceLimit: 9, rounds: 7,
+            missionTitle: "Astronomer Watch", missionPassed: false, dateLabel: "21 Dec 2026",
+            streakCurrent: 1, streakBest: 2
+          };
+          const noMission = {
+            score: 3, scoreMax: 9, crewName: "Helmsman", familyLabel: "CREW",
+            harmony: 70, harmonyGoal: 70, dissonance: 6, dissonanceLimit: 9, rounds: 7,
+            missionTitle: "", missionPassed: undefined, dateLabel: "",
+            streakCurrent: null, streakBest: null
+          };
+          const invalid = [null, {}, { score: 3 }, "x"].map(x => [daily.blueskyShareText(x, url), daily.discordShareText(x, url)]);
+          const badUrl = [daily.blueskyShareText(pass, "javascript:alert(1)"), daily.discordShareText(pass, "")];
+          console.log(JSON.stringify({
+            bluePass: daily.blueskyShareText(pass, url),
+            blueFail: daily.blueskyShareText(fail, url),
+            blueLong: daily.blueskyShareText(Object.assign({}, fail, { streakCurrent: 365, streakBest: 999 }), url),
+            blueNoMission: daily.blueskyShareText(noMission, url),
+            discordPass: daily.discordShareText(pass, url),
+            discordFail: daily.discordShareText(fail, url),
+            discordNoMission: daily.discordShareText(noMission, url),
+            invalid: invalid,
+            badUrl: badUrl
+          }));
+        """)
+        blue_pass = out["bluePass"]
+        blue_fail = out["blueFail"]
+        self.assertLessEqual(len(blue_pass), 300)
+        self.assertLessEqual(len(blue_fail), 300)
+        self.assertLessEqual(len(out["blueLong"]), 300)
+        self.assertIn("https://beli7393.github.io/resonance-play/play.html", blue_pass)
+        self.assertIn("https://beli7393.github.io/resonance-play/play.html", blue_fail)
+        self.assertIn("https://beli7393.github.io/resonance-play/play.html", out["blueLong"])
+        for piece in ("3/9", "Helmsman", "CREW", "70 Harmony", "6 Dissonance", "7 rounds", "Helmsman Watch", "PASSED", "4 days in a row, best 7"):
+            self.assertIn(piece, blue_pass)
+        for piece in ("1/9", "Astronomer", "ARCHITECT", "8 Dissonance", "NOT PASSED", "1 day in a row, best 2"):
+            self.assertIn(piece, blue_fail)
+        self.assertNotEqual(blue_pass, blue_fail)
+        self.assertNotIn("Daily starter mission", out["blueNoMission"])
+        self.assertNotIn("Streak", out["blueNoMission"])
+        self.assertIn("3/9", out["blueNoMission"])
+        discord_pass = out["discordPass"]
+        discord_fail = out["discordFail"]
+        self.assertTrue(discord_pass.startswith("**Resonance free solo demo**"))
+        self.assertIn("Score: **3/9**", discord_pass)
+        self.assertIn("Daily starter mission (22 Dec 2026): **Helmsman Watch - PASSED**", discord_pass)
+        self.assertIn("Streak: 4 days in a row (best 7)", discord_pass)
+        self.assertTrue(discord_fail.startswith("**Resonance free solo demo**"))
+        self.assertIn("Score: **1/9**", discord_fail)
+        self.assertIn("**Astronomer Watch - NOT PASSED**", discord_fail)
+        self.assertIn("Streak: 1 day in a row (best 2)", discord_fail)
+        self.assertNotEqual(discord_pass, discord_fail)
+        self.assertGreaterEqual(discord_pass.count("\n"), 3)
+        self.assertNotIn("Daily starter mission", out["discordNoMission"])
+        self.assertNotIn("Streak", out["discordNoMission"])
+        self.assertIn("https://beli7393.github.io/resonance-play/play.html", discord_pass)
+        for pair in out["invalid"]:
+            self.assertEqual(pair, ["", ""])
+        self.assertEqual(out["badUrl"], ["", ""])
+        low = " ".join([blue_pass, blue_fail, out["blueLong"], discord_pass, discord_fail, out["blueNoMission"], out["discordNoMission"]]).lower()
+        for word in ("hurry", "last chance", "limited time", "act now", "today only", "don't miss", "dont miss", "before it ends", "buy", "purchase", "paid"):
+            self.assertNotIn(word, low)
+
+    def test_daily_version_change_keeps_streak(self) -> None:
+        out = self.run_daily_js("""
+          let saved = { "resonance-streak": JSON.stringify({ lastPlayed: "2026-12-21", current: 4, best: 9 }) };
+          const mem = {
+            getItem(k) { return Object.prototype.hasOwnProperty.call(saved, k) ? saved[k] : null; },
+            setItem(k, v) { saved[k] = String(v); }
+          };
+          const beforeMission = daily.missionForDate("2026-12-21");
+          const newMission = daily.missionForDate("2026-12-22");
+          const before = daily.readStreak(mem);
+          const after = daily.recordPlay(before, "2026-12-22");
+          const written = daily.writeStreak(mem, after);
+          const storedAfterStreak = JSON.parse(saved[daily.STREAK_KEY]);
+          const streakRawAfterWrite = saved[daily.STREAK_KEY];
+          const bests = daily.writeMissionBests(mem, daily.recordMissionBest({}, newMission.id, { score: 3, rounds: 7 }));
+          const streakRawAfterBest = saved[daily.STREAK_KEY];
+          const bestsRead = daily.readMissionBests(mem);
+          const alive = daily.displayStreak(daily.readStreak(mem), "2026-12-22");
+          console.log(JSON.stringify({
+            poolVersion: daily.POOL_VERSION,
+            beforeMission: beforeMission.id,
+            newMission: newMission.id,
+            missionsDiffer: beforeMission.id !== newMission.id,
+            before: before,
+            after: after,
+            written: written,
+            storedAfterStreak: storedAfterStreak,
+            streakKeys: Object.keys(storedAfterStreak).sort(),
+            streakRawUnchangedByBest: streakRawAfterWrite === streakRawAfterBest,
+            bests: bestsRead,
+            alive: alive,
+            streakText: daily.streakText(daily.readStreak(mem), "2026-12-22")
+          }));
+        """)
+        self.assertEqual(out["poolVersion"], 2)
+        self.assertEqual(out["beforeMission"], "architect-watch")
+        self.assertEqual(out["newMission"], "crew-watch")
+        self.assertTrue(out["missionsDiffer"])
+        self.assertEqual(out["before"], {"lastPlayed": "2026-12-21", "current": 4, "best": 9})
+        self.assertEqual(out["after"], {"lastPlayed": "2026-12-22", "current": 5, "best": 9})
+        self.assertEqual(out["written"], out["after"])
+        self.assertEqual(out["storedAfterStreak"], out["after"])
+        self.assertEqual(out["streakKeys"], ["best", "current", "lastPlayed"])
+        self.assertTrue(out["streakRawUnchangedByBest"])
+        self.assertEqual(out["bests"], {"crew-watch": {"score": 3, "turns": 7}})
+        self.assertEqual(out["alive"], {"lastPlayed": "2026-12-22", "current": 5, "best": 9})
+        self.assertEqual(out["streakText"], "Days played in a row: 5 · Best streak: 9 days")
+
+    def test_daily_theme_best_and_share_ui_detected(self) -> None:
+        play = self.root / "play.html"
+        text = play.read_text(encoding="utf-8")
+        for needle in ('id="daily-theme"', 'id="daily-best"', 'id="res-best"', 'id="share-bluesky-btn"', 'id="share-discord-btn"'):
+            self.assertIn(needle, text)
+            text = text.replace(needle, needle.replace('id="', 'id="x-', 1))
+        for token in ("daily.themeForDate", "daily.readMissionBests", "daily.recordMissionBest", "daily.writeMissionBests", "daily.formatMissionBest", "daily.blueskyShareText", "daily.discordShareText"):
+            self.assertIn(token, text)
+            text = text.replace(token, token.split(".")[1] + "Gone")
+        text = text.replace(' target="_blank" rel="noopener"', ' target="_self"')
+        play.write_text(text, encoding="utf-8")
+        path = self.root / "daily.js"
+        dtext = path.read_text(encoding="utf-8")
+        self.assertIn("blueskyShareText", dtext)
+        dtext = dtext.replace("blueskyShareText", "bskyGone").replace("discordShareText", "chatGone")
+        path.write_text(dtext, encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("DAILY", self.codes(result))
+        for piece in (
+            "missing daily theme label",
+            "missing daily personal best",
+            "missing result personal best",
+            "missing Bluesky share button",
+            "missing Discord share button",
+            "Bluesky share button must open a new tab",
+            "Bluesky share text function",
+            "Discord share text function",
+        ):
+            self.assertIn(piece, messages)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

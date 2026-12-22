@@ -1296,8 +1296,10 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
 .daily-countdown { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: .01em; color: #BFE9E2; font-variant-numeric: tabular-nums; }
 .daily-mission-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .1); }
 .daily-streak { margin: 0; font-size: 12px; font-weight: 800; color: #fff; }
+.daily-best { margin: 0; font-size: 12px; font-weight: 700; color: #BFE9E2; }
 .daily-return { margin: 0; font-size: 12px; line-height: 1.4; color: #C8D3E6; }
 .daily-result { margin: 10px 0 0; padding: 9px 11px; border: 2px solid var(--ink); border-radius: 12px; background: #FFF3CC; color: #1F2430; font-size: 13px; font-weight: 700; line-height: 1.45; }
+.result-best { margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.45; color: #1F2430; }
 @media (max-width: 640px) {
   .daily-mission { padding: 11px 13px 12px; }
   .daily-mission-main { gap: 7px 12px; }
@@ -1306,8 +1308,9 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
   .daily-mission-side { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; max-width: 100%; min-width: 0; }
   .daily-countdown { font-size: 10.5px; min-width: 0; overflow-wrap: anywhere; }
   .daily-mission-meta { gap: 5px 12px; margin-top: 8px; padding-top: 8px; }
-  .daily-streak, .daily-return { font-size: 11.5px; }
+  .daily-streak, .daily-best, .daily-return { font-size: 11.5px; }
   .daily-result { font-size: 12.5px; padding: 8px 9px; }
+  .result-best { font-size: 12.5px; }
 }
 html[data-contrast="high"] .daily-mission { background: #000 !important; color: #fff !important; border-top-color: #fff !important; border-bottom-color: #fff !important; }
 html[data-contrast="high"] .daily-kicker { color: #fff !important; }
@@ -1320,9 +1323,11 @@ html[data-contrast="high"] .daily-chip.is-pass { background: #FFE066 !important;
 html[data-contrast="high"] .daily-chip.is-miss { background: #fff !important; color: #000 !important; }
 html[data-contrast="high"] .daily-countdown { color: #8CFFEA !important; }
 html[data-contrast="high"] .daily-streak { color: #fff !important; }
+html[data-contrast="high"] .daily-best { color: #FFE066 !important; }
 html[data-contrast="high"] .daily-mission-meta { border-top-color: #fff !important; }
 html[data-contrast="high"] .daily-result { background: #000 !important; border-color: #fff !important; color: #fff !important; }
 html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
+html[data-contrast="high"] .result-best { color: #1F2430 !important; }
 </style>
 <script src="daily.js"></script>
 <script src="a11y.js"></script>
@@ -1646,7 +1651,7 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
       <section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">
         <div class="daily-mission-main">
           <div class="daily-mission-copy">
-            <p class="daily-kicker">Daily starter mission · <time id="daily-date" datetime="">today</time></p>
+            <p class="daily-kicker">Daily starter mission · <span id="daily-theme">Speed week</span> · <time id="daily-date" datetime="">today</time></p>
             <h2 class="daily-title" id="daily-title">Today's starter mission</h2>
             <p class="daily-task" id="daily-task">Win as CREW (Helmsman) with 70 Harmony.</p>
           </div>
@@ -1657,6 +1662,7 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
         </div>
         <div class="daily-mission-meta">
           <p class="daily-streak" id="daily-streak">Days played in a row: 0 · Best streak: 0 days</p>
+          <p class="daily-best" id="daily-best">Personal best: none yet.</p>
           <p class="daily-return" id="daily-return">Come back tomorrow for a new starter mission. No signup, no pressure.</p>
         </div>
       </section>
@@ -1771,6 +1777,7 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
           <h2 id="result-title" tabindex="-1">You held the line.</h2>
           <p class="result-lead" id="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
           <p class="daily-result" id="res-daily">Daily starter mission: Helmsman Watch · PASSED · Days played in a row: 1 · Best streak: 1 day</p>
+          <p class="result-best" id="res-best">Personal best: none yet.</p>
           <div class="result-score-row">
             <div class="score-card">
               <span class="score-label">Final score</span>
@@ -1794,6 +1801,8 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
               <div class="share-actions">
                 <button class="btn btn-primary btn-sm" id="share-copy-btn" type="button">Copy result</button>
                 <button class="btn btn-outline btn-sm" id="share-btn" type="button">Share result</button>
+                <a class="btn btn-outline btn-sm" id="share-bluesky-btn" href="https://bsky.app/intent/compose?text=" target="_blank" rel="noopener">Share on Bluesky</a>
+                <button class="btn btn-outline btn-sm" id="share-discord-btn" type="button">Copy Discord text</button>
                 <a class="btn btn-outline btn-sm" id="share-img-btn" href="#" download="resonance-solo-result.png">Download square image</a>
               </div>
               <small class="share-feedback" id="share-feedback" role="status" aria-live="polite">Copy the line or save the 1080 × 1080 PNG. No signup needed.</small>
@@ -2348,6 +2357,7 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
         else { har += 1; reasons.push("Attune +1 Harmony"); }
       }
       if (chained) {
+        state.chains += 1;
         har += 1;
         reasons.push("Resonance +1 Harmony");
         if (c.char || c.csig || c.cdraw || c.cdamp) {
@@ -2383,6 +2393,7 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
 
     state.signal = signal;
     state.events = events;
+    state.finalTurnCards = events.length;
     state.finalTurnHarmony = turnHar;
     state.hand = hand;
 
@@ -2549,6 +2560,52 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
     return line;
   }
 
+  function shareResultFacts() {
+    if (!state.win) return null;
+    var fam = currentFamily();
+    return {
+      score: state.win.score,
+      scoreMax: data.score_base,
+      crewName: fam.crew_name,
+      familyLabel: fam.label,
+      harmony: state.win.harmony,
+      harmonyGoal: data.goal,
+      dissonance: state.win.dissonance,
+      dissonanceLimit: data.limit,
+      rounds: state.win.rounds,
+      missionTitle: state.win.missionTitle || "",
+      missionPassed: !!state.win.missionPassed,
+      dateLabel: state.win.date && daily ? daily.formatDateLabel(state.win.date) : "",
+      streakCurrent: state.win.streak ? state.win.streak.current : null,
+      streakBest: state.win.streak ? state.win.streak.best : null
+    };
+  }
+
+  function resultBlueskyText() {
+    var facts = shareResultFacts();
+    if (!facts || !daily || !daily.blueskyShareText) return "";
+    return daily.blueskyShareText(facts, SHARE_URL);
+  }
+
+  function resultDiscordText() {
+    var facts = shareResultFacts();
+    if (!facts || !daily || !daily.discordShareText) return "";
+    return daily.discordShareText(facts, SHARE_URL);
+  }
+
+  function updateBlueskyShareLink() {
+    var link = $("share-bluesky-btn");
+    if (!link) return;
+    var text = resultBlueskyText();
+    if (text) {
+      link.href = "https://bsky.app/intent/compose?text=" + encodeURIComponent(text);
+      link.removeAttribute("aria-disabled");
+    } else {
+      link.href = "#";
+      link.setAttribute("aria-disabled", "true");
+    }
+  }
+
   function setShareFeedback(text, ok) {
     var fb = $("share-feedback");
     if (!fb) return;
@@ -2605,6 +2662,25 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
       var ok = legacyCopyText(full);
       if (ok) hideShareFallback(); else setShareFallback(full);
       setShareFeedback(ok ? "Copied the result and link." : "Clipboard blocked. Select the text below and copy it.", ok);
+    }
+  }
+
+  function copyDiscordText() {
+    var text = resultDiscordText();
+    if (!text) return;
+    function done(ok) {
+      if (ok) {
+        hideShareFallback();
+        setShareFeedback("Copied the Discord text.", true);
+      } else {
+        setShareFallback(text);
+        setShareFeedback("Clipboard blocked. Select the text below and copy it.", false);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopyText(text)); });
+    } else {
+      done(legacyCopyText(text));
     }
   }
 
@@ -2881,6 +2957,17 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
     if (title) title.textContent = mission.title;
     var task = $("daily-task");
     if (task) task.textContent = mission.task;
+    var themeEl = $("daily-theme");
+    if (themeEl) {
+      var theme = daily.themeForDate ? daily.themeForDate(state.runDate) : null;
+      themeEl.textContent = theme ? theme.label + " week" : "";
+    }
+    var bestEl = $("daily-best");
+    if (bestEl) {
+      var bests = daily.readMissionBests ? daily.readMissionBests(safeStorage()) : {};
+      var best = bests && bests[mission.id] ? bests[mission.id] : null;
+      bestEl.textContent = daily.formatMissionBest ? daily.formatMissionBest(best, data.score_base) : "Personal best: none yet.";
+    }
     var chip = $("daily-status");
     if (chip) {
       chip.classList.remove("is-pass", "is-miss");
@@ -2929,11 +3016,20 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
         dissonance: state.dissonance,
         score: score,
         rounds: rounds,
-        bought: state.bought
+        bought: state.bought,
+        chains: state.chains,
+        finalTurnCards: state.finalTurnCards,
+        finalTurnHarmony: state.finalTurnHarmony
       });
     }
     var streakBefore = daily ? daily.readStreak(safeStorage()) : daily.freshStreak();
     var streakAfter = daily ? daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate)) : streakBefore;
+    var missionBest = null;
+    if (daily && mission) {
+      var bestsBefore = daily.readMissionBests(safeStorage());
+      var bestsAfter = daily.writeMissionBests(safeStorage(), daily.recordMissionBest(bestsBefore, mission.id, { score: score, rounds: rounds }));
+      missionBest = bestsAfter && bestsAfter[mission.id] ? bestsAfter[mission.id] : null;
+    }
     state.win = {
       harmony: state.harmony,
       dissonance: state.dissonance,
@@ -2944,6 +3040,7 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
       missionId: mission ? mission.id : "",
       missionTitle: mission ? mission.title : "",
       missionPassed: missionPassed,
+      missionBest: missionBest,
       date: state.runDate,
       streak: streakAfter
     };
@@ -2970,10 +3067,20 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
         dailyResult.hidden = true;
       }
     }
+    var bestResult = $("res-best");
+    if (bestResult) {
+      if (daily && mission && missionBest) {
+        bestResult.hidden = false;
+        bestResult.textContent = daily.formatMissionBest(missionBest, data.score_base);
+      } else {
+        bestResult.hidden = true;
+      }
+    }
     renderDailyMission(missionPassed);
     $("share-line").textContent = shareLineText();
     hideShareFallback();
-    setShareFeedback("Copy the line or save the 1080 × 1080 PNG. No signup needed.", false);
+    updateBlueskyShareLink();
+    setShareFeedback("Copy the line, share on Bluesky or Discord, or save the 1080 × 1080 PNG. No signup needed.", false);
     renderShareImage();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { if (state.phase === "result") renderShareImage(); });
@@ -2997,6 +3104,9 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
       array: fam.array_start.slice(),
       refills: fam.station_refills.slice(),
       bought: 0,
+      chains: 0,
+      finalTurnCards: 0,
+      finalTurnHarmony: 0,
       events: [],
       phase: "attune",
       attune: null,
@@ -3087,6 +3197,12 @@ html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
   if (shareCopyBtn) shareCopyBtn.addEventListener("click", copyShareText);
   var shareBtn = $("share-btn");
   if (shareBtn) shareBtn.addEventListener("click", shareResult);
+  var shareBlueskyBtn = $("share-bluesky-btn");
+  if (shareBlueskyBtn) shareBlueskyBtn.addEventListener("click", function (ev) {
+    if (shareBlueskyBtn.getAttribute("aria-disabled") === "true" || !resultBlueskyText()) ev.preventDefault();
+  });
+  var shareDiscordBtn = $("share-discord-btn");
+  if (shareDiscordBtn) shareDiscordBtn.addEventListener("click", copyDiscordText);
   var demoShares = document.querySelectorAll("[data-demo-share]");
   for (var ds = 0; ds < demoShares.length; ds++) {
     (function (root) {

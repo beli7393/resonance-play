@@ -807,14 +807,25 @@ def run_checks(root: Path | str = ROOT) -> dict:
     daily_js = read("daily.js") if (root / "daily.js").is_file() else ""
     for needle, label in (
         ('STREAK_KEY = "resonance-streak"', "streak storage key"),
+        ('MISSION_BEST_KEY = "resonance-mission-bests"', "mission best storage key"),
+        ("THEME_IDS", "weekly theme list"),
+        ("THEMES", "weekly theme labels"),
         ("STARTER_MISSIONS", "starter mission list"),
         ("STARTER_MISSION_IDS", "starter mission allowlist"),
         ("guardStarterMission", "starter mission guard"),
         ("missionUsesPaidContent", "paid-content guard"),
         ("FREE_DEMO_CARD_CODES", "free demo card allowlist"),
         ("Math.imul", "date seed hash"),
+        ("themeForDate", "theme date lookup"),
         ("missionForDate", "date mission lookup"),
         ("evaluateMission", "mission evaluation"),
+        ("sanitizeMissionBests", "mission best validation"),
+        ("readMissionBests", "mission best reader"),
+        ("writeMissionBests", "mission best writer"),
+        ("recordMissionBest", "mission best record function"),
+        ("formatMissionBest", "mission best display function"),
+        ("blueskyShareText", "Bluesky share text function"),
+        ("discordShareText", "Discord share text function"),
         ("recordPlay", "streak record function"),
         ("displayStreak", "streak display function"),
         ("lastPlayed", "streak last-played field"),
@@ -829,9 +840,16 @@ def run_checks(root: Path | str = ROOT) -> dict:
         ("fetch(", "must not fetch paid content"),
     ):
         check(banned not in daily_js, "DAILY", "daily.js %s: %s" % (reason, banned))
+    themes_match = re.search(r"THEME_IDS\s*=\s*\[(.*?)\];", daily_js, re.S)
+    theme_ids = re.findall(r'"([^"]+)"', themes_match.group(1)) if themes_match else []
+    check(
+        theme_ids == ["speed", "defence", "combo", "risk"],
+        "DAILY",
+        "daily.js weekly themes must be speed, defence, combo and risk in order",
+    )
     ids_match = re.search(r"STARTER_MISSION_IDS\s*=\s*\[(.*?)\];", daily_js, re.S)
     mission_ids = re.findall(r'"([^"]+)"', ids_match.group(1)) if ids_match else []
-    check(2 <= len(mission_ids) <= 6, "DAILY", "starter mission allowlist must hold a small fixed set (2 to 6)")
+    check(len(mission_ids) == 12, "DAILY", "starter mission allowlist must hold 12 missions (3 per theme)")
     missions_match = re.search(r"STARTER_MISSIONS\s*=\s*\[(.*?)\];", daily_js, re.S)
     missions_block = missions_match.group(1) if missions_match else ""
     mission_objects = re.findall(r'id:\s*"([^"]+)"', missions_block)
@@ -844,6 +862,13 @@ def run_checks(root: Path | str = ROOT) -> dict:
         bool(mission_ids) and missions_block.count("starter: true") == len(mission_ids),
         "DAILY",
         "every daily starter mission must be marked starter: true",
+    )
+    mission_themes = re.findall(r'theme:\s*"([^"]+)"', missions_block)
+    theme_counts = {theme: mission_themes.count(theme) for theme in theme_ids}
+    check(
+        len(mission_themes) == len(mission_ids) and bool(theme_ids) and all(theme_counts.get(theme) == 3 for theme in theme_ids),
+        "DAILY",
+        "each weekly theme (speed, defence, combo, risk) must have 3 starter missions",
     )
     guard_match = re.search(r"function guardStarterMission\(.*?\n  \}", daily_js, re.S)
     guard_body = guard_match.group(0) if guard_match else ""
@@ -874,24 +899,59 @@ def run_checks(root: Path | str = ROOT) -> dict:
     )
     for needle, label in (
         ('id="daily-mission"', "daily mission block"),
+        ('id="daily-theme"', "daily theme label"),
         ('id="daily-date"', "daily date"),
         ('id="daily-title"', "daily mission title"),
         ('id="daily-task"', "daily mission task"),
         ('id="daily-countdown"', "daily countdown"),
         ('id="daily-streak"', "daily streak"),
+        ('id="daily-best"', "daily personal best"),
         ('id="daily-return"', "return-tomorrow line"),
         ('id="res-daily"', "result daily mission line"),
+        ('id="res-best"', "result personal best"),
+        ('id="share-bluesky-btn"', "Bluesky share button"),
+        ('id="share-discord-btn"', "Discord share button"),
     ):
         check(needle in play_html, "DAILY", "play.html: missing %s (%s)" % (label, needle))
     check("ResonanceDaily" in play_html, "DAILY", "play.html: does not use the ResonanceDaily helper")
     for token, label in (
+        ("daily.themeForDate", "daily theme update"),
         ("daily.missionForDate", "mission date lookup"),
         ("daily.evaluateMission", "mission result check"),
+        ("daily.readMissionBests", "personal best read"),
+        ("daily.recordMissionBest", "personal best record"),
+        ("daily.writeMissionBests", "personal best saving"),
+        ("daily.formatMissionBest", "personal best display"),
+        ("daily.blueskyShareText", "Bluesky share text"),
+        ("daily.discordShareText", "Discord share text"),
         ("daily.recordPlay", "streak saving"),
         ("daily.countdownText", "countdown update"),
         ("daily.streakText", "streak display"),
     ):
         check(token in play_html, "DAILY", "play.html: missing %s (%s)" % (label, token))
+    bluesky_btn = re.search(r'<a[^>]*id="share-bluesky-btn"[^>]*>', play_html)
+    check(
+        bluesky_btn is not None
+        and 'target="_blank"' in bluesky_btn.group(0)
+        and 'rel="noopener"' in bluesky_btn.group(0),
+        "DAILY",
+        "play.html: Bluesky share button must open a new tab with rel=noopener",
+    )
+    check(
+        "https://bsky.app/intent/compose?text=" in play_html,
+        "DAILY",
+        "play.html: missing Bluesky compose link",
+    )
+    check(
+        re.search(r'<button[^>]*id="share-discord-btn"[^>]*>', play_html) is not None,
+        "DAILY",
+        "play.html: Discord share control must be a button",
+    )
+    check(
+        '"https://bsky.app/intent/compose?text="' in play_html or "https://bsky.app/intent/compose?text=" in play_html,
+        "DAILY",
+        "play.html: missing Bluesky compose URL",
+    )
     share_fn = re.search(r"function shareLineText\(\)\s*\{(.*?)\n  \}", play_html, re.S)
     check(
         share_fn is not None
@@ -910,6 +970,11 @@ def run_checks(root: Path | str = ROOT) -> dict:
     )
     check(".daily-mission" in play_inline_css, "DAILY", "play.html: missing daily mission styles")
     check(
+        ".daily-best" in play_inline_css and ".result-best" in play_inline_css,
+        "DAILY",
+        "play.html: missing personal best styles",
+    )
+    check(
         'html[data-contrast="high"] .daily-mission' in play_inline_css,
         "DAILY",
         "play.html: missing high contrast daily mission styles",
@@ -918,6 +983,12 @@ def run_checks(root: Path | str = ROOT) -> dict:
         'html[data-contrast="high"] .daily-result' in play_inline_css,
         "DAILY",
         "play.html: missing high contrast daily result styles",
+    )
+    check(
+        'html[data-contrast="high"] .daily-best' in play_inline_css
+        and 'html[data-contrast="high"] .result-best' in play_inline_css,
+        "DAILY",
+        "play.html: missing high contrast personal best styles",
     )
     sw_daily_match = re.search(r"var CORE = \[(.*?)\];", sw, re.S)
     sw_daily_core = re.findall(r'"([^"]*)"', sw_daily_match.group(1)) if sw_daily_match else []
