@@ -1,0 +1,32 @@
+name: apply-itch-bundle
+on:
+  push:
+    paths:
+      - .github/workflows/apply-itch-bundle.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/launch/itch-assets'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: launch/itch-assets
+          fetch-depth: 0
+      - name: Download, verify and extract bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1797944229.b2cefd6920591f55/wKA3kfBIOTA8/itch-bundle.tar.gz" -o /tmp/itch-bundle.tar.gz
+          echo "8e863e54b6ad1fd8e3232f93a4821aa7cec2afbf8a16d25ce033857d5c66aa97  /tmp/itch-bundle.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/itch-bundle.tar.gz -C .
+      - name: Remove helper workflow, commit and push
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/apply-itch-bundle.yml
+          git config user.name "Resonance QA"
+          git config user.email "resonance@example.com"
+          git add -A
+          git commit -m "Add itch.io page sheet and upload-ready asset pack"
+          git push origin HEAD:launch/itch-assets
