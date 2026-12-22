@@ -8,6 +8,7 @@ Run: python3 tools/check_site.py
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 import zipfile
@@ -29,6 +30,8 @@ REQUIRED = (
     "review.html",
     "shops.html",
     "thank-you.html",
+    "a11y.js",
+    "daily.js",
     "site.css",
     "sw.js",
     "sitemap.xml",
@@ -687,6 +690,213 @@ def run_checks(root: Path | str = ROOT) -> dict:
             "no fee and no card",
         ):
             check(needle in fl, "DOCS", "free-listings.md is missing: " + needle)
+
+    # 16. Accessibility switches: Reduce motion and High contrast.
+    a11y_js = read("a11y.js") if (root / "a11y.js").is_file() else ""
+    for needle, label in (
+        ("resonance-reduce-motion", "Reduce motion storage key"),
+        ("resonance-high-contrast", "High contrast storage key"),
+        ("localStorage", "localStorage save/restore"),
+        ("data-reduce-motion", "data-reduce-motion attribute"),
+        ("data-contrast", "data-contrast attribute"),
+        ("ResonanceA11y", "ResonanceA11y API"),
+        ("motionOff", "motionOff helper"),
+        ("prefers-reduced-motion", "prefers-reduced-motion default"),
+        ("aria-checked", "aria-checked switch state"),
+    ):
+        check(needle in a11y_js, "A11Y", "a11y.js is missing the %s" % label)
+    for page in ("index.html", "play.html"):
+        html = texts.get(page, "")
+        check(
+            re.search(r'<script\s+src="a11y\.js"\s*>\s*</script>', html) is not None,
+            "A11Y",
+            page + ": does not load a11y.js",
+        )
+        bar = re.search(r'<div\b[^>]*class="a11y-bar"[^>]*>', html)
+        check(
+            bar is not None and 'role="region"' in bar.group(0) and 'aria-label="Display settings"' in bar.group(0),
+            "A11Y",
+            page + ": missing the Display settings landmark bar",
+        )
+        for sw_id, kind, label in (
+            ("motion-toggle", "motion", "Reduce motion"),
+            ("contrast-toggle", "contrast", "High contrast"),
+        ):
+            m = re.search(r'<button\b[^>]*id="%s"[^>]*>' % sw_id, html)
+            ok = False
+            if m:
+                tag = m.group(0)
+                ok = all(
+                    attr in tag
+                    for attr in (
+                        'type="button"',
+                        'role="switch"',
+                        'aria-checked="false"',
+                        'data-a11y-switch="%s"' % kind,
+                    )
+                )
+            check(ok, "A11Y", page + ": missing the %s switch button (id=%s)" % (label, sw_id))
+            check(
+                html.count('data-a11y-switch="%s"' % kind) == 1,
+                "A11Y",
+                page + ": expected exactly one %s switch" % label,
+            )
+        check(
+            'id="motion-toggle"' in html and 'id="contrast-toggle"' in html
+            and html.find('id="motion-toggle"') < html.find('id="contrast-toggle"'),
+            "A11Y",
+            page + ": Reduce motion switch must come before High contrast switch",
+        )
+    play_html = texts.get("play.html", "")
+    play_inline_css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", play_html, re.S | re.I))
+    for rel, source in (("site.css", css), ("index.html", inline_css), ("play.html", play_inline_css)):
+        check(
+            'html[data-reduce-motion="true"]' in source,
+            "A11Y",
+            rel + ': missing html[data-reduce-motion="true"] CSS rules',
+        )
+        check(
+            'html[data-contrast="high"]' in source,
+            "A11Y",
+            rel + ': missing html[data-contrast="high"] CSS rules',
+        )
+    check(
+        re.search(r"\.a11y-switch\s*\{[^}]*min-height:\s*44px", css, re.S) is not None,
+        "A11Y",
+        "site.css: .a11y-switch must be at least 44px high",
+    )
+    check(
+        re.search(r"\.a11y-switches\s*\{[^}]*gap:\s*8px", css, re.S) is not None,
+        "A11Y",
+        "site.css: .a11y-switches needs an 8px gap",
+    )
+    sw_core_match = re.search(r"var CORE = \[(.*?)\];", sw, re.S)
+    sw_core = re.findall(r'"([^"]*)"', sw_core_match.group(1)) if sw_core_match else []
+    check("a11y.js" in sw_core, "A11Y", "sw.js CORE list must include a11y.js")
+    hc_tokens = re.search(r'html\[data-contrast="high"\]\s*\{(.*?)\}', css, re.S)
+    hc_block = hc_tokens.group(1) if hc_tokens else ""
+    check("--gold: #FFE066" in hc_block, "A11Y", "high contrast amber token must stay #FFE066")
+    check("--mint: #8CFFEA" in hc_block, "A11Y", "high contrast mint token must stay #8CFFEA")
+
+    # 17. Daily starter mission and device streak.
+    daily_js = read("daily.js") if (root / "daily.js").is_file() else ""
+    for needle, label in (
+        ('STREAK_KEY = "resonance-streak"', "streak storage key"),
+        ("STARTER_MISSIONS", "starter mission list"),
+        ("STARTER_MISSION_IDS", "starter mission allowlist"),
+        ("guardStarterMission", "starter mission guard"),
+        ("missionUsesPaidContent", "paid-content guard"),
+        ("FREE_DEMO_CARD_CODES", "free demo card allowlist"),
+        ("Math.imul", "date seed hash"),
+        ("missionForDate", "date mission lookup"),
+        ("evaluateMission", "mission evaluation"),
+        ("recordPlay", "streak record function"),
+        ("displayStreak", "streak display function"),
+        ("lastPlayed", "streak last-played field"),
+        ("countdownText", "daily countdown function"),
+        ("formatDateLabel", "daily date label function"),
+    ):
+        check(needle in daily_js, "DAILY", "daily.js is missing the %s" % label)
+    for banned, reason in (
+        ("Math.random", "must not use a random seed"),
+        ("location.search", "must not read a seed from the URL"),
+        ("URLSearchParams", "must not read a seed from the URL"),
+        ("fetch(", "must not fetch paid content"),
+    ):
+        check(banned not in daily_js, "DAILY", "daily.js %s: %s" % (reason, banned))
+    ids_match = re.search(r"STARTER_MISSION_IDS\s*=\s*\[(.*?)\];", daily_js, re.S)
+    mission_ids = re.findall(r'"([^"]+)"', ids_match.group(1)) if ids_match else []
+    check(2 <= len(mission_ids) <= 6, "DAILY", "starter mission allowlist must hold a small fixed set (2 to 6)")
+    missions_match = re.search(r"STARTER_MISSIONS\s*=\s*\[(.*?)\];", daily_js, re.S)
+    missions_block = missions_match.group(1) if missions_match else ""
+    mission_objects = re.findall(r'id:\s*"([^"]+)"', missions_block)
+    check(
+        bool(mission_ids) and sorted(mission_objects) == sorted(mission_ids),
+        "DAILY",
+        "daily.js STARTER_MISSIONS must match STARTER_MISSION_IDS exactly",
+    )
+    check(
+        bool(mission_ids) and missions_block.count("starter: true") == len(mission_ids),
+        "DAILY",
+        "every daily starter mission must be marked starter: true",
+    )
+    guard_match = re.search(r"function guardStarterMission\(.*?\n  \}", daily_js, re.S)
+    guard_body = guard_match.group(0) if guard_match else ""
+    check(
+        "STARTER_MISSION_IDS.indexOf" in guard_body and "missionUsesPaidContent" in guard_body,
+        "DAILY",
+        "guardStarterMission must enforce both the allowlist and the paid-content guard",
+    )
+    demo_match = re.search(r'<script id="demo-data" type="application/json">(.*?)</script>', play_html, re.S)
+    if check(demo_match is not None, "DAILY", "play.html is missing its demo-data JSON"):
+        try:
+            demo_data = json.loads(demo_match.group(1))
+        except ValueError:
+            check(False, "DAILY", "play.html demo-data JSON does not parse")
+            demo_data = {}
+        demo_codes = set((demo_data.get("cards") or {}).keys())
+        guard_codes_match = re.search(r"FREE_DEMO_CARD_CODES\s*=\s*\[(.*?)\];", daily_js, re.S)
+        guard_codes = set(re.findall(r'"([^"]+)"', guard_codes_match.group(1))) if guard_codes_match else set()
+        check(
+            bool(guard_codes) and guard_codes == demo_codes,
+            "DAILY",
+            "daily.js FREE_DEMO_CARD_CODES must match the free demo cards exactly",
+        )
+    check(
+        re.search(r'<script\s+src="daily\.js"\s*>\s*</script>', play_html) is not None,
+        "DAILY",
+        "play.html: does not load daily.js",
+    )
+    for needle, label in (
+        ('id="daily-mission"', "daily mission block"),
+        ('id="daily-date"', "daily date"),
+        ('id="daily-title"', "daily mission title"),
+        ('id="daily-task"', "daily mission task"),
+        ('id="daily-countdown"', "daily countdown"),
+        ('id="daily-streak"', "daily streak"),
+        ('id="daily-return"', "return-tomorrow line"),
+        ('id="res-daily"', "result daily mission line"),
+    ):
+        check(needle in play_html, "DAILY", "play.html: missing %s (%s)" % (label, needle))
+    check("ResonanceDaily" in play_html, "DAILY", "play.html: does not use the ResonanceDaily helper")
+    for token, label in (
+        ("daily.missionForDate", "mission date lookup"),
+        ("daily.evaluateMission", "mission result check"),
+        ("daily.recordPlay", "streak saving"),
+        ("daily.countdownText", "countdown update"),
+        ("daily.streakText", "streak display"),
+    ):
+        check(token in play_html, "DAILY", "play.html: missing %s (%s)" % (label, token))
+    share_fn = re.search(r"function shareLineText\(\)\s*\{(.*?)\n  \}", play_html, re.S)
+    check(
+        share_fn is not None
+        and "state.win.missionTitle" in share_fn.group(1)
+        and "formatDateLabel" in share_fn.group(1),
+        "DAILY",
+        "shareLineText must include the daily mission result and date",
+    )
+    image_fn = re.search(r"function renderShareImage\(\)\s*\{(.*?)\n  \}", play_html, re.S)
+    check(
+        image_fn is not None
+        and "state.win.missionTitle" in image_fn.group(1)
+        and "state.win.missionPassed" in image_fn.group(1),
+        "DAILY",
+        "renderShareImage must include the daily mission result",
+    )
+    check(".daily-mission" in play_inline_css, "DAILY", "play.html: missing daily mission styles")
+    check(
+        'html[data-contrast="high"] .daily-mission' in play_inline_css,
+        "DAILY",
+        "play.html: missing high contrast daily mission styles",
+    )
+    check(
+        'html[data-contrast="high"] .daily-result' in play_inline_css,
+        "DAILY",
+        "play.html: missing high contrast daily result styles",
+    )
+    sw_daily_match = re.search(r"var CORE = \[(.*?)\];", sw, re.S)
+    sw_daily_core = re.findall(r'"([^"]*)"', sw_daily_match.group(1)) if sw_daily_match else []
+    check("daily.js" in sw_daily_core, "DAILY", "sw.js CORE list must include daily.js")
 
     # 15. Sitemap lists every indexable page and no noindex page.
     indexable = {rel for rel in html_files if "noindex" not in parsed[rel].robots.lower()}

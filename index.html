@@ -885,6 +885,28 @@ footer strong { color: var(--gold); }
   .hero .eyebrow { align-items: flex-start; border-radius: 16px; line-height: 1.35; }
   .hero .eyebrow .dot { margin-top: .35em; }
 }
+/* ---------- Reduce motion switch (home) ---------- */
+html[data-reduce-motion="true"] .hero-waves { animation: none !important; }
+html[data-reduce-motion="true"] .hero-art,
+html[data-reduce-motion="true"] .hero-orbit { animation: none !important; }
+html[data-reduce-motion="true"] .ticker { -webkit-mask-image: none; mask-image: none; }
+/* ---------- High contrast mode (home) ---------- */
+html[data-contrast="high"] .art-sticker--sampler { background: #8CFFEA !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .demo-ticket { background: #FFE066 !important; color: #000 !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .free-first { background: #8CFFEA !important; color: #000 !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .free-first strong,
+html[data-contrast="high"] .free-first-copy > span { color: #000 !important; }
+html[data-contrast="high"] .loop-num { background: #000 !important; color: #FFE066 !important; }
+html[data-contrast="high"] #game .loop-item:nth-child(4) .loop-num { color: #FFE066 !important; }
+html[data-contrast="high"] #game .stats { background: #000 !important; border-color: #fff !important; }
+html[data-contrast="high"] #game .stat span { color: #fff !important; }
+html[data-contrast="high"] #game .stat strong { color: #FFE066 !important; }
+html[data-contrast="high"] .play-step .play-num { background: #000 !important; color: #FFE066 !important; border: 1px solid #FFE066; }
+html[data-contrast="high"] .play-step .play-gain { background: #FFE066 !important; color: #000 !important; }
+html[data-contrast="high"] .hero-art .art-caption { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html[data-contrast="high"] .section-head h2::after,
+html[data-contrast="high"] .game-intro h2::after { display: none !important; }
+html[data-contrast="high"] .tiers-section .buy-teach a { color: #8CFFEA !important; }
 </style>
 <!--
   Resonance: one-page sales page.
@@ -910,6 +932,7 @@ footer strong { color: var(--gold); }
   order.html load payment-config.js. Steps: PAYMENT_STEPS.md.
   Never put paid files in public/.
 -->
+<script src="a11y.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -955,6 +978,22 @@ footer strong { color: var(--gold); }
     </nav>
   </div>
 </header>
+
+<div class="a11y-bar" role="region" aria-label="Display settings">
+  <div class="wrap a11y-bar-inner">
+    <span class="a11y-bar-label">Display</span>
+    <div class="a11y-switches">
+      <button type="button" class="a11y-switch" id="motion-toggle" role="switch" aria-checked="false" data-a11y-switch="motion">
+        <span class="a11y-switch-box" aria-hidden="true"></span>
+        <span>Reduce motion</span>
+      </button>
+      <button type="button" class="a11y-switch" id="contrast-toggle" role="switch" aria-checked="false" data-a11y-switch="contrast">
+        <span class="a11y-switch-box" aria-hidden="true"></span>
+        <span>High contrast</span>
+      </button>
+    </div>
+  </div>
+</div>
 
 <main id="main">
 <section class="hero">
@@ -1023,7 +1062,7 @@ footer strong { color: var(--gold); }
             Print the free 5-page demo
           </a>
         </div>
-        <div class="hero-tiers" aria-label="Pack prices">
+        <div class="hero-tiers" role="group" aria-label="Pack prices">
           <a class="hero-tier hero-tier--crew" href="#tiers"><span>CREW</span><strong>$9</strong></a>
           <a class="hero-tier hero-tier--architect" href="#tiers"><span>ARCHITECT</span><strong>$15</strong></a>
           <a class="hero-tier hero-tier--broadcast" href="#tiers"><span>BROADCAST</span><strong>$25</strong></a>
@@ -1914,9 +1953,18 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
   var fan = document.querySelector(".card-fan");
   var art = document.querySelector(".hero-art");
   if (!fan || !art) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function motionOff() {
+    if (window.ResonanceA11y && window.ResonanceA11y.motionOff) return window.ResonanceA11y.motionOff();
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  document.addEventListener("resonance:a11y-change", function () {
+    if (motionOff()) {
+      fan.style.setProperty("--ry", "0deg");
+      fan.style.setProperty("--rx", "0deg");
+    }
+  });
   art.addEventListener("pointermove", function (ev) {
-    if (ev.pointerType === "touch") return;
+    if (ev.pointerType === "touch" || motionOff()) return;
     var r = art.getBoundingClientRect();
     var x = (ev.clientX - r.left) / r.width - 0.5;
     var y = (ev.clientY - r.top) / r.height - 0.5;
