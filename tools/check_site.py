@@ -115,7 +115,7 @@ SHARE_IMAGES = (
 SHARE_SIZE = (1200, 630)
 TITLE_LEN = (20, 75)
 DESC_LEN = (50, 320)
-LAUNCH_DOCS = ("docs/launch/press-kit.md", "docs/launch/free-listings.md")
+LAUNCH_DOCS = ("docs/launch/press-kit.md", "docs/launch/free-listings.md", "docs/launch/payment-options.md")
 
 
 def jpeg_size(path: Path) -> tuple[int, int] | None:
@@ -418,6 +418,12 @@ def run_checks(root: Path | str = ROOT) -> dict:
         EMAIL,
         'id="order-form"',
         'id="after-payment"',
+        'id="order-pay-online"',
+        'id="order-pay-online-link"',
+        'id="order-email"',
+        '<section class="order-email-bar" id="order-email"',
+        "The buyer pays on the provider's page.",
+        "If the provider page does not load",
     ):
         check(needle in order, "ORDER", "order.html is missing: " + needle)
     for page in ORDER_PAGES:
@@ -651,7 +657,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
     for name in SHARE_IMAGES:
         check('src="../' + name + '"' in launch_kit, "SHARE", "press/launch-kit.html does not show share image " + name)
 
-    # 14. Launch docs: the one-page press kit and the free listings draft.
+    # 14. Launch docs: press kit, free listings draft and payment options.
     for doc in LAUNCH_DOCS:
         check((root / doc).is_file(), "DOCS", "missing launch doc: " + doc)
     press_kit_path = root / "docs/launch/press-kit.md"
@@ -690,6 +696,25 @@ def run_checks(root: Path | str = ROOT) -> dict:
             "no fee and no card",
         ):
             check(needle in fl, "DOCS", "free-listings.md is missing: " + needle)
+    payment_path = root / "docs/launch/payment-options.md"
+    if payment_path.is_file():
+        po = payment_path.read_text(encoding="utf-8", errors="replace")
+        for needle in (
+            "## 1. Ko-fi Shop",
+            "## 2. PayPal.Me link",
+            "## 3. Venmo business profile",
+            "## My pick",
+            "I would pick the Ko-fi Shop.",
+            "no monthly fee",
+            "5%",
+            "2.99%",
+            "1.9% + $0.10",
+            "automatic",
+            "ko-fi.com/pricing",
+            "paypal.com/us/business/paypal-business-fees",
+            "venmo.com/legal/fees",
+        ):
+            check(needle in po, "DOCS", "payment-options.md is missing: " + needle)
 
     # 16. Accessibility switches: Reduce motion and High contrast.
     a11y_js = read("a11y.js") if (root / "a11y.js").is_file() else ""

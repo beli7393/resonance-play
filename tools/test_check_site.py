@@ -139,6 +139,26 @@ text
 
 Links: https://beli7393.github.io/resonance-play/play.html and https://beli7393.github.io/resonance-play/order.html
 """
+PAYMENT_OPTIONS_TEXT = """# Free payment options
+
+Three routes with no monthly fee: Ko-fi Shop, PayPal.Me link and Venmo business profile.
+
+## 1. Ko-fi Shop
+
+5% fee. Digital files are automatic. https://ko-fi.com/pricing
+
+## 2. PayPal.Me link
+
+2.99% fee. No automatic delivery. https://www.paypal.com/us/business/paypal-business-fees
+
+## 3. Venmo business profile
+
+1.9% + $0.10 fee. US only. https://venmo.com/legal/fees
+
+## My pick
+
+I would pick the Ko-fi Shop. It sends digital files automatically.
+"""
 
 
 def jpeg_stub(width: int = 1200, height: int = 630) -> bytes:
@@ -292,6 +312,8 @@ def make_site(root: Path) -> None:
             extra += "CREW $9 ARCHITECT $15 BROADCAST $25 " + C.EMAIL
             extra += " Resonance_CREW_v1.0.zip Resonance_ARCHITECT_v1.0.zip Resonance_BROADCAST_v1.0.zip "
             extra += ' id="order-form" id="after-payment" '
+            extra += "The buyer pays on the provider's page. If the provider page does not load. "
+            extra += '<section class="order-email-bar" id="order-email"> id="order-pay-online" id="order-pay-online-link" '
         if rel in ("index.html", "order.html"):
             extra += '<script src="%spayment-config.js"></script>' % depth
         (root / rel).write_text(page(depth, rel, extra), encoding="utf-8")
@@ -326,6 +348,7 @@ def make_site(root: Path) -> None:
     docs.mkdir(parents=True, exist_ok=True)
     (docs / "press-kit.md").write_text(PRESS_KIT_TEXT, encoding="utf-8")
     (docs / "free-listings.md").write_text(FREE_LISTINGS_TEXT, encoding="utf-8")
+    (docs / "payment-options.md").write_text(PAYMENT_OPTIONS_TEXT, encoding="utf-8")
 
 
 class CheckSiteTests(unittest.TestCase):
@@ -421,6 +444,28 @@ class CheckSiteTests(unittest.TestCase):
         )
         result = self.run_check()
         self.assertIn("PAYMENT", self.codes(result))
+
+    def test_payment_options_doc_missing_pick_detected(self) -> None:
+        path = self.root / "docs/launch/payment-options.md"
+        path.write_text(
+            path.read_text(encoding="utf-8").replace("I would pick the Ko-fi Shop.", "Pick one."),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        self.assertIn("DOCS", self.codes(result))
+        self.assertIn("I would pick the Ko-fi Shop.", self.messages(result))
+
+    def test_order_provider_fallback_detected(self) -> None:
+        path = self.root / "order.html"
+        path.write_text(
+            path.read_text(encoding="utf-8").replace(
+                "If the provider page does not load", "If the payment page is slow"
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        self.assertIn("ORDER", self.codes(result))
+        self.assertIn("If the provider page does not load", self.messages(result))
 
     def test_order_tiers_detected(self) -> None:
         path = self.root / "order.html"
