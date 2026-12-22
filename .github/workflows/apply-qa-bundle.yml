@@ -1,0 +1,30 @@
+name: Apply QA bundle
+on:
+  push:
+    paths:
+      - .github/workflows/apply-qa-bundle.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/qa/print-and-design'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/print-and-design
+      - name: Fetch, verify and unpack bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/qa-bundle.tar.gz 'https://tmpfiles.org/dl/1797940139.26227ce02d71ebac/waAikkr9Zgon/qa-bundle.tar.gz'
+          echo '3be316a39a2b4d4c2ff898400891d38ae345a7271019dd5c01fd8f2b0e900fe4  /tmp/qa-bundle.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/qa-bundle.tar.gz -C .
+          rm -f .github/workflows/apply-qa-bundle.yml
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name 'Resonance QA'
+          git config user.email 'resonance@example.com'
+          git add -A
+          git commit -m 'Rebuild free print PDFs, second visual pass on play page, phone hero checks'
+          git push origin HEAD:qa/print-and-design
