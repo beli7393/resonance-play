@@ -1,0 +1,41 @@
+name: Notify MintPanel
+
+on:
+  workflow_run:
+    workflows: ["*"]
+    types: [completed]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    env:
+      MINTPANEL_WEBHOOK_URL: ${{ secrets.MINTPANEL_WEBHOOK_URL }}
+      MINTPANEL_BUS_TOKEN: ${{ secrets.MINTPANEL_BUS_TOKEN }}
+    steps:
+      - name: Send status to MintPanel
+        if: ${{ env.MINTPANEL_WEBHOOK_URL != '' }}
+        env:
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          STATUS: ${{ github.event.workflow_run.conclusion || 'pushed' }}
+          RUN_URL: ${{ github.event.workflow_run.html_url || '' }}
+          WF: ${{ github.event.workflow_run.name || 'push' }}
+        run: |
+          PAYLOAD=$(jq -n \
+            --arg repo "$REPO" \
+            --arg sha "$SHA" \
+            --arg event "$EVENT" \
+            --arg status "$STATUS" \
+            --arg run_url "$RUN_URL" \
+            --arg wf "$WF" \
+            '{repo: $repo, fromAgent: "github-actions", toAgent: "mintpanel", type: (if $status == "failure" then "alert" else "status" end), body: ($wf + ": " + $status + " (" + $sha[0:7] + ") " + $run_url), artifacts: (if $run_url != "" then [$run_url] else [] end), status: "open"}')
+          curl -fsSL -X POST "$MINTPANEL_WEBHOOK_URL" \
+            -H "Authorization: Bearer $MINTPANEL_BUS_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD"
