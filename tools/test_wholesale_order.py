@@ -104,6 +104,7 @@ def source_files_for(tiers: tuple[str, ...]) -> dict[str, Path]:
 
 
 class WholesaleOrderTests(unittest.TestCase):
+    @unittest.skipUnless(DOWNLOADS.is_dir(), "paid files are not in this repo")
     def test_example_order(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "vesper-games-2026-12-20"
@@ -251,6 +252,7 @@ class WholesaleOrderTests(unittest.TestCase):
             self.assertNotIn("\u2014", pdf_text)
             self.assertNotIn("\u2013", pdf_text)
 
+    @unittest.skipUnless(DOWNLOADS.is_dir(), "paid files are not in this repo")
     def test_single_tier_order_copies_only_its_zip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "architect-order"
@@ -425,6 +427,7 @@ class WholesaleOrderTests(unittest.TestCase):
                     self.assertEqual(result.stderr.strip(), message)
                     self.assertFalse(out_dir.exists())
 
+    @unittest.skipUnless(DOWNLOADS.is_dir(), "paid files are not in this repo")
     def test_existing_output_folder_refused(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "already-there"
