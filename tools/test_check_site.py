@@ -103,6 +103,32 @@ DAILY_HTML = (
     '<p class="daily-result" id="res-daily"></p>'
     '<p class="result-best" id="res-best">Personal best: none yet.</p>'
 )
+ANALYTICS_JS_FIXTURE = (
+    'var GA_MEASUREMENT_ID = "";\n'
+    '// home_view demo_start demo_finish daily_band_seen share_clicked bundle_card_seen order_page_open order_form_submitted itch_link_clicked\n'
+    '// https://www.googletagmanager.com/gtag/js?id=\n'
+    '// send_page_view: false allow_google_signals: false allow_ad_personalization_signals: false requestIdleCallback\n'
+    '// BLOCKED_KEYS addEventListener("load" itch.io window.gtag("event", name, params)\n'
+)
+MEASURE_MD_TEXT = """# Measure Resonance
+
+## First 30 days
+home_view demo_start demo_finish daily_band_seen share_clicked bundle_card_seen order_page_open order_form_submitted itch_link_clicked
+
+## What a good week looks like
+Good.
+
+## Read the demo drop-off
+Compare demo_start and demo_finish.
+
+## Cookies and privacy
+Yes, cookies are set. _ga and _ga_<ID>.
+No personal data is sent.
+
+## Turn it off
+Change one line: `var GA_MEASUREMENT_ID = "";`
+Read numbers at analytics.google.com under Reports -> Engagement -> Events.
+"""
 NODE = shutil.which("node")
 PRESS_KIT_TEXT = """# Resonance press kit
 
@@ -203,8 +229,10 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
     alt = "Resonance test share card for %s with real cards and price." % rel
     robots = '<meta name="robots" content="noindex">' if rel == "thank-you.html" else ""
     head_extra = ""
+    if rel in ("index.html", "play.html", "order.html"):
+        head_extra += '<script src="' + prefix + 'analytics.js" defer></script>'
     if rel in ("index.html", "play.html"):
-        head_extra = '<style>html[data-reduce-motion="true"] { scroll-behavior: auto; } html[data-contrast="high"] { background: #fff; }'
+        head_extra += '<style>html[data-reduce-motion="true"] { scroll-behavior: auto; } html[data-contrast="high"] { background: #fff; }'
         if rel == "play.html":
             head_extra += (
                 ' .daily-mission { background: #070D1D; }'
@@ -264,6 +292,8 @@ def make_site(root: Path) -> None:
             path.write_text(A11Y_JS_FIXTURE, encoding="utf-8")
         elif rel == "daily.js":
             path.write_text(DAILY_JS_FIXTURE, encoding="utf-8")
+        elif rel == "analytics.js":
+            path.write_text(ANALYTICS_JS_FIXTURE, encoding="utf-8")
         elif rel in C.SHARE_IMAGES or rel == "preview-cover.jpg":
             path.write_bytes(jpeg_stub())
         else:
@@ -291,6 +321,7 @@ def make_site(root: Path) -> None:
                 '<span class="hero-tier hero-tier--architect"><span>ARCHITECT</span><strong>$15</strong></span>'
                 '<span class="hero-tier hero-tier--broadcast"><span>BROADCAST</span><strong>$25</strong></span>'
                 '<div class="hero-actions"><a class="btn" href="#tiers">Play</a></div></section>'
+                "home_view bundle_card_seen order_form_submitted "
                 "<style>\n"
                 ".hero .hero-hook > span { display: block; white-space: nowrap; }\n"
                 ".hero .eyebrow { border-radius: 999px; }\n"
@@ -306,7 +337,7 @@ def make_site(root: Path) -> None:
                 "</style>"
             )
         if rel == "play.html":
-            extra += DAILY_HTML
+            extra += DAILY_HTML + " demo_start demo_finish daily_band_seen share_clicked "
             extra += '<script id="demo-data" type="application/json">{"cards":{"H1":{},"B01":{}}}</script>'
             extra += (
                 '<script>/* ResonanceDaily daily.missionForDate daily.evaluateMission daily.recordPlay '
@@ -327,7 +358,7 @@ def make_site(root: Path) -> None:
             extra += " Resonance_CREW_v1.0.zip Resonance_ARCHITECT_v1.0.zip Resonance_BROADCAST_v1.0.zip "
             extra += ' id="order-form" id="after-payment" '
             extra += "The buyer pays on the provider's page. If the provider page does not load. "
-            extra += '<section class="order-email-bar" id="order-email"> id="order-pay-online" id="order-pay-online-link" '
+            extra += '<section class="order-email-bar" id="order-email"> id="order-pay-online" id="order-pay-online-link" order_page_open order_form_submitted '
         if rel in ("index.html", "order.html"):
             extra += '<script src="%spayment-config.js"></script>' % depth
         (root / rel).write_text(page(depth, rel, extra), encoding="utf-8")
@@ -341,7 +372,7 @@ def make_site(root: Path) -> None:
     )
     (root / "sw.js").write_text(
         'var CACHE = "resonance-offline-v1";\n'
-        'var CORE = ["./", "a11y.js", "daily.js", "index.html", "site.css", "order.html", "play.html"];\n',
+        'var CORE = ["./", "a11y.js", "daily.js", "analytics.js", "index.html", "site.css", "order.html", "play.html"];\n',
         encoding="utf-8",
     )
     (root / "sitemap.xml").write_text(
@@ -363,6 +394,7 @@ def make_site(root: Path) -> None:
     (docs / "press-kit.md").write_text(PRESS_KIT_TEXT, encoding="utf-8")
     (docs / "free-listings.md").write_text(FREE_LISTINGS_TEXT, encoding="utf-8")
     (docs / "payment-options.md").write_text(PAYMENT_OPTIONS_TEXT, encoding="utf-8")
+    (docs / "measure.md").write_text(MEASURE_MD_TEXT, encoding="utf-8")
 
 
 class CheckSiteTests(unittest.TestCase):
@@ -1302,6 +1334,140 @@ class CheckSiteTests(unittest.TestCase):
         ):
             self.assertIn(piece, messages)
 
+
+    def test_analytics_missing_event_and_defer_detected(self) -> None:
+        path = self.root / "analytics.js"
+        path.write_text(path.read_text(encoding="utf-8").replace("demo_finish", "demo_gone"), encoding="utf-8")
+        index = self.root / "index.html"
+        index.write_text(
+            index.read_text(encoding="utf-8").replace(
+                '<script src="analytics.js" defer></script>',
+                '<script src="analytics.js"></script>',
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("ANALYTICS", self.codes(result))
+        self.assertIn("missing event: demo_finish", messages)
+        self.assertIn("must load analytics.js with defer", messages)
+
+    def test_analytics_bad_id_and_extra_external_script_detected(self) -> None:
+        path = self.root / "analytics.js"
+        path.write_text(
+            path.read_text(encoding="utf-8").replace(
+                'var GA_MEASUREMENT_ID = "";', 'var GA_MEASUREMENT_ID = "not-a-ga-id";'
+            ),
+            encoding="utf-8",
+        )
+        play = self.root / "play.html"
+        play.write_text(
+            play.read_text(encoding="utf-8").replace(
+                "</head>", '<script src="https://cdn.example.com/bad.js"></script></head>'
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("ANALYTICS", self.codes(result))
+        self.assertIn("GA_MEASUREMENT_ID must be empty or a G- Measurement ID", messages)
+        self.assertIn("must not add another external script", messages)
+
+    def test_measure_doc_missing_cookie_and_off_switch_detected(self) -> None:
+        path = self.root / "docs/launch/measure.md"
+        text = path.read_text(encoding="utf-8")
+        text = text.replace("Cookies and privacy", "Privacy").replace("cookies are set", "storage").replace('GA_MEASUREMENT_ID = ""', "GA_MEASUREMENT_ID")
+        path.write_text(text, encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("MEASURE", self.codes(result))
+        self.assertIn("cookies explanation", messages)
+        self.assertIn("one-line off switch", messages)
+
+    def test_analytics_js_loader_and_privacy_block(self) -> None:
+        if not NODE:
+            self.fail("Node is required for the analytics loader test")
+        real = json.dumps(str(Path(C.ROOT) / "analytics.js"))
+        script = r"""
+const fs = require("fs");
+const vm = require("vm");
+const src = fs.readFileSync(SOURCE, "utf8").replace('var GA_MEASUREMENT_ID = "";', 'var GA_MEASUREMENT_ID = "' + process.env.GA_TEST_ID + '";');
+function boot(id) {
+  const queue = [];
+  const scripts = [];
+  const listeners = {};
+  const window = {
+    dataLayer: queue,
+    location: { href: "https://beli7393.github.io/resonance-play/index.html" },
+    setTimeout: function (fn) { fn(); },
+    requestIdleCallback: function (fn) { fn(); },
+    addEventListener: function (name, fn) { listeners[name] = fn; }
+  };
+  const document = {
+    readyState: "interactive",
+    createElement: function () { return {}; },
+    head: { appendChild: function (s) { scripts.push(s); } },
+    documentElement: { appendChild: function (s) { scripts.push(s); } },
+    addEventListener: function () {}
+  };
+  window.window = window;
+  window.document = document;
+  const code = id === null ? fs.readFileSync(SOURCE, "utf8") : src;
+  vm.runInNewContext(code, { window: window, document: document, URL: URL, console: console });
+  return { window: window, queue: queue, scripts: scripts, listeners: listeners };
+}
+const off = boot(null);
+off.window.ResonanceAnalytics.track("home_view", {});
+if (off.listeners.load) off.listeners.load();
+const on = boot(process.env.GA_TEST_ID);
+on.listeners.load();
+on.window.ResonanceAnalytics.track("demo_finish", { family: "crew", score: 3, rounds: 7, mission_passed: true, email: "x@example.com", name: "Test" });
+on.window.ResonanceAnalytics.track("home_view", {});
+on.window.ResonanceAnalytics.track("not_an_event", {});
+function clean(args) { try { return Array.from(args); } catch (e) { return args; } }
+console.log(JSON.stringify({
+  offEnabled: off.window.ResonanceAnalytics.enabled,
+  offCalls: off.queue.length,
+  offScripts: off.scripts.length,
+  onEnabled: on.window.ResonanceAnalytics.enabled,
+  onScripts: on.scripts.map(function (s) { return { src: s.src, async: s.async }; }),
+  onCalls: on.queue.map(clean),
+  events: on.window.ResonanceAnalytics.events
+}));
+"""
+        import os
+
+        results = {}
+        env = dict(os.environ, GA_TEST_ID="G-TEST123456")
+        proc = subprocess.run(
+            [NODE, "-e", "const SOURCE = " + real + ";\n" + script],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            env=env,
+        )
+        if proc.returncode != 0:
+            self.fail("analytics.js script failed:\n" + (proc.stderr or proc.stdout))
+        out = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertFalse(out["offEnabled"])
+        self.assertEqual(out["offCalls"], 0)
+        self.assertEqual(out["offScripts"], 0)
+        self.assertTrue(out["onEnabled"])
+        self.assertEqual(len(out["onScripts"]), 1)
+        self.assertEqual(out["onScripts"][0]["src"], "https://www.googletagmanager.com/gtag/js?id=G-TEST123456")
+        self.assertTrue(out["onScripts"][0]["async"])
+        calls = out["onCalls"]
+        self.assertEqual(calls[0][0], "js")
+        self.assertEqual(calls[1][0], "config")
+        self.assertEqual(calls[1][1], "G-TEST123456")
+        self.assertFalse(calls[1][2]["send_page_view"])
+        self.assertFalse(calls[1][2]["allow_ad_personalization_signals"])
+        finish = calls[2]
+        self.assertEqual(finish[0], "event")
+        self.assertEqual(finish[1], "demo_finish")
+        self.assertEqual(finish[2], {"family": "crew", "score": 3, "rounds": 7, "mission_passed": True})
+        self.assertEqual(calls[3][1], "home_view")
+        self.assertEqual(len(calls), 4)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

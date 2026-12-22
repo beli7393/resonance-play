@@ -1331,6 +1331,7 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
 </style>
 <script src="daily.js"></script>
 <script src="a11y.js"></script>
+<script src="analytics.js" defer></script>
 </head>
 <body class="play-page">
 <a class="skip" href="#game">Skip to the demo</a>
@@ -3044,6 +3045,14 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
       date: state.runDate,
       streak: streakAfter
     };
+    if (window.ResonanceAnalytics && window.ResonanceAnalytics.track) {
+      window.ResonanceAnalytics.track("demo_finish", {
+        family: familyKey,
+        score: score,
+        rounds: rounds,
+        mission_passed: missionPassed
+      });
+    }
     $("game-live").hidden = true;
     $("result-panel").hidden = false;
     updateFlow();
@@ -3387,6 +3396,77 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
     });
     sync();
   })();
+</script>
+<script>
+/* Light analytics events for the solo demo. No personal data. */
+(function () {
+  "use strict";
+  function track(name, params) {
+    if (!window.ResonanceAnalytics || !window.ResonanceAnalytics.track) return false;
+    window.ResonanceAnalytics.track(name, params || {});
+    return true;
+  }
+  function onReady(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+  onReady(function () {
+    track("demo_start");
+    var band = document.getElementById("daily-mission");
+    var seen = false;
+    function bandSeen() {
+      if (seen) return false;
+      if (!track("daily_band_seen", { band: "daily" })) return false;
+      seen = true;
+      return true;
+    }
+    if (band && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.25) {
+            if (bandSeen()) io.disconnect();
+            break;
+          }
+        }
+      }, { threshold: 0.25 });
+      io.observe(band);
+    } else if (band) {
+      var check = function () {
+        if (seen) return;
+        var r = band.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          if (bandSeen()) window.removeEventListener("scroll", check);
+        }
+      };
+      window.addEventListener("scroll", check, { passive: true });
+      check();
+    }
+  });
+  var shareMethods = {
+    "share-copy-btn": "copy",
+    "share-btn": "native",
+    "share-bluesky-btn": "bluesky",
+    "share-discord-btn": "discord",
+    "share-img-btn": "image",
+    "share-invite-btn": "demo_invite",
+    "result-share-invite-btn": "demo_invite"
+  };
+  document.addEventListener("click", function (ev) {
+    var node = ev.target;
+    while (node && node.nodeType !== 1) node = node.parentNode;
+    while (node && node.nodeType === 1) {
+      var method = node.id ? shareMethods[node.id] : "";
+      if (!method && node.hasAttribute && node.hasAttribute("data-demo-share-btn")) method = "demo_invite";
+      if (method) {
+        if (!(node.id === "share-bluesky-btn" && node.getAttribute("aria-disabled") === "true")) {
+          track("share_clicked", { method: method });
+        }
+        return;
+      }
+      node = node.parentNode;
+    }
+  }, true);
+})();
 </script>
 </body>
 </html>

@@ -933,6 +933,7 @@ html[data-contrast="high"] .tiers-section .buy-teach a { color: #8CFFEA !importa
   Never put paid files in public/.
 -->
 <script src="a11y.js"></script>
+<script src="analytics.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1754,7 +1755,7 @@ html[data-contrast="high"] .tiers-section .buy-teach a { color: #8CFFEA !importa
 <script>
 /* ---------------------------------------------------------------------------
    Resonance page script. One config block below; no external scripts load
-   with the page.
+   synchronously with the page. analytics.js adds Google Analytics after load.
 
    CONTACT_EMAIL  The public contact address. Used for the "write to" line
                   and the order-by-email links. Signups go through the sendm8
@@ -2073,6 +2074,60 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
     });
     sync();
   })();
+</script>
+<script>
+/* Light analytics events for the home page. No personal data. */
+(function () {
+  "use strict";
+  function track(name, params) {
+    if (!window.ResonanceAnalytics || !window.ResonanceAnalytics.track) return false;
+    window.ResonanceAnalytics.track(name, params || {});
+    return true;
+  }
+  function onReady(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+  onReady(function () {
+    track("home_view");
+    var cards = document.querySelectorAll(".tier");
+    var seen = false;
+    function seenCard() {
+      if (seen) return false;
+      if (!track("bundle_card_seen", { surface: "tiers" })) return false;
+      seen = true;
+      return true;
+    }
+    if ("IntersectionObserver" in window && cards.length) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.5) {
+            if (seenCard()) io.disconnect();
+            break;
+          }
+        }
+      }, { threshold: 0.5 });
+      for (var j = 0; j < cards.length; j++) io.observe(cards[j]);
+    } else if (cards.length) {
+      var check = function () {
+        if (seen) return;
+        var r = cards[0].getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          if (seenCard()) window.removeEventListener("scroll", check);
+        }
+      };
+      window.addEventListener("scroll", check, { passive: true });
+      check();
+    }
+  });
+  var orderForm = document.getElementById("order-now-form");
+  var orderTier = document.getElementById("order-tier");
+  if (orderForm) {
+    orderForm.addEventListener("submit", function () {
+      track("order_form_submitted", { form: "home", tier: orderTier ? orderTier.value : "" });
+    });
+  }
+})();
 </script>
 </body>
 </html>

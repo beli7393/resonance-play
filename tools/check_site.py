@@ -32,6 +32,7 @@ REQUIRED = (
     "thank-you.html",
     "a11y.js",
     "daily.js",
+    "analytics.js",
     "site.css",
     "sw.js",
     "sitemap.xml",
@@ -115,7 +116,7 @@ SHARE_IMAGES = (
 SHARE_SIZE = (1200, 630)
 TITLE_LEN = (20, 75)
 DESC_LEN = (50, 320)
-LAUNCH_DOCS = ("docs/launch/press-kit.md", "docs/launch/free-listings.md", "docs/launch/payment-options.md")
+LAUNCH_DOCS = ("docs/launch/press-kit.md", "docs/launch/free-listings.md", "docs/launch/payment-options.md", "docs/launch/measure.md")
 
 
 def jpeg_size(path: Path) -> tuple[int, int] | None:
@@ -1002,6 +1003,105 @@ def run_checks(root: Path | str = ROOT) -> dict:
         check(rel not in seen, "SITEMAP", "sitemap.xml must not list noindex page: " + rel)
     check("thank-you.html" in html_files and "noindex" in parsed["thank-you.html"].robots.lower(), "SITEMAP", "thank-you.html must stay noindex")
     check("thank-you.html" not in seen, "SITEMAP", "sitemap.xml must not list thank-you.html")
+
+    # 18. Light Google Analytics events and measure doc.
+    analytics_js = read("analytics.js") if (root / "analytics.js").is_file() else ""
+    ga_events = (
+        "home_view",
+        "demo_start",
+        "demo_finish",
+        "daily_band_seen",
+        "share_clicked",
+        "bundle_card_seen",
+        "order_page_open",
+        "order_form_submitted",
+        "itch_link_clicked",
+    )
+    for event_name in ga_events:
+        check(event_name in analytics_js, "ANALYTICS", "analytics.js is missing event: " + event_name)
+    check(
+        "https://www.googletagmanager.com/gtag/js?id=" in analytics_js,
+        "ANALYTICS",
+        "analytics.js must load the Google tag from googletagmanager.com",
+    )
+    ga_urls = re.findall(r"https?://[^\s\"']+", analytics_js)
+    check(
+        all(url.startswith("https://www.googletagmanager.com/gtag/js?id=") for url in ga_urls),
+        "ANALYTICS",
+        "analytics.js must only call https://www.googletagmanager.com/gtag/js?id=",
+    )
+    ga_id_match = re.search(r'var\s+GA_MEASUREMENT_ID\s*=\s*"([^"]*)"\s*;', analytics_js)
+    check(ga_id_match is not None, "ANALYTICS", "analytics.js must set GA_MEASUREMENT_ID once")
+    if ga_id_match:
+        ga_id = ga_id_match.group(1)
+        check(
+            ga_id == "" or re.fullmatch(r"G-[A-Za-z0-9]{6,}", ga_id) is not None,
+            "ANALYTICS",
+            "GA_MEASUREMENT_ID must be empty or a G- Measurement ID",
+        )
+    for needle, label in (
+        ("send_page_view: false", "manual page views"),
+        ("allow_google_signals: false", "Google signals off"),
+        ("allow_ad_personalization_signals: false", "ad personalization off"),
+        ("requestIdleCallback", "idle loading"),
+        ('addEventListener("load"', "load wait"),
+        ("BLOCKED_KEYS", "personal data key block"),
+        ("itch.io", "itch link check"),
+    ):
+        check(needle in analytics_js, "ANALYTICS", "analytics.js is missing " + label)
+    check("localStorage" not in analytics_js and "document.cookie" not in analytics_js, "ANALYTICS", "analytics.js must not store data itself")
+    for page in ("index.html", "play.html", "order.html"):
+        html = texts.get(page, "")
+        check(
+            re.search(r'<script\s+src="analytics\.js"\s+defer>\s*</script>', html) is not None,
+            "ANALYTICS",
+            page + ": must load analytics.js with defer",
+        )
+        check(len(re.findall(r'<script\s+src="analytics\.js"\s+defer>\s*</script>', html)) == 1, "ANALYTICS", page + ": must load analytics.js exactly once")
+        check(
+            re.search(r'<script[^>]+src="https?://(?!www\.googletagmanager\.com/)', html) is None,
+            "ANALYTICS",
+            page + ": must not add another external script",
+        )
+    page_hooks = (
+        ("index.html", "home_view"),
+        ("index.html", "bundle_card_seen"),
+        ("index.html", "order_form_submitted"),
+        ("play.html", "demo_start"),
+        ("play.html", "demo_finish"),
+        ("play.html", "daily_band_seen"),
+        ("play.html", "share_clicked"),
+        ("order.html", "order_page_open"),
+        ("order.html", "order_form_submitted"),
+    )
+    for page, event_name in page_hooks:
+        check(event_name in texts.get(page, ""), "ANALYTICS", "%s: missing %s hook" % (page, event_name))
+    for call in re.findall(r'ResonanceAnalytics\.track\([^;]*?\);', " ".join(texts.get(p, "") for p in ("index.html", "play.html", "order.html", "analytics.js")), re.S):
+        lowered = call.lower()
+        for banned in ("email", "address", "notes", "phone"):
+            check(banned not in lowered, "ANALYTICS", "analytics event call must not send " + banned)
+    sw_core_match = re.search(r"var CORE = \[(.*?)\];", sw, re.S)
+    sw_core = re.findall(r'"([^"]*)"', sw_core_match.group(1)) if sw_core_match else []
+    check("analytics.js" in sw_core, "ANALYTICS", "sw.js CORE list must include analytics.js")
+    measure_path = root / "docs/launch/measure.md"
+    if check(measure_path.is_file(), "MEASURE", "missing docs/launch/measure.md"):
+        measure = measure_path.read_text(encoding="utf-8", errors="replace")
+        for needle in ga_events:
+            check(needle in measure, "MEASURE", "measure.md is missing event: " + needle)
+        for needle, label in (
+            ("First 30 days", "first 30 days section"),
+            ("What a good week looks like", "good week section"),
+            ("demo drop-off", "demo drop-off section"),
+            ("Cookies and privacy", "cookies section"),
+            ("cookies", "cookies explanation"),
+            ("_ga", "cookie names"),
+            ('GA_MEASUREMENT_ID = ""', "one-line off switch"),
+            ("analytics.google.com", "where to read numbers"),
+            ("Reports -> Engagement -> Events", "GA reports path"),
+            ("No personal data", "no personal data note"),
+        ):
+            check(needle in measure, "MEASURE", "measure.md is missing " + label)
+        check("—" not in measure, "MEASURE", "measure.md must not use em dashes")
 
     return {"checks": checks, "errors": errors}
 

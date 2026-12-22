@@ -2,11 +2,12 @@
    No external dependency: one local service worker and the browser Cache API. */
 "use strict";
 
-var CACHE = "resonance-offline-v8";
+var CACHE = "resonance-offline-v9";
 var CORE = [
   "./",
   "a11y.js",
   "daily.js",
+  "analytics.js",
   "index.html",
   "payment-config.js",
   "play.html",

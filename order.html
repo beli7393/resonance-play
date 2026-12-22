@@ -267,6 +267,7 @@
 }
 </style>
 <script src="payment-config.js"></script>
+<script src="analytics.js" defer></script>
 </head>
 <body class="order-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -795,6 +796,9 @@ Anything optional: [for example country]</div>
       showError("Wholesale boxes start at 10 copies. Add " + need + " more " + (need === 1 ? "copy" : "copies") + " or choose a paid tier.", crewInput || tierSelect);
       return;
     }
+    if (window.ResonanceAnalytics && window.ResonanceAnalytics.track) {
+      window.ResonanceAnalytics.track("order_form_submitted", { form: "order_page", tier: tierSelect.value });
+    }
     var order = buildOrder();
     lastMessage = "To: " + EMAIL + "\nSubject: " + order.subject + "\n\n" + order.body;
     if (subjectEl) subjectEl.textContent = order.subject;
@@ -845,6 +849,23 @@ Anything optional: [for example country]</div>
     });
   }
   syncWholesale();
+})();
+</script>
+<script>
+/* Light analytics events for the order page. No personal data. */
+(function () {
+  "use strict";
+  function track(name, params) {
+    if (!window.ResonanceAnalytics || !window.ResonanceAnalytics.track) return;
+    window.ResonanceAnalytics.track(name, params || {});
+  }
+  function onReady(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+  onReady(function () {
+    track("order_page_open", { page: "order" });
+  });
 })();
 </script>
 </body>
