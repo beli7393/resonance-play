@@ -21,14 +21,17 @@ The tool sends no email, takes no payment and makes no network call.
 
 ## What the tool needs
 
-- Run it with `.venv/bin/python` (Python 3 with ReportLab).
-- Source files in `downloads/`: `CREW/`, `ARCHITECT/`, `BROADCAST/`, `zips/`,
-  `resonance-shelf-talker-a6.pdf`, `resonance-shelf-talker-a5.pdf`,
-  `resonance-shop-taster.pdf`, `resonance-shop-taster-letter.pdf`.
-- Fonts in `pack/fonts/` for the licence PDF. If Barlow is missing, the PDF uses
-  built-in Helvetica instead.
-- The order folder defaults to `orders/wholesale/<shop-slug>-<date>/`. `orders/`
-  is ignored by git and holds paid files and shop details. Keep it private.
+- Python 3 with ReportLab and PyMuPDF.
+- The paid source files in a folder outside this repository: `CREW/`, `ARCHITECT/`,
+  `BROADCAST/`, `zips/`, plus `resonance-shelf-talker-a6.pdf`,
+  `resonance-shelf-talker-a5.pdf`, `resonance-shop-taster.pdf` and
+  `resonance-shop-taster-letter.pdf`. Set `RESONANCE_DOWNLOADS_DIR` to that folder,
+  or place it as `downloads/` next to this repository. Paid files are not in this
+  repository.
+- Barlow fonts in `pack/fonts/` for the licence PDF. If Barlow is missing, the PDF
+  uses built-in Helvetica instead.
+- The order folder defaults to `orders/wholesale/<shop-slug>-<date>/`. Keep it
+  private and out of git; it holds paid files and shop details.
 - The tool refuses to overwrite an existing folder. It checks every input and
   source file before it writes the folder, so a failed run leaves no partial folder.
 
@@ -42,7 +45,7 @@ The tool sends no email, takes no payment and makes no network call.
    the $73.00 order:
 
    ```bash
-   .venv/bin/python tools/wholesale_order.py \
+   python3 tools/wholesale_order.py \
      --shop "Vesper Games" \
      --email "orders@vesper.example" \
      --date 2026-12-20 \
@@ -177,38 +180,14 @@ Before sending email 2 (the delivery email):
 - Never commit or publish the order folder, paid PDFs or paid ZIPs. Do not change
   `PAYMENT_URL`, Render settings, sales or store code, or the tier PDFs and ZIPs.
 
-## Test orders run on 20 December 2026
-
-No real email was sent and no payment was taken.
-
-1. Example order: `CREW=4 ARCHITECT=4 BROADCAST=2`, 10 copies, `$73.00 USD`.
-   Result: exit 0, reply email and licence note written, 73 files in the folder,
-   21,975,006 bytes. The licence PDF is one page and reads correctly. The printed
-   file list matches the folder exactly.
-2. Below minimum: `CREW=4 ARCHITECT=4 BROADCAST=1`, 9 copies.
-   Result: exit 2, no folder written, stderr:
-   `Minimum order is 10 copies. This order has 9 copies.`
-3. Made-up tier: `CREW=4 ARCHITECT=4 SIDEREAL=2`.
-   Result: exit 2, no folder written, stderr:
-   `Tier "SIDEREAL" does not exist. Use CREW, ARCHITECT or BROADCAST.`
-4. Extra failure checks: `CREW=4.5` gives `Count for CREW must be a whole number.`;
-   `BROADCAST=-1` gives `Count for BROADCAST cannot be negative.`; empty shop name,
-   bad email, duplicate tier and missing `=` each give a plain message; an existing
-   output folder is refused without writing into it.
-
-## Checks for the tool
+## Checks
 
 ```bash
-.venv/bin/ruff check tools/wholesale_order.py tools/test_wholesale_order.py
-.venv/bin/ruff format --check tools/wholesale_order.py tools/test_wholesale_order.py
-.venv/bin/python tools/test_wholesale_order.py
-.venv/bin/python tools/check_rules.py
+python3 tools/test_wholesale_order.py
+python3 tools/check_site.py
 ```
 
-The new tool and tests pass ruff. The unittest file has 8 tests and all pass.
-The rule checker has 4,608 checks and 0 errors. The local headless suite has 15
-scripts, 2,978 checks and 0 errors. The live headless suite has 15 scripts, 2,978
-checks and 0 errors. No live page changed. The only live change is the repo push
-that GitHub Pages serves: the tool, its tests and this runbook are added to the
-repository. The tier PDFs, tier ZIPs, paid download gate, Render settings, sales
-and store code, and `PAYMENT_URL` are unchanged.
+`tools/test_wholesale_order.py` needs ReportLab and PyMuPDF and reads the paid
+files from `downloads/` (or `RESONANCE_DOWNLOADS_DIR`). The copy tests are skipped
+when `downloads/` is not present. The fixed terms, prices and email words above are
+unchanged.
