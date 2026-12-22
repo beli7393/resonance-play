@@ -1275,7 +1275,56 @@ html[data-contrast="high"] .play-hero .btn-ghost { background: #000 !important; 
 html[data-contrast="high"] .share-invite-panel .btn-primary,
 html[data-contrast="high"] .demo-share--result .btn-primary,
 html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !important; color: #000 !important; border-color: #FFE066 !important; }
+
+/* ---------- Daily starter mission ---------- */
+.daily-mission {
+  background: #070D1D; color: #DCE4F5;
+  padding: 13px 20px 14px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+.daily-mission-main { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 18px; }
+.daily-mission-copy { flex: 1 1 300px; min-width: 0; }
+.daily-kicker { margin: 0 0 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.35; color: #AFC0D8; }
+.daily-kicker time { color: var(--gold); }
+.daily-title { margin: 0 0 4px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(16px, 2vw, 19px); line-height: 1.15; letter-spacing: -.02em; color: var(--gold); }
+.daily-task { margin: 0; max-width: 660px; font-size: 13.5px; line-height: 1.45; color: #DCE4F5; }
+.daily-mission-side { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.daily-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px; border-radius: 999px; background: var(--mint); color: #070D1D; font-size: 11.5px; font-weight: 800; line-height: 1.2; }
+.daily-chip.is-pass { background: var(--gold); }
+.daily-chip.is-miss { background: #FF8FB0; color: #070D1D; }
+.daily-countdown { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: .01em; color: #BFE9E2; font-variant-numeric: tabular-nums; }
+.daily-mission-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.daily-streak { margin: 0; font-size: 12px; font-weight: 800; color: #fff; }
+.daily-return { margin: 0; font-size: 12px; line-height: 1.4; color: #C8D3E6; }
+.daily-result { margin: 10px 0 0; padding: 9px 11px; border: 2px solid var(--ink); border-radius: 12px; background: #FFF3CC; color: #1F2430; font-size: 13px; font-weight: 700; line-height: 1.45; }
+@media (max-width: 640px) {
+  .daily-mission { padding: 11px 13px 12px; }
+  .daily-mission-main { gap: 7px 12px; }
+  .daily-title { font-size: 15px; }
+  .daily-task { font-size: 13px; line-height: 1.42; }
+  .daily-mission-side { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; max-width: 100%; min-width: 0; }
+  .daily-countdown { font-size: 10.5px; min-width: 0; overflow-wrap: anywhere; }
+  .daily-mission-meta { gap: 5px 12px; margin-top: 8px; padding-top: 8px; }
+  .daily-streak, .daily-return { font-size: 11.5px; }
+  .daily-result { font-size: 12.5px; padding: 8px 9px; }
+}
+html[data-contrast="high"] .daily-mission { background: #000 !important; color: #fff !important; border-top-color: #fff !important; border-bottom-color: #fff !important; }
+html[data-contrast="high"] .daily-kicker { color: #fff !important; }
+html[data-contrast="high"] .daily-kicker time,
+html[data-contrast="high"] .daily-title { color: #FFE066 !important; }
+html[data-contrast="high"] .daily-task,
+html[data-contrast="high"] .daily-return { color: #fff !important; }
+html[data-contrast="high"] .daily-chip { background: #8CFFEA !important; color: #000 !important; }
+html[data-contrast="high"] .daily-chip.is-pass { background: #FFE066 !important; color: #000 !important; }
+html[data-contrast="high"] .daily-chip.is-miss { background: #fff !important; color: #000 !important; }
+html[data-contrast="high"] .daily-countdown { color: #8CFFEA !important; }
+html[data-contrast="high"] .daily-streak { color: #fff !important; }
+html[data-contrast="high"] .daily-mission-meta { border-top-color: #fff !important; }
+html[data-contrast="high"] .daily-result { background: #000 !important; border-color: #fff !important; color: #fff !important; }
+html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
 </style>
+<script src="daily.js"></script>
 <script src="a11y.js"></script>
 </head>
 <body class="play-page">
@@ -1594,6 +1643,24 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
         <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
       </div>
 
+      <section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">
+        <div class="daily-mission-main">
+          <div class="daily-mission-copy">
+            <p class="daily-kicker">Daily starter mission · <time id="daily-date" datetime="">today</time></p>
+            <h2 class="daily-title" id="daily-title">Today's starter mission</h2>
+            <p class="daily-task" id="daily-task">Win as CREW (Helmsman) with 70 Harmony.</p>
+          </div>
+          <div class="daily-mission-side">
+            <span class="daily-chip" id="daily-status">Free starter mission</span>
+            <span class="daily-countdown" id="daily-countdown">Next daily mission in 00:00:00</span>
+          </div>
+        </div>
+        <div class="daily-mission-meta">
+          <p class="daily-streak" id="daily-streak">Days played in a row: 0 · Best streak: 0 days</p>
+          <p class="daily-return" id="daily-return">Come back tomorrow for a new starter mission. No signup, no pressure.</p>
+        </div>
+      </section>
+
       <div class="family-bar" id="family-picker" role="group" aria-label="Choose family">
         <span class="family-bar-label">Choose family</span>
         <div class="family-options">
@@ -1703,6 +1770,7 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
           <p class="kicker">Demo complete · Solo win</p>
           <h2 id="result-title" tabindex="-1">You held the line.</h2>
           <p class="result-lead" id="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
+          <p class="daily-result" id="res-daily">Daily starter mission: Helmsman Watch · PASSED · Days played in a row: 1 · Best streak: 1 day</p>
           <div class="result-score-row">
             <div class="score-card">
               <span class="score-label">Final score</span>
@@ -1894,6 +1962,8 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
   var BAND = { L: "LOW", M: "MID", H: "HIGH" };
   var BAND_NAME = { L: "Low", M: "Mid", H: "High" };
   var SHARE_URL = "https://beli7393.github.io/resonance-play/play.html";
+  var daily = window.ResonanceDaily || null;
+  var dailyTimer = null;
   var familyKey = "crew";
   var state = {};
 
@@ -2469,7 +2539,14 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
   function shareLineText() {
     if (!state.win) return "";
     var fam = currentFamily();
-    return "I scored " + state.win.score + "/9 in the Resonance free solo demo as " + fam.crew_name + " (" + fam.label + "): " + state.win.harmony + " Harmony, " + state.win.dissonance + " Dissonance, " + state.win.rounds + " rounds.";
+    var line = "I scored " + state.win.score + "/9 in the Resonance free solo demo as " + fam.crew_name + " (" + fam.label + "): " + state.win.harmony + " Harmony, " + state.win.dissonance + " Dissonance, " + state.win.rounds + " rounds.";
+    if (state.win.missionTitle && daily && state.win.date) {
+      line += " Daily starter mission (" + daily.formatDateLabel(state.win.date) + "): " + state.win.missionTitle + " - " + (state.win.missionPassed ? "PASSED" : "NOT PASSED") + ".";
+      if (state.win.streak) {
+        line += " Streak: " + state.win.streak.current + (state.win.streak.current === 1 ? " day" : " days") + " in a row, best " + state.win.streak.best + ".";
+      }
+    }
+    return line;
   }
 
   function setShareFeedback(text, ok) {
@@ -2730,8 +2807,26 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
 
     // Ability line.
     ctx.fillStyle = "#D8E1F2";
-    ctx.font = '600 22px "Instrument Sans", sans-serif';
-    wrapCanvasText(ctx, fam.crew_ability_name + ": " + fam.crew_ability, 66, 786, 920, 30, 2);
+    ctx.font = '600 19px "Instrument Sans", sans-serif';
+    wrapCanvasText(ctx, fam.crew_ability_name + ": " + fam.crew_ability, 66, 766, 930, 26, 1);
+
+    // Daily starter mission result and streak.
+    var dateLabel = state.win.date && daily ? daily.formatDateLabel(state.win.date) : "";
+    ctx.fillStyle = "#63E6D2";
+    ctx.font = '800 17px "Instrument Sans", sans-serif';
+    ctx.fillText("DAILY STARTER MISSION" + (dateLabel ? " · " + dateLabel.toUpperCase() : ""), 66, 796);
+    var missionLine = (state.win.missionTitle || "Starter mission") + " · " + (state.win.missionPassed ? "PASSED" : "NOT PASSED");
+    if (state.win.streak) {
+      missionLine += " · Streak " + state.win.streak.current + " (best " + state.win.streak.best + ")";
+    }
+    var missionSize = 25;
+    ctx.font = '800 ' + missionSize + 'px "Instrument Sans", sans-serif';
+    while (ctx.measureText(missionLine).width > 940 && missionSize > 16) {
+      missionSize -= 1;
+      ctx.font = '800 ' + missionSize + 'px "Instrument Sans", sans-serif';
+    }
+    ctx.fillStyle = "#fff";
+    ctx.fillText(missionLine, 66, 828);
 
     // CTA panel.
     canvasRoundRect(ctx, 64, 862, 952, 152, 26);
@@ -2756,8 +2851,64 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
     var dl = $("share-img-btn");
     if (dl) {
       dl.href = url;
-      dl.download = "resonance-solo-" + fam.key + "-" + state.win.score + "-of-9.png";
+      dl.download = "resonance-solo-" + fam.key + "-" + state.win.score + "-of-9-" + (state.win.date || "daily") + ".png";
     }
+  }
+
+  function safeStorage() {
+    try { return window.localStorage; } catch (e) { return null; }
+  }
+
+  function currentDateKey() {
+    return daily ? daily.dateKeyFromDate(new Date()) : "";
+  }
+
+  function updateDailyCountdown() {
+    var el = $("daily-countdown");
+    if (el && daily) el.textContent = daily.countdownText(new Date());
+  }
+
+  function renderDailyMission(passed) {
+    if (!daily || !state.runDate) return;
+    var mission = daily.missionForDate(state.runDate);
+    if (!mission) return;
+    var dateEl = $("daily-date");
+    if (dateEl) {
+      dateEl.textContent = daily.formatDateLabel(state.runDate);
+      dateEl.setAttribute("datetime", state.runDate);
+    }
+    var title = $("daily-title");
+    if (title) title.textContent = mission.title;
+    var task = $("daily-task");
+    if (task) task.textContent = mission.task;
+    var chip = $("daily-status");
+    if (chip) {
+      chip.classList.remove("is-pass", "is-miss");
+      if (passed === true) {
+        chip.textContent = "Mission passed";
+        chip.classList.add("is-pass");
+      } else if (passed === false) {
+        chip.textContent = "Mission not passed";
+        chip.classList.add("is-miss");
+      } else {
+        chip.textContent = "Free starter mission";
+      }
+    }
+    var streakEl = $("daily-streak");
+    if (streakEl) {
+      streakEl.textContent = daily.streakText(daily.readStreak(safeStorage()), currentDateKey());
+    }
+    updateDailyCountdown();
+  }
+
+  function dailyTick() {
+    if (!daily) return;
+    var todayKey = currentDateKey();
+    if (state && state.runDate && todayKey && todayKey !== state.runDate && state.phase === "attune" && !hasProgress()) {
+      state.runDate = todayKey;
+      renderDailyMission(null);
+    }
+    updateDailyCountdown();
   }
 
   function finishDemo() {
@@ -2767,7 +2918,35 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
     var fam = currentFamily();
     var rounds = state.round + 1;
     var score = data.score_base - state.dissonance;
-    state.win = { harmony: state.harmony, dissonance: state.dissonance, score: score, rounds: rounds };
+    var mission = daily ? daily.missionForDate(state.runDate) : null;
+    var missionPassed = false;
+    if (daily && mission) {
+      missionPassed = daily.evaluateMission(mission, {
+        win: true,
+        family: familyKey,
+        finalAttune: state.attune,
+        harmony: state.harmony,
+        dissonance: state.dissonance,
+        score: score,
+        rounds: rounds,
+        bought: state.bought
+      });
+    }
+    var streakBefore = daily ? daily.readStreak(safeStorage()) : daily.freshStreak();
+    var streakAfter = daily ? daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate)) : streakBefore;
+    state.win = {
+      harmony: state.harmony,
+      dissonance: state.dissonance,
+      score: score,
+      rounds: rounds,
+      family: familyKey,
+      finalAttune: state.attune,
+      missionId: mission ? mission.id : "",
+      missionTitle: mission ? mission.title : "",
+      missionPassed: missionPassed,
+      date: state.runDate,
+      streak: streakAfter
+    };
     $("game-live").hidden = true;
     $("result-panel").hidden = false;
     updateFlow();
@@ -2782,6 +2961,16 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
     $("res-buys").textContent = String(state.bought);
     $("res-final").textContent = "Final turn: " + state.events.length + " cards played for +" + state.finalTurnHarmony + " Harmony. Harmony reached " + state.harmony + " and the demo ended at once.";
     $("res-note").textContent = fam.result_note;
+    var dailyResult = $("res-daily");
+    if (dailyResult) {
+      if (daily && mission) {
+        dailyResult.hidden = false;
+        dailyResult.textContent = "Daily starter mission · " + daily.formatDateLabel(state.runDate) + ": " + mission.title + " · " + (missionPassed ? "PASSED" : "NOT PASSED") + " · " + daily.streakText(streakAfter, currentDateKey());
+      } else {
+        dailyResult.hidden = true;
+      }
+    }
+    renderDailyMission(missionPassed);
     $("share-line").textContent = shareLineText();
     hideShareFallback();
     setShareFeedback("Copy the line or save the 1080 × 1080 PNG. No signup needed.", false);
@@ -2789,7 +2978,7 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { if (state.phase === "result") renderShareImage(); });
     }
-    announce("You win as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9.");
+    announce("You win as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9." + (daily && mission ? " Daily starter mission " + (missionPassed ? "passed" : "not passed") + ". Days played in a row: " + streakAfter.current + "." : ""));
     var title = $("result-title");
     if (title) title.focus({ preventScroll: true });
     scrollResultIntoView();
@@ -2815,6 +3004,7 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
       hand: [],
       initialHand: [],
       drawQueue: [],
+      runDate: currentDateKey(),
       win: null
     };
     // Reset the demo signup note if the form exists.
@@ -2828,6 +3018,7 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
     setCoach("", "");
     startRound();
     renderAll();
+    renderDailyMission(null);
     var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
     if (opts.focus && recommended) {
       recommended.focus({ preventScroll: true });
@@ -3009,6 +3200,11 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
 
   applyFamilyCopy();
   resetDemo({ focus: false });
+  if (daily) {
+    if (dailyTimer) clearInterval(dailyTimer);
+    dailyTimer = setInterval(dailyTick, 1000);
+    dailyTick();
+  }
 })();
 
 /* Offline reload: cache the home and play pages after first load. */

@@ -6,6 +6,9 @@ Run:  python3 tools/test_check_site.py
 
 from __future__ import annotations
 
+import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -56,6 +59,44 @@ A11Y_BAR = (
     '<button type="button" class="a11y-switch" id="contrast-toggle" role="switch" aria-checked="false" data-a11y-switch="contrast">High contrast</button>'
     '</div></div>'
 )
+DAILY_JS_FIXTURE = (
+    'var STREAK_KEY = "resonance-streak";\n'
+    'var STARTER_MISSIONS = [\n'
+    '  {\n'
+    '    id: "crew-watch",\n'
+    '    title: "Helmsman Watch",\n'
+    '    task: "Win as CREW (Helmsman) with 70 Harmony.",\n'
+    '    starter: true,\n'
+    '    family: "crew",\n'
+    '    finalAttune: null\n'
+    '  },\n'
+    '  {\n'
+    '    id: "architect-watch",\n'
+    '    title: "Astronomer Watch",\n'
+    '    task: "Win as ARCHITECT (Astronomer) with 70 Harmony.",\n'
+    '    starter: true,\n'
+    '    family: "architect",\n'
+    '    finalAttune: null\n'
+    '  }\n'
+    '];\n'
+    'var STARTER_MISSION_IDS = ["crew-watch", "architect-watch"];\n'
+    'var FREE_DEMO_CARD_CODES = ["H1", "B01"];\n'
+    'function guardStarterMission(candidate) {\n'
+    '  if (STARTER_MISSION_IDS.indexOf(candidate) === -1) return null;\n'
+    '  return missionUsesPaidContent(candidate) ? null : candidate;\n'
+    '  }\n'
+    'function missionUsesPaidContent(mission) { return !!mission && mission.starter === true; }\n'
+    'function missionForDate(dateKey) { return STARTER_MISSIONS[dateSeed(dateKey) % STARTER_MISSION_IDS.length]; }\n'
+    '// Math.imul evaluateMission recordPlay displayStreak lastPlayed countdownText formatDateLabel\n'
+)
+DAILY_HTML = (
+    '<section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">'
+    '<time id="daily-date" datetime=""></time><h2 id="daily-title">Daily</h2>'
+    '<p id="daily-task">Win as CREW.</p><span id="daily-status">Free starter mission</span>'
+    '<span id="daily-countdown"></span><p id="daily-streak"></p><p id="daily-return"></p></section>'
+    '<p class="daily-result" id="res-daily"></p>'
+)
+NODE = shutil.which("node")
 PRESS_KIT_TEXT = """# Resonance press kit
 
 ## What is Resonance?
@@ -134,6 +175,19 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
         img = "resonance-og-1200x630.jpg"
     alt = "Resonance test share card for %s with real cards and price." % rel
     robots = '<meta name="robots" content="noindex">' if rel == "thank-you.html" else ""
+    head_extra = ""
+    if rel in ("index.html", "play.html"):
+        head_extra = '<style>html[data-reduce-motion="true"] { scroll-behavior: auto; } html[data-contrast="high"] { background: #fff; }'
+        if rel == "play.html":
+            head_extra += (
+                ' .daily-mission { background: #070D1D; }'
+                ' html[data-contrast="high"] .daily-mission { background: #000 !important; }'
+                ' html[data-contrast="high"] .daily-result { background: #000 !important; }'
+            )
+        head_extra += '</style>'
+        if rel == "play.html":
+            head_extra += '<script src="' + prefix + 'daily.js"></script>'
+        head_extra += '<script src="' + prefix + 'a11y.js"></script>'
     return (
         "<!doctype html><html><head><title>" + title + "</title>"
         '<meta name="description" content="' + desc + '">'
@@ -155,8 +209,7 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
         '<meta name="twitter:image" content="' + C.SITE + img + '">'
         '<meta name="twitter:image:alt" content="' + alt + '">'
         '<link rel="stylesheet" href="' + prefix + 'site.css">'
-        + ('<style>html[data-reduce-motion="true"] { scroll-behavior: auto; } html[data-contrast="high"] { background: #fff; }</style>'
-           '<script src="' + prefix + 'a11y.js"></script>' if rel in ("index.html", "play.html") else "")
+        + head_extra
         + '</head>'
         '<body>' + (A11Y_BAR if rel in ("index.html", "play.html") else "")
         + '<main id="main"><a href="#main">Top</a>'
@@ -178,6 +231,8 @@ def make_site(root: Path) -> None:
             make_zip(path)
         elif rel == "a11y.js":
             path.write_text(A11Y_JS_FIXTURE, encoding="utf-8")
+        elif rel == "daily.js":
+            path.write_text(DAILY_JS_FIXTURE, encoding="utf-8")
         elif rel in C.SHARE_IMAGES or rel == "preview-cover.jpg":
             path.write_bytes(jpeg_stub())
         else:
@@ -219,6 +274,20 @@ def make_site(root: Path) -> None:
                 "}\n"
                 "</style>"
             )
+        if rel == "play.html":
+            extra += DAILY_HTML
+            extra += '<script id="demo-data" type="application/json">{"cards":{"H1":{},"B01":{}}}</script>'
+            extra += (
+                '<script>/* ResonanceDaily daily.missionForDate daily.evaluateMission daily.recordPlay '
+                'daily.countdownText daily.streakText */\n'
+                'function shareLineText() {\n'
+                '  return state.win.missionTitle + formatDateLabel;\n'
+                '  }\n'
+                'function renderShareImage() {\n'
+                '  return state.win.missionTitle + state.win.missionPassed;\n'
+                '  }\n'
+                '</script>'
+            )
         if rel == "order.html":
             extra += "CREW $9 ARCHITECT $15 BROADCAST $25 " + C.EMAIL
             extra += " Resonance_CREW_v1.0.zip Resonance_ARCHITECT_v1.0.zip Resonance_BROADCAST_v1.0.zip "
@@ -236,7 +305,7 @@ def make_site(root: Path) -> None:
     )
     (root / "sw.js").write_text(
         'var CACHE = "resonance-offline-v1";\n'
-        'var CORE = ["./", "a11y.js", "index.html", "site.css", "order.html", "play.html"];\n',
+        'var CORE = ["./", "a11y.js", "daily.js", "index.html", "site.css", "order.html", "play.html"];\n',
         encoding="utf-8",
     )
     (root / "sitemap.xml").write_text(
@@ -276,6 +345,15 @@ class CheckSiteTests(unittest.TestCase):
 
     def messages(self, result: dict) -> str:
         return " ".join(error["message"] for error in result["errors"])
+
+    def run_daily_js(self, script: str) -> dict:
+        if not NODE:
+            self.fail("Node is required for the daily mission logic tests")
+        program = "const daily = require(" + json.dumps(str(Path(C.ROOT) / "daily.js")) + ");\n" + script
+        proc = subprocess.run([NODE, "-e", program], capture_output=True, text=True, timeout=20)
+        if proc.returncode != 0:
+            self.fail("daily.js logic script failed:\n" + (proc.stderr or proc.stdout))
+        return json.loads(proc.stdout.strip().splitlines()[-1])
 
     def test_synthetic_site_passes(self) -> None:
         result = self.run_check()
@@ -590,6 +668,267 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("amber token must stay #FFE066", messages)
         self.assertIn("mint token must stay #8CFFEA", messages)
 
+
+    def test_daily_seed_shared_and_bounded(self) -> None:
+        out = self.run_daily_js("""
+          const seeded = [];
+          for (let d = 1; d <= 31; d++) {
+            const m = daily.missionForDate("2026-12-" + String(d).padStart(2, "0"));
+            seeded.push(m && m.id);
+          }
+          const invalid = ["2026-02-30", "today", "2026-12-22?mission=deepsky", "", null].map(daily.missionForDate);
+          const guardInjected = daily.guardStarterMission({ id: "crew-watch", starter: true, family: "crew", finalAttune: null, cards: ["S14"] });
+          const guardUnknown = daily.guardStarterMission({ id: "deepsky-watch", starter: true, family: "crew", finalAttune: null });
+          const paidFlags = [
+            daily.missionUsesPaidContent({ id: "x", title: "Deep Sky", task: "x", starter: true, family: null, finalAttune: null }),
+            daily.missionUsesPaidContent({ id: "x", title: "x", task: "x", starter: false, family: null, finalAttune: null }),
+            daily.missionUsesPaidContent({ id: "x", title: "x", task: "x", starter: true, family: "broadcast", finalAttune: null }),
+            daily.missionUsesPaidContent({ id: "x", title: "x", task: "x", starter: true, family: null, finalAttune: null, pack: "broadcast" }),
+            daily.missionUsesPaidContent({ id: "x", title: "x", task: "x", starter: true, family: null, finalAttune: null, unlock: ["D01"] })
+          ];
+          const frozen = Object.isFrozen(daily.STARTER_MISSIONS) && Object.isFrozen(daily.STARTER_MISSIONS[0]);
+          let pushFailed = false;
+          try { daily.STARTER_MISSIONS.push({ id: "paid" }); } catch (e) { pushFailed = true; }
+          console.log(JSON.stringify({
+            known: [20, 21, 22, 23].map(d => daily.missionForDate("2026-12-" + d).id),
+            seedKnown: daily.dateSeed("2026-12-22"),
+            seedRepeat: daily.dateSeed("2026-12-22") === daily.dateSeed("2026-12-22"),
+            seedDiffers: daily.dateSeed("2026-12-22") !== daily.dateSeed("2026-12-23"),
+            repeatSame: daily.missionForDate("2026-12-22").id === daily.missionForDate("2026-12-22").id,
+            allowed: daily.STARTER_MISSION_IDS,
+            allAllowed: seeded.every(id => daily.STARTER_MISSION_IDS.includes(id)),
+            coversAll: daily.STARTER_MISSION_IDS.every(id => seeded.includes(id)),
+            invalid: invalid,
+            guardInjected: guardInjected,
+            guardUnknown: guardUnknown,
+            paidFlags: paidFlags,
+            frozen: frozen,
+            pushFailed: pushFailed,
+            countAfterPush: daily.STARTER_MISSIONS.length,
+            evalCrewPass: daily.evaluateMission(daily.missionForDate("2026-12-22"), { win: true, family: "crew", finalAttune: "signal", harmony: 70 }),
+            evalCrewFail: daily.evaluateMission(daily.missionForDate("2026-12-22"), { win: true, family: "architect", finalAttune: "signal", harmony: 70 }),
+            evalHarmonyPass: daily.evaluateMission(daily.missionForDate("2026-12-23"), { win: true, family: "crew", finalAttune: "harmony", harmony: 70 }),
+            evalHarmonyFail: daily.evaluateMission(daily.missionForDate("2026-12-23"), { win: true, family: "crew", finalAttune: "signal", harmony: 70 }),
+            evalLowHarmony: daily.evaluateMission(daily.missionForDate("2026-12-22"), { win: true, family: "crew", finalAttune: "signal", harmony: 69 }),
+            evalPaidMission: daily.evaluateMission({ id: "deepsky-watch", starter: true, family: "crew", finalAttune: null, title: "Deep Sky", task: "x" }, { win: true, family: "crew", finalAttune: "signal", harmony: 70 }),
+            freeCards: daily.FREE_DEMO_CARD_CODES.length,
+            paidCardInGuard: daily.FREE_DEMO_CARD_CODES.some(c => /^D[0-9]/.test(c))
+          }));
+        """)
+        self.assertEqual(out["known"], ["signal-finish", "architect-watch", "crew-watch", "harmony-finish"])
+        self.assertEqual(out["seedKnown"], 1176776296)
+        self.assertTrue(out["seedRepeat"])
+        self.assertTrue(out["seedDiffers"])
+        self.assertTrue(out["repeatSame"])
+        self.assertEqual(out["allowed"], ["crew-watch", "architect-watch", "signal-finish", "harmony-finish"])
+        self.assertTrue(out["allAllowed"])
+        self.assertTrue(out["coversAll"])
+        self.assertEqual(out["invalid"], [None, None, None, None, None])
+        self.assertIsNone(out["guardInjected"])
+        self.assertIsNone(out["guardUnknown"])
+        self.assertEqual(out["paidFlags"], [True, True, True, True, True])
+        self.assertTrue(out["frozen"])
+        self.assertTrue(out["pushFailed"])
+        self.assertEqual(out["countAfterPush"], 4)
+        self.assertTrue(out["evalCrewPass"])
+        self.assertFalse(out["evalCrewFail"])
+        self.assertTrue(out["evalHarmonyPass"])
+        self.assertFalse(out["evalHarmonyFail"])
+        self.assertFalse(out["evalLowHarmony"])
+        self.assertFalse(out["evalPaidMission"])
+        self.assertEqual(out["freeCards"], 23)
+        self.assertFalse(out["paidCardInGuard"])
+
+    def test_daily_streak_save_and_reset(self) -> None:
+        out = self.run_daily_js("""
+          let saved = {};
+          const mem = {
+            getItem(k) { return Object.prototype.hasOwnProperty.call(saved, k) ? saved[k] : null; },
+            setItem(k, v) { saved[k] = String(v); }
+          };
+          function use(record) {
+            saved = {};
+            if (record !== undefined) saved[daily.STREAK_KEY] = JSON.stringify(record);
+          }
+          use();
+          const fresh = daily.readStreak(mem);
+          const yesterdayFresh = daily.recordPlay(fresh, "2026-12-21");
+          const today1 = daily.recordPlay(fresh, "2026-12-22");
+          const same = daily.recordPlay(today1, "2026-12-22");
+          const next1 = daily.recordPlay(same, "2026-12-23");
+          const next2 = daily.recordPlay(next1, "2026-12-24");
+          const alive = daily.displayStreak({ lastPlayed: "2026-12-24", current: 3, best: 5 }, "2026-12-25");
+          const broken = daily.displayStreak({ lastPlayed: "2026-12-24", current: 3, best: 5 }, "2026-12-26");
+          const reset = daily.recordPlay({ lastPlayed: "2026-12-24", current: 3, best: 5 }, "2026-12-26");
+          const futureDisplay = daily.displayStreak({ lastPlayed: "2026-12-28", current: 2, best: 4 }, "2026-12-22");
+          const futureRecord = daily.recordPlay({ lastPlayed: "2026-12-28", current: 2, best: 4 }, "2026-12-22");
+          const dst = daily.recordPlay({ lastPlayed: "2026-03-08", current: 1, best: 1 }, "2026-03-09");
+          use({ lastPlayed: "not-a-date", current: 7, best: 9 });
+          const badDate = daily.readStreak(mem);
+          saved = { [daily.STREAK_KEY]: "{bad json" };
+          const badJson = daily.readStreak(mem);
+          use({ lastPlayed: "2026-12-21", current: -2, best: "x" });
+          const badCounts = daily.readStreak(mem);
+          use();
+          const written = daily.writeStreak(mem, next2);
+          const readBack = daily.readStreak(mem);
+          const storageAfterWrite = saved[daily.STREAK_KEY];
+          const throwing = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
+          const throwRead = daily.readStreak(throwing);
+          const throwWrite = daily.writeStreak(throwing, next2);
+          console.log(JSON.stringify({
+            key: daily.STREAK_KEY,
+            fresh: fresh,
+            emptyText: daily.streakText(fresh, "2026-12-22"),
+            yesterdayFresh: yesterdayFresh,
+            yesterdayAlive: daily.displayStreak(yesterdayFresh, "2026-12-22"),
+            today1: today1,
+            same: same,
+            next1: next1,
+            next2: next2,
+            alive: alive,
+            broken: broken,
+            reset: reset,
+            futureDisplay: futureDisplay,
+            futureRecord: futureRecord,
+            dst: dst,
+            badDate: badDate,
+            badJson: badJson,
+            badCounts: badCounts,
+            written: written,
+            readBack: readBack,
+            storageAfterWrite: storageAfterWrite,
+            throwRead: throwRead,
+            throwWrite: throwWrite,
+            textNext2: daily.streakText(next2, "2026-12-24"),
+            textBroken: daily.streakText({ lastPlayed: "2026-12-24", current: 3, best: 5 }, "2026-12-26"),
+            textYesterday: daily.streakText(yesterdayFresh, "2026-12-22"),
+            countdown: [
+              daily.countdownText(new Date(2026, 11, 21, 23, 59, 59)),
+              daily.countdownText(new Date(2026, 11, 22, 0, 0, 0))
+            ],
+            dateLabel: daily.formatDateLabel("2026-12-21"),
+            yesterdayDay: daily.dateKeyFromDate(new Date(2026, 11, 21, 23, 59, 50)),
+            yesterdayMission: daily.missionForDate("2026-12-21").id
+          }));
+        """)
+        self.assertEqual(out["key"], "resonance-streak")
+        self.assertEqual(out["fresh"], {"lastPlayed": None, "current": 0, "best": 0})
+        self.assertEqual(out["emptyText"], "Days played in a row: 0 · Best streak: 0 days")
+        self.assertEqual(out["yesterdayFresh"], {"lastPlayed": "2026-12-21", "current": 1, "best": 1})
+        self.assertEqual(out["yesterdayAlive"], {"lastPlayed": "2026-12-21", "current": 1, "best": 1})
+        self.assertEqual(out["today1"], {"lastPlayed": "2026-12-22", "current": 1, "best": 1})
+        self.assertEqual(out["same"], {"lastPlayed": "2026-12-22", "current": 1, "best": 1})
+        self.assertEqual(out["next1"], {"lastPlayed": "2026-12-23", "current": 2, "best": 2})
+        self.assertEqual(out["next2"], {"lastPlayed": "2026-12-24", "current": 3, "best": 3})
+        self.assertEqual(out["alive"], {"lastPlayed": "2026-12-24", "current": 3, "best": 5})
+        self.assertEqual(out["broken"], {"lastPlayed": "2026-12-24", "current": 0, "best": 5})
+        self.assertEqual(out["reset"], {"lastPlayed": "2026-12-26", "current": 1, "best": 5})
+        self.assertEqual(out["futureDisplay"], {"lastPlayed": "2026-12-28", "current": 0, "best": 4})
+        self.assertEqual(out["futureRecord"], {"lastPlayed": "2026-12-22", "current": 1, "best": 4})
+        self.assertEqual(out["dst"], {"lastPlayed": "2026-03-09", "current": 2, "best": 2})
+        self.assertEqual(out["badDate"], {"lastPlayed": None, "current": 0, "best": 9})
+        self.assertEqual(out["badJson"], {"lastPlayed": None, "current": 0, "best": 0})
+        self.assertEqual(out["badCounts"], {"lastPlayed": "2026-12-21", "current": 1, "best": 1})
+        self.assertEqual(out["written"], out["next2"])
+        self.assertEqual(out["readBack"], out["next2"])
+        self.assertEqual(json.loads(out["storageAfterWrite"]), out["next2"])
+        self.assertEqual(out["throwRead"], {"lastPlayed": None, "current": 0, "best": 0})
+        self.assertEqual(out["throwWrite"], out["next2"])
+        self.assertEqual(out["textNext2"], "Days played in a row: 3 · Best streak: 3 days")
+        self.assertEqual(out["textBroken"], "Days played in a row: 0 · Best streak: 5 days")
+        self.assertEqual(out["textYesterday"], "Days played in a row: 1 · Best streak: 1 day")
+        self.assertEqual(out["countdown"], ["Next daily mission in 00:00:01", "Next daily mission in 23:59:59"])
+        self.assertEqual(out["dateLabel"], "21 Dec 2026")
+        self.assertEqual(out["yesterdayDay"], "2026-12-21")
+        self.assertEqual(out["yesterdayMission"], "architect-watch")
+
+    def test_daily_yesterday_with_no_saved_state(self) -> None:
+        out = self.run_daily_js("""
+          let saved = {};
+          const mem = {
+            getItem(k) { return Object.prototype.hasOwnProperty.call(saved, k) ? saved[k] : null; },
+            setItem(k, v) { saved[k] = String(v); }
+          };
+          const yesterday = daily.dateKeyFromDate(new Date(2026, 11, 21, 23, 59, 50));
+          const mission = daily.missionForDate(yesterday);
+          const before = daily.readStreak(mem);
+          const after = daily.writeStreak(mem, daily.recordPlay(before, yesterday));
+          console.log(JSON.stringify({
+            yesterday: yesterday,
+            mission: mission && mission.id,
+            before: before,
+            beforeText: daily.streakText(before, yesterday),
+            after: after,
+            stored: saved[daily.STREAK_KEY],
+            countdown: daily.countdownText(new Date(2026, 11, 21, 23, 59, 50)),
+            todayDisplay: daily.displayStreak(after, "2026-12-22")
+          }));
+        """)
+        self.assertEqual(out["yesterday"], "2026-12-21")
+        self.assertEqual(out["mission"], "architect-watch")
+        self.assertEqual(out["before"], {"lastPlayed": None, "current": 0, "best": 0})
+        self.assertEqual(out["beforeText"], "Days played in a row: 0 · Best streak: 0 days")
+        self.assertEqual(out["after"], {"lastPlayed": "2026-12-21", "current": 1, "best": 1})
+        self.assertEqual(json.loads(out["stored"]), out["after"])
+        self.assertEqual(out["countdown"], "Next daily mission in 00:00:10")
+        self.assertEqual(out["todayDisplay"], {"lastPlayed": "2026-12-21", "current": 1, "best": 1})
+
+    def test_daily_markup_script_and_share_detected(self) -> None:
+        play = self.root / "play.html"
+        text = play.read_text(encoding="utf-8")
+        self.assertIn('<script src="daily.js"></script>', text)
+        text = text.replace('<script src="daily.js"></script>', "")
+        text = text.replace('<time id="daily-date"', '<time')
+        text = text.replace('<p class="daily-result" id="res-daily"></p>', "")
+        text = text.replace("state.win.missionPassed", "state.win.score")
+        play.write_text(text, encoding="utf-8")
+        sw = self.root / "sw.js"
+        sw.write_text(sw.read_text(encoding="utf-8").replace('"daily.js", ', ""), encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("DAILY", self.codes(result))
+        self.assertIn("play.html: does not load daily.js", messages)
+        self.assertIn("missing daily date", messages)
+        self.assertIn("missing result daily mission line", messages)
+        self.assertIn("renderShareImage must include the daily mission result", messages)
+        self.assertIn("sw.js CORE list must include daily.js", messages)
+
+    def test_daily_seed_and_paid_guard_detected(self) -> None:
+        path = self.root / "daily.js"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("Math.imul", text)
+        self.assertIn("STARTER_MISSION_IDS.indexOf(candidate) === -1", text)
+        text = text.replace("Math.imul", "Math.floor")
+        text = text.replace('var FREE_DEMO_CARD_CODES = ["H1", "B01"];', 'var FREE_DEMO_CARD_CODES = ["H1", "B01", "D01"];')
+        text = text.replace("STARTER_MISSION_IDS.indexOf(candidate) === -1", "false")
+        path.write_text(text, encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("DAILY", self.codes(result))
+        self.assertIn("missing the date seed hash", messages)
+        self.assertIn("FREE_DEMO_CARD_CODES must match the free demo cards exactly", messages)
+        self.assertIn("guardStarterMission must enforce both", messages)
+
+    def test_daily_streak_and_countdown_checks_detected(self) -> None:
+        path = self.root / "daily.js"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn('STREAK_KEY = "resonance-streak"', text)
+        text = text.replace('var STREAK_KEY = "resonance-streak";', 'var STREAK_KEY = "streak";')
+        text = text.replace("countdownText", "clockText")
+        path.write_text(text, encoding="utf-8")
+        play = self.root / "play.html"
+        text = play.read_text(encoding="utf-8")
+        text = text.replace("daily.countdownText", "clockText").replace("daily.recordPlay", "savePlay")
+        text = text.replace('<span id="daily-countdown"></span>', '<span id="countdown"></span>')
+        play.write_text(text, encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("DAILY", self.codes(result))
+        self.assertIn("missing the streak storage key", messages)
+        self.assertIn("missing the daily countdown function", messages)
+        self.assertIn("missing daily countdown", messages)
+        self.assertIn("missing streak saving (daily.recordPlay)", messages)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
