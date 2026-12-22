@@ -833,6 +833,54 @@ footer strong { color: var(--gold); }
   .hero-wave-pips i { width: 7px; height: 7px; }
   .hero-table .art-caption { margin-top: 8px; padding: 5px 10px; font-size: 11px; }
 }
+
+/* Launch pass: a stronger free-demo call to action and clearer bundle cards. */
+.hero-demo-cta { padding: 13px 24px 13px 20px; min-height: 62px; gap: 12px; }
+.hero-demo-cta > svg { width: 22px; height: 22px; }
+.hero-demo-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; line-height: 1.15; }
+.hero-demo-copy strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+.hero-demo-copy small { font-size: 12px; font-weight: 600; letter-spacing: .01em; opacity: .82; }
+.hero .hero-demo-cta { box-shadow: 5px 5px 0 var(--blue), 0 0 38px rgba(242, 184, 75, .34); }
+.hero .hero-demo-cta:hover { box-shadow: 8px 8px 0 var(--violet), 0 0 48px rgba(242, 184, 75, .46); }
+.hero .hero-demo-cta:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.free-first {
+  display: flex; align-items: center; gap: 16px; margin: 22px 0 24px; padding: 16px 20px;
+  border-radius: 18px; border: 2px solid var(--mint); color: var(--ink); text-decoration: none;
+  background: linear-gradient(135deg, #A6F4E8 0%, var(--mint) 52%, #6DE9D6 100%);
+  box-shadow: 5px 5px 0 var(--violet), 0 18px 34px -20px rgba(0, 0, 0, .55);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.free-first:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--violet), 0 22px 38px -20px rgba(0, 0, 0, .5); }
+.free-first:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--violet); }
+.free-first:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.free-first-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 255, 255, .55); }
+.free-first-icon svg { width: 22px; height: 22px; }
+.free-first-copy { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; }
+.free-first-copy strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 17px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+.free-first-copy > span { font-size: 14.5px; font-weight: 600; line-height: 1.4; color: #0A2A2A; }
+.free-first-go { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--gold); font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .01em; white-space: nowrap; }
+
+.tier .tier-glance { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.tier .tier-glance li { margin: 0; padding: 5px 10px; border-radius: 999px; background: rgba(7, 13, 29, .06); border: 1px solid rgba(7, 13, 29, .18); color: var(--ink); font-size: 12.5px; font-weight: 800; line-height: 1.2; letter-spacing: .01em; white-space: nowrap; }
+.tier .tier-glance li::before { display: none; }
+.tier .who { min-height: 48px; margin-bottom: 14px; padding: 10px 12px 10px 13px; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; background: rgba(7, 13, 29, .045); color: var(--ink); font-weight: 600; }
+.tier .tier-includes { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 0 0 12px; padding: 5px 11px; border-radius: 999px; border: 2px solid var(--accent); background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 800; line-height: 1.2; }
+.tier .tier-includes span { color: var(--accent); font-weight: 900; }
+
+@media (max-width: 640px) {
+  .hero-demo-cta { padding: 12px 16px; min-height: 58px; gap: 10px; }
+  .hero-demo-cta > svg { width: 20px; height: 20px; }
+  .hero-demo-copy strong { font-size: 15.5px; }
+  .hero-demo-copy small { font-size: 11px; }
+  .free-first { flex-wrap: wrap; gap: 12px; padding: 14px 14px 16px; margin: 18px 0 20px; }
+  .free-first-copy { flex-basis: calc(100% - 64px); }
+  .free-first-copy strong { font-size: 15px; }
+  .free-first-copy > span { font-size: 13px; }
+  .free-first-go { width: 100%; justify-content: center; min-height: 46px; }
+  .tier .who { min-height: 0; }
+}
+
 </style>
 <!--
   Resonance: one-page sales page.
@@ -962,18 +1010,21 @@ footer strong { color: var(--gold); }
         <p class="lead">You are the crew of Vesper Station. A dissonance wave is coming across the deep sky.
           Tune the station, build <strong>Harmony</strong>, and seal the Vault before the wave hits. You win or lose together.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="play.html">
+          <a class="btn btn-primary hero-demo-cta" href="play.html">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 7v10l9-5-9-5Z"/></svg>
-            Play the 60-second demo
+            <span class="hero-demo-copy"><strong>Play the free demo</strong><small>60 seconds in your browser · 7 guided turns · no signup</small></span>
           </a>
-          <a class="btn btn-ghost" href="#tiers">Order the full game from $9</a>
+          <a class="btn btn-ghost" href="Resonance_First_Signal_Starter_Pack.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Print the free 5-page demo
+          </a>
         </div>
         <div class="hero-tiers" aria-label="Pack prices">
           <a class="hero-tier hero-tier--crew" href="#tiers"><span>CREW</span><strong>$9</strong></a>
           <a class="hero-tier hero-tier--architect" href="#tiers"><span>ARCHITECT</span><strong>$15</strong></a>
           <a class="hero-tier hero-tier--broadcast" href="#tiers"><span>BROADCAST</span><strong>$25</strong></a>
         </div>
-        <p class="meta"><span>No box. No shipping. Get the PDFs.</span> <a class="hero-learn" href="#demo">Free PDF demo ›</a> <a class="hero-learn" href="learn.html">Learn to play ›</a></p>
+        <p class="meta"><span>No box. No shipping. Get the PDFs.</span> <a class="hero-learn" href="#tiers">Order the full game from $9 ›</a> <a class="hero-learn" href="learn.html">Learn to play ›</a></p>
       </div>
       <div class="hero-art">
         <a class="art-sticker" href="#demo"><span>Free demo</span><strong>5 pages</strong></a>
@@ -1254,9 +1305,18 @@ footer strong { color: var(--gold); }
       <p class="kicker">Tiers &amp; buy</p>
       <h2>Three tiers, one download each</h2>
       <p class="sub">Every tier is digital: PDF files, A4 and US Letter, in a Colour version and a Low-ink version. Prices in USD.
-        Press the order button on a tier to start your order. The Gamefound campaign is not live yet: join the launch list below for news.</p>
+        Press the order button on a tier to start your order. The Gamefound campaign is not live yet: join the launch list below for news.
+        The full set across all three tiers is 68 PDFs and 392 pages.</p>
       <p class="buy-teach"><strong>New to the game?</strong> Free two-player teach sheet: first score in 5 minutes. <span class="buy-teach-links"><a href="teach-sheet.pdf" download>A4 PDF</a> · <a href="teach-sheet-letter.pdf" download>US Letter PDF</a></span></p>
     </div>
+    <a class="free-first" href="play.html">
+      <span class="free-first-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 7v10l9-5-9-5Z"/></svg></span>
+      <span class="free-first-copy">
+        <strong>Try it free first: play the 60-second browser demo</strong>
+        <span>7 guided turns with real cards. Pick CREW or ARCHITECT. No signup.</span>
+      </span>
+      <span class="free-first-go">Play free <span aria-hidden="true">›</span></span>
+    </a>
     <div class="tiers">
       <article class="tier tier--crew">
         <div class="tier-top">
@@ -1267,6 +1327,11 @@ footer strong { color: var(--gold); }
         </div>
         <div class="tier-body">
           <p class="who">The complete base game. Pick this if you just want to print and play.</p>
+          <ul class="tier-glance" aria-label="CREW at a glance">
+            <li>28 PDFs</li>
+            <li>90 card faces</li>
+            <li>4 crews</li>
+          </ul>
           <ul>
             <li><strong>Full rulebook</strong>: 17 pages (A4) or 18 (US Letter), with solo mode and a full example of play</li>
             <li><strong>90 card faces</strong> on 10 sheets (A4) or 15 (US Letter): 36 station cards, 4 crews × 2 crew cards, Pulse and Tune, 6 write-in blanks</li>
@@ -1290,8 +1355,13 @@ footer strong { color: var(--gold); }
         </div>
         <div class="tier-body">
           <p class="who">Everything in CREW, plus the tools to design your own cards, crews and tiles.</p>
+          <ul class="tier-glance" aria-label="ARCHITECT at a glance">
+            <li>44 PDFs</li>
+            <li>Maker Guide</li>
+            <li>Campaign Book Two</li>
+          </ul>
+          <p class="tier-includes"><span aria-hidden="true">&#10003;</span> Includes everything in CREW</p>
           <ul>
-            <li><strong>Everything in CREW</strong></li>
             <li><strong>Card template pack</strong>: 24 blank card frames at 63 × 88 mm with crop marks, in Colour and Low-ink</li>
             <li><strong>Editable SVG files</strong>: 6 frames that open in Inkscape (free): station, crew, basic, Vault Core, Array, generic tile</li>
             <li><strong>Vault tile templates</strong>: a longer Harmony track, a longer Dissonance track and empty Array slots</li>
@@ -1315,8 +1385,13 @@ footer strong { color: var(--gold); }
         </div>
         <div class="tier-body">
           <p class="who">Everything in ARCHITECT, plus the expansion and printing for your club or group.</p>
+          <ul class="tier-glance" aria-label="BROADCAST at a glance">
+            <li>68 PDFs</li>
+            <li>Deep Sky</li>
+            <li>Group licence (12)</li>
+          </ul>
+          <p class="tier-includes"><span aria-hidden="true">&#10003;</span> Includes everything in ARCHITECT</p>
           <ul>
-            <li><strong>Everything in ARCHITECT</strong></li>
             <li><strong>Deep Sky expansion</strong>: a complete print-and-play set: 12-page rulebook with 3 scenario sheets, 18 new station cards, 2 new crews + crew boards, 4 tile sheets, tokens, 22 pages on A4 (24 on US Letter), Colour and Low-ink</li>
             <li><strong>Designer's notes</strong>: how the game works under the hood, the card-cost maths, the balance simulation, crew changes and house rules (5 pages)</li>
             <li><strong>Campaign Book Two</strong>: 12 new pages with 3 story chapters, 3 solo missions and a Campaign Log (included from ARCHITECT)</li>
