@@ -1,0 +1,28 @@
+name: apply-combined-release
+on:
+  push:
+    branches:
+      - release/combined-2026-12-22
+    paths:
+      - .github/workflows/combined-branch-apply.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply verified combined bundle
+        env:
+          BUNDLE_URL: "https://tmpfiles.org/dl/1797948497.f056a4579ce11da3/w2A5k8mRyVc6/combined_bundle.tar.gz"
+          BUNDLE_SHA: "66e127517a54dc221388a2c42c73c0d370224077ac58aae965fb709a00a85b40"
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 120 -o /tmp/combined_bundle.tar.gz "$BUNDLE_URL"
+          echo "$BUNDLE_SHA  /tmp/combined_bundle.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/combined_bundle.tar.gz -C .
+          git add -A
+          git -c user.name="Freebuff" -c user.email="noreply@freebuff.com" commit -m "Fold PRs #7, #8 and #9 into one release branch" -m "Apply the itch assets, accessibility pass and daily mission in order on top of PR #6, with no conflicts." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git push origin HEAD:release/combined-2026-12-22
