@@ -1,0 +1,37 @@
+name: apply-launch-pack
+on:
+  push:
+    branches: [launch/resonance-pack]
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: launch/resonance-pack
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/bundle.tgz "https://tmpfiles.org/dl/1797938557.79c97ef70898c452/wKAkkASBhBbm/launch-pack.tar.gz"
+          echo "6354b181e8e3247352888d643993b10e7935ea2e9229322001e12cb15ff3aa89  /tmp/bundle.tgz" | sha256sum -c -
+          rm -rf /tmp/bundle && mkdir -p /tmp/bundle
+          tar -xzf /tmp/bundle.tgz -C /tmp/bundle
+          cd /tmp/bundle && sha256sum -c SHA256SUMS
+      - name: Apply files and remove the workflow
+        run: |
+          set -euo pipefail
+          cp /tmp/bundle/index.html index.html
+          mkdir -p docs/launch
+          cp /tmp/bundle/docs/launch/gamefound-itch-draft.md docs/launch/
+          cp /tmp/bundle/docs/launch/social-posts.md docs/launch/
+          rm -f .github/workflows/apply-launch-pack.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "add Gamefound and itch drafts, social posts, and a stronger demo and bundle pass on the home page"
+          git push origin HEAD:launch/resonance-pack
