@@ -1,5 +1,7 @@
 # Resonance — print-and-play
 
+> **Render note (23 December 2026):** the Render service `resonance-play` (`srv-dchvh5tg1s2s73da9d60`) is an unused second copy. Its build command and root directory must be set in the Render dashboard, which only Dave can do. The site people use is GitHub Pages: https://beli7393.github.io/resonance-play/.
+
 **Live site: https://beli7393.github.io/resonance-play/**
 **Play the free 60-second solo demo: https://beli7393.github.io/resonance-play/play.html**
 **Learn to play in 60 seconds: https://beli7393.github.io/resonance-play/learn.html**

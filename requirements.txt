@@ -1,1 +1,0 @@
-# Static site only. No Python packages are needed to build or serve the site.
