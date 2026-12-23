@@ -1,0 +1,55 @@
+name: Publish share card and How to print
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tmp-publish-share.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify site files
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 "https://tmpfiles.org/dl/1798064108.f5cb27f2f7e00372/wXA0mggRgRWw/resonance-share-print-publish.tar.gz" -o /tmp/share-publish.tar.gz
+          echo "17e6ae2447daab705c1d6c51724bfd9853975c0f467aa4526e1bdb90bd091ac9  /tmp/share-publish.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/share-publish.tar.gz -C .
+          echo "b2e8d56ffbc16e46c30a7d1322283db24c3401dc1d44527344c4ca45b16838b2  README.md" | sha256sum -c -
+          echo "e9c65da7144d98ba1ea90b02eefb768d7280ab5c6949b372ecdb526921830cd4  index.html" | sha256sum -c -
+          echo "426feb8f356fecdb613db21a1f08b6664b7e741705e9012b1f9abda4f31cd667  learn.html" | sha256sum -c -
+          echo "7230a88be036109bf88e251468d059deb40233051b7efddeb8dd0dda130036ae  order.html" | sha256sum -c -
+          echo "9dd953f915c80aa70bcffb05b0f8f06aa6ea1b95d950857df389eb224f35e4b9  play.html" | sha256sum -c -
+          echo "60adfe4467db291c43a140743832f34fcb423b2c68c457f68dade8fc8cd55a30  preview.html" | sha256sum -c -
+          echo "9712b65c24126b1c3f9284b29f798a066dd512f7b3d73921dba8327ee358d695  review.html" | sha256sum -c -
+          echo "bb82377aea253b49a2724348728751d14ad736e2605daf215ab02d3ffca6a628  shops.html" | sha256sum -c -
+          echo "b66cb8e498798f6709977c3a1bddd2c19c7a506d4c4ce5932e08069262b39957  thank-you.html" | sha256sum -c -
+          echo "174057672444a7199a4ca21887de06b1010916472ff22ddcf6761613efab131f  site.css" | sha256sum -c -
+          echo "6e872bcc42e49e3620f59a7fd932e8b49255fe68a45d4732c5c45beb44a0d438  resonance-share-1200x630.jpg" | sha256sum -c -
+          echo "bee8eab8d941bd4f328ed29b06dbaf3ff0ef3a4afb1be4968fde7903b5a7cc7a  press/launch-kit.html" | sha256sum -c -
+          echo "f8765ef7d64c0493b6b6ab346797c185ae30d893727f2de1e66f478fff76ba6e  press/launch-pack.html" | sha256sum -c -
+          echo "7aeba000df9535a27012e6ade9ce6b1783ef14f1aa116dd11d0f8e0d5617ace3  tools/check_site.py" | sha256sum -c -
+          echo "f661d7325d227817867ed8ad1b06e9b6c354865aa1704f147bde995a79842659  tools/test_check_site.py" | sha256sum -c -
+          git status --short
+      - name: Run site checks
+        run: |
+          python tools/check_site.py
+          python tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/tmp-publish-share.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git checkout -- tools/__pycache__ 2>/dev/null || true
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Add share card, How to print guide and 3-tap phone path"
+          git push origin HEAD:main
