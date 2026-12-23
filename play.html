@@ -6,22 +6,23 @@
 <title>Play the free Resonance solo demo: 60 seconds, CREW or ARCHITECT</title>
 <meta name="description" content="Try the Resonance solo mode in your browser. Pick CREW or ARCHITECT. Seven guided turns with real cards, one crew, goal 70 Harmony. Free, no signup to play, shareable result.">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/play.html">
-<meta name="theme-color" content="#070D1D">
-<meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonance">
-<meta property="og:title" content="Play the free Resonance solo demo in 60 seconds: CREW or ARCHITECT">
-<meta property="og:description" content="Pick CREW or ARCHITECT. Seven guided turns with real cards, goal 70 Harmony, and a shareable result. Free in your browser. No signup to play.">
+<meta property="og:title" content="Play the free Resonance solo demo: 60 seconds, CREW or ARCHITECT">
+<meta property="og:description" content="Try the Resonance solo mode in your browser. Pick CREW or ARCHITECT. Seven guided turns with real cards, one crew, goal 70 Harmony. Free, no signup to play, shareable result.">
 <meta property="og:url" content="https://beli7393.github.io/resonance-play/play.html">
-<meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<meta property="og:image" content="https://beli7393.github.io/resonance-play/resonance-demo-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Resonance: cooperative sci-fi deck-builder. Try the free solo demo in your browser.">
+<meta property="og:image:alt" content="Resonance free 60-second solo demo share card: FREE, play in your browser, goal 70 Harmony, 9 Dissonance limit, with real demo cards.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Play the free Resonance solo demo in 60 seconds">
-<meta name="twitter:description" content="Pick CREW or ARCHITECT. Seven guided turns with real cards. Goal 70 Harmony. Free in your browser.">
-<meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-og-1200x630.jpg">
+<meta name="twitter:title" content="Play the free Resonance solo demo: 60 seconds, CREW or ARCHITECT">
+<meta name="twitter:description" content="Try the Resonance solo mode in your browser. Pick CREW or ARCHITECT. Seven guided turns with real cards, one crew, goal 70 Harmony. Free, no signup to play, shareable result.">
+<meta name="twitter:image" content="https://beli7393.github.io/resonance-play/resonance-demo-1200x630.jpg">
+<meta name="twitter:image:alt" content="Resonance free 60-second solo demo share card: FREE, play in your browser, goal 70 Harmony, 9 Dissonance limit, with real demo cards.">
+<meta name="theme-color" content="#070D1D">
+<meta name="robots" content="index,follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,9 +45,9 @@
 .play-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
   background:
-    radial-gradient(55% 80% at 90% 0%, rgba(115, 80, 232, .38), transparent 62%),
-    radial-gradient(45% 70% at 2% 100%, rgba(196, 61, 142, .24), transparent 65%),
-    radial-gradient(45% 60% at 40% 0%, rgba(43, 103, 224, .26), transparent 70%);
+    radial-gradient(52% 76% at 88% 4%, rgba(242, 184, 75, .26), transparent 62%),
+    radial-gradient(48% 72% at 0% 100%, rgba(99, 230, 210, .20), transparent 66%),
+    radial-gradient(44% 62% at 38% 0%, rgba(43, 103, 224, .18), transparent 70%);
 }
 .play-hero::after {
   content: ""; position: absolute; inset: 0; z-index: -2; opacity: .5;
@@ -60,38 +61,80 @@
 .play-orbit .ring-rev { animation-direction: reverse; animation-duration: 120s; }
 .play-hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: center; }
 .play-hero .eyebrow { margin: 0 0 14px; padding: 6px 12px; font-size: 12.5px; }
+.play-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; }
+.play-title-row h1 { min-width: 0; }
 .play-hero h1 {
   font-family: "Unbounded", sans-serif; font-weight: 900;
-  font-size: clamp(34px, 5.2vw, 68px); line-height: .94; letter-spacing: -.045em;
+  font-size: clamp(34px, 4.5vw, 64px); line-height: .94; letter-spacing: -.05em;
   margin: 0; color: #fff;
   text-shadow: .035em .035em 0 rgba(43, 103, 224, .55), .07em .07em 0 rgba(196, 61, 142, .32);
 }
-.play-hero h1 span { display: block; color: var(--gold); text-shadow: .035em .035em 0 rgba(196, 61, 142, .35); }
+.play-hero h1 .play-name {
+  display: block; margin-bottom: 9px; font-family: "Unbounded", sans-serif; font-weight: 900;
+  font-size: clamp(20px, 2.2vw, 32px); line-height: .95; letter-spacing: -.04em; color: #fff;
+  text-shadow: 0 .03em 0 #3A78F2, 0 .06em 0 #7350E8, 0 .09em 0 #C43D8E, 0 .13em .09em rgba(1, 4, 12, .85);
+}
+.play-hero h1 .play-hook { display: block; }
+.play-hero h1 .play-hook > span { display: block; color: var(--gold); white-space: nowrap; text-shadow: 0 .03em 0 rgba(196, 61, 142, .68), 0 .065em .07em rgba(1, 4, 12, .78); }
+.play-edition {
+  font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 12px; line-height: 1.5;
+  letter-spacing: .08em; color: var(--gold); text-align: right; padding-bottom: 8px; text-transform: uppercase;
+}
+.play-edition span { display: block; color: #9FB0C7; font-family: "Instrument Sans", sans-serif; font-weight: 600; letter-spacing: .12em; font-size: 11px; margin-top: 4px; }
 .play-hero .lead { max-width: 600px; margin: 14px 0 0; color: #D8E1F2; font-size: clamp(15px, 1.55vw, 18px); line-height: 1.55; }
 .play-hero .lead strong { color: var(--gold); }
 .play-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 16px 0 0; }
 .play-facts li {
   display: inline-flex; align-items: baseline; gap: 5px; padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px;
-  background: rgba(255, 255, 255, .05); color: #DCE4F5; font-size: 12px; font-weight: 600; line-height: 1.3;
+  border: 1px solid rgba(99, 230, 210, .28); border-radius: 999px;
+  background: rgba(99, 230, 210, .08); color: #DCE4F5; font-size: 12px; font-weight: 600; line-height: 1.3;
 }
 .play-facts strong { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11px; color: var(--gold); }
-.play-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
-.play-hero-actions .btn { min-height: 46px; padding: 11px 20px; font-size: 15px; }
-.play-hero-note { margin: 8px 0 0; font-size: 12px; color: #9FB0C7; }
+.play-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; margin-top: 18px; }
+.play-hero-actions .btn { min-height: 52px; padding: 11px 20px; font-size: 15.5px; }
+.play-start { gap: 10px; padding: 10px 22px 10px 18px; text-align: left; }
+.play-start > svg { width: 22px; height: 22px; flex: none; }
+.play-cta-copy { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.play-cta-copy strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 15.5px; letter-spacing: -.01em; }
+.play-cta-copy small { margin-top: 3px; font-size: 11.5px; font-weight: 600; opacity: .82; }
+.play-hero-actions .btn-ghost { border-color: rgba(99, 230, 210, .55); background: rgba(99, 230, 210, .07); box-shadow: 4px 4px 0 rgba(7, 13, 29, .35); }
+.play-hero-actions .btn-ghost:hover { background: var(--mint); color: var(--ink); border-color: var(--mint); box-shadow: 7px 7px 0 var(--teal-d); }
+.play-bundles { margin-top: 18px; max-width: 560px; }
+.play-bundles-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 8px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #9FB0C7; line-height: 1.3; }
+.play-bundles-label span { font-weight: 600; letter-spacing: .04em; text-transform: none; color: #7F93AF; font-size: 11.5px; }
+.play-bundle-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bundle-chip {
+  --tier-accent: var(--blue);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-width: 0; min-height: 50px; padding: 6px 12px 7px; border-radius: 12px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .22); border-top: 3px solid var(--tier-accent);
+  color: #fff; text-decoration: none;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.bundle-chip--crew { --tier-accent: var(--blue); }
+.bundle-chip--architect { --tier-accent: var(--mint); }
+.bundle-chip--broadcast { --tier-accent: var(--magenta); }
+.bundle-chip span { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 10px; line-height: 1.2; letter-spacing: .1em; color: #C8D3E6; }
+.bundle-chip strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 18px; line-height: 1.05; letter-spacing: -.03em; color: var(--gold); }
+.bundle-chip:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .5); border-top-color: var(--tier-accent); box-shadow: 0 10px 24px rgba(0, 0, 0, .3), 0 0 22px -8px var(--tier-accent); }
+.bundle-chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.play-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: #9FB0C7; }
+.play-hero-meta a { display: inline-flex; align-items: center; min-height: 44px; margin: -11px 0; color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.play-hero-meta a:hover { color: #FFD27A; }
+.play-hero-note { margin: 8px 0 0; max-width: 600px; font-size: 12px; line-height: 1.45; color: #8FA3BF; }
 
-.play-art { display: flex; align-items: center; justify-content: center; min-height: 250px; }
-.play-fan { position: relative; width: 100%; max-width: 360px; height: 236px; }
+.play-art { display: flex; align-items: center; justify-content: center; min-height: 280px; }
+.play-fan { --fan-shift: 146px; --fan-card: 158px; position: relative; width: 100%; max-width: 470px; height: 300px; }
 .play-fan .pf-card {
-  position: absolute; left: 50%; top: 50%; width: 150px; height: auto; min-height: 0;
+  position: absolute; left: 50%; top: 50%; width: var(--fan-card); height: auto; min-height: 0;
   padding: 11px 11px 12px; box-shadow: 0 20px 36px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .14);
   animation: card-in .7s cubic-bezier(.2, .8, .2, 1) both;
 }
-.play-fan .pf-a { transform: translate(-50%, -50%) translate(-92px, 8px) rotate(-12deg); z-index: 1; opacity: .96; }
-.play-fan .pf-b { transform: translate(-50%, -50%) translate(0px, -14px) rotate(-1deg); z-index: 2; animation-delay: .08s; }
-.play-fan .pf-c { transform: translate(-50%, -50%) translate(92px, 12px) rotate(12deg); z-index: 3; animation-delay: .16s; }
-.play-fan .pf-card h4 { font-size: 13px; }
-.play-fan .pf-card .card-eff { font-size: 11px; }
+.play-fan .pf-a { transform: translate(-50%, -50%) translate(calc(var(--fan-shift) * -1), 16px) rotate(-9deg); z-index: 1; opacity: .96; }
+.play-fan .pf-b { transform: translate(-50%, -50%) translate(0px, -18px) rotate(-1deg); z-index: 2; animation-delay: .08s; }
+.play-fan .pf-c { transform: translate(-50%, -50%) translate(var(--fan-shift), 16px) rotate(9deg); z-index: 3; animation-delay: .16s; }
+.play-fan .pf-card h4 { font-size: 12.5px; line-height: 1.14; margin-bottom: 3px; }
+.play-fan .pf-card .card-eff { font-size: 10.5px; line-height: 1.34; }
 
 /* Game section */
 .play-section { padding: 26px 0 40px; background: var(--paper); }
@@ -435,8 +478,8 @@
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 22px; align-items: center;
   padding: 18px 22px; border: 2px solid var(--ink); border-radius: 22px;
   background:
-    radial-gradient(55% 120% at 100% 0%, rgba(115, 80, 232, .42), transparent 64%),
-    radial-gradient(46% 100% at 0% 100%, rgba(43, 103, 224, .34), transparent 66%),
+    radial-gradient(55% 120% at 100% 0%, rgba(242, 184, 75, .28), transparent 64%),
+    radial-gradient(46% 100% at 0% 100%, rgba(99, 230, 210, .22), transparent 66%),
     radial-gradient(circle at 18% 26%, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px),
     radial-gradient(circle at 74% 70%, rgba(99, 230, 210, .55) 0 1px, transparent 1.5px),
     #0B1428;
@@ -446,7 +489,7 @@
 }
 .share-invite-panel::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; z-index: 1;
-  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+  background: linear-gradient(90deg, var(--teal), var(--mint), var(--gold));
 }
 .share-invite-copy { min-width: 0; position: relative; z-index: 1; }
 .share-invite .kicker, .demo-share--result .kicker {
@@ -461,7 +504,7 @@
 .demo-share-action { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; position: relative; z-index: 1; }
 .share-invite .demo-share-action { align-items: flex-end; }
 .demo-share-btn { min-height: 46px; padding: 11px 18px; font-size: 14px; cursor: pointer; }
-.share-invite .demo-share-btn { box-shadow: 4px 4px 0 var(--blue), 0 0 22px rgba(242, 184, 75, .22); }
+.share-invite .demo-share-btn { box-shadow: 4px 4px 0 var(--teal), 0 0 22px rgba(242, 184, 75, .22); }
 .demo-share-feedback { display: block; font-size: 12px; line-height: 1.4; color: #536176; }
 .demo-share-feedback:empty { display: none; }
 .share-invite .demo-share-feedback { color: #BFE9E2; }
@@ -481,15 +524,15 @@
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; align-items: center;
   margin-top: 14px; padding: 14px 16px 15px; border: 2px solid var(--ink); border-radius: 16px;
   background:
-    radial-gradient(60% 130% at 100% 0%, rgba(115, 80, 232, .35), transparent 62%),
-    radial-gradient(50% 110% at 0% 100%, rgba(43, 103, 224, .26), transparent 65%),
+    radial-gradient(60% 130% at 100% 0%, rgba(242, 184, 75, .26), transparent 62%),
+    radial-gradient(50% 110% at 0% 100%, rgba(99, 230, 210, .2), transparent 65%),
     #0B1428;
   color: #fff; box-shadow: 4px 4px 0 var(--gold), 0 16px 30px -22px rgba(7, 13, 29, .5);
 }
 .demo-share--result .kicker { color: #BFE9E2; background: rgba(99, 230, 210, .12); border: 1px solid rgba(99, 230, 210, .32); margin-bottom: 7px; }
 .demo-share--result .kicker::before { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
 .demo-share--result .demo-share-line { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: #fff; }
-.demo-share--result .demo-share-btn { box-shadow: 4px 4px 0 var(--blue); }
+.demo-share--result .demo-share-btn { box-shadow: 4px 4px 0 var(--teal); }
 .demo-share--result .demo-share-feedback { color: #BFE9E2; }
 .demo-share--result .demo-share-feedback.is-ok { color: var(--gold); }
 .share-fallback { grid-column: 1 / -1; margin-top: 2px; }
@@ -519,14 +562,14 @@
 .recap-head p:last-child { margin: 0; font-size: 14.5px; line-height: 1.55; color: #3E4A60; }
 .recap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .recap-card {
-  --acc: var(--blue);
+  --acc: var(--teal);
   background: var(--paper-2); border: 2px solid var(--ink); border-radius: 17px;
   padding: 14px 15px 13px; box-shadow: 4px 4px 0 var(--acc); min-width: 0;
 }
 .recap-card:nth-child(1) { --acc: var(--gold-2); }
 .recap-card:nth-child(2) { --acc: var(--teal); }
-.recap-card:nth-child(3) { --acc: var(--violet); }
-.recap-card:nth-child(4) { --acc: var(--magenta); }
+.recap-card:nth-child(3) { --acc: var(--mint); }
+.recap-card:nth-child(4) { --acc: var(--gold); }
 .recap-num { display: inline-block; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .06em; color: var(--blue-d); margin-bottom: 4px; }
 .recap-card h3 { margin: 0 0 5px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 16px; line-height: 1.18; letter-spacing: -.02em; color: var(--ink); }
 .recap-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #3E4A60; }
@@ -568,34 +611,35 @@
 }
 .play-hero h1 {
   text-shadow:
-    0 .022em 0 #3A78F2,
-    0 .044em 0 #7350E8,
-    0 .066em 0 #C43D8E,
-    0 .095em .078em rgba(1, 4, 12, .8),
-    0 0 .4em rgba(99, 230, 210, .16);
+    0 .024em 0 #3A78F2,
+    0 .048em 0 #7350E8,
+    0 .072em 0 #C43D8E,
+    0 .105em .085em rgba(1, 4, 12, .85),
+    0 0 .45em rgba(99, 230, 210, .18);
 }
-.play-hero h1 span { text-shadow: 0 .022em 0 rgba(196, 61, 142, .75), 0 .045em .04em rgba(1, 4, 12, .7); }
-.play-hero .btn-primary { box-shadow: 4px 4px 0 var(--blue), 0 0 32px rgba(242, 184, 75, .24); }
-.play-hero .btn-primary:hover { box-shadow: 7px 7px 0 var(--violet), 0 0 42px rgba(242, 184, 75, .36); }
+.play-hero h1 .play-name { text-shadow: 0 .03em 0 #3A78F2, 0 .06em 0 #7350E8, 0 .09em 0 #C43D8E, 0 .13em .09em rgba(1, 4, 12, .85); }
+.play-hero h1 .play-hook > span { text-shadow: 0 .03em 0 rgba(196, 61, 142, .68), 0 .065em .07em rgba(1, 4, 12, .78); }
+.play-hero .btn-primary { box-shadow: 4px 4px 0 var(--teal), 0 0 32px rgba(242, 184, 75, .24); }
+.play-hero .btn-primary:hover { box-shadow: 7px 7px 0 var(--teal-d), 0 0 42px rgba(242, 184, 75, .36); }
 .play-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
 .play-art { position: relative; isolation: isolate; }
 .play-art::before, .play-art::after { content: ""; position: absolute; pointer-events: none; z-index: -1; }
 .play-art::before {
   left: 50%; top: 48%; width: min(430px, 108%); aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%); border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 233, 176, .5) 0%, rgba(242, 184, 75, .34) 13%, rgba(196, 61, 142, .24) 31%, rgba(115, 80, 232, .16) 47%, rgba(43, 103, 224, .07) 59%, transparent 69%);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 233, 176, .5) 0%, rgba(242, 184, 75, .34) 14%, rgba(99, 230, 210, .22) 34%, rgba(43, 103, 224, .1) 50%, transparent 70%);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 0 90px 18px rgba(242, 184, 75, .12);
 }
 .play-art::after {
   left: 50%; bottom: 6px; width: min(78%, 330px); height: 72px;
   transform: translateX(-50%); border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 50%, rgba(99, 230, 210, .38), rgba(43, 103, 224, .18) 44%, transparent 72%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(99, 230, 210, .4), rgba(43, 103, 224, .1) 44%, transparent 72%);
 }
 .play-fan::before {
   content: ""; position: absolute; left: 50%; top: 50%; z-index: 0;
   width: 82%; height: 88%; transform: translate(-50%, -50%) rotate(6deg);
   border-radius: 20px; pointer-events: none;
-  background: linear-gradient(145deg, rgba(99, 230, 210, .16), rgba(255, 255, 255, .02) 36%, rgba(242, 184, 75, .14) 62%, rgba(196, 61, 142, .22));
+  background: linear-gradient(145deg, rgba(99, 230, 210, .16), rgba(255, 255, 255, .02) 36%, rgba(242, 184, 75, .14) 62%, rgba(242, 184, 75, .2));
   border: 1px solid rgba(255, 255, 255, .28);
   box-shadow: 0 22px 46px rgba(0, 0, 0, .35), inset 0 0 38px rgba(99, 230, 210, .08);
 }
@@ -603,45 +647,45 @@
   --card-glow: rgba(115, 80, 232, .45);
   box-shadow: 0 20px 36px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .16), 0 16px 34px var(--card-glow);
 }
-.play-fan .pf-a { --card-glow: rgba(43, 103, 224, .5); }
-.play-fan .pf-b { --card-glow: rgba(115, 80, 232, .55); }
-.play-fan .pf-c { --card-glow: rgba(196, 61, 142, .55); }
+.play-fan .pf-a { --card-glow: rgba(43, 103, 224, .46); }
+.play-fan .pf-b { --card-glow: rgba(99, 230, 210, .46); }
+.play-fan .pf-c { --card-glow: rgba(242, 184, 75, .5); }
 
 /* Cover-art board pass: ambient backdrop, shell glow and layered panels */
 .play-section {
   background-color: var(--paper);
   background-image:
-    radial-gradient(48% 32% at 100% 0%, rgba(115, 80, 232, .11), transparent 72%),
-    radial-gradient(44% 30% at 0% 100%, rgba(43, 103, 224, .09), transparent 72%),
-    repeating-radial-gradient(circle at 0% 100%, transparent 0 46px, rgba(115, 80, 232, .05) 46px 47px),
+    radial-gradient(48% 32% at 100% 0%, rgba(242, 184, 75, .12), transparent 72%),
+    radial-gradient(44% 30% at 0% 100%, rgba(14, 142, 130, .10), transparent 72%),
+    repeating-radial-gradient(circle at 0% 100%, transparent 0 46px, rgba(14, 142, 130, .05) 46px 47px),
     radial-gradient(circle at 24% 8%, rgba(7, 13, 29, .08) 0 1px, transparent 1.6px);
   background-size: auto, auto, auto, 210px 190px;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 .demo-shell {
   background:
-    radial-gradient(circle at 18% 46%, rgba(43, 103, 224, .06) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 72% 62%, rgba(196, 61, 142, .06) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 18% 46%, rgba(14, 142, 130, .07) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 62%, rgba(242, 184, 75, .08) 0 1px, transparent 1.5px),
     #FDF9F0;
   background-size: 190px 170px, 250px 220px, auto;
-  box-shadow: 8px 8px 0 var(--ink), 0 24px 56px -16px rgba(43, 103, 224, .3);
+  box-shadow: 8px 8px 0 var(--ink), 0 24px 56px -16px rgba(14, 142, 130, .32);
 }
 .shell-top {
   position: relative;
   background:
-    radial-gradient(80% 180% at 100% 0%, rgba(115, 80, 232, .42), transparent 62%),
-    radial-gradient(60% 160% at 0% 100%, rgba(43, 103, 224, .32), transparent 65%),
+    radial-gradient(80% 180% at 100% 0%, rgba(242, 184, 75, .22), transparent 62%),
+    radial-gradient(60% 160% at 0% 100%, rgba(99, 230, 210, .18), transparent 65%),
     #0B1428;
 }
 .shell-top::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
-  background: linear-gradient(90deg, var(--blue), var(--violet), var(--magenta), var(--gold));
+  background: linear-gradient(90deg, var(--teal), var(--mint), var(--gold));
 }
 .family-bar { background: linear-gradient(180deg, #FFFCF5 0%, var(--paper-2) 100%); }
 .hud {
   background:
-    radial-gradient(70% 150% at 100% 0%, rgba(115, 80, 232, .36), transparent 62%),
-    radial-gradient(55% 130% at 0% 100%, rgba(43, 103, 224, .28), transparent 65%),
+    radial-gradient(70% 150% at 100% 0%, rgba(242, 184, 75, .2), transparent 62%),
+    radial-gradient(55% 130% at 0% 100%, rgba(99, 230, 210, .16), transparent 65%),
     #0E1933;
 }
 .hud-harmony .hud-value strong { text-shadow: 0 0 18px rgba(242, 184, 75, .35); }
@@ -683,21 +727,21 @@
 .log-panel { background: linear-gradient(180deg, #fff 0%, #FFFCF5 100%); box-shadow: 0 10px 24px -20px rgba(7, 13, 29, .4); }
 
 /* Result and share panels */
-.result-main h2 { text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12); }
+.result-main h2 { text-shadow: .03em .03em 0 rgba(14, 142, 130, .22), .06em .06em 0 rgba(242, 184, 75, .22); }
 .result-main h2::after, .recap-head h2::after {
   content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
   background: var(--signal-wave) left center / contain no-repeat;
 }
 .score-card {
   background:
-    radial-gradient(70% 100% at 100% 0%, rgba(115, 80, 232, .4), transparent 62%),
-    radial-gradient(50% 80% at 0% 100%, rgba(196, 61, 142, .24), transparent 65%),
+    radial-gradient(70% 100% at 100% 0%, rgba(242, 184, 75, .34), transparent 62%),
+    radial-gradient(50% 80% at 0% 100%, rgba(99, 230, 210, .22), transparent 65%),
     radial-gradient(circle at 16% 24%, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px),
     radial-gradient(circle at 76% 72%, rgba(242, 184, 75, .6) 0 1px, transparent 1.5px),
     var(--ink);
   background-size: auto, auto, 150px 130px, 190px 160px, auto;
   background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
-  box-shadow: 5px 5px 0 var(--gold), 0 18px 34px -18px rgba(115, 80, 232, .5);
+  box-shadow: 5px 5px 0 var(--gold), 0 18px 34px -18px rgba(14, 142, 130, .5);
 }
 .score-line strong { text-shadow: 0 0 22px rgba(242, 184, 75, .35); }
 .share-box { box-shadow: 4px 4px 0 var(--mint), 0 16px 30px -22px rgba(14, 142, 130, .5); }
@@ -721,21 +765,21 @@
 .rules-recap {
   background-color: var(--paper);
   background-image:
-    radial-gradient(46% 42% at 100% 0%, rgba(43, 103, 224, .09), transparent 72%),
-    radial-gradient(40% 44% at 0% 100%, rgba(196, 61, 142, .07), transparent 72%),
+    radial-gradient(46% 42% at 100% 0%, rgba(242, 184, 75, .12), transparent 72%),
+    radial-gradient(40% 44% at 0% 100%, rgba(14, 142, 130, .09), transparent 72%),
     radial-gradient(circle at 20% 10%, rgba(7, 13, 29, .08) 0 1px, transparent 1.6px);
   background-size: auto, auto, 220px 200px;
   background-repeat: no-repeat, no-repeat, repeat;
 }
-.recap-head h2 { text-shadow: .03em .03em 0 rgba(43, 103, 224, .18), .06em .06em 0 rgba(196, 61, 142, .12); }
+.recap-head h2 { text-shadow: .03em .03em 0 rgba(14, 142, 130, .22), .06em .06em 0 rgba(242, 184, 75, .22); }
 .recap-card {
   background: linear-gradient(165deg, #fff 0%, var(--paper-2) 58%, var(--acc-soft, rgba(43, 103, 224, .14)) 140%);
   box-shadow: 4px 4px 0 var(--acc), 0 16px 28px -22px var(--acc);
 }
 .recap-card:nth-child(1) { --acc-soft: rgba(242, 184, 75, .28); }
 .recap-card:nth-child(2) { --acc-soft: rgba(14, 142, 130, .18); }
-.recap-card:nth-child(3) { --acc-soft: rgba(115, 80, 232, .18); }
-.recap-card:nth-child(4) { --acc-soft: rgba(196, 61, 142, .18); }
+.recap-card:nth-child(3) { --acc-soft: rgba(99, 230, 210, .26); }
+.recap-card:nth-child(4) { --acc-soft: rgba(242, 184, 75, .2); }
 .recap-num {
   display: inline-block; padding: 4px 10px; border-radius: 999px; margin-bottom: 7px; line-height: 1.15;
   background: var(--ink); color: #fff; box-shadow: 0 2px 0 var(--acc);
@@ -745,8 +789,8 @@
 .play-footer {
   background-color: var(--ink);
   background-image:
-    radial-gradient(55% 160% at 12% 0%, rgba(115, 80, 232, .24), transparent 65%),
-    radial-gradient(55% 160% at 92% 100%, rgba(196, 61, 142, .16), transparent 65%),
+    radial-gradient(55% 160% at 12% 0%, rgba(242, 184, 75, .2), transparent 65%),
+    radial-gradient(55% 160% at 92% 100%, rgba(99, 230, 210, .14), transparent 65%),
     radial-gradient(circle at 14% 34%, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px),
     radial-gradient(circle at 78% 62%, rgba(99, 230, 210, .5) 0 1px, transparent 1.5px);
   background-size: auto, auto, 200px 160px, 280px 220px;
@@ -760,8 +804,8 @@
   position: relative; padding: 26px 0 14px;
   background-color: var(--paper);
   background-image:
-    radial-gradient(46% 42% at 100% 0%, rgba(115, 80, 232, .12), transparent 72%),
-    radial-gradient(42% 42% at 0% 100%, rgba(242, 184, 75, .18), transparent 72%),
+    radial-gradient(46% 42% at 100% 0%, rgba(242, 184, 75, .14), transparent 72%),
+    radial-gradient(42% 42% at 0% 100%, rgba(14, 142, 130, .12), transparent 72%),
     radial-gradient(circle at 24% 10%, rgba(7, 13, 29, .08) 0 1px, transparent 1.6px);
   background-size: auto, auto, 210px 190px;
   background-repeat: no-repeat, no-repeat, repeat;
@@ -770,9 +814,9 @@
   position: relative; overflow: hidden; isolation: isolate;
   padding: 26px 26px 22px; border: 2px solid var(--ink); border-radius: 26px;
   background:
-    radial-gradient(60% 90% at 96% 0%, rgba(115, 80, 232, .4), transparent 62%),
-    radial-gradient(50% 80% at 0% 100%, rgba(43, 103, 224, .3), transparent 66%),
-    radial-gradient(36% 54% at 46% 0%, rgba(196, 61, 142, .18), transparent 70%),
+    radial-gradient(60% 90% at 96% 0%, rgba(242, 184, 75, .26), transparent 62%),
+    radial-gradient(50% 80% at 0% 100%, rgba(99, 230, 210, .18), transparent 66%),
+    radial-gradient(36% 54% at 46% 0%, rgba(43, 103, 224, .14), transparent 70%),
     #0B1428;
   color: #fff;
   box-shadow: 8px 8px 0 var(--gold), 0 24px 50px -20px rgba(7, 13, 29, .5);
@@ -801,7 +845,7 @@
   margin: 0; font-family: "Unbounded", sans-serif; font-weight: 900;
   font-size: clamp(30px, 3.8vw, 52px); line-height: 1.02; letter-spacing: -.035em; color: #fff;
   text-wrap: balance;
-  text-shadow: .03em .03em 0 rgba(58, 120, 242, .55), .06em .06em 0 rgba(196, 61, 142, .35);
+  text-shadow: .03em .03em 0 rgba(14, 142, 130, .55), .06em .06em 0 rgba(242, 184, 75, .32);
 }
 .quick5 h2::after {
   content: ""; display: block; width: 166px; height: 18px; margin-top: 14px;
@@ -814,7 +858,7 @@
   flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: 92px; height: 92px; border-radius: 50%; transform: rotate(4deg);
   background: radial-gradient(circle at 32% 28%, #FFD98A 0%, var(--gold) 62%, #D99A2B 100%);
-  color: var(--ink); border: 2px solid #fff; box-shadow: 4px 4px 0 var(--violet), 0 0 30px rgba(242, 184, 75, .35);
+  color: var(--ink); border: 2px solid #fff; box-shadow: 4px 4px 0 var(--teal-d), 0 0 30px rgba(242, 184, 75, .35);
 }
 .quick5-stamp span { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 36px; line-height: .9; letter-spacing: -.04em; }
 .quick5-stamp small { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
@@ -823,18 +867,18 @@
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
 }
 .quick5-steps li {
-  --q5: var(--blue);
+  --q5: var(--teal);
   display: flex; flex-direction: column; gap: 8px; min-width: 0;
   padding: 13px 13px 13px; border-radius: 16px; border: 2px solid var(--ink);
   background: linear-gradient(180deg, #fff 0%, #FFFCF5 100%);
   color: #3E4A60; font-size: 13.5px; line-height: 1.42;
   box-shadow: 4px 4px 0 var(--q5), 0 14px 22px -18px rgba(0, 0, 0, .6);
 }
-.quick5-steps li:nth-child(1) { --q5: var(--blue); }
-.quick5-steps li:nth-child(2) { --q5: var(--teal); }
-.quick5-steps li:nth-child(3) { --q5: var(--gold); }
-.quick5-steps li:nth-child(4) { --q5: var(--violet); }
-.quick5-steps li:nth-child(5) { --q5: var(--magenta); }
+.quick5-steps li:nth-child(1) { --q5: var(--teal); }
+.quick5-steps li:nth-child(2) { --q5: var(--gold); }
+.quick5-steps li:nth-child(3) { --q5: var(--mint); }
+.quick5-steps li:nth-child(4) { --q5: var(--gold-2); }
+.quick5-steps li:nth-child(5) { --q5: var(--teal-d); }
 .quick5-steps strong { display: block; color: var(--ink); font-size: 14px; line-height: 1.25; margin-bottom: 2px; }
 .quick5-num {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
@@ -842,7 +886,7 @@
   background: var(--q5); color: #fff; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 12px; line-height: 1;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, .6), 0 3px 0 rgba(7, 13, 29, .16);
 }
-.quick5-steps li:nth-child(3) .quick5-num { color: var(--ink); }
+.quick5-steps li:nth-child(2) .quick5-num, .quick5-steps li:nth-child(3) .quick5-num, .quick5-steps li:nth-child(4) .quick5-num { color: var(--ink); }
 .quick5-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .quick5-actions .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -853,16 +897,16 @@
 .quick5-start {
   border: 2px solid #fff; color: var(--ink);
   background: linear-gradient(135deg, #A6F4E8 0%, var(--mint) 55%, #4FD6C2 100%);
-  box-shadow: 4px 4px 0 var(--violet), 0 0 28px rgba(99, 230, 210, .32);
+  box-shadow: 4px 4px 0 var(--teal-d), 0 0 28px rgba(99, 230, 210, .32);
 }
-.quick5-start:hover { color: var(--ink); background: #fff; transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--violet), 0 0 36px rgba(99, 230, 210, .44); }
-.quick5-start:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--violet); }
+.quick5-start:hover { color: var(--ink); background: #fff; transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--teal-d), 0 0 36px rgba(99, 230, 210, .44); }
+.quick5-start:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--teal-d); }
 .quick5-start svg { width: 20px; height: 20px; flex: none; }
 .quick5-order {
   border: 2px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .07); color: #fff;
   box-shadow: 4px 4px 0 var(--gold);
 }
-.quick5-order:hover { color: var(--ink); background: var(--gold); border-color: var(--gold); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--blue); }
+.quick5-order:hover { color: var(--ink); background: var(--gold); border-color: var(--gold); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--teal-d); }
 .quick5-order:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--gold); }
 .quick5 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .quick5-note { position: relative; z-index: 1; margin: 14px 0 0; max-width: 980px; font-size: 12.5px; line-height: 1.5; color: #AFC0D8; }
@@ -871,7 +915,7 @@
   border: 2px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .07); color: #fff;
   box-shadow: 4px 4px 0 var(--teal);
 }
-.quick5-pack:hover { color: var(--ink); background: var(--mint); border-color: var(--mint); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--blue); }
+.quick5-pack:hover { color: var(--ink); background: var(--mint); border-color: var(--mint); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--teal-d); }
 .quick5-pack:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--teal); }
 @media (max-width: 1000px) {
   .quick5-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -880,7 +924,7 @@
 @media (max-width: 640px) {
   .quick5 { padding: 16px 0 10px; }
   .quick5-panel { padding: 19px 14px 16px; border-radius: 20px; box-shadow: 5px 5px 0 var(--gold), 0 18px 34px -20px rgba(7, 13, 29, .5); }
-  .quick5-stamp { width: 62px; height: 62px; box-shadow: 3px 3px 0 var(--violet), 0 0 18px rgba(242, 184, 75, .3); }
+  .quick5-stamp { width: 62px; height: 62px; box-shadow: 3px 3px 0 var(--teal-d), 0 0 18px rgba(242, 184, 75, .3); }
   .quick5-stamp span { font-size: 24px; }
   .quick5-stamp small { font-size: 10px; letter-spacing: .08em; }
   .quick5 .kicker { padding: 5px 10px; font-size: 12px; margin: 4px 0 10px; }
@@ -902,6 +946,13 @@
 }
 
 /* Responsive */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .play-fan { --fan-shift: 106px; --fan-card: 106px; height: 260px; }
+  .play-fan .pf-card { padding: 9px 9px 10px; }
+  .play-fan .pf-card h4 { font-size: 11px; }
+  .play-fan .pf-card .card-eff { font-size: 9.5px; }
+  .play-art { min-height: 250px; }
+}
 @media (max-width: 900px) {
   .play-hero .wrap { grid-template-columns: 1fr; gap: 0; }
   .play-art { display: none; }
@@ -911,14 +962,25 @@
 @media (max-width: 640px) {
   .play-hero { padding: 22px 0 24px; }
   .play-hero .eyebrow { font-size: 12px; padding: 5px 10px; margin-bottom: 10px; }
+  .play-title-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .play-hero .play-name { display: none; }
   .play-hero h1 { font-size: clamp(31px, 9.6vw, 40px); }
+  .play-edition { display: flex; align-items: center; gap: 8px; padding-bottom: 0; text-align: left; font-size: 10px; }
+  .play-edition span { font-size: 10px; margin-top: 0; }
   .play-hero .lead { font-size: 14.5px; line-height: 1.48; margin-top: 10px; }
   .play-facts { gap: 5px; margin-top: 12px; }
   .play-facts li { padding: 4px 8px; font-size: 12px; }
   .play-facts strong { font-size: 11px; }
   .play-hero-actions { margin-top: 13px; flex-direction: column; align-items: stretch; }
-  .play-hero-actions .btn { width: 100%; min-height: 44px; padding: 10px 16px; font-size: 14px; }
-  .play-hero-note { font-size: 12px; text-align: center; }
+  .play-hero-actions .btn { width: 100%; min-height: 48px; padding: 10px 16px; font-size: 14.5px; }
+  .play-start { min-height: 56px; padding: 10px 16px; }
+  .play-bundles { margin-top: 14px; }
+  .play-bundle-row { gap: 8px; }
+  .bundle-chip { min-height: 48px; padding: 6px 9px 7px; border-radius: 10px; }
+  .bundle-chip span { font-size: 10px; letter-spacing: .08em; }
+  .bundle-chip strong { font-size: 16px; }
+  .play-hero-meta { font-size: 12px; align-items: flex-start; }
+  .play-hero-note { font-size: 12px; text-align: left; }
   .play-section { padding: 16px 0 26px; }
   .demo-shell { border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); }
   .shell-top { padding: 11px 13px; gap: 7px 10px; border-radius: 18px 18px 0 0; }
@@ -953,7 +1015,7 @@
   .attune-badge { font-size: 10.5px; padding: 2px 5px; }
   .attune-badge.is-pick { font-size: 10.5px; padding: 3px 7px; }
   .coach { font-size: 12.5px; padding: 8px 10px; margin-top: 8px; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .card { padding: 9px 8px 9px; border-radius: 12px; box-shadow: 2px 2px 0 rgba(7, 13, 29, .16); }
   .card h4 { font-size: 13px; }
   .card-eff { font-size: 12.5px; line-height: 1.32; }
@@ -1010,7 +1072,7 @@
   .play-footer { padding: 22px 0 28px; }
   .family-bar { padding: 10px 13px 0; }
   .family-bar-label { font-size: 11px; }
-  .family-options { gap: 6px; }
+  .family-options { gap: 8px; }
   .family-btn { padding: 7px 8px; min-height: 46px; border-radius: 10px; box-shadow: 2px 2px 0 var(--acc); }
   .family-name { font-size: 12px; }
   .family-sub { font-size: 11.5px; }
@@ -1024,6 +1086,7 @@
 @media (max-width: 380px) {
   .play-hero .wrap, .play-section .wrap, .rules-recap .wrap, .play-page .top .wrap { padding-left: 12px; padding-right: 12px; }
   .play-hero h1 { font-size: 30px; }
+  .bundle-chip span { font-size: 9.5px; letter-spacing: .06em; }
   .quick5 h2 { font-size: 26px; }
   .play-facts li { font-size: 11.5px; padding: 4px 7px; }
   .shell-top { padding: 10px 11px; }
@@ -1033,11 +1096,11 @@
   .flow { padding: 10px 11px 0; }
   .turn-area { padding: 11px 11px 13px; }
   .attune-panel.is-locked .attune-grid { display: none; }
-  .attune-grid { gap: 6px; }
+  .attune-grid { gap: 8px; }
   .attune-btn { padding: 9px 8px 9px; }
   .attune-title { font-size: 13px; }
   .attune-desc { font-size: 12.5px; }
-  .cards { gap: 6px; }
+  .cards { gap: 8px; }
   .card { padding: 8px 7px 8px; }
   .card h4 { font-size: 13px; }
   .card-eff { font-size: 12.5px; }
@@ -1063,7 +1126,212 @@
   .play-hero h1 { text-shadow: 0 .02em 0 #3A78F2, 0 .04em 0 #7350E8, 0 .06em 0 #C43D8E, 0 .085em .06em rgba(1, 4, 12, .8), 0 0 .4em rgba(99, 230, 210, .14); }
   .recap-card { box-shadow: 3px 3px 0 var(--acc), 0 12px 22px -18px var(--acc); }
 }
+/* ---------- Reduce motion switch (play) ---------- */
+html[data-reduce-motion="true"] .play-orbit .ring,
+html[data-reduce-motion="true"] .play-hero-waves,
+html[data-reduce-motion="true"] .play-fan .pf-card,
+html[data-reduce-motion="true"] .attune-btn.is-wrong { animation: none !important; }
+html[data-reduce-motion="true"] .play-fan .pf-card { transition: none !important; }
+html[data-reduce-motion="true"] .meter i,
+html[data-reduce-motion="true"] .pips i { transition: none !important; }
+html[data-reduce-motion="true"] .attune-btn:hover:not(:disabled),
+html[data-reduce-motion="true"] .family-btn:hover,
+html[data-reduce-motion="true"] .btn:hover { transform: none !important; }
+
+/* Visible focus rings on dark play surfaces. */
+.play-hero :focus-visible,
+.share-invite-panel :focus-visible,
+.quick5-panel :focus-visible,
+.demo-share--result :focus-visible,
+.score-card :focus-visible,
+.shell-top :focus-visible,
+.hud :focus-visible { outline-color: var(--gold); }
+.result-main h2:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.end-form input[type=email]:focus-visible,
+.share-fallback-text:focus-visible,
+.demo-share-text:focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 2px !important; }
+
+/* ---------- High contrast mode (play) ---------- */
+html[data-contrast="high"] .play-edition,
+html[data-contrast="high"] .play-edition span { color: #FFE066 !important; }
+html[data-contrast="high"] .play-hero h1,
+html[data-contrast="high"] .play-hero h1 .play-name { color: #fff !important; }
+html[data-contrast="high"] .play-hero h1 .play-hook > span { color: #FFE066 !important; }
+html[data-contrast="high"] .play-hero .lead { color: #fff !important; }
+html[data-contrast="high"] .play-hero .lead strong { color: #FFE066 !important; }
+html[data-contrast="high"] .play-facts li { background: #000 !important; border: 2px solid #fff !important; color: #fff !important; }
+html[data-contrast="high"] .play-facts strong { color: #FFE066 !important; }
+html[data-contrast="high"] .play-hero-meta,
+html[data-contrast="high"] .play-hero-note,
+html[data-contrast="high"] .play-bundles-label,
+html[data-contrast="high"] .play-bundles-label span { color: #fff !important; }
+html[data-contrast="high"] .play-hero-meta a { color: #FFE066 !important; }
+html[data-contrast="high"] .demo-shell { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .crew-tag { background: #8CFFEA !important; color: #000 !important; }
+html[data-contrast="high"] .shell-round,
+html[data-contrast="high"] .shell-round span:last-child,
+html[data-contrast="high"] .shell-crew { color: #fff !important; }
+html[data-contrast="high"] .shell-restart { background: #000 !important; color: #fff !important; border: 2px solid #fff !important; }
+html[data-contrast="high"] .shell-restart:hover { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .family-bar,
+html[data-contrast="high"] .flow { background: #fff !important; }
+html[data-contrast="high"] .family-bar-label { color: #000 !important; }
+html[data-contrast="high"] .flow li { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .flow li.is-current { background: #000 !important; color: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .flow li.is-current span { background: #FFE066 !important; color: #000 !important; }
+html[data-contrast="high"] .flow li.is-done { background: #E6FFF8 !important; color: #003D37 !important; border-color: #000 !important; }
+html[data-contrast="high"] .flow li.is-done span { background: #003D37 !important; color: #fff !important; }
+html[data-contrast="high"] .flow li.is-next { background: #fff !important; color: #000 !important; }
+html[data-contrast="high"] .flow li.is-next span { background: #F2F2F2 !important; color: #000 !important; }
+html[data-contrast="high"] .card-key { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .card-key .key-band { background: #F2F2F2 !important; }
+html[data-contrast="high"] .card-key .key-low { color: #0A3D91 !important; }
+html[data-contrast="high"] .card-key .key-mid { color: #4B2DB8 !important; }
+html[data-contrast="high"] .card-key .key-high { color: #8A235E !important; }
+html[data-contrast="high"] .phase-num { background: #000 !important; color: #FFE066 !important; }
+html[data-contrast="high"] .phase-desc,
+html[data-contrast="high"] .zone-hint,
+html[data-contrast="high"] .attune-desc,
+html[data-contrast="high"] .card-eff,
+html[data-contrast="high"] .result-lead,
+html[data-contrast="high"] .result-note,
+html[data-contrast="high"] .result-foot p,
+html[data-contrast="high"] .share-feedback,
+html[data-contrast="high"] .log-note,
+html[data-contrast="high"] .log-why,
+html[data-contrast="high"] .recap-head p:last-child,
+html[data-contrast="high"] .recap-card p,
+html[data-contrast="high"] .recap-foot p { color: #1F2430 !important; }
+html[data-contrast="high"] .attune-btn { background: #fff !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .attune-btn.is-chosen { background: #E6FFF8 !important; }
+html[data-contrast="high"] .attune-btn.is-dimmed { opacity: 1 !important; border-style: dashed !important; }
+html[data-contrast="high"] .attune-badge { background: #000 !important; color: #FFE066 !important; border: 1px solid #FFE066 !important; }
+html[data-contrast="high"] .attune-badge.is-pick { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .attune-btn.is-chosen::after { color: #003D37 !important; }
+html[data-contrast="high"] .attune-btn--harmony.is-chosen::after { color: #5C3B00 !important; }
+html[data-contrast="high"] .family-btn { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .family-btn.is-active { background: #000 !important; color: #fff !important; }
+html[data-contrast="high"] .family-btn.is-active .family-name { color: #FFE066 !important; }
+html[data-contrast="high"] .family-btn.is-active .family-sub { color: #fff !important; }
+
+html[data-contrast="high"] .play-fan .pf-card { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .play-fan .card-eff { color: #1F2430 !important; }
+html[data-contrast="high"] .cards .card { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .cards .card.is-target { background: #FFF3CC !important; border-color: #000 !important; }
+html[data-contrast="high"] .cards .card.is-dim { opacity: 1 !important; border-style: dashed !important; }
+html[data-contrast="high"] .cards .card.is-bought { opacity: 1 !important; filter: none !important; background: #F2F2F2 !important; border-style: dotted !important; }
+html[data-contrast="high"] .card-cost { background: #000 !important; color: #fff !important; }
+html[data-contrast="high"] .card-cost.is-free { background: #F2F2F2 !important; color: #000 !important; }
+html[data-contrast="high"] .btn-game:disabled { opacity: 1 !important; background: #E6E6E6 !important; color: #3A3A3A !important; border-color: #000 !important; }
+html[data-contrast="high"] .buy-area { background: #FFF3CC !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .buy-area .zone-hint { color: #000 !important; }
+html[data-contrast="high"] .hand-done { background: #fff !important; border-color: #000 !important; color: #000 !important; }
+html[data-contrast="high"] .log-panel { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .play-log li { background: #F7F7F7 !important; border-left-color: #000 !important; }
+html[data-contrast="high"] .log-gain .g-har { color: #5C3B00 !important; }
+html[data-contrast="high"] .log-gain .g-sig { color: #003D37 !important; }
+html[data-contrast="high"] .result-main .kicker,
+html[data-contrast="high"] .share-box .kicker,
+html[data-contrast="high"] .end-box .kicker,
+html[data-contrast="high"] .recap-head .kicker { background: #000 !important; color: #FFE066 !important; border-color: #000 !important; }
+html[data-contrast="high"] .share-box { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .share-preview { background: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .end-box { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .end-box p,
+html[data-contrast="high"] .end-box label,
+html[data-contrast="high"] .end-fine { color: #1F2430 !important; }
+html[data-contrast="high"] .end-box h3 { color: #000 !important; }
+html[data-contrast="high"] .end-form input,
+html[data-contrast="high"] .share-fallback-text,
+html[data-contrast="high"] .demo-share-text { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .end-form button { background: #000 !important; color: #fff !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .pack-prices li { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .end-more { color: #1F2430 !important; }
+html[data-contrast="high"] .end-fine a,
+html[data-contrast="high"] .end-more a,
+html[data-contrast="high"] .result-foot a,
+html[data-contrast="high"] .recap-links a { color: #0A3D91 !important; }
+html[data-contrast="high"] .share-invite .demo-share-feedback,
+html[data-contrast="high"] .demo-share--result .demo-share-feedback { color: #8CFFEA !important; }
+html[data-contrast="high"] .share-invite .demo-share-feedback.is-ok,
+html[data-contrast="high"] .demo-share--result .demo-share-feedback.is-ok { color: #FFE066 !important; }
+html[data-contrast="high"] .demo-share-fallback label { color: #fff !important; }
+html[data-contrast="high"] .quick5-lead { color: #fff !important; }
+html[data-contrast="high"] .quick5-stamp { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .quick5-steps li { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .quick5-steps strong { color: #000 !important; }
+html[data-contrast="high"] .quick5-num { background: #000 !important; color: #FFE066 !important; border: 1px solid #000 !important; }
+html[data-contrast="high"] .quick5-start { background: #8CFFEA !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .quick5-order,
+html[data-contrast="high"] .quick5-pack { background: #000 !important; color: #FFE066 !important; border-color: #FFE066 !important; }
+html[data-contrast="high"] .quick5-order:hover,
+html[data-contrast="high"] .quick5-pack:hover { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .quick5-note { color: #fff !important; }
+html[data-contrast="high"] .recap-card { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .play-footer a,
+html[data-contrast="high"] .play-footer p { color: #fff !important; }
+html[data-contrast="high"] .play-footer strong { color: #FFE066 !important; }
+html[data-contrast="high"] .play-hero .btn-ghost { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html[data-contrast="high"] .share-invite-panel .btn-primary,
+html[data-contrast="high"] .demo-share--result .btn-primary,
+html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !important; color: #000 !important; border-color: #FFE066 !important; }
+
+/* ---------- Daily starter mission ---------- */
+.daily-mission {
+  background: #070D1D; color: #DCE4F5;
+  padding: 13px 20px 14px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+.daily-mission-main { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 18px; }
+.daily-mission-copy { flex: 1 1 300px; min-width: 0; }
+.daily-kicker { margin: 0 0 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.35; color: #AFC0D8; }
+.daily-kicker time { color: var(--gold); }
+.daily-title { margin: 0 0 4px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(16px, 2vw, 19px); line-height: 1.15; letter-spacing: -.02em; color: var(--gold); }
+.daily-task { margin: 0; max-width: 660px; font-size: 13.5px; line-height: 1.45; color: #DCE4F5; }
+.daily-mission-side { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.daily-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px; border-radius: 999px; background: var(--mint); color: #070D1D; font-size: 11.5px; font-weight: 800; line-height: 1.2; }
+.daily-chip.is-pass { background: var(--gold); }
+.daily-chip.is-miss { background: #FF8FB0; color: #070D1D; }
+.daily-countdown { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: .01em; color: #BFE9E2; font-variant-numeric: tabular-nums; }
+.daily-mission-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.daily-streak { margin: 0; font-size: 12px; font-weight: 800; color: #fff; }
+.daily-best { margin: 0; font-size: 12px; font-weight: 700; color: #BFE9E2; }
+.daily-return { margin: 0; font-size: 12px; line-height: 1.4; color: #C8D3E6; }
+.daily-result { margin: 10px 0 0; padding: 9px 11px; border: 2px solid var(--ink); border-radius: 12px; background: #FFF3CC; color: #1F2430; font-size: 13px; font-weight: 700; line-height: 1.45; }
+.result-best { margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.45; color: #1F2430; }
+@media (max-width: 640px) {
+  .daily-mission { padding: 11px 13px 12px; }
+  .daily-mission-main { gap: 7px 12px; }
+  .daily-title { font-size: 15px; }
+  .daily-task { font-size: 13px; line-height: 1.42; }
+  .daily-mission-side { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; max-width: 100%; min-width: 0; }
+  .daily-countdown { font-size: 10.5px; min-width: 0; overflow-wrap: anywhere; }
+  .daily-mission-meta { gap: 5px 12px; margin-top: 8px; padding-top: 8px; }
+  .daily-streak, .daily-best, .daily-return { font-size: 11.5px; }
+  .daily-result { font-size: 12.5px; padding: 8px 9px; }
+  .result-best { font-size: 12.5px; }
+}
+html[data-contrast="high"] .daily-mission { background: #000 !important; color: #fff !important; border-top-color: #fff !important; border-bottom-color: #fff !important; }
+html[data-contrast="high"] .daily-kicker { color: #fff !important; }
+html[data-contrast="high"] .daily-kicker time,
+html[data-contrast="high"] .daily-title { color: #FFE066 !important; }
+html[data-contrast="high"] .daily-task,
+html[data-contrast="high"] .daily-return { color: #fff !important; }
+html[data-contrast="high"] .daily-chip { background: #8CFFEA !important; color: #000 !important; }
+html[data-contrast="high"] .daily-chip.is-pass { background: #FFE066 !important; color: #000 !important; }
+html[data-contrast="high"] .daily-chip.is-miss { background: #fff !important; color: #000 !important; }
+html[data-contrast="high"] .daily-countdown { color: #8CFFEA !important; }
+html[data-contrast="high"] .daily-streak { color: #fff !important; }
+html[data-contrast="high"] .daily-best { color: #FFE066 !important; }
+html[data-contrast="high"] .daily-mission-meta { border-top-color: #fff !important; }
+html[data-contrast="high"] .daily-result { background: #000 !important; border-color: #fff !important; color: #fff !important; }
+html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
+html[data-contrast="high"] .result-best { color: #1F2430 !important; }
 </style>
+<script src="daily.js"></script>
+<script src="a11y.js"></script>
+<script src="analytics.js" defer></script>
 </head>
 <body class="play-page">
 <a class="skip" href="#game">Skip to the demo</a>
@@ -1085,8 +1353,8 @@
       <a class="nav-link" href="learn.html">Learn to play</a>
       <a class="nav-link" href="shops.html">Shops</a>
       <a class="nav-link" href="order.html">Order</a>
-      <a class="nav-link" href="index.html#tiers">Packs &amp; buy</a>
-      <a class="nav-cta" href="index.html#signup">Launch list</a>
+      <a class="nav-link" href="preview.html">Look inside</a>
+      <a class="nav-cta" href="index.html#tiers">Bundles &amp; buy</a>
       <details class="mobile-menu">
         <summary>Menu</summary>
         <div class="mobile-menu-panel">
@@ -1094,14 +1362,30 @@
           <a href="learn.html">Learn to play</a>
           <a href="shops.html">Shops</a>
           <a href="order.html">Order</a>
-          <a href="index.html#tiers">Packs &amp; buy</a>
+          <a href="preview.html">Look inside</a>
           <a href="index.html#signup">Launch list</a>
-          <a class="mm-cta" href="index.html#signup">Join the launch list</a>
+          <a class="mm-cta" href="index.html#tiers">See the bundles from $9</a>
         </div>
       </details>
     </nav>
   </div>
 </header>
+
+<div class="a11y-bar" role="region" aria-label="Display settings">
+  <div class="wrap a11y-bar-inner">
+    <span class="a11y-bar-label">Display</span>
+    <div class="a11y-switches">
+      <button type="button" class="a11y-switch" id="motion-toggle" role="switch" aria-checked="false" data-a11y-switch="motion">
+        <span class="a11y-switch-box" aria-hidden="true"></span>
+        <span>Reduce motion</span>
+      </button>
+      <button type="button" class="a11y-switch" id="contrast-toggle" role="switch" aria-checked="false" data-a11y-switch="contrast">
+        <span class="a11y-switch-box" aria-hidden="true"></span>
+        <span>High contrast</span>
+      </button>
+    </div>
+  </div>
+</div>
 
 <main id="main">
 <section class="play-hero">
@@ -1150,7 +1434,13 @@
   <div class="wrap">
     <div class="play-hero-copy">
       <p class="eyebrow"><span class="dot"></span>Free solo demo · 7 guided turns · CREW or ARCHITECT</p>
-      <h1>TWO FAMILIES. <span>ONE WATCH.</span></h1>
+      <div class="play-title-row">
+        <h1 class="play-title">
+          <span class="play-name">RESONANCE</span>
+          <span class="play-hook">TWO FAMILIES.<span>ONE WATCH.</span></span>
+        </h1>
+        <div class="play-edition">Free demo<span>Solo mode · browser</span></div>
+      </div>
       <p class="lead">Play the <strong>Resonance</strong> solo mode in your browser in about 60 seconds. Pick <strong>CREW</strong> (Helmsman) or <strong>ARCHITECT</strong> (Astronomer), use real cards, and reach <strong>70 Harmony</strong> before Dissonance reaches 9. No signup to play.</p>
       <ul class="play-facts" aria-label="Demo facts">
         <li><strong>7</strong> guided turns</li>
@@ -1159,12 +1449,24 @@
         <li><strong>9</strong> Dissonance limit</li>
       </ul>
       <div class="play-hero-actions">
-        <a class="btn btn-primary" href="#game">
+        <a class="btn btn-primary play-start" href="#game">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
-          Start the demo
+          <span class="play-cta-copy"><strong>Start the demo</strong><small>7 guided turns · about 60 seconds</small></span>
         </a>
-        <a class="btn btn-ghost" href="index.html#tiers">See the paid packs from $9</a>
+        <a class="btn btn-ghost" href="index.html#tiers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
+          See the bundles from $9
+        </a>
       </div>
+      <div class="play-bundles" role="group" aria-label="Paid packs">
+        <span class="play-bundles-label">Full game PDFs <span>68 PDFs · 392 pages</span></span>
+        <div class="play-bundle-row">
+          <a class="bundle-chip bundle-chip--crew" href="index.html#tiers"><span>CREW</span><strong>$9</strong></a>
+          <a class="bundle-chip bundle-chip--architect" href="index.html#tiers"><span>ARCHITECT</span><strong>$15</strong></a>
+          <a class="bundle-chip bundle-chip--broadcast" href="index.html#tiers"><span>BROADCAST</span><strong>$25</strong></a>
+        </div>
+      </div>
+      <p class="play-hero-meta"><span>No box. No shipping. Get the PDFs.</span> <a href="index.html#tiers">Order the full game from $9 ›</a> <a href="order.html">How to order ›</a></p>
       <p class="play-hero-note">Two guided paths with fixed draws. CREW uses Helmsman cards; ARCHITECT uses real Astronomer cards from the full card set. The ARCHITECT pack adds blank templates, the Maker Guide and Campaign Book Two, not new printed cards.</p>
     </div>
     <div class="play-art" aria-hidden="true">
@@ -1254,6 +1556,9 @@
         <a class="btn quick5-pack" href="Resonance_First_Signal_Starter_Pack_Letter.pdf" target="_blank" rel="noopener">
           Open the US Letter starter pack
         </a>
+        <a class="btn quick5-pack" href="index.html#tiers">
+          Compare all bundles from $9
+        </a>
         <a class="btn quick5-order" href="mailto:mizeandmagic@outlook.com?subject=Resonance%20order%20-%20CREW%20(%249)&amp;body=Hello%2C%20I%20would%20like%20to%20order%20the%20CREW%20pack%20(%249%20USD).%0A%0AName%3A%20%0AOrder%20details%3A%20%0A%0APlease%20reply%20with%20a%20payment%20link%2C%20then%20email%20the%20PDFs%20after%20payment.">
           Email an order: CREW $9
         </a>
@@ -1339,10 +1644,29 @@
   <div class="wrap">
     <div class="demo-shell" id="demo-shell">
       <div class="shell-top">
-        <div class="shell-round" aria-label="Round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
+        <div class="shell-round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
         <div class="shell-crew"><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
         <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
       </div>
+
+      <section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">
+        <div class="daily-mission-main">
+          <div class="daily-mission-copy">
+            <p class="daily-kicker">Daily starter mission <span id="daily-number">1 of 12</span> · <span id="daily-theme">Speed week</span> · <time id="daily-date" datetime="">today</time></p>
+            <h2 class="daily-title" id="daily-title">Today's starter mission</h2>
+            <p class="daily-task" id="daily-task">Win as CREW (Helmsman) with 70 Harmony.</p>
+          </div>
+          <div class="daily-mission-side">
+            <span class="daily-chip" id="daily-status">Free starter mission</span>
+            <span class="daily-countdown" id="daily-countdown">Next daily mission in 00:00:00</span>
+          </div>
+        </div>
+        <div class="daily-mission-meta">
+          <p class="daily-streak" id="daily-streak">Days played in a row: 0 · Best streak: 0 days</p>
+          <p class="daily-best" id="daily-best">Personal best: none yet.</p>
+          <p class="daily-return" id="daily-return">Come back tomorrow for a new starter mission. No signup, no pressure.</p>
+        </div>
+      </section>
 
       <div class="family-bar" id="family-picker" role="group" aria-label="Choose family">
         <span class="family-bar-label">Choose family</span>
@@ -1453,6 +1777,8 @@
           <p class="kicker">Demo complete · Solo win</p>
           <h2 id="result-title" tabindex="-1">You held the line.</h2>
           <p class="result-lead" id="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
+          <p class="daily-result" id="res-daily">Daily starter mission: Helmsman Watch · PASSED · Days played in a row: 1 · Best streak: 1 day</p>
+          <p class="result-best" id="res-best">Personal best: none yet.</p>
           <div class="result-score-row">
             <div class="score-card">
               <span class="score-label">Final score</span>
@@ -1476,6 +1802,8 @@
               <div class="share-actions">
                 <button class="btn btn-primary btn-sm" id="share-copy-btn" type="button">Copy result</button>
                 <button class="btn btn-outline btn-sm" id="share-btn" type="button">Share result</button>
+                <a class="btn btn-outline btn-sm" id="share-bluesky-btn" href="https://bsky.app/intent/compose?text=" target="_blank" rel="noopener">Share on Bluesky</a>
+                <button class="btn btn-outline btn-sm" id="share-discord-btn" type="button">Copy Discord text</button>
                 <a class="btn btn-outline btn-sm" id="share-img-btn" href="#" download="resonance-solo-result.png">Download square image</a>
               </div>
               <small class="share-feedback" id="share-feedback" role="status" aria-live="polite">Copy the line or save the 1080 × 1080 PNG. No signup needed.</small>
@@ -1526,7 +1854,7 @@
               <li><strong>BROADCAST</strong> $25</li>
             </ul>
             <p>ARCHITECT and BROADCAST now include Campaign Book Two: 12 pages with 3 story chapters and 3 solo missions.</p>
-            <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the paid packs from $9</a>
+            <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the bundles from $9</a>
             <p class="end-more"><a href="preview.html">Look inside the PDFs</a> · <a href="learn.html">Learn to play in 60 seconds</a> · Free print demo: <a href="Resonance_First_Signal_Starter_Pack.pdf" download>A4 PDF</a> · <a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a></p>
           </div>
         </div>
@@ -1588,7 +1916,7 @@
     <div class="recap-foot">
       <p id="recap-ability"><strong>Helmsman Afterburner:</strong> Once per turn, when you play a Low-band card, gain +1 Signal.</p>
       <div class="recap-links">
-        <a href="index.html#tiers">See the paid packs from $9</a>
+        <a href="index.html#tiers">See the bundles from $9</a>
         <a href="index.html#signup">Join the launch list</a>
         <a href="quick-start.pdf" download>Free quick-start PDF</a>
         <a href="learn.html">Learn to play in 60 seconds</a>
@@ -1644,6 +1972,8 @@
   var BAND = { L: "LOW", M: "MID", H: "HIGH" };
   var BAND_NAME = { L: "Low", M: "Mid", H: "High" };
   var SHARE_URL = "https://beli7393.github.io/resonance-play/play.html";
+  var daily = window.ResonanceDaily || null;
+  var dailyTimer = null;
   var familyKey = "crew";
   var state = {};
 
@@ -1710,7 +2040,7 @@
     var cost = el("span", "card-cost" + (c.cost === null || c.cost === undefined ? " is-free" : ""));
     if (c.cost === null || c.cost === undefined) {
       cost.textContent = "FREE";
-      cost.setAttribute("aria-label", "No Signal cost");
+      cost.appendChild(el("span", "sr-only", " no Signal cost"));
     } else {
       var num = document.createTextNode(String(c.cost));
       cost.appendChild(num);
@@ -2028,6 +2358,7 @@
         else { har += 1; reasons.push("Attune +1 Harmony"); }
       }
       if (chained) {
+        state.chains += 1;
         har += 1;
         reasons.push("Resonance +1 Harmony");
         if (c.char || c.csig || c.cdraw || c.cdamp) {
@@ -2063,6 +2394,7 @@
 
     state.signal = signal;
     state.events = events;
+    state.finalTurnCards = events.length;
     state.finalTurnHarmony = turnHar;
     state.hand = hand;
 
@@ -2219,7 +2551,60 @@
   function shareLineText() {
     if (!state.win) return "";
     var fam = currentFamily();
-    return "I scored " + state.win.score + "/9 in the Resonance free solo demo as " + fam.crew_name + " (" + fam.label + "): " + state.win.harmony + " Harmony, " + state.win.dissonance + " Dissonance, " + state.win.rounds + " rounds.";
+    var line = "I scored " + state.win.score + "/9 in the Resonance free solo demo as " + fam.crew_name + " (" + fam.label + "): " + state.win.harmony + " Harmony, " + state.win.dissonance + " Dissonance, " + state.win.rounds + " rounds.";
+    if (state.win.missionTitle && daily && state.win.date) {
+      line += " Daily starter mission (" + daily.formatDateLabel(state.win.date) + "): " + state.win.missionTitle + " - " + (state.win.missionPassed ? "PASSED" : "NOT PASSED") + ".";
+      if (state.win.streak) {
+        line += " Streak: " + state.win.streak.current + (state.win.streak.current === 1 ? " day" : " days") + " in a row, best " + state.win.streak.best + ".";
+      }
+    }
+    return line;
+  }
+
+  function shareResultFacts() {
+    if (!state.win) return null;
+    var fam = currentFamily();
+    return {
+      score: state.win.score,
+      scoreMax: data.score_base,
+      crewName: fam.crew_name,
+      familyLabel: fam.label,
+      harmony: state.win.harmony,
+      harmonyGoal: data.goal,
+      dissonance: state.win.dissonance,
+      dissonanceLimit: data.limit,
+      rounds: state.win.rounds,
+      missionTitle: state.win.missionTitle || "",
+      missionPassed: !!state.win.missionPassed,
+      dateLabel: state.win.date && daily ? daily.formatDateLabel(state.win.date) : "",
+      streakCurrent: state.win.streak ? state.win.streak.current : null,
+      streakBest: state.win.streak ? state.win.streak.best : null
+    };
+  }
+
+  function resultBlueskyText() {
+    var facts = shareResultFacts();
+    if (!facts || !daily || !daily.blueskyShareText) return "";
+    return daily.blueskyShareText(facts, SHARE_URL);
+  }
+
+  function resultDiscordText() {
+    var facts = shareResultFacts();
+    if (!facts || !daily || !daily.discordShareText) return "";
+    return daily.discordShareText(facts, SHARE_URL);
+  }
+
+  function updateBlueskyShareLink() {
+    var link = $("share-bluesky-btn");
+    if (!link) return;
+    var text = resultBlueskyText();
+    if (text) {
+      link.href = "https://bsky.app/intent/compose?text=" + encodeURIComponent(text);
+      link.removeAttribute("aria-disabled");
+    } else {
+      link.href = "#";
+      link.setAttribute("aria-disabled", "true");
+    }
   }
 
   function setShareFeedback(text, ok) {
@@ -2278,6 +2663,25 @@
       var ok = legacyCopyText(full);
       if (ok) hideShareFallback(); else setShareFallback(full);
       setShareFeedback(ok ? "Copied the result and link." : "Clipboard blocked. Select the text below and copy it.", ok);
+    }
+  }
+
+  function copyDiscordText() {
+    var text = resultDiscordText();
+    if (!text) return;
+    function done(ok) {
+      if (ok) {
+        hideShareFallback();
+        setShareFeedback("Copied the Discord text.", true);
+      } else {
+        setShareFallback(text);
+        setShareFeedback("Clipboard blocked. Select the text below and copy it.", false);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopyText(text)); });
+    } else {
+      done(legacyCopyText(text));
     }
   }
 
@@ -2480,8 +2884,26 @@
 
     // Ability line.
     ctx.fillStyle = "#D8E1F2";
-    ctx.font = '600 22px "Instrument Sans", sans-serif';
-    wrapCanvasText(ctx, fam.crew_ability_name + ": " + fam.crew_ability, 66, 786, 920, 30, 2);
+    ctx.font = '600 19px "Instrument Sans", sans-serif';
+    wrapCanvasText(ctx, fam.crew_ability_name + ": " + fam.crew_ability, 66, 766, 930, 26, 1);
+
+    // Daily starter mission result and streak.
+    var dateLabel = state.win.date && daily ? daily.formatDateLabel(state.win.date) : "";
+    ctx.fillStyle = "#63E6D2";
+    ctx.font = '800 17px "Instrument Sans", sans-serif';
+    ctx.fillText("DAILY STARTER MISSION" + (dateLabel ? " · " + dateLabel.toUpperCase() : ""), 66, 796);
+    var missionLine = (state.win.missionTitle || "Starter mission") + " · " + (state.win.missionPassed ? "PASSED" : "NOT PASSED");
+    if (state.win.streak) {
+      missionLine += " · Streak " + state.win.streak.current + " (best " + state.win.streak.best + ")";
+    }
+    var missionSize = 25;
+    ctx.font = '800 ' + missionSize + 'px "Instrument Sans", sans-serif';
+    while (ctx.measureText(missionLine).width > 940 && missionSize > 16) {
+      missionSize -= 1;
+      ctx.font = '800 ' + missionSize + 'px "Instrument Sans", sans-serif';
+    }
+    ctx.fillStyle = "#fff";
+    ctx.fillText(missionLine, 66, 828);
 
     // CTA panel.
     canvasRoundRect(ctx, 64, 862, 952, 152, 26);
@@ -2506,8 +2928,81 @@
     var dl = $("share-img-btn");
     if (dl) {
       dl.href = url;
-      dl.download = "resonance-solo-" + fam.key + "-" + state.win.score + "-of-9.png";
+      dl.download = "resonance-solo-" + fam.key + "-" + state.win.score + "-of-9-" + (state.win.date || "daily") + ".png";
     }
+  }
+
+  function safeStorage() {
+    try { return window.localStorage; } catch (e) { return null; }
+  }
+
+  function currentDateKey() {
+    return daily ? daily.dateKeyFromDate(new Date()) : "";
+  }
+
+  function updateDailyCountdown() {
+    var el = $("daily-countdown");
+    if (el && daily) el.textContent = daily.countdownText(new Date());
+  }
+
+  function renderDailyMission(passed) {
+    if (!daily || !state.runDate) return;
+    var mission = daily.missionForDate(state.runDate);
+    if (!mission) return;
+    var dateEl = $("daily-date");
+    if (dateEl) {
+      dateEl.textContent = daily.formatDateLabel(state.runDate);
+      dateEl.setAttribute("datetime", state.runDate);
+    }
+    var numberEl = $("daily-number");
+    if (numberEl) {
+      var missionIds = daily.STARTER_MISSION_IDS || [];
+      var missionIndex = missionIds.indexOf(mission.id);
+      numberEl.textContent = (missionIndex >= 0 ? (missionIndex + 1) : "") + " of " + (missionIds.length || 12);
+    }
+    var title = $("daily-title");
+    if (title) title.textContent = mission.title;
+    var task = $("daily-task");
+    if (task) task.textContent = mission.task;
+    var themeEl = $("daily-theme");
+    if (themeEl) {
+      var theme = daily.themeForDate ? daily.themeForDate(state.runDate) : null;
+      themeEl.textContent = theme ? theme.label + " week" : "";
+    }
+    var bestEl = $("daily-best");
+    if (bestEl) {
+      var bests = daily.readMissionBests ? daily.readMissionBests(safeStorage()) : {};
+      var best = bests && bests[mission.id] ? bests[mission.id] : null;
+      bestEl.textContent = daily.formatMissionBest ? daily.formatMissionBest(best, data.score_base) : "Personal best: none yet.";
+    }
+    var chip = $("daily-status");
+    if (chip) {
+      chip.classList.remove("is-pass", "is-miss");
+      if (passed === true) {
+        chip.textContent = "Mission passed";
+        chip.classList.add("is-pass");
+      } else if (passed === false) {
+        chip.textContent = "Mission not passed";
+        chip.classList.add("is-miss");
+      } else {
+        chip.textContent = "Free starter mission";
+      }
+    }
+    var streakEl = $("daily-streak");
+    if (streakEl) {
+      streakEl.textContent = daily.streakText(daily.readStreak(safeStorage()), currentDateKey());
+    }
+    updateDailyCountdown();
+  }
+
+  function dailyTick() {
+    if (!daily) return;
+    var todayKey = currentDateKey();
+    if (state && state.runDate && todayKey && todayKey !== state.runDate && state.phase === "attune" && !hasProgress()) {
+      state.runDate = todayKey;
+      renderDailyMission(null);
+    }
+    updateDailyCountdown();
   }
 
   function finishDemo() {
@@ -2517,7 +3012,53 @@
     var fam = currentFamily();
     var rounds = state.round + 1;
     var score = data.score_base - state.dissonance;
-    state.win = { harmony: state.harmony, dissonance: state.dissonance, score: score, rounds: rounds };
+    var mission = daily ? daily.missionForDate(state.runDate) : null;
+    var missionPassed = false;
+    if (daily && mission) {
+      missionPassed = daily.evaluateMission(mission, {
+        win: true,
+        family: familyKey,
+        finalAttune: state.attune,
+        harmony: state.harmony,
+        dissonance: state.dissonance,
+        score: score,
+        rounds: rounds,
+        bought: state.bought,
+        chains: state.chains,
+        finalTurnCards: state.finalTurnCards,
+        finalTurnHarmony: state.finalTurnHarmony
+      });
+    }
+    var streakBefore = daily ? daily.readStreak(safeStorage()) : daily.freshStreak();
+    var streakAfter = daily ? daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate)) : streakBefore;
+    var missionBest = null;
+    if (daily && mission) {
+      var bestsBefore = daily.readMissionBests(safeStorage());
+      var bestsAfter = daily.writeMissionBests(safeStorage(), daily.recordMissionBest(bestsBefore, mission.id, { score: score, rounds: rounds }));
+      missionBest = bestsAfter && bestsAfter[mission.id] ? bestsAfter[mission.id] : null;
+    }
+    state.win = {
+      harmony: state.harmony,
+      dissonance: state.dissonance,
+      score: score,
+      rounds: rounds,
+      family: familyKey,
+      finalAttune: state.attune,
+      missionId: mission ? mission.id : "",
+      missionTitle: mission ? mission.title : "",
+      missionPassed: missionPassed,
+      missionBest: missionBest,
+      date: state.runDate,
+      streak: streakAfter
+    };
+    if (window.ResonanceAnalytics && window.ResonanceAnalytics.track) {
+      window.ResonanceAnalytics.track("demo_finish", {
+        family: familyKey,
+        score: score,
+        rounds: rounds,
+        mission_passed: missionPassed
+      });
+    }
     $("game-live").hidden = true;
     $("result-panel").hidden = false;
     updateFlow();
@@ -2532,14 +3073,37 @@
     $("res-buys").textContent = String(state.bought);
     $("res-final").textContent = "Final turn: " + state.events.length + " cards played for +" + state.finalTurnHarmony + " Harmony. Harmony reached " + state.harmony + " and the demo ended at once.";
     $("res-note").textContent = fam.result_note;
+    var dailyResult = $("res-daily");
+    if (dailyResult) {
+      if (daily && mission) {
+        dailyResult.hidden = false;
+        var ids = daily.STARTER_MISSION_IDS || [];
+        var mIdx = ids.indexOf(mission.id);
+        var mNum = (mIdx >= 0 ? (mIdx + 1) : "") + " of " + (ids.length || 12);
+        dailyResult.textContent = "Daily starter mission " + mNum + " · " + daily.formatDateLabel(state.runDate) + ": " + mission.title + " · " + (missionPassed ? "PASSED" : "NOT PASSED") + " · " + daily.streakText(streakAfter, currentDateKey());
+      } else {
+        dailyResult.hidden = true;
+      }
+    }
+    var bestResult = $("res-best");
+    if (bestResult) {
+      if (daily && mission && missionBest) {
+        bestResult.hidden = false;
+        bestResult.textContent = daily.formatMissionBest(missionBest, data.score_base);
+      } else {
+        bestResult.hidden = true;
+      }
+    }
+    renderDailyMission(missionPassed);
     $("share-line").textContent = shareLineText();
     hideShareFallback();
-    setShareFeedback("Copy the line or save the 1080 × 1080 PNG. No signup needed.", false);
+    updateBlueskyShareLink();
+    setShareFeedback("Copy the line, share on Bluesky or Discord, or save the 1080 × 1080 PNG. No signup needed.", false);
     renderShareImage();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { if (state.phase === "result") renderShareImage(); });
     }
-    announce("You win as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9.");
+    announce("You win as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9." + (daily && mission ? " Daily starter mission " + (missionPassed ? "passed" : "not passed") + ". Days played in a row: " + streakAfter.current + "." : ""));
     var title = $("result-title");
     if (title) title.focus({ preventScroll: true });
     scrollResultIntoView();
@@ -2558,6 +3122,9 @@
       array: fam.array_start.slice(),
       refills: fam.station_refills.slice(),
       bought: 0,
+      chains: 0,
+      finalTurnCards: 0,
+      finalTurnHarmony: 0,
       events: [],
       phase: "attune",
       attune: null,
@@ -2565,6 +3132,7 @@
       hand: [],
       initialHand: [],
       drawQueue: [],
+      runDate: currentDateKey(),
       win: null
     };
     // Reset the demo signup note if the form exists.
@@ -2578,6 +3146,7 @@
     setCoach("", "");
     startRound();
     renderAll();
+    renderDailyMission(null);
     var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
     if (opts.focus && recommended) {
       recommended.focus({ preventScroll: true });
@@ -2627,12 +3196,15 @@
   var gameLinks = document.querySelectorAll('a[href="#game"]');
   for (var gl = 0; gl < gameLinks.length; gl++) {
     gameLinks[gl].addEventListener("click", function (ev) {
-      if (!isSmallPhone()) return;
+      var firstControl = $("pick-crew");
+      if (!firstControl) return;
       ev.preventDefault();
-      revealPhaseTop();
+      if (isSmallPhone()) revealPhaseTop();
+      else scrollGameToTop();
       if (window.history && history.replaceState) {
         try { history.replaceState(null, "", "#game"); } catch (e) {}
       }
+      firstControl.focus({ preventScroll: true });
     });
   }
   var pickCrewBtn = $("pick-crew");
@@ -2643,6 +3215,12 @@
   if (shareCopyBtn) shareCopyBtn.addEventListener("click", copyShareText);
   var shareBtn = $("share-btn");
   if (shareBtn) shareBtn.addEventListener("click", shareResult);
+  var shareBlueskyBtn = $("share-bluesky-btn");
+  if (shareBlueskyBtn) shareBlueskyBtn.addEventListener("click", function (ev) {
+    if (shareBlueskyBtn.getAttribute("aria-disabled") === "true" || !resultBlueskyText()) ev.preventDefault();
+  });
+  var shareDiscordBtn = $("share-discord-btn");
+  if (shareDiscordBtn) shareDiscordBtn.addEventListener("click", copyDiscordText);
   var demoShares = document.querySelectorAll("[data-demo-share]");
   for (var ds = 0; ds < demoShares.length; ds++) {
     (function (root) {
@@ -2756,6 +3334,11 @@
 
   applyFamilyCopy();
   resetDemo({ focus: false });
+  if (daily) {
+    if (dailyTimer) clearInterval(dailyTimer);
+    dailyTimer = setInterval(dailyTick, 1000);
+    dailyTick();
+  }
 })();
 
 /* Offline reload: cache the home and play pages after first load. */
@@ -2822,6 +3405,77 @@
     });
     sync();
   })();
+</script>
+<script>
+/* Light analytics events for the solo demo. No personal data. */
+(function () {
+  "use strict";
+  function track(name, params) {
+    if (!window.ResonanceAnalytics || !window.ResonanceAnalytics.track) return false;
+    window.ResonanceAnalytics.track(name, params || {});
+    return true;
+  }
+  function onReady(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+  onReady(function () {
+    track("demo_start");
+    var band = document.getElementById("daily-mission");
+    var seen = false;
+    function bandSeen() {
+      if (seen) return false;
+      if (!track("daily_band_seen", { band: "daily" })) return false;
+      seen = true;
+      return true;
+    }
+    if (band && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.25) {
+            if (bandSeen()) io.disconnect();
+            break;
+          }
+        }
+      }, { threshold: 0.25 });
+      io.observe(band);
+    } else if (band) {
+      var check = function () {
+        if (seen) return;
+        var r = band.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          if (bandSeen()) window.removeEventListener("scroll", check);
+        }
+      };
+      window.addEventListener("scroll", check, { passive: true });
+      check();
+    }
+  });
+  var shareMethods = {
+    "share-copy-btn": "copy",
+    "share-btn": "native",
+    "share-bluesky-btn": "bluesky",
+    "share-discord-btn": "discord",
+    "share-img-btn": "image",
+    "share-invite-btn": "demo_invite",
+    "result-share-invite-btn": "demo_invite"
+  };
+  document.addEventListener("click", function (ev) {
+    var node = ev.target;
+    while (node && node.nodeType !== 1) node = node.parentNode;
+    while (node && node.nodeType === 1) {
+      var method = node.id ? shareMethods[node.id] : "";
+      if (!method && node.hasAttribute && node.hasAttribute("data-demo-share-btn")) method = "demo_invite";
+      if (method) {
+        if (!(node.id === "share-bluesky-btn" && node.getAttribute("aria-disabled") === "true")) {
+          track("share_clicked", { method: method });
+        }
+        return;
+      }
+      node = node.parentNode;
+    }
+  }, true);
+})();
 </script>
 </body>
 </html>

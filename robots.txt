@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /thank-you.html
 
 Sitemap: https://beli7393.github.io/resonance-play/sitemap.xml
