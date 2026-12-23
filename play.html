@@ -1652,7 +1652,7 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
       <section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">
         <div class="daily-mission-main">
           <div class="daily-mission-copy">
-            <p class="daily-kicker">Daily starter mission · <span id="daily-theme">Speed week</span> · <time id="daily-date" datetime="">today</time></p>
+            <p class="daily-kicker">Daily starter mission <span id="daily-number">1 of 12</span> · <span id="daily-theme">Speed week</span> · <time id="daily-date" datetime="">today</time></p>
             <h2 class="daily-title" id="daily-title">Today's starter mission</h2>
             <p class="daily-task" id="daily-task">Win as CREW (Helmsman) with 70 Harmony.</p>
           </div>
@@ -2954,6 +2954,12 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
       dateEl.textContent = daily.formatDateLabel(state.runDate);
       dateEl.setAttribute("datetime", state.runDate);
     }
+    var numberEl = $("daily-number");
+    if (numberEl) {
+      var missionIds = daily.STARTER_MISSION_IDS || [];
+      var missionIndex = missionIds.indexOf(mission.id);
+      numberEl.textContent = (missionIndex >= 0 ? (missionIndex + 1) : "") + " of " + (missionIds.length || 12);
+    }
     var title = $("daily-title");
     if (title) title.textContent = mission.title;
     var task = $("daily-task");
@@ -3071,7 +3077,10 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
     if (dailyResult) {
       if (daily && mission) {
         dailyResult.hidden = false;
-        dailyResult.textContent = "Daily starter mission · " + daily.formatDateLabel(state.runDate) + ": " + mission.title + " · " + (missionPassed ? "PASSED" : "NOT PASSED") + " · " + daily.streakText(streakAfter, currentDateKey());
+        var ids = daily.STARTER_MISSION_IDS || [];
+        var mIdx = ids.indexOf(mission.id);
+        var mNum = (mIdx >= 0 ? (mIdx + 1) : "") + " of " + (ids.length || 12);
+        dailyResult.textContent = "Daily starter mission " + mNum + " · " + daily.formatDateLabel(state.runDate) + ": " + mission.title + " · " + (missionPassed ? "PASSED" : "NOT PASSED") + " · " + daily.streakText(streakAfter, currentDateKey());
       } else {
         dailyResult.hidden = true;
       }

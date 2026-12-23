@@ -900,6 +900,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
     )
     for needle, label in (
         ('id="daily-mission"', "daily mission block"),
+        ('id="daily-number"', "daily mission number"),
         ('id="daily-theme"', "daily theme label"),
         ('id="daily-date"', "daily date"),
         ('id="daily-title"', "daily mission title"),

@@ -91,7 +91,7 @@ DAILY_JS_FIXTURE = (
 )
 DAILY_HTML = (
     '<section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">'
-    '<span id="daily-theme">Speed week</span>'
+    '<span id="daily-number">1 of 12</span> <span id="daily-theme">Speed week</span>'
     '<time id="daily-date" datetime=""></time><h2 id="daily-title">Daily</h2>'
     '<p id="daily-task">Win as CREW.</p><span id="daily-status">Free starter mission</span>'
     '<span id="daily-countdown"></span><p id="daily-streak"></p>'

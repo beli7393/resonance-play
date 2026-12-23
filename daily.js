@@ -131,7 +131,7 @@
     {
       id: "narrow-edge",
       title: "Narrow Edge",
-      task: "Win as ARCHITECT with Attune Signal and 6 or less Dissonance.",
+      task: "Win as ARCHITECT after choosing Attune Signal on the final round, with 6 or less Dissonance.",
       theme: "risk",
       starter: true,
       family: "architect",
