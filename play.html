@@ -6,6 +6,8 @@
 <title>Play the free Resonance solo demo: 60 seconds, CREW or ARCHITECT</title>
 <meta name="description" content="Try the Resonance solo mode in your browser. Pick CREW or ARCHITECT. Seven guided turns with real cards, one crew, goal 70 Harmony. Free, no signup to play, shareable result.">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/play.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonance">
 <meta property="og:title" content="Play the free Resonance solo demo: 60 seconds, CREW or ARCHITECT">
@@ -3358,7 +3360,7 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
   }
 })();
 
-/* Offline reload: cache the home and play pages after first load. */
+/* Offline demo: cache play.html and its files after first load. */
 (function () {
   "use strict";
   if (!("serviceWorker" in navigator)) return;

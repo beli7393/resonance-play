@@ -1,0 +1,38 @@
+{
+  "name": "Resonance free solo demo",
+  "short_name": "Resonance",
+  "description": "Play the free Resonance solo demo: seven guided turns with real cards, CREW or ARCHITECT. Plays offline after the first load.",
+  "id": "play.html",
+  "start_url": "play.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070D1D",
+  "theme_color": "#070D1D",
+  "icons": [
+    {
+      "src": "resonance-share-1200x630.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "resonance-itch-cover-630x500.jpg",
+      "sizes": "630x500",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

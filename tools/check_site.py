@@ -37,6 +37,10 @@ REQUIRED = (
     "analytics.js",
     "site.css",
     "sw.js",
+    "manifest.webmanifest",
+    "icon-192.png",
+    "icon-512.png",
+    "resonance-itch-cover-630x500.jpg",
     "sitemap.xml",
     "payment-config.js",
     "robots.txt",
@@ -137,6 +141,47 @@ TERMS_PHRASES = (
     "79 files",
     "72 PDFs",
 )
+MANIFEST_FILE = "manifest.webmanifest"
+MANIFEST_ICONS = {
+    "resonance-share-1200x630.jpg": (1200, 630, "image/jpeg"),
+    "resonance-itch-cover-630x500.jpg": (630, 500, "image/jpeg"),
+    "icon-192.png": (192, 192, "image/png"),
+    "icon-512.png": (512, 512, "image/png"),
+}
+DEMO_CORE_ALLOWED = (
+    "play.html",
+    "site.css",
+    "daily.js",
+    "a11y.js",
+    "analytics.js",
+    "manifest.webmanifest",
+    "fonts/unbounded-latin.woff2",
+    "fonts/instrument-sans-latin.woff2",
+    "icon-192.png",
+    "icon-512.png",
+    "art/card-crew-240.webp",
+    "art/card-signal-drum-240.webp",
+    "art/card-echo-chamber-240.webp",
+    "art/card-phase-tuner-240.webp",
+)
+SW_CORE_REQUIRED = (
+    "play.html",
+    "site.css",
+    "daily.js",
+    "a11y.js",
+    "analytics.js",
+    "fonts/unbounded-latin.woff2",
+    "fonts/instrument-sans-latin.woff2",
+)
+SW_PAID_PATH_HINTS = (
+    "downloads/", "base_game/", "expansion/", "templates/", "campaign_book/",
+    "print_guide/", "pack/", "resonance_crew", "resonance_architect",
+    "resonance_broadcast", "resonance_base_", "resonance_deepsky_",
+    "resonance_templates_", "resonance_campaign_book", "resonance_aurora_",
+    "resonance_designer_notes", "resonance_printing_guide", ".pdf", ".zip",
+    "order.html", "shops.html", "thank-you.html", "terms.html",
+    "index.html", "learn.html", "preview.html", "review.html",
+)
 TITLE_LEN = (20, 75)
 DESC_LEN = (50, 320)
 LAUNCH_DOCS = ("docs/launch/press-kit.md", "docs/launch/free-listings.md", "docs/launch/payment-options.md", "docs/launch/measure.md")
@@ -177,6 +222,19 @@ def jpeg_size(path: Path) -> tuple[int, int] | None:
             return (width, height)
         i += seglen
     return None
+
+
+def png_size(path: Path) -> tuple[int, int] | None:
+    """Return (width, height) from a PNG IHDR chunk, or None. Stdlib only."""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        return None
+    width = int.from_bytes(data[16:20], "big")
+    height = int.from_bytes(data[20:24], "big")
+    return (width, height)
 
 
 class PageParser(HTMLParser):
@@ -308,7 +366,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
         check(parser.has_title, "PAGE", rel + ": missing <title>")
         check(parser.has_description, "PAGE", rel + ": missing meta description")
         check(parser.has_site_css, "PAGE", rel + ": does not load site.css")
-    for name in ("site.css", "sw.js", "sitemap.xml", "payment-config.js"):
+    for name in ("site.css", "sw.js", "manifest.webmanifest", "sitemap.xml", "payment-config.js"):
         if (root / name).is_file():
             texts[name] = read(name)
 
@@ -421,6 +479,65 @@ def run_checks(root: Path | str = ROOT) -> dict:
             if item in ("", "./", "/"):
                 continue
             check((root / item.lstrip("./")).is_file(), "SW", "sw.js CORE file is missing: " + item)
+        paid_core = [item for item in core if any(h.lower() in item.lower() for h in SW_PAID_PATH_HINTS)]
+        check(not paid_core, "SW", "sw.js CORE list must not hold a paid path or download page: " + ", ".join(paid_core))
+        extra_core = [item for item in core if item not in DEMO_CORE_ALLOWED]
+        check(not extra_core, "SW", "sw.js CORE list must hold only demo files: " + ", ".join(extra_core))
+        for item in SW_CORE_REQUIRED:
+            check(item in core, "SW", "sw.js CORE list must include " + item)
+    check(sw.strip() != "", "SW", "sw.js is empty (HTTP 200 would have no script)")
+    check((root / "sw.js").suffix == ".js", "SW", "sw.js must keep the .js suffix so it returns HTTP 200 with a JavaScript content type")
+    check('self.addEventListener("install"' in sw and 'self.addEventListener("fetch"' in sw, "SW", "sw.js must handle install and fetch")
+    check("cache.addAll(CORE)" in sw, "SW", "sw.js must cache only the CORE demo list")
+    check("cache.put(" in sw and "cache.put(rel," in sw and sw.count("cache.put(") == 1, "SW", "sw.js must only cache demo paths")
+    check("if (!isDemoPath(rel)) return;" in sw, "SW", "sw.js fetch handler must return early for files outside the demo list")
+    play_html = texts.get("play.html", "")
+    check(
+        'if (!("serviceWorker" in navigator)) return;' in play_html
+        and 'navigator.serviceWorker.register("sw.js").catch(function () {});' in play_html,
+        "SW",
+        "play.html must register sw.js only behind a serviceWorker guard and catch errors",
+    )
+    check("serviceWorker.register" not in texts.get("index.html", ""), "SW", "index.html must not register the demo-only service worker")
+
+    # 6b. Web app manifest for the free demo, linked from every page, with real icon files.
+    raw_manifest = texts.get("manifest.webmanifest", "")
+    manifest = None
+    try:
+        manifest = json.loads(raw_manifest)
+    except (ValueError, TypeError) as exc:
+        check(False, "PWA", "manifest.webmanifest is not valid JSON: " + str(exc))
+    if check(isinstance(manifest, dict), "PWA", "manifest.webmanifest must be a JSON object"):
+        for key in ("name", "short_name", "start_url", "scope", "display"):
+            check(bool(str(manifest.get(key, "")).strip()), "PWA", "manifest.webmanifest is missing " + key)
+        check(manifest.get("start_url") == "play.html", "PWA", "manifest.webmanifest start_url must be play.html")
+        check(manifest.get("scope") == "./", "PWA", "manifest.webmanifest scope must be ./")
+        check(manifest.get("display") == "standalone", "PWA", "manifest.webmanifest display must be standalone")
+        icons = manifest.get("icons")
+        if check(isinstance(icons, list), "PWA", "manifest.webmanifest icons must be a list"):
+            by_src = {}
+            for icon in icons:
+                if isinstance(icon, dict):
+                    by_src[str(icon.get("src", ""))] = icon
+            for src, (w, h, mime) in MANIFEST_ICONS.items():
+                icon = by_src.get(src)
+                label = "%s (%dx%d)" % (src, w, h)
+                if not check(icon is not None, "PWA", "manifest.webmanifest is missing icon " + label):
+                    continue
+                check(icon.get("sizes") == "%dx%d" % (w, h), "PWA", "manifest icon %s has wrong sizes: %s" % (src, icon.get("sizes")))
+                check(icon.get("type") == mime, "PWA", "manifest icon %s has wrong type: %s" % (src, icon.get("type")))
+                path = root / src
+                if not check(path.is_file(), "PWA", "manifest icon is missing (HTTP 404): " + src):
+                    continue
+                size = png_size(path) if path.suffix.lower() == ".png" else jpeg_size(path)
+                check(size == (w, h), "PWA", "manifest icon %s must be a real %dx%d image, got %s" % (src, w, h, size))
+    for rel in html_files:
+        prefix = "../" if rel.startswith("press/") else ""
+        check(
+            '<link rel="manifest" href="' + prefix + 'manifest.webmanifest">' in texts.get(rel, ""),
+            "PWA",
+            rel + ": missing manifest link",
+        )
 
     # 7. Payment link stays one empty value in one place.
     pay = texts.get("payment-config.js", "")

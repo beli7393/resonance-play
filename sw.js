@@ -1,29 +1,30 @@
-/* Resonance offline cache for the home and play pages.
-   No external dependency: one local service worker and the browser Cache API. */
+/* Resonance offline cache for the free demo only: play.html and the files
+   it needs. No external dependency: one local service worker and the
+   browser Cache API. Paid files and download pages are never cached or
+   served from the cache. Change CACHE to clear old caches on deploy. */
 "use strict";
 
-var CACHE = "resonance-offline-v9";
+var CACHE = "resonance-offline-v10";
 var CORE = [
-  "./",
-  "a11y.js",
-  "daily.js",
-  "analytics.js",
-  "index.html",
-  "payment-config.js",
   "play.html",
   "site.css",
+  "daily.js",
+  "a11y.js",
+  "analytics.js",
+  "manifest.webmanifest",
   "fonts/unbounded-latin.woff2",
   "fonts/instrument-sans-latin.woff2",
+  "icon-192.png",
+  "icon-512.png",
   "art/card-crew-240.webp",
   "art/card-signal-drum-240.webp",
   "art/card-echo-chamber-240.webp",
-  "art/card-phase-tuner-240.webp",
-  "art/card-crew-320.webp",
-  "art/card-signal-drum-320.webp",
-  "art/card-echo-chamber-320.webp",
-  "art/card-phase-tuner-320.webp",
-  "previews/first-signal-cards-640.webp"
+  "art/card-phase-tuner-240.webp"
 ];
+
+function isDemoPath(rel) {
+  return CORE.indexOf(rel) !== -1;
+}
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
@@ -47,38 +48,30 @@ self.addEventListener("activate", function (event) {
   );
 });
 
-function cacheResponse(request, response) {
-  if (response && response.ok) {
-    var copy = response.clone();
-    caches.open(CACHE).then(function (cache) {
-      cache.put(request, copy);
-    });
-  }
-  return response;
-}
-
-function offlineFallback(request) {
-  return caches.match(request, { ignoreSearch: true }).then(function (cached) {
-    if (cached) return cached;
-    if (request.mode === "navigate") {
-      var url = new URL(request.url);
-      if (url.pathname.slice(-10) === "play.html") return caches.match("play.html");
-      return caches.match("index.html");
-    }
-    return Response.error();
-  });
-}
-
 self.addEventListener("fetch", function (event) {
   var request = event.request;
   if (request.method !== "GET") return;
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  var scope = new URL(self.registration.scope).pathname;
+  var rel = url.pathname.indexOf(scope) === 0 ? url.pathname.slice(scope.length) : "";
+  if (rel === "") rel = "play.html";
+  if (!isDemoPath(rel)) return;
   event.respondWith(
-    fetch(request).then(function (response) {
-      return cacheResponse(request, response);
-    }).catch(function () {
-      return offlineFallback(request);
+    caches.open(CACHE).then(function (cache) {
+      return cache.match(rel, { ignoreSearch: true }).then(function (cached) {
+        var network = fetch(request).then(function (response) {
+          if (response && response.ok) {
+            cache.put(rel, response.clone());
+          }
+          return response;
+        }).catch(function () {
+          if (cached) return cached;
+          if (request.mode === "navigate") return cache.match("play.html");
+          return Response.error();
+        });
+        return cached || network;
+      });
     })
   );
 });

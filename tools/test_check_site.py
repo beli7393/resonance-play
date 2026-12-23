@@ -51,6 +51,20 @@ TERMS_FIXTURE = (
     "<p>If a file is wrong or will not open, we send a new file or a fixed download link, or a refund.</p>"
     "<p>CREW, $9: 28 PDFs. ARCHITECT, $15: 51 files, 44 PDFs. BROADCAST, $25: 79 files, 72 PDFs.</p>"
 )
+MANIFEST_FIXTURE = json.dumps(
+    {
+        "name": "Resonance free solo demo",
+        "short_name": "Resonance",
+        "start_url": "play.html",
+        "scope": "./",
+        "display": "standalone",
+        "icons": [
+            {"src": src, "sizes": "%dx%d" % (w, h), "type": mime, "purpose": "any"}
+            for src, (w, h, mime) in C.MANIFEST_ICONS.items()
+        ],
+    },
+    indent=2,
+)
 A11Y_JS_FIXTURE = (
     'var MOTION_KEY = "resonance-reduce-motion";\n'
     'var CONTRAST_KEY = "resonance-high-contrast";\n'
@@ -223,6 +237,22 @@ def jpeg_stub(width: int = 1200, height: int = 630) -> bytes:
     )
 
 
+def png_stub(width: int = 192, height: int = 192) -> bytes:
+    """Tiny byte string with a PNG signature and IHDR chunk that carries a size."""
+    ihdr = (
+        width.to_bytes(4, "big")
+        + height.to_bytes(4, "big")
+        + b"\x08\x06\x00\x00\x00"
+    )
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + len(ihdr).to_bytes(4, "big")
+        + b"IHDR"
+        + ihdr
+        + b"\x00\x00\x00\x00"
+    )
+
+
 def make_zip(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(path, "w") as archive:
@@ -264,6 +294,7 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
         '<meta name="description" content="' + desc + '">'
         + robots
         + '<link rel="canonical" href="' + canonical + '">'
+        '<link rel="manifest" href="' + prefix + 'manifest.webmanifest">'
         '<meta property="og:type" content="website">'
         '<meta property="og:site_name" content="Resonance">'
         '<meta property="og:title" content="' + title + '">'
@@ -306,6 +337,13 @@ def make_site(root: Path) -> None:
             path.write_text(DAILY_JS_FIXTURE, encoding="utf-8")
         elif rel == "analytics.js":
             path.write_text(ANALYTICS_JS_FIXTURE, encoding="utf-8")
+        elif rel == "manifest.webmanifest":
+            path.write_text(MANIFEST_FIXTURE, encoding="utf-8")
+        elif rel == "resonance-itch-cover-630x500.jpg":
+            path.write_bytes(jpeg_stub(630, 500))
+        elif rel in ("icon-192.png", "icon-512.png"):
+            w, h = C.MANIFEST_ICONS[rel][:2]
+            path.write_bytes(png_stub(w, h))
         elif rel in C.SHARE_IMAGES or rel in ("preview-cover.jpg", C.PAGE_SHARE_IMAGE):
             path.write_bytes(jpeg_stub())
         else:
@@ -350,6 +388,11 @@ def make_site(root: Path) -> None:
             )
         if rel == "play.html":
             extra += DAILY_HTML + " demo_start demo_finish daily_band_seen share_clicked "
+            extra += (
+                '<script>(function () { if (!("serviceWorker" in navigator)) return; '
+                'window.addEventListener("load", function () { '
+                'navigator.serviceWorker.register("sw.js").catch(function () {}); }); })();</script>'
+            )
             extra += '<script id="demo-data" type="application/json">{"cards":{"H1":{},"B01":{}}}</script>'
             extra += (
                 '<script>/* ResonanceDaily daily.missionForDate daily.evaluateMission daily.recordPlay '
@@ -387,8 +430,16 @@ def make_site(root: Path) -> None:
         encoding="utf-8",
     )
     (root / "sw.js").write_text(
-        'var CACHE = "resonance-offline-v1";\n'
-        'var CORE = ["./", "a11y.js", "daily.js", "analytics.js", "index.html", "site.css", "order.html", "play.html"];\n',
+        'var CACHE = "resonance-offline-v10";\n'
+        'var CORE = ["play.html", "site.css", "daily.js", "a11y.js", "analytics.js", "manifest.webmanifest", '
+        '"fonts/unbounded-latin.woff2", "fonts/instrument-sans-latin.woff2", "icon-192.png", "icon-512.png"];\n'
+        'function isDemoPath(rel) { return CORE.indexOf(rel) !== -1; }\n'
+        'self.addEventListener("install", function (event) { event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(CORE); })); });\n'
+        'self.addEventListener("fetch", function (event) {\n'
+        '  var rel = new URL(event.request.url).pathname;\n'
+        '  if (!isDemoPath(rel)) return;\n'
+        '  caches.open(CACHE).then(function (cache) { cache.put(rel, copy); });\n'
+        '});\n',
         encoding="utf-8",
     )
     (root / "sitemap.xml").write_text(
@@ -686,6 +737,71 @@ class CheckSiteTests(unittest.TestCase):
         messages = self.messages(result)
         self.assertIn("SHARE", self.codes(result))
         self.assertIn("does not show share image " + name, messages)
+
+    def test_manifest_link_missing_detected(self) -> None:
+        index = self.root / "index.html"
+        text = index.read_text(encoding="utf-8")
+        self.assertIn('<link rel="manifest" href="manifest.webmanifest">', text)
+        index.write_text(text.replace('<link rel="manifest" href="manifest.webmanifest">', ""), encoding="utf-8")
+        result = self.run_check()
+        self.assertIn("PWA", self.codes(result))
+        self.assertIn("index.html: missing manifest link", self.messages(result))
+
+    def test_manifest_invalid_json_detected(self) -> None:
+        (self.root / "manifest.webmanifest").write_text("{not json", encoding="utf-8")
+        result = self.run_check()
+        self.assertIn("PWA", self.codes(result))
+        self.assertIn("manifest.webmanifest is not valid JSON", self.messages(result))
+
+    def test_manifest_icon_wrong_size_detected(self) -> None:
+        (self.root / "icon-192.png").write_bytes(png_stub(180, 180))
+        result = self.run_check()
+        self.assertIn("PWA", self.codes(result))
+        self.assertIn("manifest icon icon-192.png must be a real 192x192 image", self.messages(result))
+
+    def test_manifest_icon_missing_detected(self) -> None:
+        (self.root / "icon-512.png").unlink()
+        result = self.run_check()
+        self.assertIn("PWA", self.codes(result))
+        self.assertIn("manifest icon is missing (HTTP 404): icon-512.png", self.messages(result))
+
+    def test_sw_core_paid_path_detected(self) -> None:
+        sw = self.root / "sw.js"
+        text = sw.read_text(encoding="utf-8")
+        self.assertIn('"play.html"', text)
+        sw.write_text(
+            text.replace(
+                '"play.html"',
+                '"play.html", "downloads/CREW/Resonance_Base_Rulebook.pdf", "order.html"',
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("SW", self.codes(result))
+        self.assertIn("sw.js CORE list must not hold a paid path or download page", messages)
+        self.assertIn("downloads/CREW/Resonance_Base_Rulebook.pdf", messages)
+        self.assertIn("order.html", messages)
+
+    def test_sw_core_non_demo_page_detected(self) -> None:
+        sw = self.root / "sw.js"
+        text = sw.read_text(encoding="utf-8")
+        self.assertIn('"site.css"', text)
+        sw.write_text(text.replace('"site.css"', '"site.css", "index.html"'), encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("SW", self.codes(result))
+        self.assertIn("sw.js CORE list must hold only demo files: index.html", messages)
+
+    def test_sw_guard_missing_detected(self) -> None:
+        play = self.root / "play.html"
+        text = play.read_text(encoding="utf-8")
+        self.assertIn('if (!("serviceWorker" in navigator)) return;', text)
+        play.write_text(text.replace('if (!("serviceWorker" in navigator)) return;', ""), encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("SW", self.codes(result))
+        self.assertIn("play.html must register sw.js only behind a serviceWorker guard", messages)
 
     def test_terms_footer_link_missing_detected(self) -> None:
         index = self.root / "index.html"
