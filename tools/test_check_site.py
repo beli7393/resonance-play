@@ -42,6 +42,14 @@ SITEMAP_PAGES = (
     "review.html",
     "press/launch-kit.html",
     "press/launch-pack.html",
+    "terms.html",
+)
+TERMS_FIXTURE = (
+    "<h1>What you get, and how refunds work</h1>"
+    "<p>You get a download link by email for print-and-play PDF files. You print them at home or at a print shop.</p>"
+    "<p>Email mizeandmagic@outlook.com for any order problem.</p>"
+    "<p>If a file is wrong or will not open, we send a new file or a fixed download link, or a refund.</p>"
+    "<p>CREW, $9: 28 PDFs. ARCHITECT, $15: 51 files, 44 PDFs. BROADCAST, $25: 79 files, 72 PDFs.</p>"
 )
 A11Y_JS_FIXTURE = (
     'var MOTION_KEY = "resonance-reduce-motion";\n'
@@ -279,7 +287,7 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
         '<a href="' + prefix + 'index.html">Home</a>'
         '<a href="' + prefix + 'order.html">Order</a>'
         + extra
-        + "</main></body></html>"
+        + "</main><footer><a href=\"" + prefix + "terms.html\">Terms and refunds</a></footer></body></html>"
     )
 
 
@@ -365,6 +373,8 @@ def make_site(root: Path) -> None:
             extra += '<section class="order-email-bar" id="order-email"> id="order-pay-online" id="order-pay-online-link" order_page_open order_form_submitted '
         if rel in C.PRINT_GUIDE_PAGES:
             extra += PRINT_GUIDE_FIXTURE
+        if rel == "terms.html":
+            extra += TERMS_FIXTURE
         if rel in ("index.html", "order.html"):
             extra += '<script src="%spayment-config.js"></script>' % depth
         (root / rel).write_text(page(depth, rel, extra), encoding="utf-8")
@@ -676,6 +686,30 @@ class CheckSiteTests(unittest.TestCase):
         messages = self.messages(result)
         self.assertIn("SHARE", self.codes(result))
         self.assertIn("does not show share image " + name, messages)
+
+    def test_terms_footer_link_missing_detected(self) -> None:
+        index = self.root / "index.html"
+        text = index.read_text(encoding="utf-8")
+        index.write_text(text.replace('<a href="terms.html">Terms and refunds</a>', ""), encoding="utf-8")
+        result = self.run_check()
+        self.assertIn("TERMS", self.codes(result))
+        self.assertIn("footer has no link to terms.html", self.messages(result))
+
+    def test_terms_refund_missing_detected(self) -> None:
+        terms = self.root / "terms.html"
+        text = terms.read_text(encoding="utf-8")
+        terms.write_text(text.replace("we send a new file or a fixed download link, or a refund", "we reply by email"), encoding="utf-8")
+        result = self.run_check()
+        self.assertIn("TERMS", self.codes(result))
+        self.assertIn("terms.html is missing plain buyer facts", self.messages(result))
+
+    def test_terms_em_dash_detected(self) -> None:
+        terms = self.root / "terms.html"
+        text = terms.read_text(encoding="utf-8")
+        terms.write_text(text.replace("What you get,", "What you get \u2014"), encoding="utf-8")
+        result = self.run_check()
+        self.assertIn("TERMS", self.codes(result))
+        self.assertIn("em dash or en dash", self.messages(result))
 
     def test_robots_and_noindex_sitemap_detected(self) -> None:
         robots = self.root / "robots.txt"

@@ -30,6 +30,7 @@ REQUIRED = (
     "preview.html",
     "review.html",
     "shops.html",
+    "terms.html",
     "thank-you.html",
     "a11y.js",
     "daily.js",
@@ -119,6 +120,23 @@ SHARE_SIZE = (1200, 630)
 PAGE_SHARE_IMAGE = "resonance-share-1200x630.jpg"
 PRINT_GUIDE_PAGES = ("index.html", "learn.html", "preview.html", "play.html", "review.html", "shops.html", "order.html")
 KEPT_SHARE_IMAGES = ("preview-cover.jpg",)
+TERMS_PAGE = "terms.html"
+TERMS_PHRASES = (
+    "download link by email",
+    "print-and-play PDF files",
+    "print them at home",
+    "mizeandmagic@outlook.com",
+    "refund",
+    "new file or a fixed download link",
+    "CREW, $9",
+    "28 PDFs",
+    "ARCHITECT, $15",
+    "51 files",
+    "44 PDFs",
+    "BROADCAST, $25",
+    "79 files",
+    "72 PDFs",
+)
 TITLE_LEN = (20, 75)
 DESC_LEN = (50, 320)
 LAUNCH_DOCS = ("docs/launch/press-kit.md", "docs/launch/free-listings.md", "docs/launch/payment-options.md", "docs/launch/measure.md")
@@ -278,7 +296,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
         for p in list(root.glob("*.html")) + list(root.glob("press/*.html"))
         if p.is_file()
     )
-    check(len(html_files) >= 10, "PAGES", "expected 10 HTML pages, found %d" % len(html_files))
+    check(len(html_files) >= 11, "PAGES", "expected 11 HTML pages, found %d" % len(html_files))
     texts: dict[str, str] = {}
     parsed: dict[str, PageParser] = {}
     for rel in html_files:
@@ -349,7 +367,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
     # 5. Sitemap and robots.txt.
     sitemap_xml = texts.get("sitemap.xml", "")
     locs = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", sitemap_xml)
-    check(len(locs) >= 9, "SITEMAP", "sitemap.xml has fewer than 9 entries")
+    check(len(locs) >= 10, "SITEMAP", "sitemap.xml has fewer than 10 entries")
     check(len(locs) == len(set(locs)), "SITEMAP", "sitemap.xml has duplicate URLs")
     lastmods = re.findall(r"<lastmod>\s*([^<]+?)\s*</lastmod>", sitemap_xml)
     check(len(lastmods) == len(locs), "SITEMAP", "every sitemap URL needs one lastmod date")
@@ -375,6 +393,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
         "review.html",
         "press/launch-kit.html",
         "press/launch-pack.html",
+        "terms.html",
     ):
         check(page in seen, "SITEMAP", "sitemap.xml is missing " + page)
     robots = read("robots.txt") if (root / "robots.txt").is_file() else ""
@@ -681,6 +700,28 @@ def run_checks(root: Path | str = ROOT) -> dict:
             lower = plain.lower()
             missing = [needle for needle in print_needles if needle not in lower]
             check(not missing, "PRINT", "%s: How to print section is missing plain facts: %s" % (rel, ", ".join(missing)))
+
+    # 13c. Plain terms and refunds page, linked in the footer of every page.
+    for rel in html_files:
+        doc = texts.get(rel, "")
+        footer = doc[doc.rfind("<footer"):] if "<footer" in doc else ""
+        want = "../terms.html" if rel.startswith("press/") else "terms.html"
+        check(
+            'href="' + want + '"' in footer,
+            "TERMS",
+            "%s: footer has no link to %s" % (rel, want),
+        )
+    terms_html = texts.get(TERMS_PAGE, "")
+    if check(bool(terms_html), "TERMS", "missing terms.html"):
+        terms_body = re.sub(r"<(script|style)\b.*?</\1>", " ", terms_html, flags=re.S)
+        terms_text = html_lib.unescape(" ".join(re.sub(r"<[^>]+>", " ", terms_body).split()))
+        terms_low = terms_text.lower()
+        missing_terms = [p for p in TERMS_PHRASES if p.lower() not in terms_low]
+        check(not missing_terms, "TERMS", "terms.html is missing plain buyer facts: " + ", ".join(missing_terms))
+        check("\u2014" not in terms_html and "\u2013" not in terms_html, "TERMS", "terms.html contains an em dash or en dash")
+        check(terms_html.count("<h1") == 1, "TERMS", "terms.html needs exactly one h1")
+        for bad in ("profit", "income", "guaranteed", "grade"):
+            check(not re.search(r"(?i)\b" + bad + r"\b", terms_text), "TERMS", "terms.html must not promise %s" % bad)
 
     # 14. Launch docs: press kit, free listings draft and payment options.
     for doc in LAUNCH_DOCS:
