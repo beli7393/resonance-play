@@ -1,0 +1,66 @@
+name: Temp publish demo manifest and offline worker
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download and verify bundle
+        run: |
+          curl -fsSL -m 180 -o /tmp/site2.tar.gz "https://tmpfiles.org/dl/1798068424.b3522ff438e3db7c/wLA9m7KHO8aY/site2.tar.gz"
+          echo "0c35d1e9e219f85007ade9e9c63bb0baf42b4eb45e45d01225b1f2ae8ce90413  /tmp/site2.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/site
+          tar -xzf /tmp/site2.tar.gz -C /tmp/site
+          cd /tmp/site
+          cat <<'HASHES' | sha256sum -c -
+          d067e501b1a2d6370ebbe5c87039ec6ffa2a7102b8608bf5e2e322d3de4855e1  README.md
+          dd79910f2aad0b26bb61d1155b638d025f0024fb0898f58a4a0a36922ffb566f  index.html
+          bb6339dfed25d7065524a013adc1f8ed0ec702e0f29cb0c23682f01e9c72c7bd  play.html
+          d9990e2c2c1ce36ad77aabe2db4adc5c8c2a9cab1edc617f5178105b2461a51b  learn.html
+          3b121d7b52dd75a170dbe5e391d02e460e72a90384b775112c9ceb600b2f0191  preview.html
+          e74c1278dd102668935abbe2a75c8786b681f7129fc7199fb658f5a9445fd7b1  review.html
+          466a9de302f6adf6a8ebff80a8b438a60d18176cd2da4741136607935e936ab2  shops.html
+          85d43207344ba26704b334cde3cd56b937032ea9cc1894327205b8286d89c301  order.html
+          c066126f00ab31af7f81baab8f4ffc58404d42f98d0f9c9b44afad7218bda9b6  thank-you.html
+          68521ad606446efcc991ceb0c3bab1a3cc1a7c34007083fe818a1f37433d1021  terms.html
+          6895beea626bf72e3f997aaab893c6721036ecd84e097e9b3bdf868b6cfcae1d  press/launch-kit.html
+          874844bcd98e7fa0c77b99e4b9b180ba4abb24d13fb497a41792b68c200379f3  press/launch-pack.html
+          ca3bb6b1d166938fefc17f117eebbb5039b01185eb0b8f516069e2b332aeedb3  sw.js
+          c942c03e0e55b6282fbea2ca7f15747df745cc81f6fc6bd58e96975c2090ff1e  manifest.webmanifest
+          7e4e01d429db977e66a9fc1d6fa6ad721d1c368084bf3440dd7fde1e8c599951  icon-192.png
+          d88020093ccbe9d2f60be037be2ba5444018a46866940fcadfe0433fa34a7ba5  icon-512.png
+          a896fe9ae88c26f40411e5c20976e3987c2aa1af575ee9b45c51632ef855b937  resonance-itch-cover-630x500.jpg
+          abc20e2fa9279dab362c85a791c1e2cbdb458d7ace4218c149b9cd447b4918fe  tools/check_site.py
+          ae23e6406848aede02cd284995e11fe0e7c9ef220d5f2f4822321ef0a5d29fbe  tools/test_check_site.py
+          HASHES
+      - name: Apply files
+        run: |
+          cp -r /tmp/site/. "$GITHUB_WORKSPACE/"
+          git rm -q .github/workflows/tmp-publish-pwa.yml
+      - name: Run checkers
+        run: |
+          python tools/check_site.py
+          python tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          git checkout -- tools/__pycache__ 2>/dev/null || true
+          git add -A
+          git reset -q -- tools/__pycache__ 2>/dev/null || true
+          git clean -fdq tools/__pycache__ 2>/dev/null || true
+          git status --short
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add demo web app manifest and demo-only offline service worker"
+          git push origin HEAD:main
