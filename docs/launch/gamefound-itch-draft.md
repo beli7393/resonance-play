@@ -2,7 +2,7 @@
 
 **Status:** Draft only. Nothing is published. No Gamefound or itch.io account, project or shop page exists yet. Dave approves every listing before anything goes live.
 
-**Prepared:** 22 December 2026. Facts checked against the live site, `README.md`, `downloads/README.md` and `press/resonance-press-release.txt`. Paid file counts are from the 21 December 2026 ZIP rebuild. Prices and pack contents are unchanged.
+**Prepared:** 22 December 2026. Paid counts, sizes and hashes updated 23 December 2026 after the Aurora Wake mini expansion (added to BROADCAST at no price change) and the paid print-quality rebuild. Facts checked against the live site, `README.md`, `downloads/README.md` and `press/resonance-press-release.txt`. Prices are unchanged.
 
 **Ground rules for this file:**
 - Do not post, sign up or publish anything from this file.
@@ -73,18 +73,18 @@ Every paid PDF comes in A4 and US Letter, and in Colour and Low-ink. Every tier 
 - Personal print licence. Your creations stay yours. The templates add design tools, not new printed cards.
 - ZIP: `Resonance_ARCHITECT_v1.0.zip` (51 files: 44 PDFs, 6 SVG, 1 PNG).
 
-**BROADCAST: $25 (Deep Sky expansion and group licence)**
+**BROADCAST: $25 (Deep Sky expansion, Aurora Wake mini expansion and group licence)**
 - Everything in ARCHITECT.
 - Deep Sky expansion: 2 new crews with crew boards, 18 new station cards, 3 scenarios in a 12-page rulebook with scenario sheets, 4 tile sheets and tokens. 22 pages on A4, 24 on US Letter. The Deep Sky scenarios are first drafts and have not been playtested at a table.
 - Designer's Notes: 5 pages on how the game works under the hood, the card-cost maths, the balance simulation, crew changes and house rules.
 - Campaign Book Two: The Long Echo, included from ARCHITECT.
 - Group print licence: up to 12 players, plus free library and community sessions. Paid events and resale are not covered.
-- 68 PDFs, 6 SVG and 1 PNG (75 files). 93 pages on A4 or 103 on US Letter per theme.
-- ZIP: `Resonance_BROADCAST_v1.0.zip` (75 files: 68 PDFs, 6 SVG, 1 PNG).
+- 72 PDFs, 6 SVG and 1 PNG (79 files). 97 pages on A4 or 108 on US Letter per theme.
+- ZIP: `Resonance_BROADCAST_v1.0.zip` (79 files: 72 PDFs, 6 SVG, 1 PNG).
 
-### 68 PDFs and 392 pages
+### 72 PDFs and 410 pages
 
-The three tiers add up to **68 PDFs and 392 pages across all 68 files**. Per theme: CREW 40 pages on A4 or 46 on US Letter, ARCHITECT 66 or 74, BROADCAST 93 or 103. Every PDF comes in both paper sizes and both themes, and every ZIP includes all of them. The paid files are already built and checked, version 1.0 (December 2026). Nothing is being manufactured.
+The three tiers add up to **72 PDFs and 410 pages across all 72 files**. Per theme: CREW 40 pages on A4 or 46 on US Letter, ARCHITECT 66 or 74, BROADCAST 97 or 108. Every PDF comes in both paper sizes and both themes, and every ZIP includes all of them. The paid files are already built and checked, version 1.0 (December 2026). Nothing is being manufactured.
 
 ### Ship-by-hand note (how orders work today)
 
@@ -147,13 +147,13 @@ All bundles are digital. Prices are in USD. Every PDF comes in A4 and US Letter,
 
 - **CREW, $9:** the complete base game. Full rulebook (17 pages on A4, 18 on US Letter) with solo mode and a full example of play. 90 card faces, 4 vault tile sheets, 4 crew boards, tokens sheet, quick reference and the 5-page Printing Guide. 28 PDFs, 40 pages on A4 or 46 on US Letter per theme. Personal print licence.
 - **ARCHITECT, $15:** everything in CREW, plus 24 blank card frames, 3 blank tile template sheets, 6 editable SVG frames, 1 plain PNG card background, the Maker Guide (8 pages on A4, 9 on US Letter) and Campaign Book Two: The Long Echo (12 pages, 3 story chapters, 3 solo missions and a Campaign Log). 44 PDFs, 6 SVG and 1 PNG (51 files), 66 pages on A4 or 74 on US Letter per theme. Personal print licence. Your creations stay yours. The templates add design tools, not new printed cards.
-- **BROADCAST, $25:** everything in ARCHITECT, plus the Deep Sky expansion (2 crews, 18 station cards, 3 scenarios, 22 pages on A4 or 24 on US Letter), the 5-page Designer's Notes and a group print licence for up to 12 players and free library and community sessions. 68 PDFs, 6 SVG and 1 PNG (75 files), 93 pages on A4 or 103 on US Letter per theme. The Deep Sky scenarios are first drafts and have not been playtested at a table.
+- **BROADCAST, $25:** everything in ARCHITECT, plus the Deep Sky expansion (2 crews, 18 station cards, 3 scenarios, 22 pages on A4 or 24 on US Letter), the Aurora Wake mini expansion (24 station cards and 6 mission cards), the 5-page Designer's Notes and a group print licence for up to 12 players and free library and community sessions. 72 PDFs, 6 SVG and 1 PNG (79 files), 97 pages on A4 or 108 on US Letter per theme. The Deep Sky scenarios are first drafts and have not been playtested at a table.
 
 Not sure which bundle to pick? Pick CREW to play the full base game. Pick ARCHITECT to design your own cards and tiles. Pick BROADCAST for the Deep Sky expansion or to print for a group.
 
-#### 68 PDFs and 392 pages
+#### 72 PDFs and 410 pages
 
-The three tiers add up to 68 PDFs and 392 pages across all 68 files. Page counts per theme: CREW 40 on A4 or 46 on US Letter, ARCHITECT 66 or 74, BROADCAST 93 or 103. Each ZIP holds both themes and both paper sizes. Every paid file is already built and checked, version 1.0 (December 2026).
+The three tiers add up to 72 PDFs and 410 pages across all 72 files. Page counts per theme: CREW 40 on A4 or 46 on US Letter, ARCHITECT 66 or 74, BROADCAST 97 or 108. Each ZIP holds both themes and both paper sizes. Every paid file is already built and checked, version 1.0 (December 2026).
 
 #### Shipping and the ship-by-hand note
 
@@ -223,11 +223,11 @@ Free demo and links: https://beli7393.github.io/resonance-play/ and https://beli
 **The three paid bundles (USD)**
 - **CREW, $9:** the complete base game. 28 PDFs: 90 card faces, 17-page rulebook on A4 (18 on US Letter) with solo mode, 4 tile sheets, 4 crew boards, tokens, quick reference and the 5-page Printing Guide. 40 pages on A4 or 46 on US Letter per theme. Personal print licence.
 - **ARCHITECT, $15:** everything in CREW, plus 24 blank card frames, 3 blank tile template sheets, 6 editable SVG frames, 1 PNG card background, the Maker Guide (8 pages on A4, 9 on US Letter) and Campaign Book Two: The Long Echo (12 pages, 3 story chapters, 3 solo missions, Campaign Log). 44 PDFs, 6 SVG and 1 PNG. 66 pages on A4 or 74 on US Letter per theme. The templates add design tools, not new printed cards.
-- **BROADCAST, $25:** everything in ARCHITECT, plus the Deep Sky expansion (2 crews, 18 station cards, 3 scenarios), the 5-page Designer's Notes and a group print licence for up to 12 players and free library and community sessions. 68 PDFs, 6 SVG and 1 PNG. 93 pages on A4 or 103 on US Letter per theme. The Deep Sky scenarios are first drafts and have not been playtested at a table.
+- **BROADCAST, $25:** everything in ARCHITECT, plus the Deep Sky expansion (2 crews, 18 station cards, 3 scenarios), the Aurora Wake mini expansion (24 station cards and 6 mission cards), the 5-page Designer's Notes and a group print licence for up to 12 players and free library and community sessions. 72 PDFs, 6 SVG and 1 PNG. 97 pages on A4 or 108 on US Letter per theme. The Deep Sky scenarios are first drafts and have not been playtested at a table.
 
-**68 PDFs and 392 pages**
+**72 PDFs and 410 pages**
 
-All three tiers add up to 68 PDFs and 392 pages across all 68 files. Every PDF comes in A4 and US Letter, in Colour and Low-ink, and every ZIP includes both themes and both paper sizes. All paid files are already built and checked, version 1.0 (December 2026).
+All three tiers add up to 72 PDFs and 410 pages across all 72 files. Every PDF comes in A4 and US Letter, in Colour and Low-ink, and every ZIP includes both themes and both paper sizes. All paid files are already built and checked, version 1.0 (December 2026).
 
 **Ship-by-hand note**
 

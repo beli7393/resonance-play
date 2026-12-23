@@ -34,7 +34,7 @@ No image needed. If an image is attached, add alt text.
 ## 3. X and Bluesky: the three bundles and the full set
 
 ```text
-the full resonance set is 68 pdfs and 392 pages of print-and-play. crew $9: base game. architect $15: adds templates, maker guide, campaign book two. broadcast $25: adds deep sky and a group licence. free demo first: https://beli7393.github.io/resonance-play/order.html
+the full resonance set is 72 pdfs and 410 pages of print-and-play. crew $9: base game. architect $15: adds templates, maker guide, campaign book two. broadcast $25: adds deep sky, aurora wake and a group licence. free demo first: https://beli7393.github.io/resonance-play/order.html
 ```
 
 No image needed. If an image is attached, add alt text.

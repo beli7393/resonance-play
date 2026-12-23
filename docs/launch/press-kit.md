@@ -28,7 +28,7 @@ Every paid PDF comes in A4 and US Letter, and in Colour and Low-ink. Order is by
 
 - **CREW, $9: the complete base game.** 28 PDFs. 90 card faces, 4 crew boards, 17-page rulebook on A4 (18 on US Letter), 4 tile sheets, tokens sheet, quick reference and one-crew solo mode. Personal print licence.
 - **ARCHITECT, $15: design tools and Campaign Book Two.** Everything in CREW, plus 24 blank card frames, 3 tile template sheets, 6 editable SVG frames, 1 PNG card background, the 8-page Maker Guide on A4 (9 on US Letter) and Campaign Book Two: The Long Echo (12 pages, 3 solo missions). 51 files: 44 PDFs, 6 SVG, 1 PNG. Does not add new printed cards.
-- **BROADCAST, $25: Deep Sky and group licence.** Everything in ARCHITECT, plus the Deep Sky expansion (2 crews, 18 station cards, 3 scenarios, 12-page rulebook), the 5-page Designer's Notes and a group print licence for up to 12 players and free library sessions. 75 files: 68 PDFs, 6 SVG, 1 PNG. The Deep Sky scenarios are first drafts and have not been playtested at a table. The full set is 68 PDFs and 392 pages.
+- **BROADCAST, $25: Deep Sky, Aurora Wake and group licence.** Everything in ARCHITECT, plus the Deep Sky expansion (2 crews, 18 station cards, 3 scenarios, 12-page rulebook), the Aurora Wake mini expansion (24 station cards and 6 mission cards), the 5-page Designer's Notes and a group print licence for up to 12 players and free library sessions. 79 files: 72 PDFs, 6 SVG, 1 PNG. The Deep Sky scenarios are first drafts and have not been playtested at a table. The full set is 72 PDFs and 410 pages.
 
 ## Three screenshots
 

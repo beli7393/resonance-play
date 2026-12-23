@@ -4,6 +4,32 @@ Date: 2026-12-22. Scope: paid print-and-play PDFs, the free 5-page demo, the
 free Book Two preview, the free demo page (`play.html`), and the home hero at
 phone widths 360, 390 and 640 px.
 
+## Update, 23 December 2026 (Aurora Wake and paid print-quality audit)
+
+- Aurora Wake mini expansion added to BROADCAST at no price change: 4 new PDFs
+  (24 new station cards and 6 new mission cards, A4 and US Letter, Colour and
+  Low-ink). BROADCAST is now 72 PDFs, 6 SVG and 1 PNG (79 files); the full set
+  across all three tiers is 72 PDFs and 410 pages.
+- Current paid totals: CREW 28 PDFs / 172 pages (40 A4 / 46 US Letter);
+  ARCHITECT 44 PDFs / 280 pages (66 / 74); BROADCAST 72 PDFs / 410 pages
+  (97 / 108).
+- Every paid PDF (72 PDFs, 410 pages) passes `tools/check_print_quality.py`:
+  0 raster images in the PDFs, template PNG at 300 dpi, text and art at least
+  6.0 mm inside every cut line (minimum text 6.11 mm, art 6.30 mm, token text
+  6.13 mm), crop marks at least 3.70 mm from the page edge, and exact tier
+  contents. `tools/check_print_ready.py` also passes with 0 problems.
+- 44 paid PDFs were fixed with layout-only changes (no art, wording or price
+  changes): card faces, quick-reference cards, tiles, tokens, crew boards,
+  Aurora mission cards, and US Letter landscape card pages for Deep Sky and
+  template cards. Full audit notes are kept in the build repo at
+  `live/qa/print-quality-2026-12-23.txt`.
+- No paid ZIP, paid PDF or buyer file is hosted in this public repository.
+  Buyers receive the corrected ZIP by email after payment.
+- Corrected paid ZIP sizes and SHA-256 fingerprints (23 December 2026):
+  - `Resonance_CREW_v1.0.zip`: 3,142,717 bytes, `f92be41c061e6b99160fad892ccade9fd7e08486ab96c26fbe4d6b755ef6652e`
+  - `Resonance_ARCHITECT_v1.0.zip`: 4,839,549 bytes, `c5112d0a479560eb216ffcf5475e0bad407df81e15c8a38687ee7541dce118ee`
+  - `Resonance_BROADCAST_v1.0.zip`: 7,774,345 bytes, `2dfc4abebde16349a1de83d072d93852d03c51dcc63235329630f360d5a92939`
+
 ## Method
 
 - Paid PDFs: all three paid ZIPs were unpacked into a scratch copy outside the
@@ -18,7 +44,10 @@ phone widths 360, 390 and 640 px.
   marks for the demo card sheets.
 - No paid PDF defect was found, so no paid PDF or ZIP changed.
 
-## Paid bundle results
+## Paid bundle results (22 December 2026 snapshot)
+
+Snapshot from 22 December 2026, before the Aurora Wake expansion was added on
+23 December 2026. Current totals and ZIP hashes are in the update above.
 
 The bundles are cumulative: ARCHITECT includes the CREW files, and BROADCAST
 includes CREW and ARCHITECT. There are 68 unique PDFs across the three ZIPs.

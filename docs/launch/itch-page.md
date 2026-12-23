@@ -40,7 +40,7 @@ play free first
 the three packs (usd)
 - crew, $9: the complete base game. 28 pdfs. 90 card faces, 4 crew boards, 17-page rulebook on a4 (18 on us letter), 4 tile sheets, tokens, quick reference and one-crew solo mode. personal print licence.
 - architect, $15: everything in crew, plus 24 blank card frames, 3 tile template sheets, 6 editable svg frames, 1 png card background, the 8-page maker guide on a4 (9 on us letter) and campaign book two: the long echo (12 pages, 3 solo missions). 51 files: 44 pdfs, 6 svg, 1 png. it adds design tools, not new printed cards.
-- broadcast, $25: everything in architect, plus the deep sky expansion (2 crews, 18 station cards, 3 scenarios, 12-page rulebook), the 5-page designer's notes and a group print licence for up to 12 players and free library sessions. 75 files: 68 pdfs, 6 svg, 1 png. the full set is 68 pdfs and 392 pages.
+- broadcast, $25: everything in architect, plus the deep sky expansion (2 crews, 18 station cards, 3 scenarios, 12-page rulebook), the aurora wake mini expansion (24 new station cards and 6 mission cards, included at no extra cost), the 5-page designer's notes and a group print licence for up to 12 players and free library sessions. 79 files: 72 pdfs, 6 svg, 1 png. the full set is 72 pdfs and 410 pages.
 
 every paid pdf comes in a4 and us letter, and in colour and low-ink.
 
@@ -77,7 +77,7 @@ contact: mizeandmagic@outlook.com
 | Free demo PDFs | $0 | First Signal (A4 and US Letter), Deep Sky demo (A4), Starter Pack: First Light (A4 and US Letter), 3-card sampler, quick-start sheet and the other free sheets listed below |
 | CREW | $9 | Complete base game. 28 PDFs |
 | ARCHITECT | $15 | CREW plus templates, 6 SVG frames, 1 PNG background, Maker Guide and Campaign Book Two. 51 files: 44 PDFs, 6 SVG, 1 PNG |
-| BROADCAST | $25 | ARCHITECT plus Deep Sky expansion, Designer's Notes and group print licence. 75 files: 68 PDFs, 6 SVG, 1 PNG |
+| BROADCAST | $25 | ARCHITECT plus Deep Sky expansion, Aurora Wake mini expansion, Designer's Notes and group print licence. 79 files: 72 PDFs, 6 SVG, 1 PNG |
 
 Do not publish prices, upload the paid ZIPs as live paid files or open an itch.io checkout until Dave approves. On the site, payment stays email-only and `PAYMENT_URL` stays empty.
 
@@ -110,19 +110,19 @@ Keep the page free until Dave approves. On free demo uploads, tick the itch.io b
 | --- | --- | --- | --- |
 | `Resonance_First_Signal_Starter_Pack.pdf` | 169,273 | $0 | First Signal demo, A4, live at repository root |
 | `Resonance_First_Signal_Starter_Pack_Letter.pdf` | 171,602 | $0 | First Signal demo, US Letter, live at repository root |
-| `Resonance_DeepSky_Starter_Pack.pdf` | 172,936 | $0 | Deep Sky demo, The Quiet Drift, A4, live at repository root |
+| `Resonance_DeepSky_Starter_Pack.pdf` | 169,159 | $0 | Deep Sky demo, The Quiet Drift, A4, live at repository root |
 | `resonance-starter-pack.pdf` | 142,077 | $0 | Starter Pack: First Light, A4, live at repository root |
 | `resonance-starter-pack-letter.pdf` | 142,127 | $0 | Starter Pack: First Light, US Letter, live at repository root |
 | `resonance-free-sampler.pdf` | 182,210 | $0 | 3-card sampler, live at repository root |
 | `quick-start.pdf` | 102,837 | $0 | Quick-start sheet, live at repository root |
-| `Resonance_CREW_v1.0.zip` | 3,222,237 | $9 | 28 PDFs. Built file in `downloads/zips/` |
-| `Resonance_ARCHITECT_v1.0.zip` | 4,920,400 | $15 | 44 PDFs, 6 SVG, 1 PNG (51 files). Built file in `downloads/zips/` |
-| `Resonance_BROADCAST_v1.0.zip` | 7,373,334 | $25 | 68 PDFs, 6 SVG, 1 PNG (75 files). Built file in `downloads/zips/` |
+| `Resonance_CREW_v1.0.zip` | 3,142,717 | $9 | 28 PDFs. Built file in `downloads/zips/` |
+| `Resonance_ARCHITECT_v1.0.zip` | 4,839,549 | $15 | 44 PDFs, 6 SVG, 1 PNG (51 files). Built file in `downloads/zips/` |
+| `Resonance_BROADCAST_v1.0.zip` | 7,774,345 | $25 | 72 PDFs, 6 SVG, 1 PNG (79 files). Built file in `downloads/zips/` |
 
 Built ZIP fingerprints (SHA-256):
-- `Resonance_CREW_v1.0.zip`: `8d38c95e8e5fc165cb95ea2e90d25df12f010fd8f249cef08c9335cc111da7d1`
-- `Resonance_ARCHITECT_v1.0.zip`: `7e5d509c9c60411cee6d618630ea1ce052846e155a0bed791e0e2523f62531c4`
-- `Resonance_BROADCAST_v1.0.zip`: `bcb00498c60be255c7cbe9c72c3f10db1234819cc4871ebd817dd0e24f8ccb28`
+- `Resonance_CREW_v1.0.zip`: `f92be41c061e6b99160fad892ccade9fd7e08486ab96c26fbe4d6b755ef6652e`
+- `Resonance_ARCHITECT_v1.0.zip`: `c5112d0a479560eb216ffcf5475e0bad407df81e15c8a38687ee7541dce118ee`
+- `Resonance_BROADCAST_v1.0.zip`: `2dfc4abebde16349a1de83d072d93852d03c51dcc63235329630f360d5a92939`
 
 The 3 paid ZIPs are not in the git repository; they are in the build output folder `downloads/zips/`. The 7 free PDFs are in the repository root and already live on the site.
 
