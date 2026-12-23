@@ -59,6 +59,17 @@ A11Y_BAR = (
     '<button type="button" class="a11y-switch" id="contrast-toggle" role="switch" aria-checked="false" data-a11y-switch="contrast">High contrast</button>'
     '</div></div>'
 )
+PRINT_GUIDE_FIXTURE = (
+    '<section class="section print-guide" id="how-to-print" aria-labelledby="how-to-print-title">'
+    '<p class="kicker">How to print</p><h2 id="how-to-print-title">Print it at home in a few minutes</h2>'
+    '<ul class="print-guide-list">'
+    '<li><strong>Paper size</strong>Use A4 or US Letter.</li>'
+    '<li><strong>Print on one side</strong>Print single-sided. Do not use double-sided printing.</li>'
+    '<li><strong>Card stock</strong>Use card stock for cards and tiles.</li>'
+    '<li><strong>Print at 100% scale</strong>Set 100%. Turn off "Fit to page" and "Shrink to fit". Cards should be 63 x 88 mm.</li>'
+    '<li><strong>Home printers are fine</strong>Any home printer works.</li>'
+    '</ul></section>'
+)
 DAILY_JS_FIXTURE = (
     'var STREAK_KEY = "resonance-streak";\n'
     'var MISSION_BEST_KEY = "resonance-mission-bests";\n'
@@ -218,14 +229,7 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
         % rel
     )
     canonical = C.SITE if rel == "index.html" else C.SITE + rel
-    if rel == "index.html":
-        img = "resonance-og-1200x630.jpg"
-    elif rel == "play.html":
-        img = "resonance-demo-1200x630.jpg"
-    elif rel == "preview.html":
-        img = "preview-cover.jpg"
-    else:
-        img = "resonance-og-1200x630.jpg"
+    img = C.PAGE_SHARE_IMAGE
     alt = "Resonance test share card for %s with real cards and price." % rel
     robots = '<meta name="robots" content="noindex">' if rel == "thank-you.html" else ""
     head_extra = ""
@@ -294,7 +298,7 @@ def make_site(root: Path) -> None:
             path.write_text(DAILY_JS_FIXTURE, encoding="utf-8")
         elif rel == "analytics.js":
             path.write_text(ANALYTICS_JS_FIXTURE, encoding="utf-8")
-        elif rel in C.SHARE_IMAGES or rel == "preview-cover.jpg":
+        elif rel in C.SHARE_IMAGES or rel in ("preview-cover.jpg", C.PAGE_SHARE_IMAGE):
             path.write_bytes(jpeg_stub())
         else:
             path.write_bytes(b"x")
@@ -359,6 +363,8 @@ def make_site(root: Path) -> None:
             extra += ' id="order-form" id="after-payment" '
             extra += "The buyer pays on the provider's page. If the provider page does not load. "
             extra += '<section class="order-email-bar" id="order-email"> id="order-pay-online" id="order-pay-online-link" order_page_open order_form_submitted '
+        if rel in C.PRINT_GUIDE_PAGES:
+            extra += PRINT_GUIDE_FIXTURE
         if rel in ("index.html", "order.html"):
             extra += '<script src="%spayment-config.js"></script>' % depth
         (root / rel).write_text(page(depth, rel, extra), encoding="utf-8")
@@ -621,12 +627,42 @@ class CheckSiteTests(unittest.TestCase):
     def test_share_image_wrong_page_detected(self) -> None:
         play = self.root / "play.html"
         text = play.read_text(encoding="utf-8")
-        self.assertIn("resonance-demo-1200x630.jpg", text)
-        play.write_text(text.replace("resonance-demo-1200x630.jpg", "resonance-og-1200x630.jpg"), encoding="utf-8")
+        self.assertIn("resonance-share-1200x630.jpg", text)
+        play.write_text(text.replace("resonance-share-1200x630.jpg", "resonance-demo-1200x630.jpg"), encoding="utf-8")
         result = self.run_check()
         messages = self.messages(result)
         self.assertIn("SHARE", self.codes(result))
         self.assertIn("play.html: og:image should be", messages)
+
+    def test_new_share_image_size_detected(self) -> None:
+        (self.root / "resonance-share-1200x630.jpg").write_bytes(jpeg_stub(600, 315))
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("SHARE", self.codes(result))
+        self.assertIn("resonance-share-1200x630.jpg", messages)
+        self.assertIn("1200 x 630", messages)
+
+    def test_print_guide_missing_detected(self) -> None:
+        index = self.root / "index.html"
+        text = index.read_text(encoding="utf-8")
+        self.assertIn(PRINT_GUIDE_FIXTURE, text)
+        index.write_text(text.replace(PRINT_GUIDE_FIXTURE, ""), encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("PRINT", self.codes(result))
+        self.assertIn("index.html: expected one How to print section", messages)
+
+    def test_print_guide_too_long_detected(self) -> None:
+        index = self.root / "index.html"
+        text = index.read_text(encoding="utf-8")
+        old = "<li><strong>Home printers are fine</strong>Any home printer works.</li>"
+        self.assertIn(old, text)
+        new = "<li><strong>Home printers are fine</strong>Any home printer works." + " word" * 200 + "</li>"
+        index.write_text(text.replace(old, new), encoding="utf-8")
+        result = self.run_check()
+        messages = self.messages(result)
+        self.assertIn("PRINT", self.codes(result))
+        self.assertIn("must be under 200 words", messages)
 
     def test_share_image_missing_from_launch_kit_detected(self) -> None:
         kit = self.root / "press" / "launch-kit.html"

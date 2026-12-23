@@ -1067,3 +1067,21 @@ html[data-contrast="high"] .signup-form label.consent .consent-box { background:
 html[data-contrast="high"] .signup-form label.consent .consent-box::after { border-color: #FFE066 !important; }
 html[data-contrast="high"] .signup-form label.consent input[type="checkbox"]:checked + .consent-box { background: #FFE066 !important; }
 html[data-contrast="high"] .signup-form label.consent input[type="checkbox"]:checked + .consent-box::after { border-color: #000 !important; }
+
+
+/* How to print guide (23 December 2026). Light card on every download page. */
+.section.print-guide { background: var(--paper-2); color: var(--ink); padding: 68px 0; }
+.print-guide .section-head { margin-bottom: 26px; }
+.print-guide .print-guide-lead { margin: 14px 0 0; max-width: 660px; font-size: 19px; line-height: 1.55; color: var(--ink); }
+.print-guide-list { list-style: none; counter-reset: pg; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 0; padding: 0; }
+.print-guide-list li { counter-increment: pg; position: relative; padding: 16px 18px 16px 56px; background: #fff; border: 1px solid var(--line); border-radius: 14px; font-size: 16px; line-height: 1.5; }
+.print-guide-list li::before { content: counter(pg); position: absolute; left: 17px; top: 16px; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--ink); font-family: "Instrument Sans", sans-serif; font-size: 13px; font-weight: 700; line-height: 26px; text-align: center; }
+.print-guide-list strong { display: block; font-weight: 700; }
+.print-guide-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 700px) {
+  .section.print-guide { padding: 52px 0; }
+  .print-guide .print-guide-lead { font-size: 17px; }
+  .print-guide-list { grid-template-columns: 1fr; }
+  .print-guide-list li:last-child:nth-child(odd) { grid-column: auto; }
+}
+html[data-contrast="high"] .print-guide-list li { border-color: #000; }

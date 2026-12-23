@@ -76,11 +76,11 @@ This public repository holds only the public site files, the three free demo PDF
 - `payment-config.js`: the single `PAYMENT_URL` value, loaded by `index.html` and `order.html`. Empty means the email order form and mailto Buy buttons. Set to a free Ko-fi Shop link (or a Stripe or PayPal link) to switch the home Buy buttons and the order page Pay online buttons to the shop. Steps for Dave: `PAYMENT_STEPS.md`.
 - `promo/`: ready-made posts for Discord (with link and no link), Bluesky, Mastodon, Reddit and BoardGameGeek, the two-week launch plan, the press release text, the asset pack description and `build_launch_kit.py`; checked by `tools/check_launch_kit.py` and `tools/test_check_launch_kit.py`
 - `thank-you.html` — after-payment step: asks the buyer to reply to the order email with their payment reference and tier
-- `site.css` - shared styles (self-hosted fonts, responsive layout, motion, the shared Order by email block, the December 2026 display pass with stronger section headings, pill kickers, wave rules, real card frames and tighter phone spacing); `play.html`, `learn.html`, `preview.html` and `thank-you.html` add small inline blocks
+- `site.css` - shared styles (self-hosted fonts, responsive layout, motion, the shared Order by email block, the December 2026 display pass with stronger section headings, pill kickers, wave rules, real card frames and tighter phone spacing, and the How to print guide cards used on the 7 download pages); `play.html`, `learn.html`, `preview.html` and `thank-you.html` add small inline blocks
 - `fonts/` — Unbounded and Instrument Sans (SIL OFL 1.1) plus licence files
 - `art/` — card images: six rendered from the free First Signal demo PDF (four for the home-page hero, plus Pulse and Tune for the home-page plays row and the Learn to Play page) and nine sample card images from the paid packs for the home page "Inside the packs" section
-- `resonance-og-1200x630.jpg` — 1200 × 630 link-preview image set as the home page `og:image` and `twitter:image`
-- `preview-cover.jpg` — 1200 × 630 link-preview image used by the preview page
+- `resonance-share-1200x630.jpg` — 1200 × 630 social share card set as `og:image` and `twitter:image` on every page: RESONANCE plus the one-line pitch, built from the real Deep Sky card sheet and two First Signal station cards
+- `resonance-og-1200x630.jpg`, `resonance-demo-1200x630.jpg` and `preview-cover.jpg` — older 1200 × 630 link-preview images kept for press, launch-kit and old links
 - `previews/` — responsive JPEG and WebP preview pages used by `preview.html`: the free demos, the base game contact sheet and one sample page from each paid pack (`pack-sample-crew`, `pack-sample-architect`, `pack-sample-broadcast`)
 - `robots.txt` — search-engine rules
 - `sitemap.xml` - lists the home page, preview page, Learn to Play page, browser demo, review kit, Shops page and Order today page

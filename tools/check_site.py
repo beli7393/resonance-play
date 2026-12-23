@@ -8,6 +8,7 @@ Run: python3 tools/check_site.py
 """
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 import sys
@@ -79,6 +80,7 @@ REQUIRED = (
     "resonance-bundle-architect-1200x630.jpg",
     "resonance-bundle-broadcast-1200x630.jpg",
     "preview-cover.jpg",
+    "resonance-share-1200x630.jpg",
     "resonance-shelf-talker-a5.pdf",
     "resonance-shelf-talker-a6.pdf",
     "resonance-shop-flyer.pdf",
@@ -114,6 +116,9 @@ SHARE_IMAGES = (
     "resonance-bundle-broadcast-1200x630.jpg",
 )
 SHARE_SIZE = (1200, 630)
+PAGE_SHARE_IMAGE = "resonance-share-1200x630.jpg"
+PRINT_GUIDE_PAGES = ("index.html", "learn.html", "preview.html", "play.html", "review.html", "shops.html", "order.html")
+KEPT_SHARE_IMAGES = ("preview-cover.jpg",)
 TITLE_LEN = (20, 75)
 DESC_LEN = (50, 320)
 LAUNCH_DOCS = ("docs/launch/press-kit.md", "docs/launch/free-listings.md", "docs/launch/payment-options.md", "docs/launch/measure.md")
@@ -462,7 +467,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
             continue
         if path.suffix.lower() not in ASSET_SUFFIXES:
             continue
-        if path.name in corpus:
+        if path.name in corpus or rel in KEPT_SHARE_IMAGES:
             continue
         unused.append(rel)
     check(not unused, "UNUSED", "unused assets: " + ", ".join(unused))
@@ -639,24 +644,43 @@ def run_checks(root: Path | str = ROOT) -> dict:
             check((root / target).is_file(), "SOCIAL", rel + ": og:image points to a missing file: " + img)
         check(not p.meta_dupes, "SOCIAL", rel + ": duplicate meta tags with different values: " + ", ".join(sorted(set(p.meta_dupes))))
 
-    # 13. Five share images are real 1200 x 630 JPEGs, mapped correctly and shown on the launch kit.
-    for rel in SHARE_IMAGES + ("preview-cover.jpg",):
+    # 13. Share images are real 1200 x 630 JPEGs; every page uses the one site share card.
+    for rel in SHARE_IMAGES + ("preview-cover.jpg", PAGE_SHARE_IMAGE):
         path = root / rel
         if not check(path.is_file(), "SHARE", "missing share image: " + rel):
             continue
         size = jpeg_size(path)
         check(size == SHARE_SIZE, "SHARE", "%s: expected a 1200 x 630 JPEG, got %s" % (rel, size))
-    expected_share = {
-        "index.html": "resonance-og-1200x630.jpg",
-        "play.html": "resonance-demo-1200x630.jpg",
-        "preview.html": "preview-cover.jpg",
-    }
-    for rel, name in expected_share.items():
-        got = parsed[rel].meta.get("og:image", "") if rel in parsed else ""
-        check(got == SITE + name, "SHARE", "%s: og:image should be %s%s, got %s" % (rel, SITE, name, got))
+    for rel in html_files:
+        got = parsed[rel].meta.get("og:image", "")
+        check(
+            got == SITE + PAGE_SHARE_IMAGE,
+            "SHARE",
+            "%s: og:image should be %s%s, got %s" % (rel, SITE, PAGE_SHARE_IMAGE, got),
+        )
     launch_kit = texts.get("press/launch-kit.html", "")
     for name in SHARE_IMAGES:
         check('src="../' + name + '"' in launch_kit, "SHARE", "press/launch-kit.html does not show share image " + name)
+
+    # 13b. Every download page has one short, plain How to print guide.
+    print_needles = (
+        "paper size", "a4", "us letter", "single-sided", "double-sided", "card stock",
+        "100%", "fit to page", "shrink to fit", "63 x 88 mm", "home printer",
+    )
+    for rel in PRINT_GUIDE_PAGES:
+        doc = texts.get(rel, "")
+        found = re.findall(r'<section\b[^>]*class="[^"]*\bprint-guide\b[^"]*"[^>]*>(.*?)</section>', doc, re.S | re.I)
+        if check(
+            len(found) == 1 and 'id="how-to-print"' in doc,
+            "PRINT",
+            "%s: expected one How to print section with id how-to-print (class print-guide), found %d" % (rel, len(found)),
+        ):
+            plain = html_lib.unescape(" ".join(re.sub(r"<[^>]+>", " ", found[0]).split()))
+            words = re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", plain)
+            check(len(words) < 200, "PRINT", "%s: How to print section must be under 200 words, found %d" % (rel, len(words)))
+            lower = plain.lower()
+            missing = [needle for needle in print_needles if needle not in lower]
+            check(not missing, "PRINT", "%s: How to print section is missing plain facts: %s" % (rel, ", ".join(missing)))
 
     # 14. Launch docs: press kit, free listings draft and payment options.
     for doc in LAUNCH_DOCS:
