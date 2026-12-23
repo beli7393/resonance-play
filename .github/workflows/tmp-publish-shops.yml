@@ -1,0 +1,52 @@
+name: Publish shops redesign
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tmp-publish-shops.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify shop files
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 "https://tmpfiles.org/dl/1798062344.c410068afc81bd6f/wRAMmyfXxHzI/shops-publish.tar.gz" -o /tmp/shops-publish.tar.gz
+          echo "6c0ed26832de23f9155761a84ad65c3bdde6f6e179b9d0c4e57de985b215decc  /tmp/shops-publish.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/shops-publish.tar.gz -C .
+          cat > /tmp/expected-shop.sha256 <<'EOF'
+7c5035633de0c9ee691428894a4a026b82022325e6073f44dd66ad738674c30f  shops.html
+880378a49962e2d6642f7dc006d22efbc4e4f5b8ab4b5160212a737478bf286a  art/shops/crew-card-240.webp
+2f674efa7427fc43a18e5d822ad07a65277fb1601d565f0aab914f38aa7db4fe  art/shops/deepsky-sheet-1200.webp
+4040bf096606ea78ab7031926cc190ba2d4f6a995f365982a9b9e577d55e9036  art/shops/deepsky-sheet-720.webp
+f6e86cbb50811c6fffa2e4175a74b5f13e8cc91ee2c15c470e6c66d9afdf8cd9  art/shops/thumb-book-two-preview.webp
+8ac4ef76fb063c47fda5fe3ea61ed73147c0509b8536b39783ca9234489b178b  art/shops/thumb-order-form.webp
+ede9321453b390666a5cbf23a012d8dd8159f667593a5441a149324787786279  art/shops/thumb-rules-summary.webp
+c3678416183530d8212cd105a2f8540dbee8a23583ee4a4bd1f453cefbc9f178  art/shops/thumb-shelf-talker.webp
+41a800015887d6779b51c375e1baf521db43d1b6f90d72a111de4ffe2a88ebb0  art/shops/thumb-starter-pack.webp
+84a5c2d1a34108338b3c3685b8b76b5c21b1d2bb8e1e6f898f28a855bd05dead  art/shops/thumb-taster.webp
+EOF
+          sha256sum -c /tmp/expected-shop.sha256
+          git status --short
+      - name: Run site checks
+        run: |
+          python tools/check_site.py
+          python tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/tmp-publish-shops.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Redesign the shops page as a product-first game page"
+          git push origin HEAD:main
