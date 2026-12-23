@@ -35,6 +35,7 @@ REQUIRED = (
     "a11y.js",
     "daily.js",
     "analytics.js",
+    "play-order.js",
     "site.css",
     "sw.js",
     "manifest.webmanifest",
@@ -154,6 +155,7 @@ DEMO_CORE_ALLOWED = (
     "daily.js",
     "a11y.js",
     "analytics.js",
+    "play-order.js",
     "manifest.webmanifest",
     "fonts/unbounded-latin.woff2",
     "fonts/instrument-sans-latin.woff2",
@@ -1076,7 +1078,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
             "daily.js FREE_DEMO_CARD_CODES must match the free demo cards exactly",
         )
     check(
-        re.search(r'<script\s+src="daily\.js"\s*>\s*</script>', play_html) is not None,
+        re.search(r'<script\s+src="daily\.js"\s+defer>\s*</script>', play_html) is not None,
         "DAILY",
         "play.html: does not load daily.js",
     )
@@ -1233,7 +1235,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
     ):
         check(needle in analytics_js, "ANALYTICS", "analytics.js is missing " + label)
     check("localStorage" not in analytics_js and "document.cookie" not in analytics_js, "ANALYTICS", "analytics.js must not store data itself")
-    for page in ("index.html", "play.html", "order.html"):
+    for page in ("index.html", "order.html"):
         html = texts.get(page, "")
         check(
             re.search(r'<script\s+src="analytics\.js"\s+defer>\s*</script>', html) is not None,
@@ -1241,6 +1243,23 @@ def run_checks(root: Path | str = ROOT) -> dict:
             page + ": must load analytics.js with defer",
         )
         check(len(re.findall(r'<script\s+src="analytics\.js"\s+defer>\s*</script>', html)) == 1, "ANALYTICS", page + ": must load analytics.js exactly once")
+    play_html = texts.get("play.html", "")
+    check(
+        's.src = "analytics.js"' in play_html
+        and '"resonance:analytics-loaded"' in play_html
+        and "requestIdleCallback" in play_html
+        and '"pointerdown"' in play_html,
+        "ANALYTICS",
+        "play.html: must load analytics.js after the first turn",
+    )
+    check(
+        play_html.count('s.src = "analytics.js"') == 1
+        and re.search(r'<script\s+src="analytics\.js"\s+defer>\s*</script>', play_html) is None,
+        "ANALYTICS",
+        "play.html: must load analytics.js after the first turn exactly once",
+    )
+    for page in ("index.html", "play.html", "order.html"):
+        html = texts.get(page, "")
         check(
             re.search(r'<script[^>]+src="https?://(?!www\.googletagmanager\.com/)', html) is None,
             "ANALYTICS",

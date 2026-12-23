@@ -271,7 +271,7 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
     alt = "Resonance test share card for %s with real cards and price." % rel
     robots = '<meta name="robots" content="noindex">' if rel == "thank-you.html" else ""
     head_extra = ""
-    if rel in ("index.html", "play.html", "order.html"):
+    if rel in ("index.html", "order.html"):
         head_extra += '<script src="' + prefix + 'analytics.js" defer></script>'
     if rel in ("index.html", "play.html"):
         head_extra += '<style>html[data-reduce-motion="true"] { scroll-behavior: auto; } html[data-contrast="high"] { background: #fff; }'
@@ -287,7 +287,7 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
             )
         head_extra += '</style>'
         if rel == "play.html":
-            head_extra += '<script src="' + prefix + 'daily.js"></script>'
+            head_extra += '<script src="' + prefix + 'daily.js" defer></script>'
         head_extra += '<script src="' + prefix + 'a11y.js"></script>'
     return (
         "<!doctype html><html><head><title>" + title + "</title>"
@@ -388,6 +388,15 @@ def make_site(root: Path) -> None:
             )
         if rel == "play.html":
             extra += DAILY_HTML + " demo_start demo_finish daily_band_seen share_clicked "
+            extra += '<script src="play-order.js" defer></script>'
+            extra += (
+                '<script>(function () { var s = document.createElement("script"); '
+                's.src = "analytics.js"; s.onload = function () { '
+                'document.dispatchEvent(new Event("resonance:analytics-loaded")); }; '
+                'window.addEventListener("load", function () { '
+                'if (window.requestIdleCallback) window.requestIdleCallback(function () {}); }); '
+                'document.addEventListener("pointerdown", function () {}); })();</script>'
+            )
             extra += (
                 '<script>(function () { if (!("serviceWorker" in navigator)) return; '
                 'window.addEventListener("load", function () { '
@@ -431,7 +440,7 @@ def make_site(root: Path) -> None:
     )
     (root / "sw.js").write_text(
         'var CACHE = "resonance-offline-v10";\n'
-        'var CORE = ["play.html", "site.css", "daily.js", "a11y.js", "analytics.js", "manifest.webmanifest", '
+        'var CORE = ["play.html", "site.css", "daily.js", "a11y.js", "analytics.js", "play-order.js", "manifest.webmanifest", '
         '"fonts/unbounded-latin.woff2", "fonts/instrument-sans-latin.woff2", "icon-192.png", "icon-512.png"];\n'
         'function isDemoPath(rel) { return CORE.indexOf(rel) !== -1; }\n'
         'self.addEventListener("install", function (event) { event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(CORE); })); });\n'
@@ -803,6 +812,27 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("SW", self.codes(result))
         self.assertIn("play.html must register sw.js only behind a serviceWorker guard", messages)
 
+    def test_play_daily_blocking_detected(self) -> None:
+        play = self.root / "play.html"
+        text = play.read_text(encoding="utf-8")
+        self.assertIn('<script src="daily.js" defer></script>', text)
+        play.write_text(
+            text.replace('<script src="daily.js" defer></script>', '<script src="daily.js"></script>'),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        self.assertIn("DAILY", self.codes(result))
+        self.assertIn("play.html: does not load daily.js", self.messages(result))
+
+    def test_play_late_analytics_missing_detected(self) -> None:
+        play = self.root / "play.html"
+        text = play.read_text(encoding="utf-8")
+        self.assertIn('s.src = "analytics.js"', text)
+        play.write_text(text.replace('s.src = "analytics.js"', 's.src = "other.js"'), encoding="utf-8")
+        result = self.run_check()
+        self.assertIn("ANALYTICS", self.codes(result))
+        self.assertIn("play.html: must load analytics.js after the first turn", self.messages(result))
+
     def test_terms_footer_link_missing_detected(self) -> None:
         index = self.root / "index.html"
         text = index.read_text(encoding="utf-8")
@@ -1157,8 +1187,8 @@ class CheckSiteTests(unittest.TestCase):
     def test_daily_markup_script_and_share_detected(self) -> None:
         play = self.root / "play.html"
         text = play.read_text(encoding="utf-8")
-        self.assertIn('<script src="daily.js"></script>', text)
-        text = text.replace('<script src="daily.js"></script>', "")
+        self.assertIn('<script src="daily.js" defer></script>', text)
+        text = text.replace('<script src="daily.js" defer></script>', "")
         text = text.replace('<time id="daily-date"', '<time')
         text = text.replace('<p class="daily-result" id="res-daily"></p>', "")
         text = text.replace("state.win.missionPassed", "state.win.score")

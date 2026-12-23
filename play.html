@@ -26,8 +26,6 @@
 <meta name="theme-color" content="#070D1D">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23070D1D%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2722%27%20fill=%27none%27%20stroke=%27%23F2B84B%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2713%27%20fill=%27none%27%20stroke=%27%237350E8%27%20stroke-width=%274%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%275%27%20fill=%27%232B67E0%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%272%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <style>
 /* Play page: free guided solo demo. Page-specific styles sit here so the
@@ -1331,9 +1329,8 @@ html[data-contrast="high"] .daily-result { background: #000 !important; border-c
 html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
 html[data-contrast="high"] .result-best { color: #1F2430 !important; }
 </style>
-<script src="daily.js"></script>
+<script src="daily.js" defer></script>
 <script src="a11y.js"></script>
-<script src="analytics.js" defer></script>
 </head>
 <body class="play-page">
 <a class="skip" href="#game">Skip to the demo</a>
@@ -3351,12 +3348,20 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
     }
   })();
 
-  applyFamilyCopy();
-  resetDemo({ focus: false });
-  if (daily) {
+  function startDaily() {
+    daily = window.ResonanceDaily || daily;
+    if (!daily) return;
     if (dailyTimer) clearInterval(dailyTimer);
     dailyTimer = setInterval(dailyTick, 1000);
     dailyTick();
+    if (state && state.runDate) renderDailyMission(null);
+  }
+  applyFamilyCopy();
+  resetDemo({ focus: false });
+  startDaily();
+  document.documentElement.setAttribute("data-demo-ready", "1");
+  if (!daily && document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startDaily);
   }
 })();
 
@@ -3369,71 +3374,27 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
   });
 })();
 </script>
-<script>
-/* Order block: build the prefilled email from the form and keep the ZIP in step. */
-  (function () {
-    "use strict";
-    var form = document.getElementById("order-now-form");
-    var select = document.getElementById("order-tier");
-    var nameInput = document.getElementById("order-name");
-    var emailInput = document.getElementById("order-email");
-    var optionalInput = document.getElementById("order-optional");
-    var fallback = document.getElementById("order-fallback-link");
-    var zipName = document.getElementById("order-now-zip");
-    var zipInfo = document.getElementById("order-now-zip-info");
-    if (!form || !select || !fallback) return;
-
-    function decodePart(value) {
-      try { return decodeURIComponent(value); } catch (e) { return value; }
-    }
-
-    function buildHref() {
-      var option = select.options[select.selectedIndex];
-      if (!option) return "";
-      var raw = option.getAttribute("data-href") || "";
-      var q = raw.indexOf("?");
-      var bodyAt = raw.indexOf("&body=");
-      if (q === -1 || bodyAt === -1) return raw;
-      var subject = decodePart(raw.slice(q + 1, bodyAt).replace(/^subject=/, ""));
-      var body = decodePart(raw.slice(bodyAt + 6));
-      var name = nameInput ? nameInput.value.trim() : "";
-      var email = emailInput ? emailInput.value.trim() : "";
-      var optional = optionalInput ? optionalInput.value.trim() : "";
-      body = body.replace(/^Name:.*$/m, function () { return "Name: " + name; });
-      body = body.replace(/^Email:.*$/m, function () { return "Email: " + email; });
-      body = body.replace(/^Anything optional:.*$/m, function () { return "Anything optional: " + optional; });
-      return "mailto:mizeandmagic@outlook.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    }
-
-    function sync() {
-      var option = select.options[select.selectedIndex];
-      if (!option) return;
-      if (zipName && option.getAttribute("data-zip")) zipName.textContent = option.getAttribute("data-zip");
-      if (zipInfo && option.getAttribute("data-zip-info")) zipInfo.textContent = "(" + option.getAttribute("data-zip-info") + ")";
-      fallback.href = buildHref();
-    }
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      sync();
-      fallback.click();
-    });
-    select.addEventListener("change", sync);
-    [nameInput, emailInput, optionalInput].forEach(function (input) {
-      if (input) input.addEventListener("input", sync);
-    });
-    sync();
-  })();
-</script>
+<script src="play-order.js" defer></script>
 <script>
 /* Light analytics events for the solo demo. No personal data. */
 (function () {
   "use strict";
+  var pendingEvents = [];
   function track(name, params) {
-    if (!window.ResonanceAnalytics || !window.ResonanceAnalytics.track) return false;
-    window.ResonanceAnalytics.track(name, params || {});
-    return true;
+    if (window.ResonanceAnalytics && window.ResonanceAnalytics.track) {
+      return window.ResonanceAnalytics.track(name, params || {});
+    }
+    pendingEvents.push([name, params || {}]);
+    return false;
   }
+  document.addEventListener("resonance:analytics-loaded", function () {
+    if (!window.ResonanceAnalytics || !window.ResonanceAnalytics.track) return;
+    var queued = pendingEvents.slice();
+    pendingEvents.length = 0;
+    for (var q = 0; q < queued.length; q++) {
+      window.ResonanceAnalytics.track(queued[q][0], queued[q][1]);
+    }
+  });
   function onReady(fn) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
     else fn();
@@ -3494,6 +3455,30 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
       node = node.parentNode;
     }
   }, true);
+})();
+</script>
+<script>
+/* Late analytics: load analytics.js after the first turn, on first input or after idle. */
+(function () {
+  "use strict";
+  var loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement("script");
+    s.src = "analytics.js";
+    s.async = true;
+    s.onload = function () {
+      try { document.dispatchEvent(new Event("resonance:analytics-loaded")); } catch (e) {}
+    };
+    (document.head || document.documentElement).appendChild(s);
+  }
+  document.addEventListener("pointerdown", load, { once: true, capture: true });
+  document.addEventListener("keydown", load, { once: true, capture: true });
+  window.addEventListener("load", function () {
+    if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(load, { timeout: 3000 });
+    else window.setTimeout(load, 1500);
+  });
 })();
 </script>
 </body>
