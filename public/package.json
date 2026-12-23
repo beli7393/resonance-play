@@ -4,6 +4,6 @@
   "private": true,
   "description": "Resonance print-and-play public site (static HTML, CSS, JS and PDFs)",
   "scripts": {
-    "build": "node -e \"const fs = require('fs'); if (!fs.existsSync('index.html')) { console.error('index.html is missing'); process.exit(1); } console.log('Static site ready: index.html present');\""
+    "build": "node build.js"
   }
 }
