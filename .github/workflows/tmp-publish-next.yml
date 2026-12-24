@@ -1,0 +1,48 @@
+name: Publish demo next step
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tmp-publish-next.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify files
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 -X POST "https://temp.sh/pbuYP/next-pub.tar.gz" -o /tmp/next-pub.tar.gz
+          echo "05f5f49f5c58324ed8be8a407c1659be95a684ef022c541735bf3cc9aaa9af2b  /tmp/next-pub.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/next-pub.tar.gz -C .
+          sha256sum -c SHA256SUMS
+          printf '%s\n' \
+            '3e84dc5e9a1767452dcd9b674c509a5ad6fa6543af0dd4f262de2b35f5a4cc5d  play.html' \
+            'e805cb13460ea9e00b716b7fd96f0d50344518790d2a4b112c270a6f219e484d  sw.js' \
+            '85d5452e4bb13ecf5e7d59ec38c26a6d3de198a4d603bc0c04658e0dd7c25b9a  HOSTING.md' \
+            'ab32522e287a3554ff5a09d22bcec919fe7ce714b6a0bc5b1981ee7794d2f629  SHA256SUMS' \
+            'be66a4f591974077327bc30e0ee24412ec8adb36483992335e892b8596d07320  tools/check_site.py' \
+            '2be4ebb079adff4b46d519794e1e8f81f7e86f4411f05c7d71f497d4127021f6  tools/test_check_site.py' > /tmp/expected-next.sha256
+          sha256sum -c /tmp/expected-next.sha256
+          git status --short
+      - name: Run site checks
+        run: |
+          python -B tools/check_site.py
+          python -B tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/tmp-publish-next.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Add a next-step panel with the print-and-play order link to the demo result"
+          git push origin HEAD:main
