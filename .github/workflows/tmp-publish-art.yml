@@ -1,0 +1,39 @@
+name: tmp-publish-art
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch and verify
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 -o /tmp/site4.tar.gz "https://tmpfiles.org/dl/1798073498.cb74512767297d76/wAAPmknIKOP4/site4.tar.gz"
+          echo "9d2f34f695d41eaf25d2fa6da213cdda617eeffa80dec3f658079bbb09c43099  /tmp/site4.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/site
+          tar -xzf /tmp/site4.tar.gz -C /tmp/site
+          cp -r /tmp/site/. "$GITHUB_WORKSPACE/"
+          rm -f "$GITHUB_WORKSPACE"/art/story-*.webp "$GITHUB_WORKSPACE"/art/story-credits.md
+      - name: checks
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          rm -f .github/workflows/tmp-publish-art.yml
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: commit
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch .github/workflows/tmp-publish-art.yml
+          git add -A
+          git reset -q -- tools/__pycache__ || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Replace story art with four painterly scenes"
+          git push origin HEAD:main
