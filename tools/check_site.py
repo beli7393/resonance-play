@@ -597,6 +597,52 @@ def run_checks(root: Path | str = ROOT) -> dict:
         html = texts.get(page, "")
         check('href="order.html"' in html or 'href="../order.html"' in html, "ORDER", page + " has no link to order.html")
 
+    # 8b. Demo result next step: one short, honest link to the live order page.
+    m_next = re.search(r'<section class="next-step"[^>]*>.*?</section>', texts.get("play.html", ""), re.S)
+    if check(m_next is not None, "NEXT", "play.html is missing the next-step result panel"):
+        next_html = m_next.group(0)
+        check(
+            'id="next-step"' in next_html and 'aria-labelledby="next-step-title"' in next_html,
+            "NEXT",
+            "next-step panel needs id=next-step and aria-labelledby=next-step-title",
+        )
+        check('id="next-step-title"' in next_html, "NEXT", "next-step panel needs its heading title id")
+        next_links = re.findall(r"<a\b[^>]*>", next_html)
+        check(len(next_links) == 1, "NEXT", "next-step panel must hold exactly one link, found %d" % len(next_links))
+        if len(next_links) == 1:
+            check(
+                'href="' + SITE + 'order.html"' in next_links[0],
+                "NEXT",
+                "next-step link must go to the live order page " + SITE + "order.html",
+            )
+            check("download" not in next_links[0], "NEXT", "next-step link must not be a download")
+        next_text = " ".join(re.sub(r"<[^>]+>", " ", next_html).split())
+        for needle, label in (
+            ("The full game is print-and-play.", "print-and-play heading"),
+            ("You played 7 guided rounds of the solo demo", "what the player just played"),
+            ("The full game PDFs include the cards, crew boards, tiles, tokens and rulebook to print at home.", "what the player gets"),
+            ("Order the print-and-play game", "link text"),
+            ("The browser demo is free.", "demo is free line"),
+        ):
+            check(needle in next_text, "NEXT", "next-step panel is missing the " + label + ": " + needle)
+        next_low = next_text.lower()
+        for banned, label in (
+            ("$", "price"),
+            ("\u20ac", "price"),
+            ("\u00a3", "price"),
+            ("value", "value claim"),
+            ("discount", "discount claim"),
+            ("best", "value claim"),
+        ):
+            check(banned not in next_low, "NEXT", "next-step panel must not show a " + label)
+        for line in re.findall(r"<(?:p|h3|a)\b[^>]*>(.*?)</(?:p|h3|a)>", next_html, re.S):
+            words = re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", re.sub(r"<[^>]+>", " ", line))
+            check(
+                len(words) < 25,
+                "NEXT",
+                "next-step line must be under 25 words, found %d: %s" % (len(words), " ".join(words)[:60]),
+            )
+
     # 9. Launch kit ZIP.
     zip_path = root / "press/resonance-launch-kit.zip"
     if check(zip_path.is_file(), "ZIP", "missing press/resonance-launch-kit.zip"):

@@ -138,6 +138,16 @@ DAILY_HTML = (
     '<p class="daily-result" id="res-daily"></p>'
     '<p class="result-best" id="res-best">Personal best: none yet.</p>'
 )
+NEXT_HTML = (
+    '<section class="next-step" id="next-step" aria-labelledby="next-step-title">'
+    '<div class="next-step-copy"><p class="kicker">Next step</p>'
+    '<h3 id="next-step-title">The full game is print-and-play.</h3>'
+    '<p class="next-step-played">You played 7 guided rounds of the solo demo: one crew, real cards, goal 70 Harmony.</p>'
+    '<p class="next-step-get">The full game PDFs include the cards, crew boards, tiles, tokens and rulebook to print at home.</p></div>'
+    '<div class="next-step-action">'
+    '<a class="btn btn-primary next-step-link" id="next-step-order" href="https://beli7393.github.io/resonance-play/order.html">Order the print-and-play game</a>'
+    '<p class="next-step-free">The browser demo is free.</p></div></section>'
+)
 ANALYTICS_JS_FIXTURE = (
     'var GA_MEASUREMENT_ID = "";\n'
     '// home_view demo_start demo_finish daily_band_seen share_clicked bundle_card_seen order_page_open order_form_submitted itch_link_clicked\n'
@@ -389,7 +399,7 @@ def make_site(root: Path) -> None:
                 "</style>"
             )
         if rel == "play.html":
-            extra += DAILY_HTML + " demo_start demo_finish daily_band_seen share_clicked "
+            extra += DAILY_HTML + NEXT_HTML + " demo_start demo_finish daily_band_seen share_clicked "
             extra += '<script src="play-order.js" defer></script>'
             extra += (
                 '<script>(function () { var s = document.createElement("script"); '
@@ -592,6 +602,31 @@ class CheckSiteTests(unittest.TestCase):
         messages = self.messages(result)
         self.assertIn("ORDER", self.codes(result))
         self.assertIn("ARCHITECT $15", messages)
+
+    def test_next_step_panel_checked(self) -> None:
+        def drop_panel(root):
+            path = root / "play.html"
+            path.write_text(path.read_text(encoding="utf-8").replace(NEXT_HTML, ""), encoding="utf-8")
+
+        codes, messages = self.fresh_check(drop_panel)
+        self.assertIn("NEXT", codes)
+        self.assertIn("next-step result panel", messages)
+
+    def test_next_step_price_and_second_link_detected(self) -> None:
+        def mutate(root):
+            path = root / "play.html"
+            text = path.read_text(encoding="utf-8")
+            text = text.replace(
+                '<p class="next-step-free">The browser demo is free.</p>',
+                '<a href="https://beli7393.github.io/resonance-play/order.html">Buy</a>'
+                '<p class="next-step-free">The browser demo is free. Packs from $9.</p>',
+            )
+            path.write_text(text, encoding="utf-8")
+
+        codes, messages = self.fresh_check(mutate)
+        self.assertIn("NEXT", codes)
+        self.assertIn("exactly one link", messages)
+        self.assertIn("must not show a price", messages)
 
     def test_zip_members_detected(self) -> None:
         zip_path = self.root / ZIP_NAME

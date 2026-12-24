@@ -449,6 +449,21 @@
 .result-foot .btn { min-height: 44px; padding: 9px 16px; font-size: 13.5px; }
 .result-foot p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #536176; }
 .result-foot a { color: var(--blue-d); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+/* Next step panel after the demo result */
+.next-step {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 12px 22px; align-items: center;
+  margin-top: 16px; padding: 16px 18px 17px; background: #fff;
+  border: 2px solid var(--ink); border-top: 6px solid var(--gold-2); border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink), 0 16px 30px -22px rgba(224, 178, 87, .55);
+}
+.next-step .kicker { margin: 0 0 8px; font-size: 12px; }
+.next-step h3 { margin: 0 0 7px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 22px; line-height: 1.12; letter-spacing: -.025em; color: var(--ink); }
+.next-step p { margin: 0 0 7px; font-size: 14px; line-height: 1.5; color: #3E4A60; }
+.next-step .next-step-played { margin-bottom: 4px; }
+.next-step .next-step-get { margin-bottom: 0; color: var(--ink); font-weight: 700; }
+.next-step-action { display: flex; flex-direction: column; align-items: stretch; gap: 9px; min-width: 0; }
+.next-step-link { width: 100%; min-height: 48px; padding: 12px 16px; font-size: 15px; line-height: 1.25; text-align: center; justify-content: center; }
+.next-step .next-step-free { margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--teal-d); }
 
 /* Family picker */
 .family-bar {
@@ -781,14 +796,15 @@
 .end-box--packs { box-shadow: 4px 4px 0 var(--ink), 0 16px 30px -22px rgba(224, 178, 87, .55); }
 
 /* Kicker chips */
-.recap-head .kicker, .result-main .kicker, .share-box .kicker, .end-box .kicker {
+.recap-head .kicker, .result-main .kicker, .share-box .kicker, .end-box .kicker, .next-step .kicker {
   gap: 7px; padding: 4px 10px; border-radius: 999px; margin: 0 0 10px;
   background: var(--ink); color: var(--gold); line-height: 1.25;
 }
 .recap-head .kicker { gap: 8px; padding: 6px 13px; font-size: 14px; margin-bottom: 14px; }
 .share-box .kicker { margin-bottom: 6px; }
 .end-box .kicker { margin-bottom: 8px; }
-.recap-head .kicker::before, .result-main .kicker::before, .share-box .kicker::before, .end-box .kicker::before {
+.next-step .kicker { margin-bottom: 8px; }
+.recap-head .kicker::before, .result-main .kicker::before, .share-box .kicker::before, .end-box .kicker::before, .next-step .kicker::before {
   width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint);
 }
 
@@ -1008,6 +1024,7 @@
       radial-gradient(52% 76% at 88% 4%, rgba(242, 184, 75, .24), transparent 62%);
   }
   .result-cta-grid { grid-template-columns: 1fr; }
+  .next-step { grid-template-columns: 1fr; gap: 10px; }
 }
 @media (max-width: 640px) {
   .play-hero { padding: 22px 0 24px; }
@@ -1110,6 +1127,11 @@
   .result-foot { margin-top: 12px; }
   .result-foot .btn { width: 100%; }
   .result-foot p { font-size: 12.5px; }
+  .next-step { margin-top: 12px; padding: 13px 12px 14px; border-radius: 15px; box-shadow: 3px 3px 0 var(--ink); }
+  .next-step h3 { font-size: 19px; }
+  .next-step p { font-size: 13px; }
+  .next-step-link { min-height: 46px; padding: 11px 12px; font-size: 14px; }
+  .next-step .next-step-free { font-size: 12.5px; }
   .rules-recap { padding: 8px 0 32px; }
   .recap-head { margin-bottom: 13px; }
   .recap-head p:last-child { font-size: 13px; }
@@ -1247,6 +1269,7 @@ html[data-contrast="high"] .card-eff,
 html[data-contrast="high"] .result-lead,
 html[data-contrast="high"] .result-note,
 html[data-contrast="high"] .result-foot p,
+html[data-contrast="high"] .next-step p,
 html[data-contrast="high"] .share-feedback,
 html[data-contrast="high"] .log-note,
 html[data-contrast="high"] .log-why,
@@ -1284,13 +1307,17 @@ html[data-contrast="high"] .log-gain .g-sig { color: #003D37 !important; }
 html[data-contrast="high"] .result-main .kicker,
 html[data-contrast="high"] .share-box .kicker,
 html[data-contrast="high"] .end-box .kicker,
+html[data-contrast="high"] .next-step .kicker,
 html[data-contrast="high"] .recap-head .kicker { background: #000 !important; color: #FFE066 !important; border-color: #000 !important; }
 html[data-contrast="high"] .share-box { background: #fff !important; border-color: #000 !important; }
 html[data-contrast="high"] .share-preview { background: #000 !important; border-color: #000 !important; }
-html[data-contrast="high"] .end-box { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .end-box,
+html[data-contrast="high"] .next-step { background: #fff !important; border-color: #000 !important; }
 html[data-contrast="high"] .end-box p,
 html[data-contrast="high"] .end-box label,
 html[data-contrast="high"] .end-fine { color: #1F2430 !important; }
+html[data-contrast="high"] .next-step h3,
+html[data-contrast="high"] .next-step .next-step-get { color: #000 !important; }
 html[data-contrast="high"] .end-box h3 { color: #000 !important; }
 html[data-contrast="high"] .end-form input,
 html[data-contrast="high"] .share-fallback-text,
@@ -2224,6 +2251,19 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
             </dl>
           </div>
         </div>
+
+        <section class="next-step" id="next-step" aria-labelledby="next-step-title">
+          <div class="next-step-copy">
+            <p class="kicker">Next step</p>
+            <h3 id="next-step-title">The full game is print-and-play.</h3>
+            <p class="next-step-played">You played 7 guided rounds of the solo demo: one crew, real cards, goal 70 Harmony.</p>
+            <p class="next-step-get">The full game PDFs include the cards, crew boards, tiles, tokens and rulebook to print at home.</p>
+          </div>
+          <div class="next-step-action">
+            <a class="btn btn-primary next-step-link" id="next-step-order" href="https://beli7393.github.io/resonance-play/order.html">Order the print-and-play game</a>
+            <p class="next-step-free">The browser demo is free.</p>
+          </div>
+        </section>
 
         <div class="result-cta-grid">
           <div class="share-box" id="share-box">
