@@ -4,7 +4,7 @@
    served from the cache. Change CACHE to clear old caches on deploy. */
 "use strict";
 
-var CACHE = "resonance-offline-v16";
+var CACHE = "resonance-offline-v17";
 var CORE = [
   "play.html",
   "site.css",
@@ -31,7 +31,11 @@ var CORE = [
   "art/panel-station-table.svg",
   "art/panel-crew-listening.svg",
   "art/panel-wave-hull.svg",
-  "art/panel-card-harmony.svg"
+  "art/panel-card-harmony.svg",
+  "art/panel-vesper-exterior.svg",
+  "art/panel-empty-sky.svg",
+  "art/panel-crew-silhouette.svg",
+  "art/panel-harmony-moment.svg"
 ];
 
 function isDemoPath(rel) {

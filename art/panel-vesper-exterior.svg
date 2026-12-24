@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t">
+<title id="t">Vesper Station seen from open space</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#030712"/><stop offset=".48" stop-color="#07122B"/><stop offset="1" stop-color="#101538"/></linearGradient>
+<radialGradient id="neb" cx=".72" cy=".3" r=".55"><stop offset="0" stop-color="#2B67E0" stop-opacity=".62"/><stop offset=".38" stop-color="#7350E8" stop-opacity=".34"/><stop offset=".72" stop-color="#C43D8E" stop-opacity=".15"/><stop offset="1" stop-color="#050A18" stop-opacity="0"/></radialGradient>
+<radialGradient id="warm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE2A6" stop-opacity=".9"/><stop offset=".36" stop-color="#F2B84B" stop-opacity=".4"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient>
+<radialGradient id="planet" cx=".66" cy=".28" r=".8"><stop offset="0" stop-color="#1B3C76"/><stop offset=".52" stop-color="#0A1B3D"/><stop offset="1" stop-color="#030713"/></radialGradient>
+<linearGradient id="hull" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A1730"/><stop offset=".5" stop-color="#1B3A68"/><stop offset="1" stop-color="#081326"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#63E6D2"/><stop offset="1" stop-color="#63E6D2" stop-opacity="0"/></linearGradient>
+<linearGradient id="scrim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#040817" stop-opacity=".98"/><stop offset=".42" stop-color="#040817" stop-opacity=".9"/><stop offset=".64" stop-color="#040817" stop-opacity=".4"/><stop offset=".82" stop-color="#040817" stop-opacity="0"/></linearGradient>
+<pattern id="stars" width="150" height="120" patternUnits="userSpaceOnUse"><circle cx="14" cy="22" r="1.1" fill="#DCE9FF"/><circle cx="68" cy="74" r="1" fill="#fff" opacity=".8"/><circle cx="112" cy="34" r="1.4" fill="#BFE9E2" opacity=".8"/><circle cx="42" cy="102" r=".9" fill="#fff" opacity=".65"/><circle cx="130" cy="104" r="1.2" fill="#FFE2A6" opacity=".75"/><circle cx="86" cy="12" r=".8" fill="#fff" opacity=".6"/></pattern>
+</defs>
+<rect width="1440" height="760" fill="url(#sky)"/>
+<rect width="1440" height="760" fill="url(#neb)"/>
+<rect width="1440" height="760" fill="url(#stars)" opacity=".78"/>
+<g fill="#fff"><circle cx="884" cy="96" r="2" opacity=".8"/><circle cx="1288" cy="72" r="2.4" fill="#63E6D2" opacity=".85"/><circle cx="1392" cy="270" r="1.8" fill="#FFE2A6"/><circle cx="826" cy="262" r="1.6" opacity=".7"/><circle cx="1012" cy="196" r="1.5" opacity=".65"/></g>
+<circle cx="1330" cy="700" r="330" fill="url(#planet)"/>
+<path d="M1030 590 A 330 330 0 0 1 1408 356" fill="none" stroke="#63E6D2" stroke-width="2" opacity=".34"/>
+<path d="M1060 620 A 300 300 0 0 1 1372 420" fill="none" stroke="#7350E8" stroke-width="1.4" opacity=".4" stroke-dasharray="3 12"/>
+<ellipse cx="1130" cy="300" rx="250" ry="230" fill="url(#warm)" opacity=".5"/>
+<g>
+<rect x="1064" y="130" width="26" height="500" rx="10" fill="url(#hull)"/>
+<rect x="1072" y="150" width="10" height="440" rx="5" fill="#63E6D2" opacity=".26"/>
+<rect x="1074" y="230" width="6" height="300" fill="#63E6D2" opacity=".5"/>
+<path d="M990 236 L 1164 236 L 1196 272 L 1140 300 L 1014 300 L 958 272 Z" fill="url(#hull)" stroke="#2B67E0" stroke-width="1.4" opacity=".98"/>
+<path d="M1006 290 L 1148 290 L 1132 312 L 1022 312 Z" fill="#081326"/>
+<g fill="#FFE2A6"><rect x="1010" y="246" width="10" height="8" rx="1.5"/><rect x="1030" y="246" width="10" height="8" rx="1.5"/><rect x="1050" y="246" width="10" height="8" rx="1.5"/><rect x="1070" y="246" width="10" height="8" rx="1.5"/><rect x="1090" y="246" width="10" height="8" rx="1.5"/><rect x="1110" y="246" width="10" height="8" rx="1.5"/><rect x="1130" y="246" width="10" height="8" rx="1.5"/></g>
+<g fill="#F2B84B"><rect x="1024" y="262" width="8" height="8" rx="1.5" opacity=".9"/><rect x="1052" y="262" width="8" height="8" rx="1.5" opacity=".9"/><rect x="1080" y="262" width="8" height="8" rx="1.5" opacity=".9"/><rect x="1108" y="262" width="8" height="8" rx="1.5" opacity=".9"/><rect x="1136" y="262" width="8" height="8" rx="1.5" opacity=".9"/></g>
+<ellipse cx="1077" cy="392" rx="124" ry="34" fill="none" stroke="#2B67E0" stroke-width="12" opacity=".85"/>
+<ellipse cx="1077" cy="392" rx="124" ry="34" fill="none" stroke="#63E6D2" stroke-width="2.5" opacity=".7"/>
+<rect x="1018" y="372" width="18" height="12" rx="2" fill="#FFE2A6"/><rect x="1068" y="376" width="18" height="12" rx="2" fill="#FFE2A6"/><rect x="1118" y="372" width="18" height="12" rx="2" fill="#F2B84B"/>
+<path d="M1046 392 L 1077 392 L 1094 500 L 1060 500 Z" fill="#0B1A36" opacity=".85"/>
+<ellipse cx="1077" cy="548" rx="86" ry="24" fill="#0C1E3E" stroke="#2B67E0" stroke-width="2"/>
+<path d="M1040 540 L 1114 540 L 1100 562 L 1054 562 Z" fill="#081326"/>
+<g fill="#FFE2A6"><rect x="1054" y="544" width="9" height="7" rx="1.5"/><rect x="1070" y="544" width="9" height="7" rx="1.5"/><rect x="1086" y="544" width="9" height="7" rx="1.5"/></g>
+<circle cx="1077" cy="116" r="22" fill="#0B1A36" stroke="#63E6D2" stroke-width="2.5"/>
+<circle cx="1077" cy="116" r="9" fill="#63E6D2" opacity=".8"/>
+<path d="M1077 116 L 1260 96" stroke="#63E6D2" stroke-width="2" opacity=".5"/>
+<path d="M997 188 A 86 86 0 0 1 1157 188" fill="none" stroke="#63E6D2" stroke-width="2.4" opacity=".55"/>
+<path d="M977 170 A 116 116 0 0 1 1177 170" fill="none" stroke="#63E6D2" stroke-width="1.6" opacity=".32" stroke-dasharray="4 10"/>
+<path d="M1077 66 L 1077 4" stroke="#DCE9FF" stroke-width="2" opacity=".5"/>
+<circle cx="1077" cy="4" r="3.4" fill="#FFE2A6"/>
+<rect x="1077" y="330" width="270" height="8" fill="url(#beam)" opacity=".8"/>
+<ellipse cx="1352" cy="334" rx="34" ry="14" fill="#0D2244" stroke="#2B67E0" stroke-width="2"/>
+<rect x="1330" y="326" width="16" height="7" rx="2" fill="#FFE2A6"/>
+<path d="M1352 348 L 1344 366 L 1360 366 Z" fill="#63E6D2" opacity=".8"/>
+<rect x="956" y="150" width="6" height="380" rx="3" fill="#2B67E0" opacity=".45"/>
+<path d="M959 180 L 908 214 L 959 246 Z" fill="#0B1A36" stroke="#2B67E0" stroke-width="1.4"/>
+<circle cx="936" cy="214" r="6" fill="#63E6D2" opacity=".75"/>
+</g>
+<g fill="#63E6D2"><circle cx="912" cy="342" r="2" opacity=".6"/><circle cx="880" cy="308" r="1.6" opacity=".5"/><circle cx="944" cy="378" r="1.6" opacity=".45"/></g>
+<rect width="1440" height="760" fill="url(#scrim)"/>
+</svg>

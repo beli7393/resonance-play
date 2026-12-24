@@ -36,11 +36,11 @@ All four are used under dark overlays or on opaque dark panels. Text over art pa
 
 ## Code-drawn SVG story panels (24 December 2026)
 
-Eight original vector panels written as SVG code by Buffy. No outside images or paid assets. Each uses only flat shapes, gradients and opacity, with no filters and no baked-in text. Cold deep-space blues and violets hold a warm station lamp and window glow.
+Fourteen original vector panels written as SVG code by Buffy. No outside images or paid assets. Each uses only flat shapes, gradients and opacity, with no filters and no baked-in text. Cold deep-space blues and violets hold a warm station lamp and window glow.
 
 | File | What it shows | Bytes | Where it sits |
 | --- | --- | ---: | --- |
-| `panel-vesper-station.svg` | Vesper Station ring at the edge of the Deep Sky, warm windows, cyan beam and a small shuttle. | 5,222 | Hero banner on `play.html`. |
+| `panel-vesper-station.svg` | Vesper Station ring at the edge of the Deep Sky, warm windows, cyan beam and a small shuttle. | 5,222 | Story beat 02 on `shops.html`. |
 | `panel-first-signal.svg` | First Signal listening dish under a cold sky, warm lamp at its base and rising signal rings. | 4,821 | Demo story strip on `play.html`. |
 | `panel-dissonance-wave.svg` | Violet and magenta dissonance wave rolling toward a small station with warm lights. | 4,862 | Demo story strip on `play.html`. |
 | `panel-station-table.svg` | A hand of three cards on a station table under warm lamp light, with Signal and Harmony tokens. | 6,777 | Story panel between the how-to-play steps on `play.html`. |
@@ -48,3 +48,9 @@ Eight original vector panels written as SVG code by Buffy. No outside images or 
 | `panel-crew-listening.svg` | Three crew at the listening room console, warm lamps above and cyan signal rings on the station screen. | 12,205 | Demo story beat between rounds 2 and 3 on `play.html`. |
 | `panel-wave-hull.svg` | A violet and magenta Dissonance wave striking the station hull, cyan and gold sparks at the impact point and a small shuttle leaving. | 9,017 | Demo story beat between rounds 4 and 5 on `play.html`. |
 | `panel-card-harmony.svg` | A single card resolving over the station table inside warm gold and mint Harmony rings, with crew hands reaching in. | 10,039 | Demo story beat between rounds 6 and 7 on `play.html`. |
+| `panel-vesper-exterior.svg` | Vesper Station exterior: a tall spindle station with stacked rings, warm windows, a dish and a cyan beam against the Deep Sky. | 6,511 | Hero banner on `play.html`. |
+| `panel-listening-array.svg` | Three listening dishes on a dark ridge under a cold sky, with warm lamps and cyan signal arcs. | 5,635 | Story beat 03 on `shops.html`. |
+| `panel-crew-silhouette.svg` | Three crew in silhouette at the observation window, backlit by warm lamps, with the blue nebula beyond. | 5,326 | Demo story strip on `play.html`; story beat 04 on `shops.html`. |
+| `panel-wave-approach.svg` | A violet and magenta Dissonance wave rising across the Deep Sky toward a small station with warm lights. | 5,695 | Story beat 05 on `shops.html`. |
+| `panel-harmony-moment.svg` | A Harmony moment around the station core: gold and mint rings, two floating cards and crew hands reaching in. | 4,730 | How-to-play story step on `play.html`; story beat 06 on `shops.html`. |
+| `panel-empty-sky.svg` | The quiet empty Deep Sky: cold stars, faint blue haze, a moon and a lone small station with warm pins of light. | 4,041 | Demo story strip on `play.html`; story beat 01 on `shops.html`. |

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t">
+<title id="t">The empty Deep Sky before the first signal</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#02050E"/><stop offset=".45" stop-color="#050D20"/><stop offset="1" stop-color="#0B1230"/></linearGradient>
+<radialGradient id="haze" cx=".64" cy=".42" r=".62"><stop offset="0" stop-color="#2B67E0" stop-opacity=".36"/><stop offset=".42" stop-color="#7350E8" stop-opacity=".2"/><stop offset=".76" stop-color="#C43D8E" stop-opacity=".08"/><stop offset="1" stop-color="#030712" stop-opacity="0"/></radialGradient>
+<radialGradient id="moon" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#8FB4E8"/><stop offset=".4" stop-color="#3B5E96"/><stop offset=".8" stop-color="#13274A"/><stop offset="1" stop-color="#081326"/></radialGradient>
+<radialGradient id="pin" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE2A6" stop-opacity=".9"/><stop offset=".4" stop-color="#F2B84B" stop-opacity=".34"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient>
+<pattern id="stars" width="146" height="124" patternUnits="userSpaceOnUse"><circle cx="16" cy="24" r=".9" fill="#fff" opacity=".7"/><circle cx="66" cy="72" r="1.1" fill="#DCE9FF" opacity=".6"/><circle cx="108" cy="34" r="1" fill="#63E6D2" opacity=".55"/><circle cx="40" cy="104" r=".8" fill="#FFE2A6" opacity=".55"/><circle cx="128" cy="98" r=".9" fill="#fff" opacity=".5"/><circle cx="90" cy="14" r=".7" fill="#fff" opacity=".5"/></pattern>
+</defs>
+<rect width="960" height="540" fill="url(#sky)"/>
+<rect width="960" height="540" fill="url(#haze)"/>
+<rect width="960" height="540" fill="url(#stars)" opacity=".7"/>
+<g fill="#fff">
+<circle cx="162" cy="88" r="2" opacity=".85"/><circle cx="286" cy="148" r="1.6" opacity=".7"/>
+<circle cx="620" cy="92" r="2.2" fill="#63E6D2" opacity=".85"/><circle cx="792" cy="150" r="1.8" fill="#FFE2A6"/>
+<circle cx="858" cy="300" r="1.6" opacity=".7"/><circle cx="512" cy="62" r="1.5" opacity=".65"/>
+<circle cx="350" cy="330" r="1.4" opacity=".55"/><circle cx="706" cy="404" r="1.8" opacity=".6"/>
+</g>
+<g fill="none" stroke="#63E6D2" opacity=".22">
+<path d="M208 118 A 40 40 0 0 1 288 118" stroke-width="1.4"/>
+<path d="M188 104 A 62 62 0 0 1 308 104" stroke-width="1" stroke-dasharray="2 8"/>
+</g>
+<circle cx="248" cy="130" r="4" fill="#63E6D2" opacity=".65"/>
+<g>
+<circle cx="756" cy="360" r="118" fill="url(#moon)"/>
+<path d="M672 300 A 112 112 0 0 1 836 292" fill="none" stroke="#BFD4F5" stroke-width="2" opacity=".4"/>
+<path d="M654 372 C 720 398, 812 392, 848 356" fill="none" stroke="#081326" stroke-width="10" opacity=".45"/>
+<circle cx="716" cy="322" r="16" fill="#0B1D3C" opacity=".5"/>
+<circle cx="790" cy="398" r="10" fill="#0B1D3C" opacity=".45"/>
+</g>
+<g>
+<ellipse cx="430" cy="412" rx="80" ry="54" fill="url(#pin)" opacity=".55"/>
+<rect x="412" y="398" width="36" height="6" rx="3" fill="#12305A"/>
+<rect x="416" y="404" width="5" height="26" fill="#12305A"/>
+<rect x="440" y="404" width="5" height="26" fill="#12305A"/>
+<rect x="426" y="386" width="8" height="14" rx="2" fill="#1B3A68"/>
+<circle cx="430" cy="414" r="3.4" fill="#FFE2A6"/>
+<circle cx="420" cy="412" r="2" fill="#F2B84B"/>
+<circle cx="440" cy="412" r="2" fill="#F2B84B"/>
+<path d="M406 418 A 34 34 0 0 1 454 418" fill="none" stroke="#F2B84B" stroke-width="1.6" opacity=".55"/>
+<path d="M392 420 A 50 50 0 0 1 468 420" fill="none" stroke="#F2B84B" stroke-width="1.2" opacity=".28" stroke-dasharray="3 9"/>
+</g>
+<g stroke="#DCE9FF" stroke-width="1.6" stroke-linecap="round" opacity=".55">
+<path d="M108 444 L 108 468"/><path d="M108 444 L 98 454"/><path d="M108 444 L 118 454"/>
+<path d="M868 110 L 868 134"/><path d="M868 110 L 858 120"/><path d="M868 110 L 878 120"/>
+</g>
+<path d="M0 508 C 200 496, 420 502, 620 510 C 760 504, 870 502, 960 508 L 960 540 L 0 540 Z" fill="#02050E"/>
+<ellipse cx="480" cy="270" rx="420" ry="220" fill="none" stroke="#2B67E0" stroke-width="1" opacity=".12"/>
+</svg>
