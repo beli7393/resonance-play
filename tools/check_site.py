@@ -169,6 +169,10 @@ DEMO_CORE_ALLOWED = (
     "art/web-02-deep-sky-960.webp",
     "art/web-03-crew-deck-960.webp",
     "art/web-04-ring-damage-960.webp",
+    "art/panel-vesper-station.svg",
+    "art/panel-first-signal.svg",
+    "art/panel-dissonance-wave.svg",
+    "art/panel-station-table.svg",
 )
 SW_CORE_REQUIRED = (
     "play.html",

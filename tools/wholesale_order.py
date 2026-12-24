@@ -98,7 +98,8 @@ TIERS = {
         "folders": ("CREW", "ARCHITECT", "BROADCAST"),
         "licence": (
             "BROADCAST tier: CREW and ARCHITECT tier files (including Campaign Book "
-            "Two) plus 24 PDFs (Deep Sky and Designer's Notes)."
+            "Two) plus 28 PDFs (Deep Sky, Aurora Wake mini expansion and Designer's "
+            "Notes)."
         ),
     },
 }
@@ -763,7 +764,8 @@ def source_plan(order: Order, downloads_dir: Path) -> dict[str, Path]:
         zip_path = downloads_dir / "zips" / TIERS[tier]["zip"]
         copies[zip_path.name] = zip_path
     for name in SHOP_PRINT_FILES:
-        copies[name] = downloads_dir / name
+        preferred = downloads_dir / name
+        copies[name] = preferred if preferred.is_file() else ROOT / "public" / name
     return copies
 
 

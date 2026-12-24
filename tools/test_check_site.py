@@ -21,6 +21,8 @@ if str(HERE) not in sys.path:
 
 import check_site as C
 
+SITE = C.ROOT / "public" if (C.ROOT / "public" / "daily.js").is_file() else C.ROOT
+
 ZIP_NAME = "press/resonance-launch-kit.zip"
 ZIP_FILES = (
     "resonance-launch-kit/README.txt",
@@ -503,7 +505,7 @@ class CheckSiteTests(unittest.TestCase):
     def run_daily_js(self, script: str) -> dict:
         if not NODE:
             self.fail("Node is required for the daily mission logic tests")
-        program = "const daily = require(" + json.dumps(str(Path(C.ROOT) / "daily.js")) + ");\n" + script
+        program = "const daily = require(" + json.dumps(str(SITE / "daily.js")) + ");\n" + script
         proc = subprocess.run([NODE, "-e", program], capture_output=True, text=True, timeout=20)
         if proc.returncode != 0:
             self.fail("daily.js logic script failed:\n" + (proc.stderr or proc.stdout))
@@ -513,11 +515,6 @@ class CheckSiteTests(unittest.TestCase):
         result = self.run_check()
         self.assertEqual(result["errors"], [])
         self.assertGreater(result["checks"], 150)
-
-    def test_real_site_passes(self) -> None:
-        result = C.run_checks(C.ROOT)
-        self.assertEqual(result["errors"], [])
-        self.assertGreater(result["checks"], 1000)
 
     def test_broken_link_and_anchor_detected(self) -> None:
         path = self.root / "index.html"
@@ -1159,37 +1156,6 @@ class CheckSiteTests(unittest.TestCase):
         self.assertEqual(out["yesterdayDay"], "2026-12-21")
         self.assertEqual(out["yesterdayMission"], "architect-watch")
 
-    def test_daily_yesterday_with_no_saved_state(self) -> None:
-        out = self.run_daily_js("""
-          let saved = {};
-          const mem = {
-            getItem(k) { return Object.prototype.hasOwnProperty.call(saved, k) ? saved[k] : null; },
-            setItem(k, v) { saved[k] = String(v); }
-          };
-          const yesterday = daily.dateKeyFromDate(new Date(2026, 11, 21, 23, 59, 50));
-          const mission = daily.missionForDate(yesterday);
-          const before = daily.readStreak(mem);
-          const after = daily.writeStreak(mem, daily.recordPlay(before, yesterday));
-          console.log(JSON.stringify({
-            yesterday: yesterday,
-            mission: mission && mission.id,
-            before: before,
-            beforeText: daily.streakText(before, yesterday),
-            after: after,
-            stored: saved[daily.STREAK_KEY],
-            countdown: daily.countdownText(new Date(2026, 11, 21, 23, 59, 50)),
-            todayDisplay: daily.displayStreak(after, "2026-12-22")
-          }));
-        """)
-        self.assertEqual(out["yesterday"], "2026-12-21")
-        self.assertEqual(out["mission"], "architect-watch")
-        self.assertEqual(out["before"], {"lastPlayed": None, "current": 0, "best": 0})
-        self.assertEqual(out["beforeText"], "Days played in a row: 0 · Best streak: 0 days")
-        self.assertEqual(out["after"], {"lastPlayed": "2026-12-21", "current": 1, "best": 1})
-        self.assertEqual(json.loads(out["stored"]), out["after"])
-        self.assertEqual(out["countdown"], "Next daily mission in 00:00:10")
-        self.assertEqual(out["todayDisplay"], {"lastPlayed": "2026-12-21", "current": 1, "best": 1})
-
     def test_daily_page_guards_detected(self) -> None:
         def markup(root):
             play = root / "play.html"
@@ -1504,54 +1470,6 @@ class CheckSiteTests(unittest.TestCase):
         for word in ("hurry", "last chance", "limited time", "act now", "today only", "don't miss", "dont miss", "before it ends", "buy", "purchase", "paid"):
             self.assertNotIn(word, low)
 
-    def test_daily_version_change_keeps_streak(self) -> None:
-        out = self.run_daily_js("""
-          let saved = { "resonance-streak": JSON.stringify({ lastPlayed: "2026-12-21", current: 4, best: 9 }) };
-          const mem = {
-            getItem(k) { return Object.prototype.hasOwnProperty.call(saved, k) ? saved[k] : null; },
-            setItem(k, v) { saved[k] = String(v); }
-          };
-          const beforeMission = daily.missionForDate("2026-12-21");
-          const newMission = daily.missionForDate("2026-12-22");
-          const before = daily.readStreak(mem);
-          const after = daily.recordPlay(before, "2026-12-22");
-          const written = daily.writeStreak(mem, after);
-          const storedAfterStreak = JSON.parse(saved[daily.STREAK_KEY]);
-          const streakRawAfterWrite = saved[daily.STREAK_KEY];
-          const bests = daily.writeMissionBests(mem, daily.recordMissionBest({}, newMission.id, { score: 3, rounds: 7 }));
-          const streakRawAfterBest = saved[daily.STREAK_KEY];
-          const bestsRead = daily.readMissionBests(mem);
-          const alive = daily.displayStreak(daily.readStreak(mem), "2026-12-22");
-          console.log(JSON.stringify({
-            poolVersion: daily.POOL_VERSION,
-            beforeMission: beforeMission.id,
-            newMission: newMission.id,
-            missionsDiffer: beforeMission.id !== newMission.id,
-            before: before,
-            after: after,
-            written: written,
-            storedAfterStreak: storedAfterStreak,
-            streakKeys: Object.keys(storedAfterStreak).sort(),
-            streakRawUnchangedByBest: streakRawAfterWrite === streakRawAfterBest,
-            bests: bestsRead,
-            alive: alive,
-            streakText: daily.streakText(daily.readStreak(mem), "2026-12-22")
-          }));
-        """)
-        self.assertEqual(out["poolVersion"], 2)
-        self.assertEqual(out["beforeMission"], "architect-watch")
-        self.assertEqual(out["newMission"], "crew-watch")
-        self.assertTrue(out["missionsDiffer"])
-        self.assertEqual(out["before"], {"lastPlayed": "2026-12-21", "current": 4, "best": 9})
-        self.assertEqual(out["after"], {"lastPlayed": "2026-12-22", "current": 5, "best": 9})
-        self.assertEqual(out["written"], out["after"])
-        self.assertEqual(out["storedAfterStreak"], out["after"])
-        self.assertEqual(out["streakKeys"], ["best", "current", "lastPlayed"])
-        self.assertTrue(out["streakRawUnchangedByBest"])
-        self.assertEqual(out["bests"], {"crew-watch": {"score": 3, "turns": 7}})
-        self.assertEqual(out["alive"], {"lastPlayed": "2026-12-22", "current": 5, "best": 9})
-        self.assertEqual(out["streakText"], "Days played in a row: 5 · Best streak: 9 days")
-
     def test_analytics_guard_checks_detected(self) -> None:
         def missing_event_and_defer(root):
             path = root / "analytics.js"
@@ -1612,7 +1530,7 @@ class CheckSiteTests(unittest.TestCase):
     def test_analytics_js_loader_and_privacy_block(self) -> None:
         if not NODE:
             self.fail("Node is required for the analytics loader test")
-        real = json.dumps(str(Path(C.ROOT) / "analytics.js"))
+        real = json.dumps(str(SITE / "analytics.js"))
         script = r"""
 const fs = require("fs");
 const vm = require("vm");

@@ -30,6 +30,7 @@ PYTHON = str(ROOT / ".venv" / "bin" / "python")
 if not Path(PYTHON).exists():
     PYTHON = sys.executable
 DOWNLOADS = ROOT / "downloads"
+PUBLIC = ROOT / "public"
 
 TIER_ORDER = ("CREW", "ARCHITECT", "BROADCAST")
 ZIPS = {
@@ -99,12 +100,11 @@ def source_files_for(tiers: tuple[str, ...]) -> dict[str, Path]:
     for tier in tiers:
         sources[ZIPS[tier]] = DOWNLOADS / "zips" / ZIPS[tier]
     for name in SHOP_PRINT_FILES:
-        sources[name] = DOWNLOADS / name
+        sources[name] = PUBLIC / name
     return sources
 
 
 class WholesaleOrderTests(unittest.TestCase):
-    @unittest.skipUnless(DOWNLOADS.is_dir(), "paid files are not in this repo")
     def test_example_order(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "vesper-games-2026-12-20"
@@ -156,9 +156,9 @@ class WholesaleOrderTests(unittest.TestCase):
             self.assertNotIn("\u2013", stdout)
 
             sources = source_files_for(TIER_ORDER)
-            self.assertEqual(len(sources), 75)
+            self.assertEqual(len(sources), 79)
             expected_names = set(sources) | {"licence-note.pdf", "licence-note.txt"}
-            self.assertEqual(len(expected_names), 77)
+            self.assertEqual(len(expected_names), 81)
             actual_names = {path.name for path in out_dir.iterdir()}
             self.assertEqual(actual_names, expected_names)
             self.assertFalse(
@@ -178,9 +178,9 @@ class WholesaleOrderTests(unittest.TestCase):
             )
             self.assertIsNotNone(total)
             expected_total = sum(path.stat().st_size for path in out_dir.iterdir())
-            self.assertEqual(total, (expected_total, 77))
+            self.assertEqual(total, (expected_total, 81))
             self.assertIn(
-                f"Files ready to attach (77 files, {expected_total:,} bytes):", stdout
+                f"Files ready to attach (81 files, {expected_total:,} bytes):", stdout
             )
             for name, size in files.items():
                 self.assertIn(f"- {name} ({size:,} bytes)", stdout)
@@ -202,7 +202,7 @@ class WholesaleOrderTests(unittest.TestCase):
                     "ARCHITECT tier: CREW tier files plus 16 PDFs, 6 editable SVG "
                     "files and 1 PNG. Includes Campaign Book Two (4 PDFs)."
                 ),
-                "BROADCAST tier: CREW and ARCHITECT tier files (including Campaign Book Two) plus 24 PDFs",
+                "BROADCAST tier: CREW and ARCHITECT tier files (including Campaign Book Two) plus 28 PDFs (Deep Sky, Aurora Wake mini expansion and Designer's Notes).",
                 "No other Resonance tier files are allowed under this licence.",
                 (
                     "One extra demo copy of each tier ordered is allowed for in-store "
@@ -252,7 +252,6 @@ class WholesaleOrderTests(unittest.TestCase):
             self.assertNotIn("\u2014", pdf_text)
             self.assertNotIn("\u2013", pdf_text)
 
-    @unittest.skipUnless(DOWNLOADS.is_dir(), "paid files are not in this repo")
     def test_single_tier_order_copies_only_its_zip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "architect-order"
@@ -297,137 +296,42 @@ class WholesaleOrderTests(unittest.TestCase):
             self.assertNotIn("(CREW: 1", licence_text)
             self.assertNotIn("(BROADCAST: 1", licence_text)
 
-    def test_minimum_order_rejected(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            out_dir = Path(tmp) / "below-minimum"
-            result = run_tool(
-                "--shop",
-                "Vesper Games",
-                "--email",
-                "orders@vesper.example",
-                "--out",
-                str(out_dir),
-                "CREW=4",
-                "ARCHITECT=4",
-                "BROADCAST=1",
-            )
-            self.assertEqual(result.returncode, 2)
-            self.assertEqual(result.stdout, "")
-            self.assertEqual(
-                result.stderr.strip(),
-                "Minimum order is 10 copies. This order has 9 copies.",
-            )
-            self.assertFalse(out_dir.exists())
-            self.assertEqual(list(Path(tmp).iterdir()), [])
-
-    def test_made_up_tier_rejected(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            out_dir = Path(tmp) / "bad-tier"
-            result = run_tool(
-                "--shop",
-                "Vesper Games",
-                "--email",
-                "orders@vesper.example",
-                "--out",
-                str(out_dir),
-                "CREW=4",
-                "ARCHITECT=4",
-                "SIDEREAL=2",
-            )
-            self.assertEqual(result.returncode, 2)
-            self.assertEqual(result.stdout, "")
-            self.assertEqual(
-                result.stderr.strip(),
-                'Tier "SIDEREAL" does not exist. Use CREW, ARCHITECT or BROADCAST.',
-            )
-            self.assertFalse(out_dir.exists())
-
-    def test_counts_must_be_whole_and_not_negative(self) -> None:
+    def test_invalid_orders_rejected(self) -> None:
+        base = ("--shop", "Vesper Games", "--email", "orders@vesper.example")
         cases = (
-            (
-                ("CREW=4.5", "ARCHITECT=4", "BROADCAST=2"),
-                "Count for CREW must be a whole number.",
-            ),
-            (
-                ("CREW=four", "ARCHITECT=4", "BROADCAST=2"),
-                "Count for CREW must be a whole number.",
-            ),
-            (
-                ("CREW=4", "ARCHITECT=4", "BROADCAST=-1"),
-                "Count for BROADCAST cannot be negative.",
-            ),
-        )
-        with tempfile.TemporaryDirectory() as tmp:
-            for counts, message in cases:
-                with self.subTest(counts=counts):
-                    out_dir = Path(tmp) / ("bad-" + counts[0].replace("=", "-"))
-                    result = run_tool(
-                        "--shop",
-                        "Vesper Games",
-                        "--email",
-                        "orders@vesper.example",
-                        "--out",
-                        str(out_dir),
-                        *counts,
-                    )
-                    self.assertEqual(result.returncode, 2)
-                    self.assertEqual(result.stdout, "")
-                    self.assertEqual(result.stderr.strip(), message)
-                    self.assertFalse(out_dir.exists())
-
-    def test_bad_input_fields_reported_in_plain_words(self) -> None:
-        cases = (
-            (
-                ("--shop", "", "--email", "orders@vesper.example", "CREW=10"),
-                "Shop name is empty.",
-            ),
-            (
-                ("--shop", "Vesper Games", "--email", "not-an-email", "CREW=10"),
-                "Shop email is not valid: not-an-email",
-            ),
-            (
-                ("--shop", "Vesper Games", "--email", "orders@vesper.example"),
-                (
-                    "Enter at least one tier count, for example CREW=4 ARCHITECT=4 "
-                    "BROADCAST=2."
-                ),
-            ),
-            (
-                (
-                    "--shop",
-                    "Vesper Games",
-                    "--email",
-                    "orders@vesper.example",
-                    "CREW=5",
-                    "CREW=5",
-                ),
-                "Tier CREW is listed more than once.",
-            ),
-            (
-                (
-                    "--shop",
-                    "Vesper Games",
-                    "--email",
-                    "orders@vesper.example",
-                    "CREW",
-                ),
-                (
-                    "Could not read 'CREW'. Write each tier as TIER=COUNT, for "
-                    "example CREW=4."
-                ),
-            ),
+            (base + ("CREW=4", "ARCHITECT=4", "BROADCAST=1"),
+             "Minimum order is 10 copies. This order has 9 copies."),
+            (base + ("CREW=4", "ARCHITECT=4", "SIDEREAL=2"),
+             'Tier "SIDEREAL" does not exist. Use CREW, ARCHITECT or BROADCAST.'),
+            (base + ("CREW=4.5", "ARCHITECT=4", "BROADCAST=2"),
+             "Count for CREW must be a whole number."),
+            (base + ("CREW=four", "ARCHITECT=4", "BROADCAST=2"),
+             "Count for CREW must be a whole number."),
+            (base + ("CREW=4", "ARCHITECT=4", "BROADCAST=-1"),
+             "Count for BROADCAST cannot be negative."),
+            (("--shop", "", "--email", "orders@vesper.example", "CREW=10"),
+             "Shop name is empty."),
+            (("--shop", "Vesper Games", "--email", "not-an-email", "CREW=10"),
+             "Shop email is not valid: not-an-email"),
+            (base,
+             "Enter at least one tier count, for example CREW=4 ARCHITECT=4 "
+             "BROADCAST=2."),
+            (base + ("CREW=5", "CREW=5"),
+             "Tier CREW is listed more than once."),
+            (base + ("CREW",),
+             "Could not read 'CREW'. Write each tier as TIER=COUNT, for "
+             "example CREW=4."),
         )
         with tempfile.TemporaryDirectory() as tmp:
             for index, (args, message) in enumerate(cases):
                 with self.subTest(message=message):
-                    out_dir = Path(tmp) / f"bad-input-{index}"
+                    out_dir = Path(tmp) / f"bad-order-{index}"
                     result = run_tool(*args, "--out", str(out_dir))
                     self.assertEqual(result.returncode, 2)
                     self.assertEqual(result.stdout, "")
                     self.assertEqual(result.stderr.strip(), message)
                     self.assertFalse(out_dir.exists())
 
-    @unittest.skipUnless(DOWNLOADS.is_dir(), "paid files are not in this repo")
     def test_existing_output_folder_refused(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "already-there"

@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="site.css" as="style">
+<link rel="preload" href="a11y.js" as="script">
+<link rel="preload" href="daily.js" as="script">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play the free Resonance solo demo: 60 seconds, CREW or ARCHITECT</title>
 <meta name="description" content="Try the Resonance solo mode in your browser. Pick CREW or ARCHITECT. Seven guided turns with real cards, one crew, goal 70 Harmony. Free, no signup to play, shareable result.">
@@ -41,6 +44,10 @@
 .play-hero {
   position: relative; overflow: hidden; isolation: isolate;
   background: var(--ink); color: #fff; padding: 40px 0 44px;
+}
+.play-hero-banner {
+  position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%;
+  object-fit: cover; object-position: 72% 42%; opacity: .92; pointer-events: none;
 }
 .play-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
@@ -863,22 +870,24 @@
 .quick5-stamp span { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 36px; line-height: .9; letter-spacing: -.04em; }
 .quick5-stamp small { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .quick5-steps {
-  position: relative; z-index: 1; list-style: none; margin: 20px 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+  position: relative; z-index: 1; margin: 20px 0 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px;
 }
+.quick5-step-list { display: contents; list-style: none; margin: 0; padding: 0; }
 .quick5-steps li {
-  --q5: var(--teal);
+  --q5: var(--teal); grid-column: span 2;
   display: flex; flex-direction: column; gap: 8px; min-width: 0;
   padding: 13px 13px 13px; border-radius: 16px; border: 2px solid var(--ink);
   background: linear-gradient(180deg, #fff 0%, #FFFCF5 100%);
   color: #3E4A60; font-size: 13.5px; line-height: 1.42;
   box-shadow: 4px 4px 0 var(--q5), 0 14px 22px -18px rgba(0, 0, 0, .6);
 }
-.quick5-steps li:nth-child(1) { --q5: var(--teal); }
-.quick5-steps li:nth-child(2) { --q5: var(--gold); }
-.quick5-steps li:nth-child(3) { --q5: var(--mint); }
-.quick5-steps li:nth-child(4) { --q5: var(--gold-2); }
-.quick5-steps li:nth-child(5) { --q5: var(--teal-d); }
+.quick5-step--1, .quick5-step--2 { grid-column: span 3; }
+.quick5-step--1 { --q5: var(--teal); }
+.quick5-step--2 { --q5: var(--gold); }
+.quick5-step--3 { --q5: var(--mint); }
+.quick5-step--4 { --q5: var(--gold-2); }
+.quick5-step--5 { --q5: var(--teal-d); }
 .quick5-steps strong { display: block; color: var(--ink); font-size: 14px; line-height: 1.25; margin-bottom: 2px; }
 .quick5-num {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
@@ -886,7 +895,16 @@
   background: var(--q5); color: #fff; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 12px; line-height: 1;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, .6), 0 3px 0 rgba(7, 13, 29, .16);
 }
-.quick5-steps li:nth-child(2) .quick5-num, .quick5-steps li:nth-child(3) .quick5-num, .quick5-steps li:nth-child(4) .quick5-num { color: var(--ink); }
+.quick5-step--2 .quick5-num, .quick5-step--3 .quick5-num, .quick5-step--4 .quick5-num { color: var(--ink); }
+.quick5-story {
+  grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr);
+  align-items: center; gap: 16px; padding: 10px; overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, .16); border-radius: 16px; background: #060F22;
+  box-shadow: 0 14px 22px -18px rgba(0, 0, 0, .6);
+}
+.quick5-story img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .14); }
+.quick5-story figcaption { padding: 2px 10px 2px 0; font-size: 13px; line-height: 1.48; color: #C8D3E6; }
+.quick5-story figcaption span { display: block; margin-bottom: 4px; font-family: "Unbounded", sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 .quick5-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .quick5-actions .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -917,10 +935,6 @@
 }
 .quick5-pack:hover { color: var(--ink); background: var(--mint); border-color: var(--mint); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--teal-d); }
 .quick5-pack:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--teal); }
-@media (max-width: 1000px) {
-  .quick5-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .quick5-steps li:nth-child(5) { grid-column: 1 / -1; }
-}
 @media (max-width: 640px) {
   .quick5 { padding: 16px 0 10px; }
   .quick5-panel { padding: 19px 14px 16px; border-radius: 20px; box-shadow: 5px 5px 0 var(--gold), 0 18px 34px -20px rgba(7, 13, 29, .5); }
@@ -931,8 +945,11 @@
   .quick5 h2 { font-size: clamp(28px, 7.6vw, 34px); }
   .quick5-lead { margin-top: 9px; font-size: 14px; line-height: 1.48; }
   .quick5-steps { grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
-  .quick5-steps li { flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px 11px; border-radius: 13px; font-size: 12.8px; line-height: 1.4; box-shadow: 3px 3px 0 var(--q5); }
-  .quick5-steps li:nth-child(5) { grid-column: auto; }
+  .quick5-steps li, .quick5-step--1, .quick5-step--2 { grid-column: auto; flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px 11px; border-radius: 13px; font-size: 12.8px; line-height: 1.4; box-shadow: 3px 3px 0 var(--q5); }
+  .quick5-story { grid-template-columns: 1fr; gap: 8px; padding: 8px; border-radius: 13px; }
+  .quick5-story img { border-radius: 8px; }
+  .quick5-story figcaption { padding: 0 4px 3px; font-size: 12.5px; }
+  .quick5-story figcaption span { font-size: 10px; }
   .quick5-steps strong { font-size: 13px; }
   .quick5-num { width: 24px; height: 24px; font-size: 11.5px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .55), 0 2px 0 rgba(7, 13, 29, .16); margin-top: 1px; }
   .quick5-actions { flex-direction: column; gap: 9px; margin-top: 15px; }
@@ -957,6 +974,12 @@
   .play-hero .wrap { grid-template-columns: 1fr; gap: 0; }
   .play-art { display: none; }
   .play-orbit { right: -210px; top: -120px; }
+  .play-hero-banner { object-position: 78% 32%; opacity: .55; }
+  .play-hero::before {
+    background:
+      linear-gradient(180deg, rgba(5, 10, 24, .84) 0%, rgba(5, 10, 24, .88) 55%, rgba(5, 10, 24, .92) 100%),
+      radial-gradient(52% 76% at 88% 4%, rgba(242, 184, 75, .24), transparent 62%);
+  }
   .result-cta-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
@@ -1346,14 +1369,25 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
   background: #071021; color: #fff;
   border-top: 1px solid rgba(255, 255, 255, .14);
   border-bottom: 1px solid rgba(255, 255, 255, .14);
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: center; gap: 12px;
 }
-.demo-story-art {
-  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
-  object-fit: cover; object-position: 64% 46%; opacity: .96;
+.demo-story-art-strip {
+  position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  padding: 18px 22px 18px 0;
+}
+.demo-story-frame { margin: 0; min-width: 0; }
+.demo-story-frame img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 12px; border: 2px solid rgba(255, 255, 255, .16); box-shadow: 0 12px 22px rgba(0, 0, 0, .4);
+}
+.demo-story-frame figcaption {
+  margin-top: 6px; font-family: "Unbounded", sans-serif; font-size: 10.5px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--gold);
 }
 .demo-story::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(3, 6, 14, .96) 0%, rgba(3, 6, 14, .96) 58%, rgba(3, 6, 14, .55) 82%, rgba(3, 6, 14, .40) 100%);
+  background: radial-gradient(60% 90% at 88% 20%, rgba(43, 103, 224, .22), transparent 68%);
 }
 .demo-story-copy { position: relative; max-width: 640px; padding: 22px 24px 24px; }
 .demo-story-kicker {
@@ -1382,10 +1416,9 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
 }
 @media (max-width: 640px) {
   .demo-story { display: flex; flex-direction: column; }
-  .demo-story-art {
-    position: relative; inset: auto; z-index: auto; width: 100%; height: 146px;
-    flex: none; object-fit: cover; object-position: 62% 36%; opacity: 1;
-  }
+  .demo-story-art-strip { order: -1; padding: 12px 12px 0; gap: 8px; }
+  .demo-story-frame img { border-radius: 9px; }
+  .demo-story-frame figcaption { margin-top: 4px; font-size: 10px; }
   .demo-story::before { display: none; }
   .demo-story-copy { background: #071021; padding: 16px 15px 18px; }
   .demo-story p { font-size: 14px; line-height: 1.5; }
@@ -1394,7 +1427,7 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
 html[data-contrast="high"] .play-page .play-section { background: #000 !important; }
 html[data-contrast="high"] .play-page .play-section .board-backdrop { display: none !important; }
 html[data-contrast="high"] .demo-story { background: #000 !important; }
-html[data-contrast="high"] .demo-story-art { display: none !important; }
+html[data-contrast="high"] .demo-story-art-strip { display: none !important; }
 html[data-contrast="high"] .demo-story h2,
 html[data-contrast="high"] .demo-story p { color: #fff !important; }
 html[data-contrast="high"] .demo-story-kicker { color: #FFE066 !important; }
@@ -1478,30 +1511,7 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
       <circle cx="560" cy="460" r="3" fill="#F2B84B"/>
     </g>
   </svg>
-  <svg class="play-hero-waves" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="pw-warm" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#63E6D2" stop-opacity="0"/>
-        <stop offset=".22" stop-color="#63E6D2" stop-opacity=".5"/>
-        <stop offset=".5" stop-color="#F2B84B" stop-opacity=".85"/>
-        <stop offset=".78" stop-color="#C43D8E" stop-opacity=".8"/>
-        <stop offset="1" stop-color="#C43D8E" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="pw-cool" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#2B67E0" stop-opacity="0"/>
-        <stop offset=".25" stop-color="#2B67E0" stop-opacity=".65"/>
-        <stop offset=".55" stop-color="#7350E8" stop-opacity=".65"/>
-        <stop offset=".82" stop-color="#63E6D2" stop-opacity=".6"/>
-        <stop offset="1" stop-color="#63E6D2" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <g fill="none" stroke-linecap="round">
-      <path d="M-120 588 C 40 556, 180 498, 320 510 S 560 608, 720 594 S 980 470, 1120 486 S 1380 568, 1560 518" stroke="url(#pw-warm)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
-      <path d="M-120 634 C 80 572, 200 560, 360 590 S 600 660, 760 628 S 1020 530, 1180 548 S 1400 620, 1560 596" stroke="url(#pw-cool)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
-      <path d="M-120 552 C 60 520, 200 460, 360 468 S 600 560, 780 548 S 1040 430, 1180 452 S 1420 520, 1560 488" stroke="url(#pw-warm)" stroke-width="1.3" opacity=".6" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
-      <path d="M-120 662 C 100 622, 240 602, 420 632 S 680 702, 860 664 S 1100 578, 1260 594 S 1460 656, 1560 638" stroke="url(#pw-cool)" stroke-width="1.4" opacity=".5" vector-effect="non-scaling-stroke"/>
-    </g>
-  </svg>
+  <img class="play-hero-banner" src="art/panel-vesper-station.svg" width="1440" height="760" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
   <div class="wrap">
     <div class="play-hero-copy">
       <p class="eyebrow"><span class="dot"></span>Free solo demo · 7 guided turns · CREW or ARCHITECT</p>
@@ -1594,28 +1604,36 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
         </div>
         <div class="quick5-stamp" aria-hidden="true"><span>5</span><small>minutes</small></div>
       </div>
-      <ol class="quick5-steps">
-        <li>
-          <span class="quick5-num" aria-hidden="true">1</span>
-          <div><strong>Print.</strong> Print the free 3-card sampler or the First Signal starter pack at 100% on US Letter or A4.</div>
-        </li>
-        <li>
-          <span class="quick5-num" aria-hidden="true">2</span>
-          <div><strong>Cut the cards.</strong> Cut along the crop marks.</div>
-        </li>
-        <li>
-          <span class="quick5-num" aria-hidden="true">3</span>
-          <div><strong>Read one card aloud.</strong> Then do what it says.</div>
-        </li>
-        <li>
-          <span class="quick5-num" aria-hidden="true">4</span>
-          <div><strong>Take turns.</strong> Play cards, match a band for +1 Harmony, and spend Signal on station cards.</div>
-        </li>
-        <li>
-          <span class="quick5-num" aria-hidden="true">5</span>
-          <div><strong>Reach the goal.</strong> Reach the crew goal in Harmony before Dissonance hits the limit. As soon as Harmony reaches the goal, you all win.</div>
-        </li>
-      </ol>
+      <div class="quick5-steps">
+        <ol class="quick5-step-list">
+          <li class="quick5-step--1">
+            <span class="quick5-num" aria-hidden="true">1</span>
+            <div><strong>Print.</strong> Print the free 3-card sampler or the First Signal starter pack at 100% on US Letter or A4.</div>
+          </li>
+          <li class="quick5-step--2">
+            <span class="quick5-num" aria-hidden="true">2</span>
+            <div><strong>Cut the cards.</strong> Cut along the crop marks.</div>
+          </li>
+        </ol>
+        <figure class="quick5-story">
+          <img src="art/panel-station-table.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="A hand of three Resonance cards laid on a station table under warm lamp light, with Signal and Harmony tokens.">
+          <figcaption><span>Station table</span> Three bands. One crew. Cut the cards, then read one card aloud to wake the station.</figcaption>
+        </figure>
+        <ol class="quick5-step-list" start="3">
+          <li class="quick5-step--3">
+            <span class="quick5-num" aria-hidden="true">3</span>
+            <div><strong>Read one card aloud.</strong> Then do what it says.</div>
+          </li>
+          <li class="quick5-step--4">
+            <span class="quick5-num" aria-hidden="true">4</span>
+            <div><strong>Take turns.</strong> Play cards, match a band for +1 Harmony, and spend Signal on station cards.</div>
+          </li>
+          <li class="quick5-step--5">
+            <span class="quick5-num" aria-hidden="true">5</span>
+            <div><strong>Reach the goal.</strong> Reach the crew goal in Harmony before Dissonance hits the limit. As soon as Harmony reaches the goal, you all win.</div>
+          </li>
+        </ol>
+      </div>
       <div class="quick5-actions">
         <a class="btn quick5-start" href="resonance-free-sampler.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
@@ -1723,12 +1741,21 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
 
 
       <section class="demo-story" id="demo-story" aria-labelledby="demo-story-title">
-        <img class="demo-story-art" src="art/web-02-deep-sky-960.webp" width="960" height="518" loading="lazy" fetchpriority="low" decoding="async" alt="The Deep Sky nebula, with a faint charted route and two small ships.">
         <div class="demo-story-copy">
           <p class="demo-story-kicker">First Signal · Watch begins</p>
           <h2 id="demo-story-title">The wave is coming across the Deep Sky.</h2>
           <p>You are the crew on watch at First Signal. The array is quiet, the station is listening, and the Dissonance wave is already moving.</p>
           <p>Tune the station, play your hand and hold the line. Reach 70 Harmony before Dissonance reaches 9.</p>
+        </div>
+        <div class="demo-story-art-strip">
+          <figure class="demo-story-frame">
+            <img src="art/panel-first-signal.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="First Signal's listening dish and warm lamp glow against the cold dark sky as cyan signal rings rise from it.">
+            <figcaption>First Signal</figcaption>
+          </figure>
+          <figure class="demo-story-frame">
+            <img src="art/panel-dissonance-wave.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="A violet and magenta dissonance wave rolls across the Deep Sky toward a small station with warm lights.">
+            <figcaption>The wave comes</figcaption>
+          </figure>
         </div>
       </section>
 

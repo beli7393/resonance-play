@@ -33,3 +33,15 @@ All four images were made by Buffy on 24 December 2026. Each is a 1600 px wide R
 | `web-04-ring-damage-960.webp` | `web-04-ring-damage.jpg` | 960 px wide, quality 72 | 960 x 640 | 49,646 |
 
 All four are used under dark overlays or on opaque dark panels. Text over art passes WCAG AA contrast (see `live/qa/art-a11y-2026-12-24.log`).
+
+## Code-drawn SVG story panels (24 December 2026)
+
+Five original vector panels written as SVG code by Buffy. No outside images or paid assets. Each uses only flat shapes, gradients and opacity, with no filters and no baked-in text. Cold deep-space blues and violets hold a warm station lamp and window glow.
+
+| File | What it shows | Bytes | Where it sits |
+| --- | --- | ---: | --- |
+| `panel-vesper-station.svg` | Vesper Station ring at the edge of the Deep Sky, warm windows, cyan beam and a small shuttle. | 5,222 | Hero banner on `play.html`. |
+| `panel-first-signal.svg` | First Signal listening dish under a cold sky, warm lamp at its base and rising signal rings. | 4,821 | Demo story strip on `play.html`. |
+| `panel-dissonance-wave.svg` | Violet and magenta dissonance wave rolling toward a small station with warm lights. | 4,862 | Demo story strip on `play.html`. |
+| `panel-station-table.svg` | A hand of three cards on a station table under warm lamp light, with Signal and Harmony tokens. | 6,777 | Story panel between the how-to-play steps on `play.html`. |
+| `panel-shop-header.svg` | Vesper Station market lights, warm bulbs and card shapes on the shop hero background. | 6,307 | Header background on `shops.html`. |
