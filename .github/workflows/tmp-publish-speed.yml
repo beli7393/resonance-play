@@ -22,18 +22,7 @@ jobs:
           curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 "https://tmpfiles.org/dl/1798083524.6c1ef5cd7534919e/wtALmxTVuZNC/speed-publish.tar.gz" -o /tmp/speed-publish.tar.gz
           echo "c6b33ec1a937056079b939003c60a70fd96c539920c7709a7d75b1dcef90964f  /tmp/speed-publish.tar.gz" | sha256sum -c -
           tar -xzf /tmp/speed-publish.tar.gz -C .
-          cat > /tmp/expected-speed.sha256 <<'EOF'
-b821b484d0fd4e552ea884ee93b2e43c1f070d1ee1ff5fa2c0ec7db5a82360a2  play.html
-3b83e6489f23c19c92c1f83239179360de6de296d61ee7c81a5d61ad0a61a271  sw.js
-6649928cbccd6ac393472ce57c0ca62f3bac3dfe51a983e454a10973b1daa2d4  README.md
-d09dfd3f255994cea4398d497b0e87064d1e024e809f47283a87057b0f0a9dd8  art/credits.md
-256f658b009f3236eef2ee5ad4d53e810ceabe30d8053465affc936c12148231  art/web-01-first-signal-card.webp
-d936ff3ad3fac32271d541e171dff69bf50241dbf3687758653f8b14720c8004  art/web-02-deep-sky-960.webp
-78c5b6d43271222b7635f3fc0c28745af893b054741ec1629e36f984c7d5edd0  art/web-03-crew-deck-960.webp
-d06f9dd29b3e8aacae35f22478353e16af46ef38ce2deef1e494d3278aff5df4  art/web-04-ring-damage-960.webp
-9a097c9b4b83e22d108e21a4fa523d025e54075be6e8bd05bba85ccc05d9b218  tools/check_site.py
-0bbb8e2764a5836e7baeb93469d6eb8ad714330fa733df8d82f7c5c2a0f7619c  tools/test_check_site.py
-EOF
+          printf '%s\n' 'b821b484d0fd4e552ea884ee93b2e43c1f070d1ee1ff5fa2c0ec7db5a82360a2  play.html' '3b83e6489f23c19c92c1f83239179360de6de296d61ee7c81a5d61ad0a61a271  sw.js' '6649928cbccd6ac393472ce57c0ca62f3bac3dfe51a983e454a10973b1daa2d4  README.md' 'd09dfd3f255994cea4398d497b0e87064d1e024e809f47283a87057b0f0a9dd8  art/credits.md' '256f658b009f3236eef2ee5ad4d53e810ceabe30d8053465affc936c12148231  art/web-01-first-signal-card.webp' 'd936ff3ad3fac32271d541e171dff69bf50241dbf3687758653f8b14720c8004  art/web-02-deep-sky-960.webp' '78c5b6d43271222b7635f3fc0c28745af893b054741ec1629e36f984c7d5edd0  art/web-03-crew-deck-960.webp' 'd06f9dd29b3e8aacae35f22478353e16af46ef38ce2deef1e494d3278aff5df4  art/web-04-ring-damage-960.webp' '9a097c9b4b83e22d108e21a4fa523d025e54075be6e8bd05bba85ccc05d9b218  tools/check_site.py' '0bbb8e2764a5836e7baeb93469d6eb8ad714330fa733df8d82f7c5c2a0f7619c  tools/test_check_site.py' > /tmp/expected-speed.sha256
           sha256sum -c /tmp/expected-speed.sha256
           git status --short
       - name: Run site checks
