@@ -491,6 +491,15 @@ class CheckSiteTests(unittest.TestCase):
     def messages(self, result: dict) -> str:
         return " ".join(error["message"] for error in result["errors"])
 
+    def fresh_check(self, mutate) -> tuple[set[str], str]:
+        self._tmp.cleanup()
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        make_site(self.root)
+        mutate(self.root)
+        result = C.run_checks(self.root)
+        return self.codes(result), self.messages(result)
+
     def run_daily_js(self, script: str) -> dict:
         if not NODE:
             self.fail("Node is required for the daily mission logic tests")
@@ -549,16 +558,6 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("SITEMAP", self.codes(result))
         self.assertIn("play.html", messages)
 
-    def test_service_worker_core_detected(self) -> None:
-        sw = self.root / "sw.js"
-        sw.write_text(
-            sw.read_text(encoding="utf-8").replace('"play.html"', '"play.html", "art/nope.webp"'),
-            encoding="utf-8",
-        )
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("SW", self.codes(result))
-        self.assertIn("art/nope.webp", messages)
 
     def test_payment_url_must_stay_empty(self) -> None:
         (self.root / "payment-config.js").write_text(
@@ -609,35 +608,34 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("ZIP", self.codes(result))
         self.assertIn("README.txt", messages)
 
-    def test_hero_phone_hook_wrap_detected(self) -> None:
-        path = self.root / "index.html"
-        path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "font-size: clamp(24px, 7vw, 38px);", "font-size: clamp(26px, 8.4vw, 38px);"
-            ),
-            encoding="utf-8",
-        )
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("HERO-PHONE", self.codes(result))
+    def test_hero_phone_rules_detected(self) -> None:
+        def wrap_hook(root):
+            path = root / "index.html"
+            path.write_text(
+                path.read_text(encoding="utf-8").replace(
+                    "font-size: clamp(24px, 7vw, 38px);", "font-size: clamp(26px, 8.4vw, 38px);"
+                ),
+                encoding="utf-8",
+            )
+        codes, messages = self.fresh_check(wrap_hook)
+        self.assertIn("HERO-PHONE", codes)
         self.assertIn("360 px", messages)
         self.assertIn("390 px", messages)
         self.assertNotIn("640 px", messages)
 
-    def test_hero_phone_chip_and_stack_rules_detected(self) -> None:
-        path = self.root / "index.html"
-        text = path.read_text(encoding="utf-8")
-        text = text.replace("white-space: nowrap;", "")
-        text = text.replace("min-width: 0;", "")
-        path.write_text(text, encoding="utf-8")
-        css = self.root / "site.css"
-        css.write_text(
-            css.read_text(encoding="utf-8").replace(".hero-actions .btn { width: 100%; }", ""),
-            encoding="utf-8",
-        )
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("HERO-PHONE", self.codes(result))
+        def chip_and_stack(root):
+            path = root / "index.html"
+            text = path.read_text(encoding="utf-8")
+            text = text.replace("white-space: nowrap;", "")
+            text = text.replace("min-width: 0;", "")
+            path.write_text(text, encoding="utf-8")
+            css = root / "site.css"
+            css.write_text(
+                css.read_text(encoding="utf-8").replace(".hero-actions .btn { width: 100%; }", ""),
+                encoding="utf-8",
+            )
+        codes, messages = self.fresh_check(chip_and_stack)
+        self.assertIn("HERO-PHONE", codes)
         self.assertIn("nowrap", messages)
         self.assertIn("shrinkable columns", messages)
         self.assertIn("stacked full width", messages)
@@ -661,38 +659,38 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("SOCIAL", self.codes(result))
         self.assertIn("og:title does not match", messages)
 
-    def test_short_title_detected(self) -> None:
-        index = self.root / "index.html"
-        text = index.read_text(encoding="utf-8")
-        old_title = "<title>Resonance test page: index.html title</title>"
-        self.assertIn(old_title, text)
-        text = text.replace(old_title, "<title>Short</title>")
-        text = text.replace('content="Resonance test page: index.html title"', 'content="Short"')
-        index.write_text(text, encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("TITLE", self.codes(result))
-        self.assertIn("title length", messages)
+    def test_title_checks_detected(self) -> None:
+        def short_title(root):
+            index = root / "index.html"
+            text = index.read_text(encoding="utf-8")
+            old_title = "<title>Resonance test page: index.html title</title>"
+            text = text.replace(old_title, "<title>Short</title>")
+            text = text.replace('content="Resonance test page: index.html title"', 'content="Short"')
+            index.write_text(text, encoding="utf-8")
 
-    def test_duplicate_title_detected(self) -> None:
-        index_title = "Resonance test page: index.html title"
-        learn = self.root / "learn.html"
-        text = learn.read_text(encoding="utf-8")
-        self.assertIn("Resonance test page: learn.html title", text)
-        text = text.replace("Resonance test page: learn.html title", index_title)
-        learn.write_text(text, encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("TITLE", self.codes(result))
-        self.assertIn("duplicate title", messages)
+        def duplicate_title(root):
+            index_title = "Resonance test page: index.html title"
+            learn = root / "learn.html"
+            text = learn.read_text(encoding="utf-8")
+            text = text.replace("Resonance test page: learn.html title", index_title)
+            learn.write_text(text, encoding="utf-8")
+
+        cases = ((short_title, "title length"), (duplicate_title, "duplicate title"))
+        for mutate, message in cases:
+            with self.subTest(message=message):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("TITLE", codes)
+                self.assertIn(message, messages)
 
     def test_share_image_size_detected(self) -> None:
-        (self.root / "resonance-bundle-crew-1200x630.jpg").write_bytes(jpeg_stub(600, 315))
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("SHARE", self.codes(result))
-        self.assertIn("resonance-bundle-crew-1200x630.jpg", messages)
-        self.assertIn("1200 x 630", messages)
+        for name in ("resonance-bundle-crew-1200x630.jpg", "resonance-share-1200x630.jpg"):
+            with self.subTest(name=name):
+                def mutate(root, name=name):
+                    (root / name).write_bytes(jpeg_stub(600, 315))
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("SHARE", codes)
+                self.assertIn(name, messages)
+                self.assertIn("1200 x 630", messages)
 
     def test_share_image_wrong_page_detected(self) -> None:
         play = self.root / "play.html"
@@ -703,14 +701,6 @@ class CheckSiteTests(unittest.TestCase):
         messages = self.messages(result)
         self.assertIn("SHARE", self.codes(result))
         self.assertIn("play.html: og:image should be", messages)
-
-    def test_new_share_image_size_detected(self) -> None:
-        (self.root / "resonance-share-1200x630.jpg").write_bytes(jpeg_stub(600, 315))
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("SHARE", self.codes(result))
-        self.assertIn("resonance-share-1200x630.jpg", messages)
-        self.assertIn("1200 x 630", messages)
 
     def test_print_guide_missing_detected(self) -> None:
         index = self.root / "index.html"
@@ -747,60 +737,73 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("SHARE", self.codes(result))
         self.assertIn("does not show share image " + name, messages)
 
-    def test_manifest_link_missing_detected(self) -> None:
-        index = self.root / "index.html"
-        text = index.read_text(encoding="utf-8")
-        self.assertIn('<link rel="manifest" href="manifest.webmanifest">', text)
-        index.write_text(text.replace('<link rel="manifest" href="manifest.webmanifest">', ""), encoding="utf-8")
-        result = self.run_check()
-        self.assertIn("PWA", self.codes(result))
-        self.assertIn("index.html: missing manifest link", self.messages(result))
+    def test_manifest_checks_detected(self) -> None:
+        def missing_link(root):
+            index = root / "index.html"
+            text = index.read_text(encoding="utf-8")
+            index.write_text(text.replace('<link rel="manifest" href="manifest.webmanifest">', ""), encoding="utf-8")
 
-    def test_manifest_invalid_json_detected(self) -> None:
-        (self.root / "manifest.webmanifest").write_text("{not json", encoding="utf-8")
-        result = self.run_check()
-        self.assertIn("PWA", self.codes(result))
-        self.assertIn("manifest.webmanifest is not valid JSON", self.messages(result))
+        def invalid_json(root):
+            (root / "manifest.webmanifest").write_text("{not json", encoding="utf-8")
 
-    def test_manifest_icon_wrong_size_detected(self) -> None:
-        (self.root / "icon-192.png").write_bytes(png_stub(180, 180))
-        result = self.run_check()
-        self.assertIn("PWA", self.codes(result))
-        self.assertIn("manifest icon icon-192.png must be a real 192x192 image", self.messages(result))
+        def icon_wrong_size(root):
+            (root / "icon-192.png").write_bytes(png_stub(180, 180))
 
-    def test_manifest_icon_missing_detected(self) -> None:
-        (self.root / "icon-512.png").unlink()
-        result = self.run_check()
-        self.assertIn("PWA", self.codes(result))
-        self.assertIn("manifest icon is missing (HTTP 404): icon-512.png", self.messages(result))
+        def icon_missing(root):
+            (root / "icon-512.png").unlink()
 
-    def test_sw_core_paid_path_detected(self) -> None:
-        sw = self.root / "sw.js"
-        text = sw.read_text(encoding="utf-8")
-        self.assertIn('"play.html"', text)
-        sw.write_text(
-            text.replace(
-                '"play.html"',
-                '"play.html", "downloads/CREW/Resonance_Base_Rulebook.pdf", "order.html"',
-            ),
-            encoding="utf-8",
+        cases = (
+            (missing_link, "index.html: missing manifest link"),
+            (invalid_json, "manifest.webmanifest is not valid JSON"),
+            (icon_wrong_size, "manifest icon icon-192.png must be a real 192x192 image"),
+            (icon_missing, "manifest icon is missing (HTTP 404): icon-512.png"),
         )
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("SW", self.codes(result))
-        self.assertIn("sw.js CORE list must not hold a paid path or download page", messages)
-        self.assertIn("downloads/CREW/Resonance_Base_Rulebook.pdf", messages)
-        self.assertIn("order.html", messages)
+        for mutate, message in cases:
+            with self.subTest(message=message):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("PWA", codes)
+                self.assertIn(message, messages)
 
-    def test_sw_core_non_demo_page_detected(self) -> None:
-        sw = self.root / "sw.js"
-        text = sw.read_text(encoding="utf-8")
-        self.assertIn('"site.css"', text)
-        sw.write_text(text.replace('"site.css"', '"site.css", "index.html"'), encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("SW", self.codes(result))
-        self.assertIn("sw.js CORE list must hold only demo files: index.html", messages)
+    def test_sw_core_entries_detected(self) -> None:
+        def missing_file(root):
+            sw = root / "sw.js"
+            sw.write_text(
+                sw.read_text(encoding="utf-8").replace('"play.html"', '"play.html", "art/nope.webp"'),
+                encoding="utf-8",
+            )
+
+        def paid_path(root):
+            sw = root / "sw.js"
+            sw.write_text(
+                sw.read_text(encoding="utf-8").replace(
+                    '"play.html"',
+                    '"play.html", "downloads/CREW/Resonance_Base_Rulebook.pdf", "order.html"',
+                ),
+                encoding="utf-8",
+            )
+
+        def non_demo_page(root):
+            sw = root / "sw.js"
+            sw.write_text(
+                sw.read_text(encoding="utf-8").replace('"site.css"', '"site.css", "index.html"'),
+                encoding="utf-8",
+            )
+
+        cases = (
+            (missing_file, ("art/nope.webp",)),
+            (paid_path, (
+                "sw.js CORE list must not hold a paid path or download page",
+                "downloads/CREW/Resonance_Base_Rulebook.pdf",
+                "order.html",
+            )),
+            (non_demo_page, ("sw.js CORE list must hold only demo files: index.html",)),
+        )
+        for mutate, needles in cases:
+            with self.subTest(needles=needles):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("SW", codes)
+                for needle in needles:
+                    self.assertIn(needle, messages)
 
     def test_sw_guard_missing_detected(self) -> None:
         play = self.root / "play.html"
@@ -833,29 +836,35 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("ANALYTICS", self.codes(result))
         self.assertIn("play.html: must load analytics.js after the first turn", self.messages(result))
 
-    def test_terms_footer_link_missing_detected(self) -> None:
-        index = self.root / "index.html"
-        text = index.read_text(encoding="utf-8")
-        index.write_text(text.replace('<a href="terms.html">Terms and refunds</a>', ""), encoding="utf-8")
-        result = self.run_check()
-        self.assertIn("TERMS", self.codes(result))
-        self.assertIn("footer has no link to terms.html", self.messages(result))
+    def test_terms_checks_detected(self) -> None:
+        def missing_footer_link(root):
+            index = root / "index.html"
+            text = index.read_text(encoding="utf-8")
+            index.write_text(text.replace('<a href="terms.html">Terms and refunds</a>', ""), encoding="utf-8")
 
-    def test_terms_refund_missing_detected(self) -> None:
-        terms = self.root / "terms.html"
-        text = terms.read_text(encoding="utf-8")
-        terms.write_text(text.replace("we send a new file or a fixed download link, or a refund", "we reply by email"), encoding="utf-8")
-        result = self.run_check()
-        self.assertIn("TERMS", self.codes(result))
-        self.assertIn("terms.html is missing plain buyer facts", self.messages(result))
+        def missing_refund(root):
+            terms = root / "terms.html"
+            text = terms.read_text(encoding="utf-8")
+            terms.write_text(
+                text.replace("we send a new file or a fixed download link, or a refund", "we reply by email"),
+                encoding="utf-8",
+            )
 
-    def test_terms_em_dash_detected(self) -> None:
-        terms = self.root / "terms.html"
-        text = terms.read_text(encoding="utf-8")
-        terms.write_text(text.replace("What you get,", "What you get \u2014"), encoding="utf-8")
-        result = self.run_check()
-        self.assertIn("TERMS", self.codes(result))
-        self.assertIn("em dash or en dash", self.messages(result))
+        def em_dash(root):
+            terms = root / "terms.html"
+            text = terms.read_text(encoding="utf-8")
+            terms.write_text(text.replace("What you get,", "What you get \u2014"), encoding="utf-8")
+
+        cases = (
+            (missing_footer_link, "footer has no link to terms.html"),
+            (missing_refund, "terms.html is missing plain buyer facts"),
+            (em_dash, "em dash or en dash"),
+        )
+        for mutate, message in cases:
+            with self.subTest(message=message):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("TERMS", codes)
+                self.assertIn(message, messages)
 
     def test_robots_and_noindex_sitemap_detected(self) -> None:
         robots = self.root / "robots.txt"
@@ -894,86 +903,83 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("DOCS", self.codes(result))
         self.assertIn("missing launch doc: docs/launch/free-listings.md", messages)
 
-    def test_a11y_motion_switch_removed_detected(self) -> None:
-        path = self.root / "index.html"
-        text = path.read_text(encoding="utf-8")
-        old = (
-            '<button type="button" class="a11y-switch" id="motion-toggle" role="switch" '
-            'aria-checked="false" data-a11y-switch="motion">Reduce motion</button>'
+    def test_a11y_switch_checks_detected(self) -> None:
+        def motion_removed(root):
+            path = root / "index.html"
+            text = path.read_text(encoding="utf-8")
+            old = (
+                '<button type="button" class="a11y-switch" id="motion-toggle" role="switch" '
+                'aria-checked="false" data-a11y-switch="motion">Reduce motion</button>'
+            )
+            path.write_text(text.replace(old, ""), encoding="utf-8")
+
+        def contrast_role(root):
+            path = root / "play.html"
+            text = path.read_text(encoding="utf-8")
+            old = 'id="contrast-toggle" role="switch" aria-checked="false"'
+            path.write_text(text.replace(old, 'id="contrast-toggle" aria-checked="false"'), encoding="utf-8")
+
+        cases = (
+            (motion_removed, ("motion-toggle", "Reduce motion")),
+            (contrast_role, ("contrast-toggle", "High contrast")),
         )
-        self.assertIn(old, text)
-        path.write_text(text.replace(old, ""), encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("A11Y", self.codes(result))
-        self.assertIn("motion-toggle", messages)
-        self.assertIn("Reduce motion", messages)
+        for mutate, needles in cases:
+            with self.subTest(needles=needles):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("A11Y", codes)
+                for needle in needles:
+                    self.assertIn(needle, messages)
 
-    def test_a11y_contrast_switch_role_detected(self) -> None:
-        path = self.root / "play.html"
-        text = path.read_text(encoding="utf-8")
-        old = 'id="contrast-toggle" role="switch" aria-checked="false"'
-        self.assertIn(old, text)
-        path.write_text(text.replace(old, 'id="contrast-toggle" aria-checked="false"'), encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("A11Y", self.codes(result))
-        self.assertIn("contrast-toggle", messages)
-        self.assertIn("High contrast", messages)
+    def test_a11y_supporting_rules_detected(self) -> None:
+        def script_and_css(root):
+            play = root / "play.html"
+            text = play.read_text(encoding="utf-8")
+            play.write_text(text.replace('<script src="a11y.js"></script>', ""), encoding="utf-8")
+            css = root / "site.css"
+            css.write_text(
+                css.read_text(encoding="utf-8").replace('html[data-contrast="high"] { --gold: #FFE066; --mint: #8CFFEA; }\n', ""),
+                encoding="utf-8",
+            )
 
-    def test_a11y_script_and_css_rules_detected(self) -> None:
-        play = self.root / "play.html"
-        text = play.read_text(encoding="utf-8")
-        self.assertIn('<script src="a11y.js"></script>', text)
-        play.write_text(text.replace('<script src="a11y.js"></script>', ""), encoding="utf-8")
-        css = self.root / "site.css"
-        css.write_text(
-            css.read_text(encoding="utf-8").replace('html[data-contrast="high"] { --gold: #FFE066; --mint: #8CFFEA; }\n', ""),
-            encoding="utf-8",
+        def storage_key(root):
+            path = root / "a11y.js"
+            text = path.read_text(encoding="utf-8")
+            path.write_text(text.replace("resonance-reduce-motion", "motion"), encoding="utf-8")
+
+        def touch_size(root):
+            css = root / "site.css"
+            text = css.read_text(encoding="utf-8")
+            text = text.replace(".a11y-switch { min-height: 44px; }", ".a11y-switch { min-height: 30px; }")
+            text = text.replace(".a11y-switches { gap: 8px; }", ".a11y-switches { gap: 2px; }")
+            css.write_text(text, encoding="utf-8")
+
+        def sw_and_tokens(root):
+            sw = root / "sw.js"
+            text = sw.read_text(encoding="utf-8")
+            sw.write_text(text.replace('"a11y.js", ', ""), encoding="utf-8")
+            css = root / "site.css"
+            text = css.read_text(encoding="utf-8")
+            css.write_text(text.replace("--gold: #FFE066; --mint: #8CFFEA;", "--gold: #EEE; --mint: #EEE;"), encoding="utf-8")
+
+        cases = (
+            (script_and_css, (
+                "play.html: does not load a11y.js",
+                "site.css: missing html[data-contrast=\"high\"] CSS rules",
+            )),
+            (storage_key, ("Reduce motion storage key",)),
+            (touch_size, ("at least 44px high", "8px gap")),
+            (sw_and_tokens, (
+                "sw.js CORE list must include a11y.js",
+                "amber token must stay #FFE066",
+                "mint token must stay #8CFFEA",
+            )),
         )
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("A11Y", self.codes(result))
-        self.assertIn("play.html: does not load a11y.js", messages)
-        self.assertIn("site.css: missing html[data-contrast=\"high\"] CSS rules", messages)
-
-    def test_a11y_storage_keys_detected(self) -> None:
-        path = self.root / "a11y.js"
-        text = path.read_text(encoding="utf-8")
-        self.assertIn("resonance-reduce-motion", text)
-        path.write_text(text.replace("resonance-reduce-motion", "motion"), encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("A11Y", self.codes(result))
-        self.assertIn("Reduce motion storage key", messages)
-
-    def test_a11y_switch_touch_size_detected(self) -> None:
-        css = self.root / "site.css"
-        text = css.read_text(encoding="utf-8")
-        self.assertIn(".a11y-switch { min-height: 44px; }", text)
-        text = text.replace(".a11y-switch { min-height: 44px; }", ".a11y-switch { min-height: 30px; }")
-        text = text.replace(".a11y-switches { gap: 8px; }", ".a11y-switches { gap: 2px; }")
-        css.write_text(text, encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("A11Y", self.codes(result))
-        self.assertIn("at least 44px high", messages)
-        self.assertIn("8px gap", messages)
-
-    def test_a11y_service_worker_and_high_contrast_tokens_detected(self) -> None:
-        sw = self.root / "sw.js"
-        text = sw.read_text(encoding="utf-8")
-        self.assertIn('"a11y.js"', text)
-        sw.write_text(text.replace('"a11y.js", ', ""), encoding="utf-8")
-        css = self.root / "site.css"
-        text = css.read_text(encoding="utf-8")
-        css.write_text(text.replace("--gold: #FFE066; --mint: #8CFFEA;", "--gold: #EEE; --mint: #EEE;"), encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("A11Y", self.codes(result))
-        self.assertIn("sw.js CORE list must include a11y.js", messages)
-        self.assertIn("amber token must stay #FFE066", messages)
-        self.assertIn("mint token must stay #8CFFEA", messages)
+        for mutate, needles in cases:
+            with self.subTest(needles=needles):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("A11Y", codes)
+                for needle in needles:
+                    self.assertIn(needle, messages)
 
 
     def test_daily_seed_shared_and_bounded(self) -> None:
@@ -1184,61 +1190,88 @@ class CheckSiteTests(unittest.TestCase):
         self.assertEqual(out["countdown"], "Next daily mission in 00:00:10")
         self.assertEqual(out["todayDisplay"], {"lastPlayed": "2026-12-21", "current": 1, "best": 1})
 
-    def test_daily_markup_script_and_share_detected(self) -> None:
-        play = self.root / "play.html"
-        text = play.read_text(encoding="utf-8")
-        self.assertIn('<script src="daily.js" defer></script>', text)
-        text = text.replace('<script src="daily.js" defer></script>', "")
-        text = text.replace('<time id="daily-date"', '<time')
-        text = text.replace('<p class="daily-result" id="res-daily"></p>', "")
-        text = text.replace("state.win.missionPassed", "state.win.score")
-        play.write_text(text, encoding="utf-8")
-        sw = self.root / "sw.js"
-        sw.write_text(sw.read_text(encoding="utf-8").replace('"daily.js", ', ""), encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("DAILY", self.codes(result))
-        self.assertIn("play.html: does not load daily.js", messages)
-        self.assertIn("missing daily date", messages)
-        self.assertIn("missing result daily mission line", messages)
-        self.assertIn("renderShareImage must include the daily mission result", messages)
-        self.assertIn("sw.js CORE list must include daily.js", messages)
+    def test_daily_page_guards_detected(self) -> None:
+        def markup(root):
+            play = root / "play.html"
+            text = play.read_text(encoding="utf-8")
+            text = text.replace('<script src="daily.js" defer></script>', "")
+            text = text.replace('<time id="daily-date"', '<time')
+            text = text.replace('<p class="daily-result" id="res-daily"></p>', "")
+            text = text.replace("state.win.missionPassed", "state.win.score")
+            play.write_text(text, encoding="utf-8")
+            sw = root / "sw.js"
+            sw.write_text(sw.read_text(encoding="utf-8").replace('"daily.js", ', ""), encoding="utf-8")
 
-    def test_daily_seed_and_paid_guard_detected(self) -> None:
-        path = self.root / "daily.js"
-        text = path.read_text(encoding="utf-8")
-        self.assertIn("Math.imul", text)
-        self.assertIn("STARTER_MISSION_IDS.indexOf(candidate) === -1", text)
-        text = text.replace("Math.imul", "Math.floor")
-        text = text.replace('var FREE_DEMO_CARD_CODES = ["H1", "B01"];', 'var FREE_DEMO_CARD_CODES = ["H1", "B01", "D01"];')
-        text = text.replace("STARTER_MISSION_IDS.indexOf(candidate) === -1", "false")
-        path.write_text(text, encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("DAILY", self.codes(result))
-        self.assertIn("missing the date seed hash", messages)
-        self.assertIn("FREE_DEMO_CARD_CODES must match the free demo cards exactly", messages)
-        self.assertIn("guardStarterMission must enforce both", messages)
+        def seed(root):
+            path = root / "daily.js"
+            text = path.read_text(encoding="utf-8")
+            text = text.replace("Math.imul", "Math.floor")
+            text = text.replace('var FREE_DEMO_CARD_CODES = ["H1", "B01"];', 'var FREE_DEMO_CARD_CODES = ["H1", "B01", "D01"];')
+            text = text.replace("STARTER_MISSION_IDS.indexOf(candidate) === -1", "false")
+            path.write_text(text, encoding="utf-8")
 
-    def test_daily_streak_and_countdown_checks_detected(self) -> None:
-        path = self.root / "daily.js"
-        text = path.read_text(encoding="utf-8")
-        self.assertIn('STREAK_KEY = "resonance-streak"', text)
-        text = text.replace('var STREAK_KEY = "resonance-streak";', 'var STREAK_KEY = "streak";')
-        text = text.replace("countdownText", "clockText")
-        path.write_text(text, encoding="utf-8")
-        play = self.root / "play.html"
-        text = play.read_text(encoding="utf-8")
-        text = text.replace("daily.countdownText", "clockText").replace("daily.recordPlay", "savePlay")
-        text = text.replace('<span id="daily-countdown"></span>', '<span id="countdown"></span>')
-        play.write_text(text, encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("DAILY", self.codes(result))
-        self.assertIn("missing the streak storage key", messages)
-        self.assertIn("missing the daily countdown function", messages)
-        self.assertIn("missing daily countdown", messages)
-        self.assertIn("missing streak saving (daily.recordPlay)", messages)
+        def streak(root):
+            path = root / "daily.js"
+            text = path.read_text(encoding="utf-8")
+            text = text.replace('var STREAK_KEY = "resonance-streak";', 'var STREAK_KEY = "streak";')
+            text = text.replace("countdownText", "clockText")
+            path.write_text(text, encoding="utf-8")
+            play = root / "play.html"
+            text = play.read_text(encoding="utf-8")
+            text = text.replace("daily.countdownText", "clockText").replace("daily.recordPlay", "savePlay")
+            text = text.replace('<span id="daily-countdown"></span>', '<span id="countdown"></span>')
+            play.write_text(text, encoding="utf-8")
+
+        def theme(root):
+            play = root / "play.html"
+            text = play.read_text(encoding="utf-8")
+            for needle in ('id="daily-theme"', 'id="daily-best"', 'id="res-best"', 'id="share-bluesky-btn"', 'id="share-discord-btn"'):
+                text = text.replace(needle, needle.replace('id="', 'id="x-', 1))
+            for token in ("daily.themeForDate", "daily.readMissionBests", "daily.recordMissionBest", "daily.writeMissionBests", "daily.formatMissionBest", "daily.blueskyShareText", "daily.discordShareText"):
+                text = text.replace(token, token.split(".")[1] + "Gone")
+            text = text.replace(' target="_blank" rel="noopener"', ' target="_self"')
+            play.write_text(text, encoding="utf-8")
+            path = root / "daily.js"
+            dtext = path.read_text(encoding="utf-8")
+            dtext = dtext.replace("blueskyShareText", "bskyGone").replace("discordShareText", "chatGone")
+            path.write_text(dtext, encoding="utf-8")
+
+        cases = (
+            (markup, (
+                "play.html: does not load daily.js",
+                "missing daily date",
+                "missing result daily mission line",
+                "renderShareImage must include the daily mission result",
+                "sw.js CORE list must include daily.js",
+            )),
+            (seed, (
+                "missing the date seed hash",
+                "FREE_DEMO_CARD_CODES must match the free demo cards exactly",
+                "guardStarterMission must enforce both",
+            )),
+            (streak, (
+                "missing the streak storage key",
+                "missing the daily countdown function",
+                "missing daily countdown",
+                "missing streak saving (daily.recordPlay)",
+            )),
+            (theme, (
+                "missing daily theme label",
+                "missing daily personal best",
+                "missing result personal best",
+                "missing Bluesky share button",
+                "missing Discord share button",
+                "Bluesky share button must open a new tab",
+                "Bluesky share text function",
+                "Discord share text function",
+            )),
+        )
+        for mutate, needles in cases:
+            with self.subTest(needles=needles):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("DAILY", codes)
+                for needle in needles:
+                    self.assertIn(needle, messages)
 
     def test_daily_new_missions_cannot_require_paid_card_or_pack(self) -> None:
         out = self.run_daily_js("""
@@ -1519,75 +1552,51 @@ class CheckSiteTests(unittest.TestCase):
         self.assertEqual(out["alive"], {"lastPlayed": "2026-12-22", "current": 5, "best": 9})
         self.assertEqual(out["streakText"], "Days played in a row: 5 · Best streak: 9 days")
 
-    def test_daily_theme_best_and_share_ui_detected(self) -> None:
-        play = self.root / "play.html"
-        text = play.read_text(encoding="utf-8")
-        for needle in ('id="daily-theme"', 'id="daily-best"', 'id="res-best"', 'id="share-bluesky-btn"', 'id="share-discord-btn"'):
-            self.assertIn(needle, text)
-            text = text.replace(needle, needle.replace('id="', 'id="x-', 1))
-        for token in ("daily.themeForDate", "daily.readMissionBests", "daily.recordMissionBest", "daily.writeMissionBests", "daily.formatMissionBest", "daily.blueskyShareText", "daily.discordShareText"):
-            self.assertIn(token, text)
-            text = text.replace(token, token.split(".")[1] + "Gone")
-        text = text.replace(' target="_blank" rel="noopener"', ' target="_self"')
-        play.write_text(text, encoding="utf-8")
-        path = self.root / "daily.js"
-        dtext = path.read_text(encoding="utf-8")
-        self.assertIn("blueskyShareText", dtext)
-        dtext = dtext.replace("blueskyShareText", "bskyGone").replace("discordShareText", "chatGone")
-        path.write_text(dtext, encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("DAILY", self.codes(result))
-        for piece in (
-            "missing daily theme label",
-            "missing daily personal best",
-            "missing result personal best",
-            "missing Bluesky share button",
-            "missing Discord share button",
-            "Bluesky share button must open a new tab",
-            "Bluesky share text function",
-            "Discord share text function",
-        ):
-            self.assertIn(piece, messages)
+    def test_analytics_guard_checks_detected(self) -> None:
+        def missing_event_and_defer(root):
+            path = root / "analytics.js"
+            path.write_text(path.read_text(encoding="utf-8").replace("demo_finish", "demo_gone"), encoding="utf-8")
+            index = root / "index.html"
+            index.write_text(
+                index.read_text(encoding="utf-8").replace(
+                    '<script src="analytics.js" defer></script>',
+                    '<script src="analytics.js"></script>',
+                ),
+                encoding="utf-8",
+            )
 
+        def bad_id_and_external_script(root):
+            path = root / "analytics.js"
+            path.write_text(
+                path.read_text(encoding="utf-8").replace(
+                    'var GA_MEASUREMENT_ID = "";', 'var GA_MEASUREMENT_ID = "not-a-ga-id";'
+                ),
+                encoding="utf-8",
+            )
+            play = root / "play.html"
+            play.write_text(
+                play.read_text(encoding="utf-8").replace(
+                    "</head>", '<script src="https://cdn.example.com/bad.js"></script></head>'
+                ),
+                encoding="utf-8",
+            )
 
-    def test_analytics_missing_event_and_defer_detected(self) -> None:
-        path = self.root / "analytics.js"
-        path.write_text(path.read_text(encoding="utf-8").replace("demo_finish", "demo_gone"), encoding="utf-8")
-        index = self.root / "index.html"
-        index.write_text(
-            index.read_text(encoding="utf-8").replace(
-                '<script src="analytics.js" defer></script>',
-                '<script src="analytics.js"></script>',
-            ),
-            encoding="utf-8",
+        cases = (
+            (missing_event_and_defer, (
+                "missing event: demo_finish",
+                "must load analytics.js with defer",
+            )),
+            (bad_id_and_external_script, (
+                "GA_MEASUREMENT_ID must be empty or a G- Measurement ID",
+                "must not add another external script",
+            )),
         )
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("ANALYTICS", self.codes(result))
-        self.assertIn("missing event: demo_finish", messages)
-        self.assertIn("must load analytics.js with defer", messages)
-
-    def test_analytics_bad_id_and_extra_external_script_detected(self) -> None:
-        path = self.root / "analytics.js"
-        path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                'var GA_MEASUREMENT_ID = "";', 'var GA_MEASUREMENT_ID = "not-a-ga-id";'
-            ),
-            encoding="utf-8",
-        )
-        play = self.root / "play.html"
-        play.write_text(
-            play.read_text(encoding="utf-8").replace(
-                "</head>", '<script src="https://cdn.example.com/bad.js"></script></head>'
-            ),
-            encoding="utf-8",
-        )
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("ANALYTICS", self.codes(result))
-        self.assertIn("GA_MEASUREMENT_ID must be empty or a G- Measurement ID", messages)
-        self.assertIn("must not add another external script", messages)
+        for mutate, needles in cases:
+            with self.subTest(needles=needles):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("ANALYTICS", codes)
+                for needle in needles:
+                    self.assertIn(needle, messages)
 
     def test_measure_doc_missing_cookie_and_off_switch_detected(self) -> None:
         path = self.root / "docs/launch/measure.md"

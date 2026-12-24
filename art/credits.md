@@ -1,6 +1,6 @@
 # Resonance story art
 
-All four images were made by Buffy on 24 December 2026. Each is a 1600 px wide RGB JPEG with no baked-in text.
+All four images were made by Buffy on 24 December 2026. Each is a 1600 px wide RGB JPEG with no baked-in text. Small WebP copies for the free demo (960 px wide, plus a 360 px card-face copy) sit beside them and are the files the demo loads. The JPEGs stay on `index.html` and `shops.html`.
 
 | File | What it shows | Size | Dimensions | Made by |
 | --- | --- | --- | --- | --- |
@@ -22,5 +22,14 @@ All four images were made by Buffy on 24 December 2026. Each is a 1600 px wide R
 - `web-02`: a swirling deep-teal and blue nebula with a bright cyan core, a thin cyan route loop and two tiny ships.
 - `web-03`: three crew in pale jumpsuits around a cyan holographic table, warm cabin lamps, screens and a big window onto a blue galaxy.
 - `web-04`: a damaged ring station with cyan light through broken panels, warm engine beams from a rescue shuttle, debris and a pale moon.
+
+## Demo WebP copies (24 December 2026)
+
+| File | From | Size | Dimensions | Bytes |
+| --- | --- | --- | --- | ---: |
+| `web-01-first-signal-card.webp` | `web-01-first-signal.jpg` | 360 px wide, quality 60 | 360 x 194 | 7,916 |
+| `web-02-deep-sky-960.webp` | `web-02-deep-sky.jpg` | 960 px wide, quality 72 | 960 x 518 | 28,462 |
+| `web-03-crew-deck-960.webp` | `web-03-crew-deck.jpg` | 960 px wide, quality 70 | 960 x 518 | 48,458 |
+| `web-04-ring-damage-960.webp` | `web-04-ring-damage.jpg` | 960 px wide, quality 72 | 960 x 640 | 49,646 |
 
 All four are used under dark overlays or on opaque dark panels. Text over art passes WCAG AA contrast (see `live/qa/art-a11y-2026-12-24.log`).
