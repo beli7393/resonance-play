@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Update offline section and verify hash
         run: |
           python3 - <<'PY'
@@ -32,13 +34,12 @@ jobs:
           p.write_bytes(data)
           print("HOSTING.md updated", len(data), h)
           PY
+          git diff --stat
       - name: Commit and push
         run: |
-          rm -f .github/workflows/tmp-publish-hosting.yml
-          rmdir .github/workflows .github 2>/dev/null || true
           git config user.name "beli7393"
           git config user.email "belisarius7393@gmail.com"
-          git add -A
+          git add HOSTING.md
           git status --short
           git commit -m "Update HOSTING.md offline cache to v17 and list story panels"
           git push origin HEAD:main
