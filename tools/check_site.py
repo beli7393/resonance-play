@@ -165,9 +165,10 @@ DEMO_CORE_ALLOWED = (
     "art/card-signal-drum-240.webp",
     "art/card-echo-chamber-240.webp",
     "art/card-phase-tuner-240.webp",
-    "art/story-crew-800.webp",
-    "art/story-deep-sky-800.webp",
-    "art/story-line-held-800.webp",
+    "art/web-01-first-signal.jpg",
+    "art/web-02-deep-sky.jpg",
+    "art/web-03-crew-deck.jpg",
+    "art/web-04-ring-damage.jpg",
 )
 SW_CORE_REQUIRED = (
     "play.html",
