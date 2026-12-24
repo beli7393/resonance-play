@@ -173,6 +173,9 @@ DEMO_CORE_ALLOWED = (
     "art/panel-first-signal.svg",
     "art/panel-dissonance-wave.svg",
     "art/panel-station-table.svg",
+    "art/panel-crew-listening.svg",
+    "art/panel-wave-hull.svg",
+    "art/panel-card-harmony.svg",
 )
 SW_CORE_REQUIRED = (
     "play.html",

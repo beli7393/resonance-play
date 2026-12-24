@@ -5,6 +5,8 @@
 <link rel="preload" href="site.css" as="style">
 <link rel="preload" href="a11y.js" as="script">
 <link rel="preload" href="daily.js" as="script">
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play the free Resonance solo demo: 60 seconds, CREW or ARCHITECT</title>
 <meta name="description" content="Try the Resonance solo mode in your browser. Pick CREW or ARCHITECT. Seven guided turns with real cards, one crew, goal 70 Harmony. Free, no signup to play, shareable result.">
@@ -219,6 +221,22 @@
 .flow li.is-current span { background: var(--gold); color: var(--ink); }
 .flow li.is-done { background: rgba(14, 142, 130, .09); border-color: rgba(14, 142, 130, .4); color: var(--teal-d); }
 .flow li.is-done span { background: var(--teal); color: #fff; }
+
+.turn-story { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 14px; align-items: center; margin: 2px 0 14px; padding: 10px; border: 2px solid rgba(242, 184, 75, .45); border-radius: 15px; background: linear-gradient(135deg, #071021 0%, #0C1C3A 58%, #171238 100%); color: #fff; overflow: hidden; box-shadow: 0 12px 22px -16px rgba(7, 13, 29, .8); }
+.turn-story[hidden] { display: none; }
+.turn-story-frame { margin: 0; min-width: 0; }
+.turn-story-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .18); }
+.turn-story-copy { min-width: 0; padding: 2px 6px 2px 0; }
+.turn-story-kicker { margin: 0 0 4px; font-family: "Unbounded", sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; line-height: 1.35; text-transform: uppercase; color: var(--gold); }
+.turn-story-copy h3 { margin: 0 0 5px; font-family: "Unbounded", sans-serif; font-size: clamp(15px, 1.8vw, 19px); font-weight: 700; line-height: 1.22; letter-spacing: -.01em; color: #fff; }
+.turn-story-copy p:last-child { margin: 0; font-size: 12.5px; line-height: 1.45; color: #C8D3E6; }
+@media (max-width: 640px) {
+  .turn-story { grid-template-columns: 42% minmax(0, 1fr); gap: 9px; margin: 2px 0 11px; padding: 7px; border-radius: 12px; }
+  .turn-story-copy { padding: 1px 2px 1px 0; }
+  .turn-story-kicker { margin-bottom: 2px; font-size: 10px; letter-spacing: .06em; }
+  .turn-story-copy h3 { margin-bottom: 3px; font-size: 13.5px; line-height: 1.2; }
+  .turn-story-copy p:last-child { font-size: 11.5px; line-height: 1.38; }
+}
 
 .card-key {
   margin: 0 0 12px; padding: 8px 11px; border: 1.5px solid var(--line); border-radius: 11px;
@@ -1827,6 +1845,17 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
             </div>
           </div>
 
+          <section class="turn-story" id="turn-story" hidden aria-live="polite" aria-labelledby="turn-story-title">
+            <figure class="turn-story-frame">
+              <img id="turn-story-img" src="art/panel-crew-listening.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="Three crew members listen at the First Signal console under warm station lamps while cyan signal rings cross the listening screen.">
+            </figure>
+            <div class="turn-story-copy">
+              <p class="turn-story-kicker" id="turn-story-kicker">Demo story · After round 2</p>
+              <h3 id="turn-story-title">The crew listens at the station.</h3>
+              <p id="turn-story-text">The first clear note rises under the static. The watch leans in and holds the channel.</p>
+            </div>
+          </section>
+
           <div class="attune-panel" id="attune-panel">
             <div class="attune-grid" id="attune-grid">
               <button class="attune-btn attune-btn--signal" id="attune-signal" type="button" aria-describedby="coach">
@@ -2402,10 +2431,54 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
     state.drawQueue = t.draw_queue.slice();
   }
 
+  var TURN_STORY = {
+    2: {
+      src: "art/panel-crew-listening.svg",
+      alt: "Three crew members listen at the First Signal console under warm station lamps while cyan signal rings cross the listening screen.",
+      kicker: "Demo story · After round 2",
+      title: "The crew listens at the station.",
+      text: "The first clear note rises under the static. The watch leans in and holds the channel."
+    },
+    4: {
+      src: "art/panel-wave-hull.svg",
+      alt: "A violet and magenta Dissonance wave strikes the station hull with cyan and gold sparks as warm windows hold on.",
+      kicker: "Demo story · After round 4",
+      title: "The wave hits the hull.",
+      text: "Dissonance breaks over the ring. Hold the array steady and keep Harmony rising."
+    },
+    6: {
+      src: "art/panel-card-harmony.svg",
+      alt: "A single card resolves above the station table inside rings of warm gold and mint Harmony light.",
+      kicker: "Demo story · After round 6",
+      title: "A card resolves with Harmony light.",
+      text: "One tuned card settles the array. The last turn decides the watch."
+    }
+  };
+
+  function renderTurnStory() {
+    var box = $("turn-story");
+    if (!box) return;
+    var story = TURN_STORY[state.round];
+    if (!story) {
+      box.hidden = true;
+      return;
+    }
+    var img = $("turn-story-img");
+    if (img && img.getAttribute("src") !== story.src) {
+      img.src = story.src;
+      img.alt = story.alt;
+    }
+    $("turn-story-kicker").textContent = story.kicker;
+    $("turn-story-title").textContent = story.title;
+    $("turn-story-text").textContent = story.text;
+    box.hidden = false;
+  }
+
   function renderAll() {
     $("game-live").hidden = false;
     $("result-panel").hidden = true;
     renderPhase();
+    renderTurnStory();
     $("restart-top").hidden = false;
   }
 

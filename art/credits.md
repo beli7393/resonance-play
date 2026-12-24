@@ -36,7 +36,7 @@ All four are used under dark overlays or on opaque dark panels. Text over art pa
 
 ## Code-drawn SVG story panels (24 December 2026)
 
-Five original vector panels written as SVG code by Buffy. No outside images or paid assets. Each uses only flat shapes, gradients and opacity, with no filters and no baked-in text. Cold deep-space blues and violets hold a warm station lamp and window glow.
+Eight original vector panels written as SVG code by Buffy. No outside images or paid assets. Each uses only flat shapes, gradients and opacity, with no filters and no baked-in text. Cold deep-space blues and violets hold a warm station lamp and window glow.
 
 | File | What it shows | Bytes | Where it sits |
 | --- | --- | ---: | --- |
@@ -45,3 +45,6 @@ Five original vector panels written as SVG code by Buffy. No outside images or p
 | `panel-dissonance-wave.svg` | Violet and magenta dissonance wave rolling toward a small station with warm lights. | 4,862 | Demo story strip on `play.html`. |
 | `panel-station-table.svg` | A hand of three cards on a station table under warm lamp light, with Signal and Harmony tokens. | 6,777 | Story panel between the how-to-play steps on `play.html`. |
 | `panel-shop-header.svg` | Vesper Station market lights, warm bulbs and card shapes on the shop hero background. | 6,307 | Header background on `shops.html`. |
+| `panel-crew-listening.svg` | Three crew at the listening room console, warm lamps above and cyan signal rings on the station screen. | 12,205 | Demo story beat between rounds 2 and 3 on `play.html`. |
+| `panel-wave-hull.svg` | A violet and magenta Dissonance wave striking the station hull, cyan and gold sparks at the impact point and a small shuttle leaving. | 9,017 | Demo story beat between rounds 4 and 5 on `play.html`. |
+| `panel-card-harmony.svg` | A single card resolving over the station table inside warm gold and mint Harmony rings, with crew hands reaching in. | 10,039 | Demo story beat between rounds 6 and 7 on `play.html`. |
