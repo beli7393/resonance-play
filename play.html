@@ -1328,6 +1328,78 @@ html[data-contrast="high"] .daily-mission-meta { border-top-color: #fff !importa
 html[data-contrast="high"] .daily-result { background: #000 !important; border-color: #fff !important; color: #fff !important; }
 html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
 html[data-contrast="high"] .result-best { color: #1F2430 !important; }
+
+/* Story art for the free demo (24 December 2026). */
+.play-page .play-section { position: relative; overflow: hidden; isolation: isolate; background: #071021; background-image: none; }
+.play-page .play-section .board-backdrop {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; opacity: .32;
+  filter: saturate(.8) contrast(.95); pointer-events: none;
+}
+.play-page .play-section::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 9, 22, .80) 0%, rgba(5, 9, 22, .88) 55%, rgba(5, 9, 22, .92) 100%);
+}
+.play-page .play-section > .wrap { position: relative; z-index: 1; }
+.demo-story {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #071021; color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.demo-story-art {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; object-position: 64% 46%; opacity: .96;
+}
+.demo-story::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(3, 6, 14, .96) 0%, rgba(3, 6, 14, .96) 58%, rgba(3, 6, 14, .55) 82%, rgba(3, 6, 14, .40) 100%);
+}
+.demo-story-copy { position: relative; max-width: 640px; padding: 22px 24px 24px; }
+.demo-story-kicker {
+  margin: 0 0 8px; font-family: "Unbounded", sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--mint);
+}
+.demo-story h2 {
+  margin: 0 0 9px; font-family: "Unbounded", sans-serif; font-weight: 800;
+  font-size: clamp(21px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -.03em; color: #fff;
+}
+.demo-story p { margin: 0 0 8px; max-width: 56ch; font-size: 15px; line-height: 1.55; color: #EAF1FB; }
+.demo-story p:last-child { margin-bottom: 0; }
+.result-story { margin: 14px 0 0; max-width: 360px; }
+.result-story img {
+  display: block; width: 100%; height: auto; border-radius: 14px;
+  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--gold);
+}
+.result-story figcaption { margin-top: 7px; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: #3E4A60; }
+.play-fan .pf-card {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .93) 0%, rgba(255, 255, 255, .89) 100%),
+    url("art/story-first-signal-800.webp");
+  background-size: 100% 100%, cover;
+  background-position: center, 68% 42%;
+  background-repeat: no-repeat, no-repeat;
+}
+@media (max-width: 640px) {
+  .demo-story { display: flex; flex-direction: column; }
+  .demo-story-art {
+    position: relative; inset: auto; z-index: auto; width: 100%; height: 146px;
+    flex: none; object-fit: cover; object-position: 62% 36%; opacity: 1;
+  }
+  .demo-story::before { display: none; }
+  .demo-story-copy { background: #071021; padding: 16px 15px 18px; }
+  .demo-story p { font-size: 14px; line-height: 1.5; }
+  .result-story { max-width: 100%; }
+}
+html[data-contrast="high"] .play-page .play-section { background: #000 !important; }
+html[data-contrast="high"] .play-page .play-section .board-backdrop { display: none !important; }
+html[data-contrast="high"] .demo-story { background: #000 !important; }
+html[data-contrast="high"] .demo-story-art { display: none !important; }
+html[data-contrast="high"] .demo-story h2,
+html[data-contrast="high"] .demo-story p { color: #fff !important; }
+html[data-contrast="high"] .demo-story-kicker { color: #FFE066 !important; }
+html[data-contrast="high"] .play-fan .pf-card { background: #fff !important; }
+html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4px 4px 0 #000; }
 </style>
 <script src="daily.js" defer></script>
 <script src="a11y.js"></script>
@@ -1640,6 +1712,7 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
 
 <section class="play-section" id="game" aria-label="Free solo demo">
   <span class="signal-rail" aria-hidden="true"></span>
+  <img class="board-backdrop" src="art/story-deep-sky-800.webp" srcset="art/story-deep-sky-800.webp 800w, art/story-deep-sky.webp 1600w" sizes="100vw" width="1600" height="900" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async">
   <div class="wrap">
     <div class="demo-shell" id="demo-shell">
       <div class="shell-top">
@@ -1647,6 +1720,17 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
         <div class="shell-crew"><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
         <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
       </div>
+
+
+      <section class="demo-story" id="demo-story" aria-labelledby="demo-story-title">
+        <img class="demo-story-art" src="art/story-crew-800.webp" srcset="art/story-crew-800.webp 800w, art/story-crew.webp 1600w" sizes="(max-width: 900px) 94vw, 1120px" width="800" height="450" loading="lazy" fetchpriority="low" decoding="async" alt="Three crew members work at the tuning console in the amber-lit cabin of First Signal.">
+        <div class="demo-story-copy">
+          <p class="demo-story-kicker">First Signal · Watch begins</p>
+          <h2 id="demo-story-title">The wave is coming across the Deep Sky.</h2>
+          <p>You are the crew on watch at First Signal. The array is quiet, the station is listening, and the Dissonance wave is already moving.</p>
+          <p>Tune the station, play your hand and hold the line. Reach 70 Harmony before Dissonance reaches 9.</p>
+        </div>
+      </section>
 
       <section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">
         <div class="daily-mission-main">
@@ -1776,6 +1860,10 @@ html[data-contrast="high"] .result-best { color: #1F2430 !important; }
           <p class="kicker">Demo complete · Solo win</p>
           <h2 id="result-title" tabindex="-1">You held the line.</h2>
           <p class="result-lead" id="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
+          <figure class="result-story">
+            <img src="art/story-line-held-800.webp" srcset="art/story-line-held-800.webp 800w, art/story-line-held.webp 1600w" sizes="(max-width: 640px) 92vw, 360px" width="800" height="450" loading="lazy" fetchpriority="low" decoding="async" alt="Three crew silhouettes watch from the warm cabin window as First Signal holds a calm cyan ring and the wave breaks into violet mist.">
+            <figcaption>First Signal holds. The wave breaks.</figcaption>
+          </figure>
           <p class="daily-result" id="res-daily">Daily starter mission: Helmsman Watch · PASSED · Days played in a row: 1 · Best streak: 1 day</p>
           <p class="result-best" id="res-best">Personal best: none yet.</p>
           <div class="result-score-row">
