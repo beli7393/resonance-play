@@ -1,0 +1,41 @@
+name: Publish inter-turn story panels
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tmp-publish-art2.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify files
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 -X POST "https://temp.sh/vzJPD/art-pub2.tar.gz" -o /tmp/art-pub2.tar.gz
+          echo "4c61a52dd03fc988b6ec0e096e9c3fd6ca2ed7ae0eeb326f4f6459b0bc000680  /tmp/art-pub2.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/art-pub2.tar.gz -C .
+          printf '%s\n' '2e392c15e953597d58c7cd5e9364150af72ab0198be7410c758b50bc7fe0d034  art/credits.md' '4b4025bc0e78bc5e498cb137e1cbc20721c7739ee5e96746967550ebb6c24acd  art/panel-card-harmony.svg' '91942708cf67e4679baab6887984156644bc53c19adf86f08dd8c07f0c6e56e4  art/panel-crew-listening.svg' 'a65644645f6c229c9c715b8c4ded2bcdb496eb3bc90000fc84ca47c0949d3a2a  art/panel-wave-hull.svg' '903a3f263f65ffe295ec2ecdaa5ad9ed02e611dd9ad8cac9f97c9473e5213dec  play.html' 'f806ed2ff4685bf464258729b32284d83ad930914ef0f30755e124953614cccb  sw.js' 'fe7c4be381e9c9dd048d27af901b16a641d6691fea1ff50b7d3b3e07d6050396  tools/check_site.py' 'f605f91f4ada4e2576ea6759e6a0a69d5a6f148eee57620e6c68a87eca2fbb72  tools/test_check_site.py' > /tmp/expected-art2.sha256
+          sha256sum -c /tmp/expected-art2.sha256
+          git status --short
+      - name: Run site checks
+        run: |
+          python tools/check_site.py
+          python tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/tmp-publish-art2.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Add three inter-turn story panels to the demo"
+          git push origin HEAD:main
