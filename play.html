@@ -175,6 +175,12 @@
 }
 @media (hover: hover) { .shell-restart:hover { background: rgba(255, 255, 255, .14); } }
 .shell-restart:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.shell-mute { display: inline-flex; align-items: center; gap: 6px; }
+.shell-mute .sound-icon { width: 16px; height: 16px; flex: none; }
+.shell-mute .sound-x { display: none; }
+.shell-mute[aria-pressed="false"] { background: rgba(255, 255, 255, .02); color: #C8D3E6; }
+.shell-mute[aria-pressed="false"] .sound-x { display: block; }
+.shell-mute[aria-pressed="false"] .sound-wave { display: none; }
 
 .hud {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .8fr); gap: 18px;
@@ -823,6 +829,9 @@
 }
 .play-footer strong { color: var(--gold); }
 .play-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.play-footer-credit { margin: 10px 0 0; max-width: 74ch; font-size: 12.5px; line-height: 1.5; color: #C8D3E6; }
+.play-footer-credit a { display: inline; min-height: 0; color: var(--mint); text-decoration: underline; }
+.play-footer-credit a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* How to play in 5 minutes: print-and-play starter block */
 .quick5 {
@@ -1030,6 +1039,7 @@
   .shell-crew { flex-basis: 100%; order: 3; font-size: 12px; }
   .crew-tag { font-size: 10.5px; }
   .shell-restart { margin-left: auto; min-height: 44px; padding: 0 11px; font-size: 12px; }
+  .shell-restart.shell-mute { margin-left: 0; gap: 5px; padding: 0 10px; }
   .hud { padding: 11px 13px 13px; gap: 9px; }
   .hud-label { font-size: 11.5px; letter-spacing: .08em; }
   .hud-label span { font-size: 11.5px; }
@@ -1994,6 +2004,10 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
         <div class="shell-round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
         <div class="shell-crew"><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
         <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
+        <button class="shell-restart shell-mute" id="sound-toggle" type="button" aria-pressed="true">
+          <svg class="sound-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path class="sound-wave" d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path class="sound-wave" d="M18 6.9a7.3 7.3 0 0 1 0 10.2"/><path class="sound-x" d="M16 9.5l5 5m0-5l-5 5"/></svg>
+          <span id="sound-toggle-text">Sound on</span>
+        </button>
       </div>
 
 
@@ -2363,7 +2377,8 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
 <footer class="play-footer">
   <div class="wrap">
     <div><strong>Resonance: Base Game</strong> · digital print-and-play. Solo mode: one crew, 70 Harmony, Attune each turn.<br>
-      Guided browser demo with fixed draws; rules and cards match the base game.</div>
+      Guided browser demo with fixed draws; rules and cards match the base game.
+      <p class="play-footer-credit">Sound effects by <a href="https://vinish.dev/free-sound-effects" rel="noopener">vinish.dev (free-sound-effects)</a>, CC BY 4.0: "Room Tone - Ship Corridor (loop)", "UI Click - Soft Tap" and "Transition - Sub Drop". Files are unedited; this page sets only their volume.</p></div>
     <div><a href="index.html">Main page</a> · <a href="order.html">How to order</a> · <a href="learn.html">Learn to play</a> · <a href="preview.html">Look inside</a> · <a href="index.html#tiers">Packs &amp; buy</a> · <a href="index.html#signup">Launch list</a> · <a href="review.html">Review kit</a> · <a href="terms.html">Terms and refunds</a></div>
   </div>
 </footer>
@@ -2975,6 +2990,7 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
 
   function playHand() {
     if (state.phase !== "play") return;
+    Sound.click();
     var t = state.turn;
     var fam = currentFamily();
     var hand = state.hand.slice();
@@ -3114,6 +3130,7 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     var leftover = state.signal;
     var oldD = state.dissonance;
     state.dissonance = Math.min(data.limit, state.dissonance + 1);
+    if (state.dissonance > oldD) Sound.lowTone();
     state.round += 1;
     if (state.round >= currentFamily().turns.length) {
       // The guided line wins on the last turn. Guard for safety.
@@ -3665,6 +3682,102 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     try { return window.localStorage; } catch (e) { return null; }
   }
 
+  // Demo sound (24 December 2026): a calm station loop, a soft card click and
+  // a low tone when Dissonance rises. Nothing loads or plays on page load: the
+  // audio elements are made on the first user tap. The mute choice is
+  // remembered in localStorage.
+  var Sound = (function () {
+    var KEY = "resonance-demo-sound";
+    var pref = "on";
+    var store = safeStorage();
+    var seen = false;
+    var loopEl = null, clickEl = null, lowEl = null;
+    try {
+      var saved = store ? store.getItem(KEY) : null;
+      if (saved === "off" || saved === "on") pref = saved;
+    } catch (e) {}
+    function on() { return pref !== "off"; }
+    function setButton() {
+      var btn = $("sound-toggle");
+      if (!btn) return;
+      var label = $("sound-toggle-text");
+      btn.setAttribute("aria-pressed", on() ? "true" : "false");
+      if (label) label.textContent = on() ? "Sound on" : "Sound off";
+    }
+    function makeAudio(name, file, volume, loop) {
+      var a = document.createElement("audio");
+      a.preload = "auto";
+      a.volume = volume;
+      a.loop = !!loop;
+      a.setAttribute("data-demo-sound", name);
+      var ogg = document.createElement("source");
+      ogg.src = "audio/" + file + ".ogg";
+      ogg.type = "audio/ogg";
+      var mp3 = document.createElement("source");
+      mp3.src = "audio/" + file + ".mp3";
+      mp3.type = "audio/mpeg";
+      a.appendChild(ogg);
+      a.appendChild(mp3);
+      document.body.appendChild(a);
+      return a;
+    }
+    function els() {
+      if (loopEl) return;
+      loopEl = makeAudio("station-loop", "station-loop", 0.35, true);
+      clickEl = makeAudio("card-click", "card-click", 0.5, false);
+      lowEl = makeAudio("dissonance-rise", "dissonance-rise", 0.55, false);
+    }
+    function playEl(el) {
+      if (!el) return;
+      try {
+        el.currentTime = 0;
+        var p = el.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    }
+    function startLoop() {
+      if (!on()) return;
+      els();
+      if (!loopEl) return;
+      try {
+        var p = loopEl.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    }
+    function stopLoop() {
+      if (!loopEl) return;
+      try { loopEl.pause(); } catch (e) {}
+    }
+    function firstGesture(ev) {
+      if (seen) return;
+      var t = ev && ev.target;
+      if (t && t.closest && t.closest("#sound-toggle")) return;
+      seen = true;
+      startLoop();
+    }
+    function toggle() {
+      if (!seen) seen = true;
+      pref = on() ? "off" : "on";
+      try { if (store) store.setItem(KEY, pref); } catch (e) {}
+      setButton();
+      if (on()) startLoop(); else stopLoop();
+    }
+    function init() {
+      setButton();
+      var events = ["pointerdown", "touchstart", "keydown", "click"];
+      for (var i = 0; i < events.length; i++) {
+        document.addEventListener(events[i], firstGesture, { capture: true, passive: true });
+      }
+      var btn = $("sound-toggle");
+      if (btn) btn.addEventListener("click", toggle);
+    }
+    return {
+      init: init,
+      click: function () { if (!on() || !seen) return; els(); playEl(clickEl); },
+      lowTone: function () { if (!on() || !seen) return; els(); playEl(lowEl); }
+    };
+  })();
+
   function currentDateKey() {
     return daily ? daily.dateKeyFromDate(new Date()) : "";
   }
@@ -4087,6 +4200,7 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     dailyTick();
     if (state && state.runDate) renderDailyMission(null);
   }
+  Sound.init();
   applyFamilyCopy();
   resetDemo({ focus: false });
   startDaily();

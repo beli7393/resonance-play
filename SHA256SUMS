@@ -5,7 +5,13 @@ d8cb7be9693f3d4d091adbda632ac7dab785b1a3bf234852f5c14809db47a33f  ./art/panel-em
 21ffb59e5e56c260f206ba8cbf00f5bf579134f1cdcb9ea31bfedba9dd23196b  ./art/panel-listening-array.svg
 a74abee2f88bcc29dbd0f6bbbe6789e08f6031d82baf2c6623102f32a3ee8b3d  ./art/panel-vesper-exterior.svg
 6650d7cab22bfde5f91066a31d0761fa1382151b3faeb75703f11a670d9bd9ba  ./art/panel-wave-approach.svg
-ff8c68594bedb71a5246139ad9e250d38670783e85b2fa0a22eefb6f74750e68  ./play.html
+3f6964d5b422ab496d06d14232ea4cc2871c5c4ecc4c25bcdddfe0982bf23087  ./play.html
 b1a463c7f94d84263c7c475861e802146c3803324f11af58408481ff2c24b551  ./shops.html
-6db3296ad483b76ff94bdcfaf322db72436a03e80fc0c060077b81532aedecb0  ./sw.js
-872ca6536eeb891e047939628e6b66301c1f317e234f7654d41938af0a980fb9  ./tools/check_site.py
+b8865f88855c2a8e3fa280daf4f957967750c3ba40c297e0b3d8206ec6229383  ./sw.js
+ca9f96a5416692a08c06e07277c38fd4083afaaaaeb90027fb639f4b40f3d394  ./tools/check_site.py
+a9e89648d191878f887d31d478281694eda58334875c7f0dda8c4fa7d2ce1a8a  ./audio/station-loop.ogg
+43b9acc3d63302d87f83542b6aa77db02574282a6dc9da6febb3ac29143468a1  ./audio/station-loop.mp3
+fc14553151a9b88233be4212091c0bafa2fefeca17c9f9cfb5d594ad40a19a84  ./audio/card-click.ogg
+ab163bc3b5ede6a3934c98bda52242b445b116f44f2f33b4939f8060fa61133f  ./audio/card-click.mp3
+b56f9d65cbc083043df9ddd02c3ddb8aeb7599caeda6c6144315eec804a447e7  ./audio/dissonance-rise.ogg
+ddd8a44c7a88526f8b203e10ecb989557eca1826acc392b2265503c38cbe2889  ./audio/dissonance-rise.mp3
