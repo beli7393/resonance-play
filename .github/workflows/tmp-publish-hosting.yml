@@ -21,16 +21,18 @@ jobs:
           import hashlib
           p = Path("HOSTING.md")
           lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
-          new = "**Offline demo and home screen app (23 December 2026, cache v17 24 December 2026):** `public/sw.js` is now a local service worker for the free demo only. Cache `resonance-offline-v17` holds 30 files: `play.html`, `site.css`, `daily.js`, `a11y.js`, `analytics.js`, `play-order.js`, `manifest.webmanifest`, both site fonts, `icon-192.png`, `icon-512.png`, the four 240w demo card images, the four small WebP story art copies the demo loads (`art/web-01-first-signal-card.webp`, `art/web-02-deep-sky-960.webp`, `art/web-03-crew-deck-960.webp`, `art/web-04-ring-damage-960.webp`; 134 KB in total, was 704 KB of JPEG) and eleven code-drawn SVG story panels (`art/panel-vesper-station.svg`, `art/panel-first-signal.svg`, `art/panel-dissonance-wave.svg`, `art/panel-station-table.svg`, `art/panel-crew-listening.svg`, `art/panel-wave-hull.svg`, `art/panel-card-harmony.svg`, `art/panel-vesper-exterior.svg`, `art/panel-empty-sky.svg`, `art/panel-crew-silhouette.svg`, `art/panel-harmony-moment.svg`; each panel is under 13 KB and has no filters or text). The other three code-drawn panels (`art/panel-shop-header.svg`, `art/panel-listening-array.svg`, `art/panel-wave-approach.svg`) sit on `shops.html` only and are not cached. Requests outside that list (paid files, PDFs, other pages) go straight to the network and are never cached or served from the cache. Network-first, then cache; old caches are deleted on activate. `play.html` registers it after load behind a `serviceWorker` check and still plays when the worker is missing or blocked; `index.html` no longer registers it. New `public/manifest.webmanifest` is linked from every page with `start_url` `play.html`, icons `resonance-share-1200x630.jpg` (1200x630), `resonance-itch-cover-630x500.jpg` (630x500), `icon-192.png` and `icon-512.png`."
           n = 0
           for i, l in enumerate(lines):
               if l.startswith("**Offline demo and home screen app ("):
-                  lines[i] = new + "\n"
+                  new = l.replace("cache v14 24 December 2026", "cache v17 24 December 2026")
+                  new = new.replace("Cache `resonance-offline-v14` holds `play.html`,", "Cache `resonance-offline-v17` holds 30 files: `play.html`,")
+                  new = new.replace("the four 240w demo card images and the four small WebP story art copies the demo loads (`art/web-01-first-signal-card.webp`, `art/web-02-deep-sky-960.webp`, `art/web-03-crew-deck-960.webp`, `art/web-04-ring-damage-960.webp`; 134 KB in total, was 704 KB of JPEG).", "the four 240w demo card images, the four small WebP story art copies the demo loads (`art/web-01-first-signal-card.webp`, `art/web-02-deep-sky-960.webp`, `art/web-03-crew-deck-960.webp`, `art/web-04-ring-damage-960.webp`; 134 KB in total, was 704 KB of JPEG) and eleven code-drawn SVG story panels (`art/panel-vesper-station.svg`, `art/panel-first-signal.svg`, `art/panel-dissonance-wave.svg`, `art/panel-station-table.svg`, `art/panel-crew-listening.svg`, `art/panel-wave-hull.svg`, `art/panel-card-harmony.svg`, `art/panel-vesper-exterior.svg`, `art/panel-empty-sky.svg`, `art/panel-crew-silhouette.svg`, `art/panel-harmony-moment.svg`; each panel is under 13 KB and has no filters or text). The other three code-drawn panels (`art/panel-shop-header.svg`, `art/panel-listening-array.svg`, `art/panel-wave-approach.svg`) sit on `shops.html` only and are not cached.")
+                  lines[i] = new
                   n += 1
           assert n == 1, n
           data = "".join(lines).encode("utf-8")
           h = hashlib.sha256(data).hexdigest()
-          assert h == "7c46be5aefcaf7c6ceae12623c2f995ef66d6134abe988155c243959d66c5d1c", h
+          assert h == "87fffe1e7d19ae89da959826bef35634ee12a2ce839d402801024262f908d141", h
           p.write_bytes(data)
           print("HOSTING.md updated", len(data), h)
           PY
