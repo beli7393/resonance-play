@@ -1451,6 +1451,181 @@ html[data-contrast="high"] .demo-story p { color: #fff !important; }
 html[data-contrast="high"] .demo-story-kicker { color: #FFE066 !important; }
 html[data-contrast="high"] .play-fan .pf-card { background: #fff !important; }
 html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4px 4px 0 #000; }
+
+/* First turn guide, turn feedback and change highlights (24 December 2026). */
+.hud-stat { padding: 5px 7px; margin: -5px -7px; border-radius: 12px; transition: background .3s ease, box-shadow .3s ease; }
+.hud-harmony { --flash: 242, 184, 75; }
+.hud-dissonance { --flash: 255, 143, 176; }
+.hud-signal { --flash: 99, 230, 210; }
+.hud-stat.is-changed { background: rgba(var(--flash), .16); box-shadow: inset 0 0 0 1.5px rgba(var(--flash), .82), 0 0 20px -6px rgba(var(--flash), .7); }
+.hud-delta {
+  display: inline-block; margin-left: 4px; padding: 2px 6px; border-radius: 999px;
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 10.5px; line-height: 1.2;
+  letter-spacing: -.01em; background: var(--flash, var(--gold)); color: var(--ink);
+  opacity: 0; transform: translateY(4px); transition: opacity .25s ease, transform .25s ease;
+}
+.hud-stat.is-changed .hud-delta { opacity: 1; transform: translateY(0); }
+.hud-dissonance .hud-delta { color: #4A0D1F; }
+
+.first-turn-guide {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin: 0 0 12px; padding: 10px 13px 11px;
+  border: 2px solid var(--ink); border-radius: 16px;
+  background:
+    radial-gradient(70% 130% at 100% 0%, rgba(242, 184, 75, .26), transparent 62%),
+    radial-gradient(55% 120% at 0% 100%, rgba(99, 230, 210, .18), transparent 66%),
+    #0B1428;
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--gold), 0 14px 26px -20px rgba(7, 13, 29, .7);
+}
+.first-turn-guide[hidden] { display: none; }
+.first-turn-guide::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--mint), var(--gold));
+}
+.guide-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; margin: -3px 0 2px; }
+.guide-kicker {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; margin: 0;
+  font-family: "Unbounded", sans-serif; font-size: 10px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; line-height: 1.35; color: var(--gold);
+}
+.guide-kicker::before {
+  content: ""; align-self: center; width: 7px; height: 7px; flex: none; border-radius: 50%;
+  background: var(--mint); box-shadow: 0 0 10px var(--mint);
+}
+.guide-count {
+  font-family: "Instrument Sans", sans-serif; font-weight: 700; letter-spacing: .04em;
+  text-transform: none; color: #BFE9E2; font-size: 11px;
+}
+.guide-dismiss {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 44px; min-width: 44px; margin: -6px -4px -6px 0; padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px;
+  background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer;
+  font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 12px; line-height: 1;
+}
+.guide-dismiss span { font-size: 16px; line-height: 1; }
+.guide-dismiss:hover { background: rgba(255, 255, 255, .18); }
+.guide-dismiss:focus-visible, .guide-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.guide-body { display: flex; align-items: flex-start; gap: 10px; }
+.guide-num {
+  flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--gold); color: var(--ink);
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 12px; line-height: 1;
+  box-shadow: 0 0 0 3px rgba(242, 184, 75, .25), 0 3px 0 rgba(0, 0, 0, .25);
+}
+.guide-copy { min-width: 0; }
+.guide-copy h3 {
+  margin: 2px 0 3px; font-family: "Unbounded", sans-serif; font-weight: 800;
+  font-size: 15px; line-height: 1.16; letter-spacing: -.02em; color: #fff;
+}
+.guide-copy p { margin: 0; font-size: 13px; line-height: 1.42; color: #DCE4F5; }
+.guide-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; }
+.guide-dots { display: inline-flex; align-items: center; gap: 5px; }
+.guide-dots i { width: 18px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, .22); transition: background .2s ease, width .2s ease; }
+.guide-dots i.is-done { background: var(--gold); }
+.guide-dots i.is-on { width: 28px; background: var(--mint); box-shadow: 0 0 10px rgba(99, 230, 210, .55); }
+.guide-actions { display: inline-flex; align-items: center; gap: 7px; }
+.guide-btn {
+  min-height: 44px; min-width: 64px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 13px; line-height: 1;
+  transition: background .16s ease, color .16s ease, transform .16s ease, border-color .16s ease;
+}
+.guide-btn[hidden] { display: none; }
+.guide-back { border: 1px solid rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .06); color: #fff; }
+.guide-back:hover { background: rgba(255, 255, 255, .16); }
+.guide-next { border: 2px solid var(--gold); background: var(--gold); color: var(--ink); box-shadow: 3px 3px 0 var(--teal-d); }
+.guide-next:hover { background: var(--mint); border-color: var(--mint); transform: translateY(-1px); }
+
+.turn-feedback {
+  margin: 0 0 12px; padding: 9px 11px 10px; border-radius: 13px;
+  border: 1.5px solid var(--ink); border-left: 6px solid var(--gold);
+  background: linear-gradient(180deg, #FFFDF6 0%, #FFF6E2 100%);
+  box-shadow: 3px 3px 0 rgba(7, 13, 29, .14);
+}
+.turn-feedback[hidden] { display: none; }
+.turn-feedback.is-pop { animation: tf-pop .34s ease both; }
+@keyframes tf-pop { from { transform: translateY(-4px); opacity: .55; } to { transform: translateY(0); opacity: 1; } }
+.tf-changes { display: flex; flex-wrap: wrap; gap: 5px; }
+.tf-chip {
+  display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+  font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 10.5px; line-height: 1.25;
+  letter-spacing: -.01em; background: var(--paper-3); color: var(--ink);
+}
+.tf-harmony { background: var(--gold); color: var(--ink); }
+.tf-signal { background: var(--mint); color: var(--ink); }
+.tf-dissonance { background: #FF8FB0; color: #4A0D1F; }
+.tf-bought { background: var(--ink); color: var(--gold); }
+.tf-new { background: var(--teal); color: #fff; }
+.tf-attune { background: var(--violet); color: #fff; }
+.tf-hand { background: var(--paper-3); color: var(--ink); }
+.tf-why { margin: 6px 0 0; font-size: 12.5px; line-height: 1.42; color: #3E4A60; }
+.tf-why strong { color: var(--ink); }
+.tf-why[hidden] { display: none; }
+
+.card.is-new {
+  border-color: var(--teal);
+  background: linear-gradient(180deg, #F4FFFC 0%, #E7FBF6 100%);
+  box-shadow: 0 0 0 3px rgba(99, 230, 210, .45), 3px 3px 0 var(--ink), 0 0 22px -2px rgba(99, 230, 210, .65);
+  animation: card-new-glow 1.5s ease-in-out 2;
+}
+@keyframes card-new-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(99, 230, 210, .45), 3px 3px 0 var(--ink), 0 0 22px -2px rgba(99, 230, 210, .65); }
+  50% { box-shadow: 0 0 0 5px rgba(242, 184, 75, .55), 3px 3px 0 var(--ink), 0 0 26px 0 rgba(242, 184, 75, .6); }
+}
+.zone-chip.is-fresh { background: var(--mint); color: var(--ink); box-shadow: 0 0 14px rgba(99, 230, 210, .5); }
+
+@media (max-width: 640px) {
+  .attune-panel.is-locked .attune-grid { display: none; }
+  .hud-stat { padding: 4px 5px; margin: -4px -5px; }
+  .hud-delta { font-size: 10px; padding: 2px 5px; margin-left: 2px; }
+  .first-turn-guide { padding: 8px 10px 9px; border-radius: 14px; box-shadow: 3px 3px 0 var(--gold), 0 12px 22px -18px rgba(7, 13, 29, .7); }
+  .guide-body { gap: 8px; }
+  .guide-num { width: 24px; height: 24px; font-size: 11.5px; }
+  .guide-copy h3 { font-size: 14px; }
+  .guide-copy p { font-size: 12.5px; line-height: 1.38; }
+  .guide-dots i { width: 14px; }
+  .guide-dots i.is-on { width: 22px; }
+  .guide-btn { min-width: 58px; padding: 0 12px; font-size: 12.5px; }
+  .turn-feedback { padding: 8px 9px 9px; margin-bottom: 10px; }
+  .tf-chip { font-size: 10px; padding: 3px 7px; }
+  .tf-why { font-size: 12.5px; line-height: 1.38; }
+  .card.is-new { box-shadow: 0 0 0 3px rgba(99, 230, 210, .45), 2px 2px 0 var(--ink), 0 0 18px -4px rgba(99, 230, 210, .6); }
+}
+@media (max-width: 380px) {
+  .guide-copy h3 { font-size: 13.5px; }
+  .guide-copy p { font-size: 12.5px; }
+  .guide-dismiss { padding: 0 6px; font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turn-feedback.is-pop, .card.is-new { animation: none !important; }
+  .hud-stat, .hud-delta, .guide-dots i, .guide-btn { transition: none !important; }
+}
+html[data-reduce-motion="true"] .turn-feedback.is-pop,
+html[data-reduce-motion="true"] .card.is-new { animation: none !important; }
+html[data-reduce-motion="true"] .hud-stat,
+html[data-reduce-motion="true"] .hud-delta,
+html[data-reduce-motion="true"] .guide-dots i,
+html[data-reduce-motion="true"] .guide-btn { transition: none !important; }
+html[data-contrast="high"] .first-turn-guide { background: #000 !important; border-color: #fff !important; box-shadow: 4px 4px 0 #FFE066 !important; }
+html[data-contrast="high"] .guide-kicker { color: #FFE066 !important; }
+html[data-contrast="high"] .guide-count,
+html[data-contrast="high"] .guide-copy h3,
+html[data-contrast="high"] .guide-copy p { color: #fff !important; }
+html[data-contrast="high"] .guide-num { background: #FFE066 !important; color: #000 !important; border: 1px solid #000 !important; }
+html[data-contrast="high"] .guide-dismiss,
+html[data-contrast="high"] .guide-back { background: #000 !important; color: #fff !important; border: 2px solid #fff !important; }
+html[data-contrast="high"] .guide-next { background: #FFE066 !important; color: #000 !important; border-color: #FFE066 !important; box-shadow: none !important; }
+html[data-contrast="high"] .guide-dots i { background: #fff !important; }
+html[data-contrast="high"] .guide-dots i.is-on { background: #FFE066 !important; }
+html[data-contrast="high"] .turn-feedback { background: #fff !important; border-color: #000 !important; box-shadow: none !important; }
+html[data-contrast="high"] .tf-chip { background: #000 !important; color: #FFE066 !important; border: 1px solid #FFE066 !important; }
+html[data-contrast="high"] .tf-why,
+html[data-contrast="high"] .tf-why strong { color: #000 !important; }
+html[data-contrast="high"] .card.is-new { background: #fff !important; border-color: #000 !important; box-shadow: 0 0 0 4px #FFE066 !important; animation: none !important; }
+html[data-contrast="high"] .zone-chip.is-fresh { background: #FFE066 !important; color: #000 !important; box-shadow: none !important; }
+html[data-contrast="high"] .hud-stat.is-changed { background: #000 !important; box-shadow: inset 0 0 0 2px #FFE066 !important; }
+html[data-contrast="high"] .hud-delta { background: #FFE066 !important; color: #000 !important; }
 </style>
 <script src="daily.js" defer></script>
 <script src="a11y.js"></script>
@@ -1825,17 +2000,17 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
       <div class="hud" role="group" aria-label="Game status">
         <div class="hud-stat hud-harmony">
           <div class="hud-label">Harmony <span>goal 70</span></div>
-          <div class="hud-value"><strong id="hud-harmony">0</strong><em>/ 70</em></div>
+          <div class="hud-value"><strong id="hud-harmony">0</strong><em>/ 70</em><span class="hud-delta" id="hud-harmony-delta" aria-hidden="true"></span></div>
           <div class="meter" id="harmony-meter" role="progressbar" aria-label="Harmony" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0"><i id="harmony-fill"></i></div>
         </div>
         <div class="hud-stat hud-dissonance" id="hud-dissonance-box">
           <div class="hud-label">Dissonance <span>limit 9</span></div>
-          <div class="hud-value"><strong id="hud-dissonance">0</strong><em>/ 9</em></div>
+          <div class="hud-value"><strong id="hud-dissonance">0</strong><em>/ 9</em><span class="hud-delta" id="hud-dissonance-delta" aria-hidden="true"></span></div>
           <div class="pips" id="dissonance-pips" role="progressbar" aria-label="Dissonance" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="hud-stat hud-signal">
           <div class="hud-label">Signal <span>this turn</span></div>
-          <div class="hud-value"><strong id="hud-signal">0</strong></div>
+          <div class="hud-value"><strong id="hud-signal">0</strong><span class="hud-delta" id="hud-signal-delta" aria-hidden="true"></span></div>
           <p class="hud-note">Earn it, then spend it at the Array.</p>
         </div>
       </div>
@@ -1856,6 +2031,33 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
               <p class="phase-desc" id="phase-desc">Read your hand and the Array. Then choose Attune Signal or Attune Harmony.</p>
             </div>
           </div>
+
+          <div class="turn-feedback" id="turn-feedback" role="status" aria-live="polite" hidden>
+            <div class="tf-changes" id="tf-changes"></div>
+            <p class="tf-why" id="tf-why"><strong>Why:</strong> <span id="tf-why-text"></span></p>
+          </div>
+
+          <section class="first-turn-guide" id="first-turn-guide" aria-labelledby="guide-title">
+            <div class="guide-top">
+              <p class="guide-kicker">First turn guide <span class="guide-count" id="guide-count">1 of 4</span></p>
+              <button class="guide-dismiss" id="guide-dismiss" type="button" aria-label="Dismiss the first turn guide"><span aria-hidden="true">×</span> Dismiss</button>
+            </div>
+            <div class="guide-body">
+              <span class="guide-num" id="guide-num" aria-hidden="true">1</span>
+              <div class="guide-copy">
+                <h3 id="guide-title">Play a card</h3>
+                <p id="guide-text">Pick Attune, then press Play hand. Your first card gives +1 Signal or +1 Harmony, and the card log shows why.</p>
+              </div>
+            </div>
+            <div class="guide-foot">
+              <div class="guide-dots" id="guide-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+              <div class="guide-actions">
+                <button class="guide-btn guide-back" id="guide-back" type="button" hidden disabled>Back</button>
+                <button class="guide-btn guide-next" id="guide-next" type="button">Next</button>
+              </div>
+            </div>
+            <p class="sr-only" id="guide-live" role="status" aria-live="polite"></p>
+          </section>
 
           <section class="turn-story" id="turn-story" hidden aria-live="polite" aria-labelledby="turn-story-title">
             <figure class="turn-story-frame">
@@ -2148,6 +2350,25 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
   var dailyTimer = null;
   var familyKey = "crew";
   var state = {};
+  var GUIDE_STEPS = [
+    {
+      title: "Play a card",
+      text: "Pick Attune, then press Play hand. Your first card gives +1 Signal or +1 Harmony, and the card log shows why."
+    },
+    {
+      title: "Place a Signal",
+      text: "After Play hand, your Signal pays for the glowing station card in the Array. Press the gold Buy button to place it."
+    },
+    {
+      title: "Watch the station answer",
+      text: "Buying sends the card to your discard pile and a new station card fills its slot. Watch the highlight and the Why line to see what changed."
+    },
+    {
+      title: "End your turn",
+      text: "Ending the round moves Dissonance up 1 and deals 4 new cards. Unspent Signal is lost. Reach 70 Harmony before Dissonance reaches 9."
+    }
+  ];
+  var hudFlashTimers = {};
 
   function currentFamily() { return data.families[familyKey]; }
   function card(code) { return data.cards[code]; }
@@ -2207,6 +2428,7 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
     var art = el("article", "card card--" + c.band.toLowerCase());
     if (opts.target) art.classList.add("is-target");
     if (opts.dim) art.classList.add("is-dim");
+    if (opts.fresh) art.classList.add("is-new");
     var head = el("div", "card-head");
     head.appendChild(el("span", "card-band", BAND[c.band]));
     var cost = el("span", "card-cost" + (c.cost === null || c.cost === undefined ? " is-free" : ""));
@@ -2326,6 +2548,8 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
       renderLog();
     }
     renderArray();
+    renderFeedback();
+    renderGuide();
   }
 
   function renderAttuneButtons() {
@@ -2377,19 +2601,26 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
     var wrap = $("array-cards");
     wrap.innerHTML = "";
     var targetSlot = state.turn && state.turn.buy ? state.turn.buy.slot : -1;
+    var freshSlot = state.freshSlot;
     for (var i = 0; i < state.array.length; i++) {
       var isTarget = i === targetSlot;
       var dim = state.phase === "buy" && !isTarget;
-      wrap.appendChild(cardNode(state.array[i], { target: isTarget, dim: dim }));
+      var fresh = freshSlot === i && !isTarget && state.array[i] && state.array[i] === state.freshCode;
+      wrap.appendChild(cardNode(state.array[i], { target: isTarget, dim: dim, fresh: fresh }));
     }
     var chip = $("array-chip");
     if (targetSlot >= 0 && state.array[targetSlot]) {
       var tc = card(state.array[targetSlot]);
       chip.textContent = "Guided buy: " + tc.name + " (" + tc.cost + " Signal)";
       chip.classList.add("is-target");
+      chip.classList.remove("is-fresh");
+    } else if (freshSlot >= 0 && state.array[freshSlot] && state.array[freshSlot] === state.freshCode) {
+      chip.textContent = "New station: " + card(state.array[freshSlot]).name;
+      chip.classList.add("is-fresh");
+      chip.classList.remove("is-target");
     } else {
       chip.textContent = "4 face-up station cards";
-      chip.classList.remove("is-target");
+      chip.classList.remove("is-target", "is-fresh");
     }
   }
 
@@ -2429,6 +2660,161 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
       list.appendChild(li);
     }
     $("log-total").textContent = "This turn: +" + totHar + " Harmony · +" + totSig + " Signal";
+  }
+
+  function renderGuide() {
+    var box = $("first-turn-guide");
+    if (!box) return;
+    if (state.guideDismissed || state.phase === "result") { box.hidden = true; return; }
+    var total = GUIDE_STEPS.length;
+    var idx = Math.max(0, Math.min(total - 1, state.guideStep || 0));
+    var step = GUIDE_STEPS[idx];
+    $("guide-num").textContent = String(idx + 1);
+    $("guide-title").textContent = step.title;
+    $("guide-text").textContent = step.text;
+    $("guide-count").textContent = (idx + 1) + " of " + total;
+    var dots = $("guide-dots").querySelectorAll("i");
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle("is-on", i === idx);
+      dots[i].classList.toggle("is-done", i < idx);
+    }
+    var back = $("guide-back");
+    if (back) { back.hidden = idx === 0; back.disabled = idx === 0; }
+    var next = $("guide-next");
+    if (next) next.textContent = idx === total - 1 ? "Done" : "Next";
+    box.hidden = false;
+  }
+
+  function setGuideStep(idx, speak) {
+    var total = GUIDE_STEPS.length;
+    idx = Math.max(0, Math.min(total - 1, idx));
+    state.guideStep = idx;
+    renderGuide();
+    if (speak) {
+      var live = $("guide-live");
+      if (live) live.textContent = "Step " + (idx + 1) + " of " + total + ". " + GUIDE_STEPS[idx].title + ". " + GUIDE_STEPS[idx].text;
+    }
+  }
+
+  function advanceGuide(idx) {
+    if (state.guideDismissed) return;
+    if ((state.guideStep || 0) < idx) setGuideStep(idx, false);
+  }
+
+  function dismissGuide() {
+    state.guideDismissed = true;
+    var box = $("first-turn-guide");
+    if (box) box.hidden = true;
+    var live = $("guide-live");
+    if (live) live.textContent = "First turn guide hidden.";
+    var target = null;
+    if (state.phase === "play") target = $("play-btn");
+    else if (state.phase === "buy") target = $("buy-btn");
+    else if (state.turn) target = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
+    if (target && target.focus) target.focus({ preventScroll: true });
+  }
+
+  function setFeedback(changes, why) {
+    state.feedback = (changes && changes.length) ? { changes: changes, why: why || "" } : null;
+    renderFeedback();
+  }
+
+  function renderFeedback() {
+    var box = $("turn-feedback");
+    var chips = $("tf-changes");
+    var whyRow = $("tf-why");
+    var whyText = $("tf-why-text");
+    if (!box || !chips || !whyRow || !whyText) return;
+    var fb = state.feedback;
+    if (!fb || state.phase === "result") {
+      box.hidden = true;
+      chips.innerHTML = "";
+      whyText.textContent = "";
+      return;
+    }
+    chips.innerHTML = "";
+    for (var i = 0; i < fb.changes.length; i++) {
+      var c = fb.changes[i];
+      chips.appendChild(el("span", "tf-chip tf-" + c.kind, c.text));
+    }
+    whyRow.hidden = !fb.why;
+    whyText.textContent = fb.why || "";
+    box.hidden = false;
+    box.classList.remove("is-pop");
+    void box.offsetWidth;
+    box.classList.add("is-pop");
+  }
+
+  function flashStat(key, delta) {
+    if (!delta) return;
+    var box = key === "harmony" ? document.querySelector(".hud-harmony") : key === "dissonance" ? $("hud-dissonance-box") : document.querySelector(".hud-signal");
+    var badge = $(key === "harmony" ? "hud-harmony-delta" : key === "dissonance" ? "hud-dissonance-delta" : "hud-signal-delta");
+    if (!box || !badge) return;
+    badge.textContent = (delta > 0 ? "+" : "−") + Math.abs(delta);
+    box.classList.remove("is-changed");
+    void box.offsetWidth;
+    box.classList.add("is-changed");
+    if (hudFlashTimers[key]) clearTimeout(hudFlashTimers[key]);
+    hudFlashTimers[key] = setTimeout(function () { box.classList.remove("is-changed"); }, 1900);
+  }
+
+  function clearHudFlash() {
+    var keys = ["harmony", "dissonance", "signal"];
+    for (var i = 0; i < keys.length; i++) {
+      if (hudFlashTimers[keys[i]]) { clearTimeout(hudFlashTimers[keys[i]]); hudFlashTimers[keys[i]] = null; }
+    }
+    var boxes = document.querySelectorAll(".hud-stat");
+    for (var b = 0; b < boxes.length; b++) boxes[b].classList.remove("is-changed");
+  }
+
+  function handFeedback(events) {
+    var fam = currentFamily();
+    var baseHar = 0, baseSig = 0, resHar = 0, resCards = 0, chainHar = 0, chainSig = 0, chainDraw = 0, chainDamp = 0;
+    var attSig = 0, attHar = 0, abSig = 0, abHar = 0, abUsed = false;
+    var totalHar = 0, totalSig = 0;
+    for (var i = 0; i < events.length; i++) {
+      var e = events[i];
+      var c = card(e.code);
+      totalHar += e.har; totalSig += e.sig;
+      baseHar += c.har; baseSig += c.sig;
+      if (e.chained) {
+        resCards += 1; resHar += 1;
+        chainHar += c.char; chainSig += c.csig; chainDraw += c.cdraw; chainDamp += c.cdamp;
+      }
+      if (i === 0) {
+        if (state.attune === "signal") attSig += 1; else attHar += 1;
+      }
+      if (!abUsed && c.band === fam.ability_band) {
+        abUsed = true;
+        if (fam.ability_gain === "Signal") abSig += 1; else abHar += 1;
+      }
+    }
+    var parts = [];
+    var baseParts = [];
+    if (baseHar) baseParts.push("+" + baseHar + " Harmony");
+    if (baseSig) baseParts.push("+" + baseSig + " Signal");
+    if (baseParts.length) parts.push("Cards " + baseParts.join(", "));
+    if (resHar) parts.push("Resonance +" + resHar + " Harmony (" + resCards + (resCards === 1 ? " matched card" : " matched cards") + ")");
+    var chainParts = [];
+    if (chainHar) chainParts.push("+" + chainHar + " Harmony");
+    if (chainSig) chainParts.push("+" + chainSig + " Signal");
+    if (chainDraw) chainParts.push("draw " + chainDraw);
+    if (chainDamp) chainParts.push("Dissonance back " + chainDamp);
+    if (chainParts.length) parts.push("Chain " + chainParts.join(", "));
+    if (attSig) parts.push("Attune +1 Signal");
+    if (attHar) parts.push("Attune +1 Harmony");
+    if (abSig) parts.push(fam.crew_ability_name + " +1 Signal");
+    if (abHar) parts.push(fam.crew_ability_name + " +1 Harmony");
+    var chips = [];
+    if (totalHar) chips.push({ kind: "harmony", text: "+" + totalHar + " Harmony" });
+    if (totalSig) chips.push({ kind: "signal", text: "+" + totalSig + " Signal" });
+    chips.push({ kind: "hand", text: events.length + (events.length === 1 ? " card played" : " cards played") });
+    return {
+      chips: chips,
+      why: parts.length ? parts.join(" · ") : "The cards gave no Harmony or Signal this turn",
+      totalHar: totalHar,
+      totalSig: totalSig
+    };
   }
 
   function startRound() {
@@ -2508,12 +2894,18 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
     }
     state.attune = choice;
     state.phase = "play";
+    state.freshSlot = -1;
+    state.freshCode = null;
     var label = attuneLabel(choice);
-    setCoach("Attuned to " + label + ". The first card you play this turn gives +1 " + label + ". Attune does not trigger Resonance or Chain.", "good");
+    setCoach("", "");
+    setFeedback(
+      [{ kind: "attune", text: "Attuned to " + label }],
+      "Attune " + label + ": your first card this turn gives +1 " + label + ". Attune does not trigger Resonance or Chain."
+    );
     renderAll();
     announce("Attuned to " + label + ". Play your hand.");
     $("play-btn").focus({ preventScroll: true });
-    if (isSmallPhone()) {
+    if (isPhone()) {
       revealPhaseTop();
       var pr = $("play-btn").getBoundingClientRect();
       if (pr.bottom > window.innerHeight - 6) {
@@ -2623,6 +3015,11 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
     renderAll();
     $("array-cards").querySelectorAll(".card").forEach(function (n) { n.classList.toggle("is-bought", false); });
     renderArray();
+    var handFb = handFeedback(events);
+    setFeedback(handFb.chips, handFb.why + ".");
+    flashStat("harmony", handFb.totalHar);
+    flashStat("signal", handFb.totalSig);
+    advanceGuide(1);
     var brief = "Hand played: +" + events.reduce(function (a, e) { return a + e.har; }, 0) + " Harmony, +" + signal + " Signal.";
     var tBuy = t.buy ? card(state.array[t.buy.slot]) : null;
     if (tBuy) brief += " Buy " + tBuy.name + " for " + tBuy.cost + " Signal.";
@@ -2630,8 +3027,12 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
     var buyBtn = $("buy-btn");
     if (buyBtn) {
       buyBtn.focus({ preventScroll: true });
-      revealAction(buyBtn);
-      snapHandHeadingAway();
+      if (isPhone()) {
+        revealPhaseTop();
+      } else {
+        revealAction(buyBtn);
+        snapHandHeadingAway();
+      }
     }
   }
 
@@ -2640,17 +3041,24 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
     var t = state.turn;
     var boughtName = "";
     var spent = 0;
+    var boughtSlot = -1;
+    var newCode = null;
+    var sigBefore = state.signal;
+    var endedRound = state.round;
     if (t.buy) {
       var c = card(state.array[t.buy.slot]);
       if (!c || c.cost > state.signal) return;
       boughtName = c.name;
       spent = c.cost;
+      boughtSlot = t.buy.slot;
       state.signal -= spent;
       state.bought += 1;
       // Bought card goes to the discard pile; the empty Array slot refills.
       if (state.refills.length) state.array[t.buy.slot] = state.refills.shift();
       else state.array[t.buy.slot] = null;
+      if (state.array[t.buy.slot]) newCode = state.array[t.buy.slot];
     }
+    var leftover = state.signal;
     var oldD = state.dissonance;
     state.dissonance = Math.min(data.limit, state.dissonance + 1);
     state.round += 1;
@@ -2660,19 +3068,35 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
       finishDemo();
       return;
     }
+    state.freshSlot = newCode ? boughtSlot : -1;
+    state.freshCode = newCode;
     startRound();
     renderAll();
-    var note = "Round " + (state.round) + " done: ";
-    if (boughtName) note += boughtName + " went to your discard pile for " + spent + " Signal. ";
-    note += "Dissonance moved from " + oldD + " to " + state.dissonance + ".";
-    setCoach(note, "");
+    var chips = [];
+    if (boughtName) chips.push({ kind: "bought", text: "Bought " + boughtName + " (" + spent + " Signal)" });
+    chips.push({ kind: "dissonance", text: "Dissonance " + oldD + " to " + state.dissonance });
+    if (newCode) chips.push({ kind: "new", text: "New station: " + card(newCode).name });
+    var why = boughtName
+      ? "Bought cards go to your discard pile, and the empty Array slot refills from the station deck."
+      : "No station card was bought this round.";
+    why += " Dissonance moves up 1 at the end of every round.";
+    if (leftover > 0) why += " " + leftover + " unspent Signal was lost.";
+    setFeedback(chips, why);
+    setCoach("", "");
+    flashStat("dissonance", 1);
+    if (sigBefore) flashStat("signal", -sigBefore);
+    advanceGuide(endedRound === 0 ? 2 : 3);
     announce("Round " + (state.round + 1) + ". Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". " + state.turn.tip);
     var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
     if (recommended) {
       recommended.focus({ preventScroll: true });
-      if (isSmallPhone()) revealPhaseTop();
+      if (isPhone()) revealPhaseTop();
       else revealAction(recommended);
     }
+  }
+
+  function isPhone() {
+    return window.matchMedia ? window.matchMedia("(max-width: 640px)").matches : window.innerWidth <= 640;
   }
 
   function isSmallPhone() {
@@ -3223,6 +3647,9 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
 
   function finishDemo() {
     state.phase = "result";
+    state.feedback = null;
+    clearHudFlash();
+    renderFeedback();
     var shell = document.querySelector(".demo-shell");
     if (shell) shell.classList.add("is-result");
     var fam = currentFamily();
@@ -3349,7 +3776,12 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
       initialHand: [],
       drawQueue: [],
       runDate: currentDateKey(),
-      win: null
+      win: null,
+      guideStep: 0,
+      guideDismissed: false,
+      freshSlot: -1,
+      freshCode: null,
+      feedback: null
     };
     // Reset the demo signup note if the form exists.
     var note = $("demo-signup-note");
@@ -3360,6 +3792,7 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
     var form = $("demo-signup-form");
     if (form) form.reset();
     setCoach("", "");
+    clearHudFlash();
     startRound();
     renderAll();
     renderDailyMission(null);
@@ -3409,13 +3842,20 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
   $("buy-btn").addEventListener("click", buyAndEndRound);
   $("restart-top").addEventListener("click", function () { resetDemo({ focus: true }); });
   $("replay-btn").addEventListener("click", function () { resetDemo({ focus: true }); });
+  $("guide-next").addEventListener("click", function () {
+    if ((state.guideStep || 0) >= GUIDE_STEPS.length - 1) dismissGuide();
+    else setGuideStep((state.guideStep || 0) + 1, true);
+  });
+  $("guide-back").addEventListener("click", function () { setGuideStep((state.guideStep || 0) - 1, true); });
+  $("guide-dismiss").addEventListener("click", dismissGuide);
   var gameLinks = document.querySelectorAll('a[href="#game"]');
   for (var gl = 0; gl < gameLinks.length; gl++) {
     gameLinks[gl].addEventListener("click", function (ev) {
       var firstControl = $("pick-crew");
       if (!firstControl) return;
       ev.preventDefault();
-      if (isSmallPhone()) revealPhaseTop();
+      var freshGuide = !state.guideDismissed && state.round === 0 && state.phase === "attune";
+      if (state.phase !== "result" && (isPhone() || freshGuide)) revealPhaseTop();
       else scrollGameToTop();
       if (window.history && history.replaceState) {
         try { history.replaceState(null, "", "#game"); } catch (e) {}

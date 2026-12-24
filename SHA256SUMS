@@ -5,7 +5,7 @@ d8cb7be9693f3d4d091adbda632ac7dab785b1a3bf234852f5c14809db47a33f  ./art/panel-em
 21ffb59e5e56c260f206ba8cbf00f5bf579134f1cdcb9ea31bfedba9dd23196b  ./art/panel-listening-array.svg
 a74abee2f88bcc29dbd0f6bbbe6789e08f6031d82baf2c6623102f32a3ee8b3d  ./art/panel-vesper-exterior.svg
 6650d7cab22bfde5f91066a31d0761fa1382151b3faeb75703f11a670d9bd9ba  ./art/panel-wave-approach.svg
-2fa6d02c02368f9cb7e70d602cedb75999a0eb0b2e9c8cbbbc5d5354cbe3502f  ./play.html
+af68eebe596162001d9c8225df9f359f3601bf9b833a585a353c09ca2ee8c951  ./play.html
 b1a463c7f94d84263c7c475861e802146c3803324f11af58408481ff2c24b551  ./shops.html
-5940eab1b6dfe56955e9c06a1b51fc0c200a6290b5ee1ec2cd06a30663ddd185  ./sw.js
+fc4b032105aa0bc1659b42fd1148792f5c659edb314e82dd0fcbb56f7af4ad90  ./sw.js
 872ca6536eeb891e047939628e6b66301c1f317e234f7654d41938af0a980fb9  ./tools/check_site.py
