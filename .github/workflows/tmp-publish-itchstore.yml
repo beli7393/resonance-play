@@ -1,0 +1,46 @@
+name: Publish itch store pack
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tmp-publish-itchstore.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify files
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 "https://tmpfiles.org/dl/1798211795.88c1138654ed9aa2/wQAOqWHMihjU/itch-pub.tar.gz" -o /tmp/itch-pub.tar.gz
+          echo "f1f191499b84e9de5c64adf1d1ea831359ce2ce67feca0d2472a56d6dfda870d  /tmp/itch-pub.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/itch-pub.tar.gz -C .
+          (cd docs/launch/itch-store-2026-12-25 && sha256sum -c SHA256SUMS)
+          printf '%s\n' \
+            '7b11bd4d7de878af8c542912947e71456724ed96da058f93d7204826bd41fdea  HOSTING.md' \
+            '27197655470534ec0763dbe336df0e6fe7fe2041c7cca96a71d6bd696abd6d0e  docs/launch/itch-page.md' \
+            'c5b118e091b8a8ac5c3b6f71fded1fa7fe29db809c74f995aecbb6879d7b6388  docs/launch/itch-store-2026-12-25.md' \
+            'd9ce4676dc16a3bbafe2bec3f7bf6b113d8059a8fd8404e269bd99922d8c987a  docs/launch/itch-store-2026-12-25/SHA256SUMS' > /tmp/expected-itch.sha256
+          sha256sum -c /tmp/expected-itch.sha256
+          git status --short
+      - name: Run site checks
+        run: |
+          python -B tools/check_site.py
+          python -B tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/tmp-publish-itchstore.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Add itch.io store pack: cover, four screenshots, browser demo zip and starter PDF list"
+          git push origin HEAD:main
