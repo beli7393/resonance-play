@@ -1,5 +1,8 @@
 # Resonance: itch.io page sheet and asset pack
 
+
+**Update (25 December 2026):** new store assets are in `docs/launch/itch-store-2026-12-25/` and the sheet is `docs/launch/itch-store-2026-12-25.md`: a 630 x 500 cover, four 1280 x 720 screenshots (demo hero, a turn in progress, pack cards, order form) and `resonance-demo-v22.zip` for HTML5 browser play. Where this older sheet differs (cover, screenshots, no browser demo ZIP, upload list), use the 25 December pack.
+
 **Status:** Draft ready to upload by hand. Nothing was posted, uploaded, signed up for or paid for. No itch.io account exists for this project. `PAYMENT_URL` in `payment-config.js` stays empty and `main` is unchanged. Dave approves and uploads every item himself.
 
 **Prepared:** 22 December 2026. Facts, prices and links match the live site, `docs/launch/press-kit.md`, `docs/launch/free-listings.md`, the real demo at `play.html` and the built files. No em dashes. No claims that are not backed by the files or the live pages.
