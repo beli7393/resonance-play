@@ -263,8 +263,113 @@
   .order-final .btnrow .btn { width: 100%; }
   .order-final .final-contact { font-size: 13px; }
 }
+/* ---------- 25 December 2026 pass: pack cards, picked pack line, final art ---------- */
+.order-hero h1::after { content: ""; display: block; width: 168px; height: 18px; margin-top: 13px; background: var(--signal-wave) left center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(99, 230, 210, .22)); }
+
+/* Pick a pack: three product cards with real card art */
+.order-packs { padding: 60px 0 66px; }
+.order-packs .section-head { margin-bottom: 28px; }
+.pack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.pack-card {
+  --pack: var(--blue); --pack-soft: rgba(43, 103, 224, .24);
+  position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, #FFFCF5 100%);
+  color: var(--ink); border: 2px solid var(--ink); border-top: 8px solid var(--pack);
+  border-radius: 20px; box-shadow: 6px 6px 0 var(--pack), 0 22px 40px -24px rgba(0, 0, 0, .7);
+}
+.pack-card--architect { --pack: var(--teal); --pack-soft: rgba(14, 142, 130, .3); }
+.pack-card--broadcast { --pack: var(--magenta); --pack-soft: rgba(196, 61, 142, .3); }
+.pack-art {
+  position: relative; display: flex; justify-content: center; padding: 20px 16px 6px;
+  background:
+    radial-gradient(62% 70% at 50% 42%, var(--pack-soft), transparent 72%),
+    repeating-radial-gradient(circle at 50% 46%, transparent 0 26px, rgba(255, 255, 255, .045) 26px 27px),
+    #0B1428;
+  border-bottom: 2px solid var(--ink);
+}
+.pack-art img {
+  display: block; width: 142px; height: auto; border-radius: 12px; transform: rotate(-2deg);
+  box-shadow: 0 18px 28px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .2), 0 0 30px -6px var(--pack);
+  transition: transform .22s ease;
+}
+@media (hover: hover) { .pack-card:hover .pack-art img { transform: rotate(0deg) translateY(-4px) scale(1.03); } }
+.pack-body { display: flex; flex-direction: column; flex: 1; padding: 16px 16px 14px; }
+.pack-tag {
+  align-self: flex-start; margin: 0 0 8px; padding: 4px 10px; border-radius: 999px;
+  background: var(--ink); color: var(--gold); font-family: "Unbounded", sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.3;
+}
+.pack-card h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 5px; font-size: 22px; line-height: 1.05; color: var(--ink); }
+.pack-price { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 27px; letter-spacing: -.04em; color: var(--ink); }
+.pack-line { margin: 0 0 9px; font-size: 13.5px; line-height: 1.45; color: #3E4A60; }
+.pack-line strong { color: var(--ink); }
+.pack-list { list-style: none; display: grid; gap: 6px; margin: 0 0 14px; padding: 0; }
+.pack-list li { position: relative; padding-left: 17px; font-size: 12.5px; line-height: 1.42; color: #3E4A60; }
+.pack-list li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 7px; height: 7px; border-radius: 50%; background: var(--pack); }
+.pack-list .pack-note { color: #5A677C; font-size: 11.5px; }
+.pack-btn { width: 100%; min-height: 48px; margin-top: auto; padding: 11px 12px; font-size: 14.5px; box-shadow: 4px 4px 0 var(--pack); }
+@media (hover: hover) { .pack-btn:hover { box-shadow: 7px 7px 0 var(--pack); } }
+.pack-look { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--blue-d); text-decoration: underline; text-underline-offset: 3px; }
+.pack-look:hover { color: var(--ink); }
+@media (max-width: 1000px) {
+  .pack-grid { grid-template-columns: 1fr; gap: 16px; max-width: 580px; margin: 0 auto; }
+  .pack-card { display: grid; grid-template-columns: 134px minmax(0, 1fr); align-items: stretch; }
+  .pack-art { align-items: center; padding: 14px 10px; border-bottom: 0; border-right: 2px solid var(--ink); }
+  .pack-art img { width: 110px; }
+}
+@media (max-width: 420px) {
+  .order-packs { padding: 46px 0 50px; }
+  .pack-card { grid-template-columns: 104px minmax(0, 1fr); }
+  .pack-art { padding: 12px 8px; }
+  .pack-art img { width: 86px; border-radius: 8px; }
+  .pack-body { padding: 12px 11px 12px; }
+  .pack-tag { padding: 3px 8px; letter-spacing: .05em; }
+  .pack-card h3 { flex-direction: column; align-items: flex-start; gap: 0; font-size: 19px; }
+  .pack-price { font-size: 23px; }
+  .pack-line { font-size: 12.5px; margin-bottom: 7px; }
+  .pack-list { gap: 5px; margin-bottom: 10px; }
+  .pack-list li { font-size: 12px; padding-left: 14px; }
+  .pack-list li::before { width: 6px; height: 6px; left: 1px; }
+  .pack-btn { min-height: 46px; font-size: 13px; padding: 9px 8px; }
+  .pack-look { font-size: 12.5px; }
+}
+
+/* Order form: the picked pack line */
+.order-picked {
+  grid-column: 1 / -1; margin: -2px 0 0; padding: 9px 11px; border-radius: 11px;
+  background: #FFF3CC; border: 1.5px solid var(--ink); font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.order-picked strong { font-family: "Unbounded", sans-serif; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: #7A4E00; }
+
+/* Final call: harmony art on the right */
+.order-final::after {
+  content: ""; position: absolute; right: -24px; top: 0; bottom: 0; width: 44%; z-index: 0; pointer-events: none;
+  background: url("art/panel-harmony-moment.svg") right center / contain no-repeat;
+  opacity: .42;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 55%);
+}
+.order-final h2, .order-final p, .order-final .btnrow { max-width: 700px; }
+@media (max-width: 760px) {
+  .order-final::after { width: 100%; right: -34%; opacity: .15; }
+}
+
+/* Phone hero: slightly tighter so the order-by-email bar peeks above the fold */
+@media (max-width: 640px) {
+  .order-hero { padding: 20px 0 0; }
+  .order-hero .hero-grid { gap: 12px; padding-bottom: 24px; }
+  .order-hero h1 { font-size: clamp(32px, 10.2vw, 44px); }
+  .order-hero h1::after { width: 132px; height: 15px; margin-top: 10px; }
+  .order-hero .lead { margin: 11px 0 14px; font-size: 15.5px; line-height: 1.46; }
+  .order-hero .hero-actions .btn { min-height: 48px; }
+  .order-hero .hero-note { margin-top: 11px; font-size: 13px; }
+  .order-hero-art .real-card-stack { min-height: 236px; }
+  .order-hero-tag { margin-top: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .order-hero .real-card-stack .real-card { transition: none; }
+  .order-hero .real-card-stack .real-card, .pack-art img { transition: none; }
 }
 </style>
 <script src="payment-config.js"></script>
@@ -359,6 +464,71 @@
   </div>
 </section>
 
+<section class="section section-dark order-packs" id="packs" aria-labelledby="packs-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Pick a pack</p>
+      <h2 id="packs-title">Three print-and-play packs.</h2>
+      <p class="sub">Every pack is a ZIP of ready-to-print PDFs in A4 and US Letter, Colour and Low-ink. Press a pack to fill the order form below. Payment follows by email.</p>
+    </div>
+    <div class="pack-grid">
+      <article class="pack-card pack-card--crew">
+        <div class="pack-art">
+          <img src="art/pack-crew-beacon-array-240.webp" width="240" height="335" loading="lazy" decoding="async" alt="Beacon Array station card art: Low band, cost 5, +3 Signal, +1 Harmony, draw 1 card.">
+        </div>
+        <div class="pack-body">
+          <p class="pack-tag">Base game · One copy</p>
+          <h3>CREW <span class="pack-price">$9</span></h3>
+          <p class="pack-line"><strong>28 PDFs.</strong> The complete base game for 1 to 4 players.</p>
+          <ul class="pack-list">
+            <li>Full rulebook: 17 pages (A4) or 18 (US Letter), with solo mode and a full example of play.</li>
+            <li>90 card faces, 4 crew boards, 4 tile sheets, tokens and quick reference.</li>
+            <li>A4 + US Letter · Colour + Low-ink.</li>
+          </ul>
+          <button class="btn btn-primary pack-btn" type="button" data-pack-tier="crew">Order CREW · $9</button>
+          <a class="pack-look" href="preview.html">Look inside the PDFs</a>
+        </div>
+      </article>
+      <article class="pack-card pack-card--architect">
+        <div class="pack-art">
+          <img src="art/pack-architect-station-frame-240.webp" width="240" height="335" loading="lazy" decoding="async" alt="Blank station card frame with space for name, band, cost, art and effect.">
+        </div>
+        <div class="pack-body">
+          <p class="pack-tag">Maker tools · One copy</p>
+          <h3>ARCHITECT <span class="pack-price">$15</span></h3>
+          <p class="pack-line"><strong>51 files: 44 PDFs, 6 SVG, 1 PNG.</strong> Everything in CREW, plus the Maker Guide.</p>
+          <ul class="pack-list">
+            <li>24 blank card frames, 3 tile template sheets and 6 editable SVG frames.</li>
+            <li>Maker Guide: 8 pages (A4) or 9 (US Letter).</li>
+            <li>Campaign Book Two: 12 pages, 3 story chapters, 3 solo missions.</li>
+            <li>Adds no new printed cards.</li>
+          </ul>
+          <button class="btn btn-primary pack-btn" type="button" data-pack-tier="architect">Order ARCHITECT · $15</button>
+          <a class="pack-look" href="preview.html">Look inside the PDFs</a>
+        </div>
+      </article>
+      <article class="pack-card pack-card--broadcast">
+        <div class="pack-art">
+          <img src="art/pack-broadcast-drift-sail-240.webp" width="240" height="335" loading="lazy" decoding="async" alt="Drift Sail card art: Low band, cost 3, +2 Signal, Chain: +1 Harmony.">
+        </div>
+        <div class="pack-body">
+          <p class="pack-tag">Deep Sky + Aurora Wake</p>
+          <h3>BROADCAST <span class="pack-price">$25</span></h3>
+          <p class="pack-line"><strong>79 files: 72 PDFs, 6 SVG, 1 PNG.</strong> Everything in CREW and ARCHITECT, plus both expansions.</p>
+          <ul class="pack-list">
+            <li>Deep Sky: 2 crews, 18 station cards and 3 scenarios.</li>
+            <li>Aurora Wake: 24 new station cards and 6 mission cards.</li>
+            <li>Designer's Notes and a group print licence for up to 12 players and free library and community sessions.</li>
+            <li class="pack-note">The Deep Sky scenarios are first drafts and have not been playtested at a table.</li>
+          </ul>
+          <button class="btn btn-primary pack-btn" type="button" data-pack-tier="broadcast">Order BROADCAST · $25</button>
+          <a class="pack-look" href="preview.html">Look inside the PDFs</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section order-form-section" id="order-form">
   <div class="wrap">
     <div class="section-head">
@@ -378,6 +548,7 @@
               <option value="wholesale">Wholesale box · 10+ copies</option>
             </select>
           </label>
+          <p class="order-picked" id="order-start-picked" aria-live="polite"><strong>Selected pack:</strong> <span id="order-start-picked-text">CREW · $9 · 28 files: 28 PDFs · Resonance_CREW_v1.0.zip</span></p>
           <label class="order-field" for="order-start-name">
             <span>Your name</span>
             <input id="order-start-name" name="name" type="text" autocomplete="name" required>
@@ -676,6 +847,7 @@ Anything optional: [for example country]</div>
   var form = document.getElementById("order-start-form");
   if (!form) return;
   var tierSelect = document.getElementById("order-start-tier");
+  var pickedText = document.getElementById("order-start-picked-text");
   var nameInput = document.getElementById("order-start-name");
   var emailInput = document.getElementById("order-start-email");
   var notesInput = document.getElementById("order-start-notes");
@@ -736,12 +908,22 @@ Anything optional: [for example country]</div>
       summary.textContent = "Total: " + w.copies + " copies. Wholesale total: " + money(w.total) + " USD.";
     }
   }
+  function updatePicked() {
+    if (!pickedText) return;
+    if (isWholesale()) {
+      pickedText.textContent = "Wholesale box · 10 or more copies · $4.50 / $7.50 / $12.50 per copy";
+      return;
+    }
+    var t = TIERS[tierSelect.value] || TIERS.crew;
+    pickedText.textContent = t.name + " · $" + t.price + " · " + t.files + " · " + t.zip;
+  }
   function syncWholesale() {
     var wholesale = isWholesale();
     wholesaleWrap.hidden = !wholesale;
     notesInput.placeholder = wholesale ? "Shop name, address, questions or another tier" : "Notes, questions or another tier";
     if (wholesale) updateSummary();
     if (!wholesale && errorEl) errorEl.hidden = true;
+    updatePicked();
   }
   function showError(text, focusEl) {
     if (errorEl) {
@@ -867,6 +1049,24 @@ Anything optional: [for example country]</div>
     });
   }
   syncWholesale();
+  var packBtns = document.querySelectorAll("[data-pack-tier]");
+  for (var pb = 0; pb < packBtns.length; pb++) {
+    packBtns[pb].addEventListener("click", function () {
+      var tier = this.getAttribute("data-pack-tier");
+      if (!tier || !TIERS[tier]) return;
+      tierSelect.value = tier;
+      syncWholesale();
+      if (window.ResonanceAnalytics && window.ResonanceAnalytics.track) {
+        window.ResonanceAnalytics.track("order_pack_pick", { tier: tier });
+      }
+      var formSec = document.getElementById("order-form");
+      if (formSec && formSec.scrollIntoView) {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        formSec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+      if (nameInput && nameInput.focus) nameInput.focus({ preventScroll: true });
+    });
+  }
 })();
 </script>
 <script>

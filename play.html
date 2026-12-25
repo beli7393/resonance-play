@@ -1723,6 +1723,144 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
   .card { padding: 8px; }
   .card-eff { font-size: 12px; line-height: 1.3; }
 }
+
+/* ---------- 25 December 2026 pass: real card art, sticky status, score help ---------- */
+/* overflow: clip still clips the board backdrop but does not block sticky bars (overflow: hidden did). */
+.play-page .play-section { overflow: clip; }
+/* Hero: three real starter cards in the desktop fan */
+.play-fan--art { --fan-shift: 118px; --fan-card: 182px; height: 318px; max-width: 470px; }
+.play-fan--art .pf-real { position: absolute; left: 50%; top: 50%; margin: 0; width: var(--fan-card); animation: card-in .7s cubic-bezier(.2, .8, .2, 1) both; }
+.play-fan--art .pf-real img {
+  display: block; width: 100%; height: auto; border-radius: 12px;
+  box-shadow: 0 22px 34px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .22), 0 0 36px -6px var(--glow, rgba(99, 230, 210, .5));
+}
+.play-fan--art .pf-a { --glow: rgba(43, 103, 224, .55); z-index: 1; transform: translate(-50%, -50%) translate(calc(var(--fan-shift) * -1), 28px) rotate(-11deg); }
+.play-fan--art .pf-b { --glow: rgba(99, 230, 210, .55); z-index: 2; width: calc(var(--fan-card) + 16px); transform: translate(-50%, -50%) translate(0, -18px) rotate(-1deg); animation-delay: .08s; }
+.play-fan--art .pf-c { --glow: rgba(242, 184, 75, .6); z-index: 3; transform: translate(-50%, -50%) translate(var(--fan-shift), 28px) rotate(11deg); animation-delay: .16s; }
+.play-art .play-fan--art::before { width: 64%; height: 70%; transform: translate(-50%, -54%) rotate(7deg); border-radius: 26px; }
+html[data-contrast="high"] .play-fan--art .pf-real img { box-shadow: 0 0 0 2px #fff; }
+
+/* Hero: the same three real cards as a compact fan on phones and tablets */
+.play-fan-mobile { display: none; }
+@media (max-width: 900px) {
+  .play-fan-mobile { display: block; width: 100%; max-width: 380px; margin: 2px auto 0; }
+  .play-fan--mini { --fan-shift: 86px; --fan-card: 124px; height: 208px; max-width: 350px; margin: 0 auto; }
+  .play-fan--mini .pf-b { width: 138px; }
+  .play-fan--mini .pf-a { transform: translate(-50%, -50%) translate(calc(var(--fan-shift) * -1), 22px) rotate(-10deg); }
+  .play-fan--mini .pf-b { transform: translate(-50%, -50%) translate(0, -14px) rotate(-1deg); }
+  .play-fan--mini .pf-c { transform: translate(-50%, -50%) translate(var(--fan-shift), 22px) rotate(10deg); }
+  .play-fan--mini .pf-real img { border-radius: 9px; box-shadow: 0 14px 22px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .22), 0 0 24px -6px var(--glow, rgba(99, 230, 210, .5)); }
+  .play-fan--mini::before { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .play-fan-mobile { display: none; }
+}
+
+/* Phone hero: tighter top */
+@media (max-width: 640px) {
+  .play-hero { padding: 16px 0 18px; }
+  .play-hero .play-hook > span { font-size: .94em; }
+}
+
+/* Phone demo intro: the four story frames as one slim strip */
+@media (max-width: 640px) {
+  .demo-story-art-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px 12px 0; }
+  .demo-story-frame img { aspect-ratio: 16 / 10; border-radius: 7px; border-width: 1.5px; box-shadow: 0 6px 12px rgba(0, 0, 0, .4); }
+  .demo-story-frame figcaption { display: none; }
+  .demo-story-copy { padding: 10px 14px 13px; }
+  .demo-story h2 { margin-bottom: 6px; font-size: 19px; }
+  .demo-story p { margin-bottom: 5px; font-size: 13px; line-height: 1.45; }
+  .demo-story p:last-child { margin-bottom: 0; }
+}
+
+/* Daily mission: play button */
+.daily-play-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 2px solid #fff; background: linear-gradient(135deg, #FFD98A 0%, var(--gold) 60%, #E0A232 100%);
+  color: var(--ink); font-family: "Instrument Sans", sans-serif; font-weight: 800; font-size: 13px; line-height: 1.15;
+  box-shadow: 3px 3px 0 var(--teal-d);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+@media (hover: hover) { .daily-play-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--teal-d); } }
+.daily-play-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--teal-d); }
+.daily-play-btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .daily-mission-side { row-gap: 7px; }
+  .daily-play-btn { flex: 1 1 100%; min-height: 46px; font-size: 13.5px; }
+}
+html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; color: #000 !important; border-color: #fff !important; box-shadow: none !important; }
+
+/* Phone game status: compact HUD pinned under the turn steps on phones tall enough
+   to show the feedback strip, the guide and the next control together. */
+@media (max-width: 640px) and (min-height: 700px) {
+  .demo-shell:not(.is-result) .hud {
+    position: sticky; top: 109px; z-index: 19;
+    padding: 8px 13px 9px; gap: 10px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    box-shadow: 0 12px 18px -14px rgba(7, 13, 29, .72);
+  }
+  .demo-shell:not(.is-result) .hud .hud-label { flex-wrap: nowrap; white-space: nowrap; gap: 0 4px; font-size: 10.5px; letter-spacing: .07em; }
+  .demo-shell:not(.is-result) .hud .hud-label span { display: none; }
+  .demo-shell:not(.is-result) .hud .hud-value { margin-top: 0; gap: 2px; }
+  .demo-shell:not(.is-result) .hud .hud-value strong { font-size: 19px; }
+  .demo-shell:not(.is-result) .hud .hud-value em { font-size: 11.5px; }
+  .demo-shell:not(.is-result) .hud .hud-note { display: none; }
+  .demo-shell:not(.is-result) .hud .meter,
+  .demo-shell:not(.is-result) .hud .pips { height: 6px; margin-top: 4px; }
+}
+.demo-shell.is-result .hud { position: static; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .hud { position: static !important; }
+}
+
+/* Coach: button that takes the guided pick after a wrong Attune tap */
+.coach-pick {
+  display: inline-flex; align-items: center; justify-content: center; margin: 7px 0 0; min-height: 44px; padding: 8px 15px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--gold); color: var(--ink); cursor: pointer;
+  font-family: "Instrument Sans", sans-serif; font-weight: 800; font-size: 13.5px; line-height: 1.15;
+  box-shadow: 3px 3px 0 var(--teal-d);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+@media (hover: hover) { .coach-pick:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--teal-d); } }
+.coach-pick:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--teal-d); }
+.coach-pick:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+html[data-contrast="high"] .coach-pick { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; box-shadow: none !important; }
+
+/* Hand cards: a small deal-in when the cards appear */
+@keyframes hand-deal { from { opacity: 0; transform: translateY(7px) scale(.97); } to { opacity: 1; transform: none; } }
+.cards--hand .card { animation: hand-deal .22s cubic-bezier(.2, .8, .2, 1) both; }
+.cards--hand .card:nth-child(2) { animation-delay: .03s; }
+.cards--hand .card:nth-child(3) { animation-delay: .06s; }
+.cards--hand .card:nth-child(4) { animation-delay: .09s; }
+.cards--hand .card:nth-child(5) { animation-delay: .12s; }
+.cards--hand .card.is-new { animation: card-new-glow 1.5s ease-in-out 2; }
+
+/* Result: score help, new best badge, daily hint, other-family button */
+.score-label-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; }
+.score-newbest {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--mint); color: var(--ink);
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.5;
+}
+.score-newbest[hidden] { display: none; }
+.score-card .score-help { margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, .18); font-size: 11.5px; line-height: 1.42; color: #E6EDF9; }
+.daily-hint { margin: 8px 0 0; padding: 8px 10px; border-radius: 11px; background: #EAF7F4; border: 1.5px solid var(--teal); font-size: 13px; font-weight: 700; line-height: 1.42; color: #0A4C46; }
+.daily-hint[hidden] { display: none; }
+.result-foot-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .result-foot-btns { width: 100%; } .result-foot-btns .btn { flex: 1 1 100%; } }
+html[data-contrast="high"] .score-card .score-help { color: #fff !important; }
+html[data-contrast="high"] .score-newbest { background: #FFE066 !important; color: #000 !important; }
+html[data-contrast="high"] .daily-hint { background: #000 !important; border-color: #FFE066 !important; color: #FFE066 !important; }
+
+/* Reduced motion: no new animation */
+@media (prefers-reduced-motion: reduce) {
+  .play-fan--art .pf-real, .cards--hand .card { animation: none !important; }
+}
+html[data-reduce-motion="true"] .play-fan--art .pf-real,
+html[data-reduce-motion="true"] .cards--hand .card { animation: none !important; }
+html[data-reduce-motion="true"] .daily-play-btn,
+html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 </style>
 <script src="daily.js" defer></script>
 <script src="a11y.js"></script>
@@ -1829,6 +1967,13 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
           See the bundles from $9
         </a>
       </div>
+      <div class="play-fan-mobile" aria-hidden="true">
+        <div class="play-fan play-fan--art play-fan--mini">
+          <figure class="pf-real pf-a"><img src="art/card-pulse-180.webp" width="180" height="252" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="pf-real pf-b"><img src="art/card-signal-drum-240.webp" width="240" height="335" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="pf-real pf-c"><img src="art/card-tune-180.webp" width="180" height="252" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
       <div class="play-bundles" role="group" aria-label="Paid packs">
         <span class="play-bundles-label">Full game PDFs <span>72 PDFs · 410 pages</span></span>
         <div class="play-bundle-row">
@@ -1841,23 +1986,349 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
       <p class="play-hero-note">Two guided paths with fixed draws. CREW uses Helmsman cards; ARCHITECT uses real Astronomer cards from the full card set. The ARCHITECT pack adds blank templates, the Maker Guide and Campaign Book Two, not new printed cards.</p>
     </div>
     <div class="play-art" aria-hidden="true">
-      <div class="play-fan">
-        <div class="card card--l pf-card pf-a">
-          <div class="card-head"><span class="card-band">LOW</span><span class="card-cost is-free">FREE</span></div>
-          <h4>Pulse</h4>
-          <p class="card-eff">+1 Signal</p>
+      <div class="play-fan play-fan--art">
+        <figure class="pf-real pf-a"><img src="art/card-pulse-180.webp" width="180" height="252" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="pf-real pf-b"><img src="art/card-signal-drum-240.webp" width="240" height="335" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="pf-real pf-c"><img src="art/card-tune-180.webp" width="180" height="252" alt="" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="play-section" id="game" aria-label="Free solo demo">
+  <span class="signal-rail" aria-hidden="true"></span>
+  <img class="board-backdrop" src="art/web-03-crew-deck-960.webp" width="960" height="518" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async">
+  <div class="wrap">
+    <div class="demo-shell" id="demo-shell">
+      <div class="shell-top">
+        <div class="shell-round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
+        <div class="shell-crew"><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
+        <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
+        <button class="shell-restart shell-mute" id="sound-toggle" type="button" aria-pressed="true">
+          <svg class="sound-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path class="sound-wave" d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path class="sound-wave" d="M18 6.9a7.3 7.3 0 0 1 0 10.2"/><path class="sound-x" d="M16 9.5l5 5m0-5l-5 5"/></svg>
+          <span id="sound-toggle-text">Sound on</span>
+        </button>
+      </div>
+
+
+      <section class="demo-story" id="demo-story" aria-labelledby="demo-story-title">
+        <div class="demo-story-copy">
+          <p class="demo-story-kicker">First Signal · Watch begins</p>
+          <h2 id="demo-story-title">The wave is coming across the Deep Sky.</h2>
+          <p>You are the crew on watch at First Signal. The array is quiet, the station is listening, and the Dissonance wave is already moving.</p>
+          <p>Tune the station, play your hand and hold the line. Reach 70 Harmony before Dissonance reaches 9.</p>
         </div>
-        <div class="card card--m pf-card pf-b">
-          <div class="card-head"><span class="card-band">MID</span><span class="card-cost">4</span></div>
-          <h4>Calm Waters</h4>
-          <p class="card-eff">+1 Harmony · Draw 2 cards</p>
+        <div class="demo-story-art-strip">
+          <figure class="demo-story-frame">
+            <img src="art/panel-empty-sky.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="An empty stretch of the Deep Sky with cold stars, a faint blue haze and a small distant station with warm lights.">
+            <figcaption>The empty Deep Sky</figcaption>
+          </figure>
+          <figure class="demo-story-frame">
+            <img src="art/panel-first-signal.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="First Signal's listening dish and warm lamp glow against the cold dark sky as cyan signal rings rise from it.">
+            <figcaption>First Signal</figcaption>
+          </figure>
+          <figure class="demo-story-frame">
+            <img src="art/panel-crew-silhouette.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="Three crew stand in silhouette at the station window, watching the blue nebula with warm lamps behind them.">
+            <figcaption>The crew on watch</figcaption>
+          </figure>
+          <figure class="demo-story-frame">
+            <img src="art/panel-dissonance-wave.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="A violet and magenta dissonance wave rolls across the Deep Sky toward a small station with warm lights.">
+            <figcaption>The wave comes</figcaption>
+          </figure>
         </div>
-        <div class="card card--h pf-card pf-c">
-          <div class="card-head"><span class="card-band">HIGH</span><span class="card-cost">7</span></div>
-          <h4>Final Note</h4>
-          <p class="card-eff">+6 Harmony · <strong>Chain:</strong> +2 Harmony</p>
+      </section>
+
+      <section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">
+        <div class="daily-mission-main">
+          <div class="daily-mission-copy">
+            <p class="daily-kicker">Daily starter mission <span id="daily-number">1 of 12</span> · <span id="daily-theme">Speed week</span> · <time id="daily-date" datetime="">today</time></p>
+            <h2 class="daily-title" id="daily-title">Today's starter mission</h2>
+            <p class="daily-task" id="daily-task">Win as CREW (Helmsman) with 70 Harmony.</p>
+          </div>
+          <div class="daily-mission-side">
+            <span class="daily-chip" id="daily-status">Free starter mission</span>
+            <span class="daily-countdown" id="daily-countdown">Next daily mission in 00:00:00</span>
+            <button class="daily-play-btn" id="daily-play-btn" type="button">Play today's mission</button>
+          </div>
+        </div>
+        <div class="daily-mission-meta">
+          <p class="daily-streak" id="daily-streak">Days played in a row: 0 · Best streak: 0 days</p>
+          <p class="daily-best" id="daily-best">Personal best: none yet.</p>
+          <p class="daily-return" id="daily-return">Come back tomorrow for a new starter mission. No signup, no pressure.</p>
+        </div>
+      </section>
+
+      <div class="family-bar" id="family-picker" role="group" aria-label="Choose family">
+        <span class="family-bar-label">Choose family</span>
+        <div class="family-options">
+          <button class="family-btn is-active" id="pick-crew" type="button" data-family="crew" aria-pressed="true">
+            <span class="family-name">CREW</span>
+            <span class="family-sub">Helmsman · Afterburner</span>
+          </button>
+          <button class="family-btn" id="pick-architect" type="button" data-family="architect" aria-pressed="false">
+            <span class="family-name">ARCHITECT</span>
+            <span class="family-sub">Astronomer · Align</span>
+          </button>
         </div>
       </div>
+
+      <div class="hud" role="group" aria-label="Game status">
+        <div class="hud-stat hud-harmony">
+          <div class="hud-label">Harmony <span>goal 70</span></div>
+          <div class="hud-value"><strong id="hud-harmony">0</strong><em>/ 70</em><span class="hud-delta" id="hud-harmony-delta" aria-hidden="true"></span></div>
+          <div class="meter" id="harmony-meter" role="progressbar" aria-label="Harmony" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0"><i id="harmony-fill"></i></div>
+        </div>
+        <div class="hud-stat hud-dissonance" id="hud-dissonance-box">
+          <div class="hud-label">Dissonance <span>limit 9</span></div>
+          <div class="hud-value"><strong id="hud-dissonance">0</strong><em>/ 9</em><span class="hud-delta" id="hud-dissonance-delta" aria-hidden="true"></span></div>
+          <div class="pips" id="dissonance-pips" role="progressbar" aria-label="Dissonance" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="hud-stat hud-signal">
+          <div class="hud-label">Signal <span>this turn</span></div>
+          <div class="hud-value"><strong id="hud-signal">0</strong><span class="hud-delta" id="hud-signal-delta" aria-hidden="true"></span></div>
+          <p class="hud-note">Earn it, then spend it at the Array.</p>
+        </div>
+      </div>
+
+      <ol class="flow" id="turn-steps" aria-label="Turn steps">
+        <li data-step="attune" class="is-current"><span>1</span>Attune</li>
+        <li data-step="play"><span>2</span>Play cards</li>
+        <li data-step="buy"><span>3</span>Buy &amp; end</li>
+      </ol>
+
+      <div id="game-live">
+        <div class="turn-area">
+          <p class="card-key" id="card-key"><strong>Card key:</strong> <span class="key-band key-low">LOW</span> <span class="key-band key-mid">MID</span> <span class="key-band key-high">HIGH</span> are bands. The number is the Signal cost. FREE costs 0. Play a second card of the same band for Resonance (+1 Harmony) and the card's Chain effect.</p>
+          <div class="phase-head">
+            <span class="phase-num" id="phase-num" aria-hidden="true">1</span>
+            <div>
+              <h2 class="phase-title" id="phase-title">Round 1: Attune</h2>
+              <p class="phase-desc" id="phase-desc">Read your hand and the Array. Then choose Attune Signal or Attune Harmony.</p>
+            </div>
+          </div>
+
+          <div class="turn-feedback" id="turn-feedback" role="status" aria-live="polite" hidden>
+            <div class="tf-changes" id="tf-changes"></div>
+            <p class="tf-why" id="tf-why"><strong>Why:</strong> <span id="tf-why-text"></span></p>
+          </div>
+
+          <section class="first-turn-guide" id="first-turn-guide" aria-labelledby="guide-title">
+            <div class="guide-top">
+              <p class="guide-kicker">First turn guide <span class="guide-count" id="guide-count">1 of 4</span></p>
+              <button class="guide-dismiss" id="guide-dismiss" type="button" aria-label="Dismiss the first turn guide"><span aria-hidden="true">×</span> Dismiss</button>
+            </div>
+            <div class="guide-body">
+              <span class="guide-num" id="guide-num" aria-hidden="true">1</span>
+              <div class="guide-copy">
+                <h3 id="guide-title">Play a card</h3>
+                <p id="guide-text">Tap Attune (the gold Guided pick), then press Play hand. Your first card gives +1 Signal or +1 Harmony, and the card log shows why.</p>
+              </div>
+            </div>
+            <div class="guide-foot">
+              <div class="guide-dots" id="guide-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+              <div class="guide-actions">
+                <button class="guide-btn guide-back" id="guide-back" type="button" hidden disabled>Back</button>
+                <button class="guide-btn guide-next" id="guide-next" type="button">Next</button>
+              </div>
+            </div>
+            <p class="sr-only" id="guide-live" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="turn-story" id="turn-story" hidden aria-live="polite" aria-labelledby="turn-story-title">
+            <figure class="turn-story-frame">
+              <img id="turn-story-img" src="art/panel-crew-listening.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="Three crew members listen at the First Signal console under warm station lamps while cyan signal rings cross the listening screen.">
+            </figure>
+            <div class="turn-story-copy">
+              <p class="turn-story-kicker" id="turn-story-kicker">Demo story · After round 2</p>
+              <h3 id="turn-story-title">The crew listens at the station.</h3>
+              <p id="turn-story-text">The first clear note rises under the static. The watch leans in and holds the channel.</p>
+            </div>
+          </section>
+
+          <div class="attune-panel" id="attune-panel">
+            <div class="attune-grid" id="attune-grid">
+              <button class="attune-btn attune-btn--signal" id="attune-signal" type="button" aria-describedby="coach">
+                <span class="attune-badge" id="badge-signal" hidden>Guided pick</span>
+                <span class="attune-title">Attune Signal</span>
+                <span class="attune-gain">+1 Signal</span>
+                <span class="attune-desc">The first card you play gives +1 Signal. Spend it at the Array.</span>
+              </button>
+              <button class="attune-btn attune-btn--harmony" id="attune-harmony" type="button" aria-describedby="coach">
+                <span class="attune-badge" id="badge-harmony" hidden>For the finish</span>
+                <span class="attune-title">Attune Harmony</span>
+                <span class="attune-gain">+1 Harmony</span>
+                <span class="attune-desc">The first card you play gives +1 Harmony. Push toward 70.</span>
+              </button>
+            </div>
+            <p class="coach" id="coach" role="status" aria-live="polite" hidden></p>
+          </div>
+
+          <section class="zone" id="hand-zone" aria-labelledby="hand-title">
+            <div class="zone-head">
+              <h3 id="hand-title">Your hand</h3>
+              <span class="zone-chip" id="hand-count">4 cards</span>
+            </div>
+            <div class="cards cards--hand" id="hand-cards"></div>
+            <div class="hand-done" id="hand-done" hidden></div>
+            <div class="zone-action" id="play-area">
+              <p class="zone-hint" id="play-hint">Choose Attune first. You may look at your hand and the Array before you choose.</p>
+              <button class="btn btn-primary btn-game" id="play-btn" type="button" disabled>Play hand</button>
+            </div>
+          </section>
+
+          <section class="zone" id="array-zone" aria-labelledby="array-title">
+            <div class="zone-head">
+              <h3 id="array-title">The Array</h3>
+              <span class="zone-chip" id="array-chip">4 face-up station cards</span>
+            </div>
+            <div class="cards cards--array" id="array-cards"></div>
+            <div class="zone-action buy-area" id="buy-area" hidden>
+              <p class="zone-hint" id="buy-note"></p>
+              <button class="btn btn-primary btn-game" id="buy-btn" type="button"></button>
+            </div>
+          </section>
+
+          <section class="log-panel" id="log-panel" aria-labelledby="log-title" hidden>
+            <div class="log-head">
+              <h3 id="log-title">This turn, card by card</h3>
+              <span class="log-total" id="log-total"></span>
+            </div>
+            <ol class="play-log" id="play-log"></ol>
+            <p class="log-note">Base = the card's printed effect. Resonance: +1 Harmony when you already played a card of that band this turn. Chain: the card's extra effect when you already played a card of that band this turn. <span id="log-ability-text">Afterburner: +1 Signal on your first Low card each turn.</span> Attune does not trigger Resonance or Chain.</p>
+          </section>
+        </div>
+        <p class="sr-only" id="status-live" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="result-panel" id="result-panel" hidden aria-labelledby="result-title">
+        <div class="result-main">
+          <p class="kicker">Demo complete · Solo win</p>
+          <h2 id="result-title" tabindex="-1">You held the line.</h2>
+          <p class="result-lead" id="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
+          <figure class="result-story">
+            <img src="art/web-04-ring-damage-960.webp" width="960" height="640" loading="lazy" fetchpriority="low" decoding="async" alt="A torn station ring with cyan glowing panels, and a rescue shuttle with warm engine light flying through the broken ring.">
+            <figcaption>The ring is torn. First Signal still holds.</figcaption>
+          </figure>
+          <p class="daily-result" id="res-daily">Daily starter mission: Helmsman Watch · PASSED · Days played in a row: 1 · Best streak: 1 day</p>
+          <p class="result-best" id="res-best">Personal best: none yet.</p>
+          <p class="daily-hint" id="res-daily-hint" hidden></p>
+          <div class="result-score-row">
+            <div class="score-card">
+              <div class="score-label-row"><span class="score-label">Final score</span><span class="score-newbest" id="res-newbest" hidden>New best</span></div>
+              <div class="score-line"><strong id="res-score">3</strong><span>/ 9</span></div>
+              <p id="res-score-calc">9 − 6 Dissonance = 3</p>
+              <p class="score-help" id="res-score-help">Score = 9 minus Dissonance at the win. Every round adds 1 Dissonance, so a faster win scores higher.</p>
+            </div>
+            <dl class="result-stats">
+              <div><dt>Harmony</dt><dd id="res-harmony">70 / 70</dd></div>
+              <div><dt>Dissonance at win</dt><dd id="res-dissonance">6 / 9</dd></div>
+              <div><dt>Rounds</dt><dd id="res-rounds">7</dd></div>
+              <div><dt>Station cards bought</dt><dd id="res-buys">6</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <section class="next-step" id="next-step" aria-labelledby="next-step-title">
+          <div class="next-step-copy">
+            <p class="kicker">Next step</p>
+            <h3 id="next-step-title">The full game is print-and-play.</h3>
+            <p class="next-step-played">You played 7 guided rounds of the solo demo: one crew, real cards, goal 70 Harmony.</p>
+            <p class="next-step-get">The full game PDFs include the cards, crew boards, tiles, tokens and rulebook to print at home.</p>
+          </div>
+          <div class="next-step-action">
+            <a class="btn btn-primary next-step-link" id="next-step-order" href="https://beli7393.github.io/resonance-play/order.html">Order the print-and-play game</a>
+            <p class="next-step-free">The browser demo is free.</p>
+          </div>
+        </section>
+
+        <div class="result-cta-grid">
+          <div class="share-box" id="share-box">
+            <div class="share-copy">
+              <p class="kicker">Share your result</p>
+              <p class="share-line" id="share-line">I scored 3/9 in the Resonance free solo demo as Helmsman (CREW): 70 Harmony, 6 Dissonance, 7 rounds.</p>
+              <div class="share-actions">
+                <button class="btn btn-primary btn-sm" id="share-copy-btn" type="button">Copy result</button>
+                <button class="btn btn-outline btn-sm" id="share-btn" type="button">Share result</button>
+                <a class="btn btn-outline btn-sm" id="share-bluesky-btn" href="https://bsky.app/intent/compose?text=" target="_blank" rel="noopener">Share on Bluesky</a>
+                <button class="btn btn-outline btn-sm" id="share-discord-btn" type="button">Copy Discord text</button>
+                <a class="btn btn-outline btn-sm" id="share-img-btn" href="#" download="resonance-solo-result.png">Download square image</a>
+              </div>
+              <small class="share-feedback" id="share-feedback" role="status" aria-live="polite">Copy the line or save the 1080 × 1080 PNG. No signup needed.</small>
+            </div>
+            <div class="share-preview-wrap">
+              <img class="share-preview" id="share-preview" width="1080" height="1080" alt="Shareable square result image for the Resonance free solo demo.">
+            </div>
+            <canvas id="share-canvas" width="1080" height="1080" hidden aria-hidden="true"></canvas>
+            <div class="share-fallback" id="share-fallback" hidden>
+              <label for="share-fallback-text">Select and copy this text:</label>
+              <textarea class="share-fallback-text" id="share-fallback-text" rows="3" readonly></textarea>
+            </div>
+          </div>
+          <div class="end-box end-box--signup">
+            <p class="kicker">Launch list</p>
+            <h3>Want the full game?</h3>
+            <p>Join the launch list. I will send one message when the Gamefound campaign opens, plus one reminder before it closes.</p>
+            <form id="demo-signup-form" class="end-form" action="https://sendm8.com/f/fsbq01e14g" method="POST" novalidate>
+              <label for="demo-email">Email address</label>
+              <div class="end-form-row">
+                <input id="demo-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" aria-describedby="demo-signup-note">
+                <button type="submit" id="demo-signup-btn">Join the launch list</button>
+              </div>
+              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="launch_list" value="yes">
+              <input type="hidden" name="_subject" value="Resonance launch list signup">
+              <input type="hidden" name="welcome_opt_in" value="no">
+              <input type="hidden" name="welcome_consent" value="No">
+              <small id="demo-signup-note" role="status" aria-live="polite">Your email is used only for Resonance launch updates: one message when the campaign opens and one reminder before it closes. No newsletter, no spam. Nothing is charged now. Reply “remove” to delete your address.</small>
+            </form>
+            <p class="end-fine">No charge now. <a href="index.html#signup">Open the full signup form</a> if you also want the optional 4-email welcome series.</p>
+          </div>
+        </div>
+
+        <div class="result-summary">
+          <p class="result-final" id="res-final">Final turn: 9 cards played for +26 Harmony.</p>
+          <p class="result-note" id="res-note">This was a guided example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards, with the same 70 Harmony goal.</p>
+        </div>
+
+        <div class="result-packs">
+          <div class="end-box end-box--packs">
+            <p class="kicker">Paid packs</p>
+            <h3>Print the full game</h3>
+            <p>Digital print-and-play PDFs in A4 and US Letter, Colour and Low-ink. The CREW pack has the full 17-page (A4) rulebook with solo mode.</p>
+            <ul class="pack-prices">
+              <li><strong>CREW</strong> $9</li>
+              <li><strong>ARCHITECT</strong> $15</li>
+              <li><strong>BROADCAST</strong> $25</li>
+            </ul>
+            <p>ARCHITECT and BROADCAST now include Campaign Book Two: 12 pages with 3 story chapters and 3 solo missions.</p>
+            <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the bundles from $9</a>
+            <p class="end-more"><a href="preview.html">Look inside the PDFs</a> · <a href="learn.html">Learn to play in 60 seconds</a> · Free print demo: <a href="Resonance_First_Signal_Starter_Pack.pdf" download>A4 PDF</a> · <a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a></p>
+          </div>
+        </div>
+
+        <div class="result-foot">
+          <div class="result-foot-btns">
+            <button class="btn btn-primary btn-sm" id="other-family-btn" type="button">Play as ARCHITECT (Astronomer)</button>
+            <button class="btn btn-outline btn-sm" id="replay-btn" type="button">Play the demo again</button>
+          </div>
+          <p><a href="quick-start.pdf" download>Free quick-start sheet (1 page PDF)</a> · <a href="index.html">Back to the main page</a></p>
+        </div>
+
+        <div class="demo-share--result" data-demo-share>
+          <div class="demo-share-copy">
+            <p class="kicker">Share the free demo</p>
+            <p class="demo-share-line">Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.</p>
+          </div>
+          <div class="demo-share-action">
+            <button class="btn btn-primary btn-sm demo-share-btn" id="result-share-invite-btn" type="button" data-demo-share-btn>Copy demo invite</button>
+            <small class="demo-share-feedback" id="result-share-invite-feedback" role="status" aria-live="polite" data-demo-share-feedback></small>
+          </div>
+          <div class="demo-share-fallback" id="result-share-invite-fallback" data-demo-share-fallback hidden>
+            <label for="result-share-invite-text">Select and copy this text:</label>
+            <textarea class="demo-share-text" id="result-share-invite-text" rows="3" readonly data-demo-share-text></textarea>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </section>
@@ -2022,338 +2493,6 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
   </div>
 </section>
 
-<section class="play-section" id="game" aria-label="Free solo demo">
-  <span class="signal-rail" aria-hidden="true"></span>
-  <img class="board-backdrop" src="art/web-03-crew-deck-960.webp" width="960" height="518" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async">
-  <div class="wrap">
-    <div class="demo-shell" id="demo-shell">
-      <div class="shell-top">
-        <div class="shell-round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
-        <div class="shell-crew"><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
-        <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
-        <button class="shell-restart shell-mute" id="sound-toggle" type="button" aria-pressed="true">
-          <svg class="sound-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path class="sound-wave" d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path class="sound-wave" d="M18 6.9a7.3 7.3 0 0 1 0 10.2"/><path class="sound-x" d="M16 9.5l5 5m0-5l-5 5"/></svg>
-          <span id="sound-toggle-text">Sound on</span>
-        </button>
-      </div>
-
-
-      <section class="demo-story" id="demo-story" aria-labelledby="demo-story-title">
-        <div class="demo-story-copy">
-          <p class="demo-story-kicker">First Signal · Watch begins</p>
-          <h2 id="demo-story-title">The wave is coming across the Deep Sky.</h2>
-          <p>You are the crew on watch at First Signal. The array is quiet, the station is listening, and the Dissonance wave is already moving.</p>
-          <p>Tune the station, play your hand and hold the line. Reach 70 Harmony before Dissonance reaches 9.</p>
-        </div>
-        <div class="demo-story-art-strip">
-          <figure class="demo-story-frame">
-            <img src="art/panel-empty-sky.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="An empty stretch of the Deep Sky with cold stars, a faint blue haze and a small distant station with warm lights.">
-            <figcaption>The empty Deep Sky</figcaption>
-          </figure>
-          <figure class="demo-story-frame">
-            <img src="art/panel-first-signal.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="First Signal's listening dish and warm lamp glow against the cold dark sky as cyan signal rings rise from it.">
-            <figcaption>First Signal</figcaption>
-          </figure>
-          <figure class="demo-story-frame">
-            <img src="art/panel-crew-silhouette.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="Three crew stand in silhouette at the station window, watching the blue nebula with warm lamps behind them.">
-            <figcaption>The crew on watch</figcaption>
-          </figure>
-          <figure class="demo-story-frame">
-            <img src="art/panel-dissonance-wave.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="A violet and magenta dissonance wave rolls across the Deep Sky toward a small station with warm lights.">
-            <figcaption>The wave comes</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="daily-mission" id="daily-mission" aria-labelledby="daily-title">
-        <div class="daily-mission-main">
-          <div class="daily-mission-copy">
-            <p class="daily-kicker">Daily starter mission <span id="daily-number">1 of 12</span> · <span id="daily-theme">Speed week</span> · <time id="daily-date" datetime="">today</time></p>
-            <h2 class="daily-title" id="daily-title">Today's starter mission</h2>
-            <p class="daily-task" id="daily-task">Win as CREW (Helmsman) with 70 Harmony.</p>
-          </div>
-          <div class="daily-mission-side">
-            <span class="daily-chip" id="daily-status">Free starter mission</span>
-            <span class="daily-countdown" id="daily-countdown">Next daily mission in 00:00:00</span>
-          </div>
-        </div>
-        <div class="daily-mission-meta">
-          <p class="daily-streak" id="daily-streak">Days played in a row: 0 · Best streak: 0 days</p>
-          <p class="daily-best" id="daily-best">Personal best: none yet.</p>
-          <p class="daily-return" id="daily-return">Come back tomorrow for a new starter mission. No signup, no pressure.</p>
-        </div>
-      </section>
-
-      <div class="family-bar" id="family-picker" role="group" aria-label="Choose family">
-        <span class="family-bar-label">Choose family</span>
-        <div class="family-options">
-          <button class="family-btn is-active" id="pick-crew" type="button" data-family="crew" aria-pressed="true">
-            <span class="family-name">CREW</span>
-            <span class="family-sub">Helmsman · Afterburner</span>
-          </button>
-          <button class="family-btn" id="pick-architect" type="button" data-family="architect" aria-pressed="false">
-            <span class="family-name">ARCHITECT</span>
-            <span class="family-sub">Astronomer · Align</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="hud" role="group" aria-label="Game status">
-        <div class="hud-stat hud-harmony">
-          <div class="hud-label">Harmony <span>goal 70</span></div>
-          <div class="hud-value"><strong id="hud-harmony">0</strong><em>/ 70</em><span class="hud-delta" id="hud-harmony-delta" aria-hidden="true"></span></div>
-          <div class="meter" id="harmony-meter" role="progressbar" aria-label="Harmony" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0"><i id="harmony-fill"></i></div>
-        </div>
-        <div class="hud-stat hud-dissonance" id="hud-dissonance-box">
-          <div class="hud-label">Dissonance <span>limit 9</span></div>
-          <div class="hud-value"><strong id="hud-dissonance">0</strong><em>/ 9</em><span class="hud-delta" id="hud-dissonance-delta" aria-hidden="true"></span></div>
-          <div class="pips" id="dissonance-pips" role="progressbar" aria-label="Dissonance" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="hud-stat hud-signal">
-          <div class="hud-label">Signal <span>this turn</span></div>
-          <div class="hud-value"><strong id="hud-signal">0</strong><span class="hud-delta" id="hud-signal-delta" aria-hidden="true"></span></div>
-          <p class="hud-note">Earn it, then spend it at the Array.</p>
-        </div>
-      </div>
-
-      <ol class="flow" id="turn-steps" aria-label="Turn steps">
-        <li data-step="attune" class="is-current"><span>1</span>Attune</li>
-        <li data-step="play"><span>2</span>Play cards</li>
-        <li data-step="buy"><span>3</span>Buy &amp; end</li>
-      </ol>
-
-      <div id="game-live">
-        <div class="turn-area">
-          <p class="card-key" id="card-key"><strong>Card key:</strong> <span class="key-band key-low">LOW</span> <span class="key-band key-mid">MID</span> <span class="key-band key-high">HIGH</span> are bands. The number is the Signal cost. FREE costs 0. Play a second card of the same band for Resonance (+1 Harmony) and the card's Chain effect.</p>
-          <div class="phase-head">
-            <span class="phase-num" id="phase-num" aria-hidden="true">1</span>
-            <div>
-              <h2 class="phase-title" id="phase-title">Round 1: Attune</h2>
-              <p class="phase-desc" id="phase-desc">Read your hand and the Array. Then choose Attune Signal or Attune Harmony.</p>
-            </div>
-          </div>
-
-          <div class="turn-feedback" id="turn-feedback" role="status" aria-live="polite" hidden>
-            <div class="tf-changes" id="tf-changes"></div>
-            <p class="tf-why" id="tf-why"><strong>Why:</strong> <span id="tf-why-text"></span></p>
-          </div>
-
-          <section class="first-turn-guide" id="first-turn-guide" aria-labelledby="guide-title">
-            <div class="guide-top">
-              <p class="guide-kicker">First turn guide <span class="guide-count" id="guide-count">1 of 4</span></p>
-              <button class="guide-dismiss" id="guide-dismiss" type="button" aria-label="Dismiss the first turn guide"><span aria-hidden="true">×</span> Dismiss</button>
-            </div>
-            <div class="guide-body">
-              <span class="guide-num" id="guide-num" aria-hidden="true">1</span>
-              <div class="guide-copy">
-                <h3 id="guide-title">Play a card</h3>
-                <p id="guide-text">Pick Attune, then press Play hand. Your first card gives +1 Signal or +1 Harmony, and the card log shows why.</p>
-              </div>
-            </div>
-            <div class="guide-foot">
-              <div class="guide-dots" id="guide-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
-              <div class="guide-actions">
-                <button class="guide-btn guide-back" id="guide-back" type="button" hidden disabled>Back</button>
-                <button class="guide-btn guide-next" id="guide-next" type="button">Next</button>
-              </div>
-            </div>
-            <p class="sr-only" id="guide-live" role="status" aria-live="polite"></p>
-          </section>
-
-          <section class="turn-story" id="turn-story" hidden aria-live="polite" aria-labelledby="turn-story-title">
-            <figure class="turn-story-frame">
-              <img id="turn-story-img" src="art/panel-crew-listening.svg" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="Three crew members listen at the First Signal console under warm station lamps while cyan signal rings cross the listening screen.">
-            </figure>
-            <div class="turn-story-copy">
-              <p class="turn-story-kicker" id="turn-story-kicker">Demo story · After round 2</p>
-              <h3 id="turn-story-title">The crew listens at the station.</h3>
-              <p id="turn-story-text">The first clear note rises under the static. The watch leans in and holds the channel.</p>
-            </div>
-          </section>
-
-          <div class="attune-panel" id="attune-panel">
-            <div class="attune-grid" id="attune-grid">
-              <button class="attune-btn attune-btn--signal" id="attune-signal" type="button" aria-describedby="coach">
-                <span class="attune-badge" id="badge-signal" hidden>Guided pick</span>
-                <span class="attune-title">Attune Signal</span>
-                <span class="attune-gain">+1 Signal</span>
-                <span class="attune-desc">The first card you play gives +1 Signal. Spend it at the Array.</span>
-              </button>
-              <button class="attune-btn attune-btn--harmony" id="attune-harmony" type="button" aria-describedby="coach">
-                <span class="attune-badge" id="badge-harmony" hidden>For the finish</span>
-                <span class="attune-title">Attune Harmony</span>
-                <span class="attune-gain">+1 Harmony</span>
-                <span class="attune-desc">The first card you play gives +1 Harmony. Push toward 70.</span>
-              </button>
-            </div>
-            <p class="coach" id="coach" role="status" aria-live="polite" hidden></p>
-          </div>
-
-          <section class="zone" id="hand-zone" aria-labelledby="hand-title">
-            <div class="zone-head">
-              <h3 id="hand-title">Your hand</h3>
-              <span class="zone-chip" id="hand-count">4 cards</span>
-            </div>
-            <div class="cards cards--hand" id="hand-cards"></div>
-            <div class="hand-done" id="hand-done" hidden></div>
-            <div class="zone-action" id="play-area">
-              <p class="zone-hint" id="play-hint">Choose Attune first. You may look at your hand and the Array before you choose.</p>
-              <button class="btn btn-primary btn-game" id="play-btn" type="button" disabled>Play hand</button>
-            </div>
-          </section>
-
-          <section class="zone" id="array-zone" aria-labelledby="array-title">
-            <div class="zone-head">
-              <h3 id="array-title">The Array</h3>
-              <span class="zone-chip" id="array-chip">4 face-up station cards</span>
-            </div>
-            <div class="cards cards--array" id="array-cards"></div>
-            <div class="zone-action buy-area" id="buy-area" hidden>
-              <p class="zone-hint" id="buy-note"></p>
-              <button class="btn btn-primary btn-game" id="buy-btn" type="button"></button>
-            </div>
-          </section>
-
-          <section class="log-panel" id="log-panel" aria-labelledby="log-title" hidden>
-            <div class="log-head">
-              <h3 id="log-title">This turn, card by card</h3>
-              <span class="log-total" id="log-total"></span>
-            </div>
-            <ol class="play-log" id="play-log"></ol>
-            <p class="log-note">Base = the card's printed effect. Resonance: +1 Harmony when you already played a card of that band this turn. Chain: the card's extra effect when you already played a card of that band this turn. <span id="log-ability-text">Afterburner: +1 Signal on your first Low card each turn.</span> Attune does not trigger Resonance or Chain.</p>
-          </section>
-        </div>
-        <p class="sr-only" id="status-live" role="status" aria-live="polite"></p>
-      </div>
-
-      <section class="result-panel" id="result-panel" hidden aria-labelledby="result-title">
-        <div class="result-main">
-          <p class="kicker">Demo complete · Solo win</p>
-          <h2 id="result-title" tabindex="-1">You held the line.</h2>
-          <p class="result-lead" id="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
-          <figure class="result-story">
-            <img src="art/web-04-ring-damage-960.webp" width="960" height="640" loading="lazy" fetchpriority="low" decoding="async" alt="A torn station ring with cyan glowing panels, and a rescue shuttle with warm engine light flying through the broken ring.">
-            <figcaption>The ring is torn. First Signal still holds.</figcaption>
-          </figure>
-          <p class="daily-result" id="res-daily">Daily starter mission: Helmsman Watch · PASSED · Days played in a row: 1 · Best streak: 1 day</p>
-          <p class="result-best" id="res-best">Personal best: none yet.</p>
-          <div class="result-score-row">
-            <div class="score-card">
-              <span class="score-label">Final score</span>
-              <div class="score-line"><strong id="res-score">3</strong><span>/ 9</span></div>
-              <p id="res-score-calc">9 − 6 Dissonance = 3</p>
-            </div>
-            <dl class="result-stats">
-              <div><dt>Harmony</dt><dd id="res-harmony">70 / 70</dd></div>
-              <div><dt>Dissonance at win</dt><dd id="res-dissonance">6 / 9</dd></div>
-              <div><dt>Rounds</dt><dd id="res-rounds">7</dd></div>
-              <div><dt>Station cards bought</dt><dd id="res-buys">6</dd></div>
-            </dl>
-          </div>
-        </div>
-
-        <section class="next-step" id="next-step" aria-labelledby="next-step-title">
-          <div class="next-step-copy">
-            <p class="kicker">Next step</p>
-            <h3 id="next-step-title">The full game is print-and-play.</h3>
-            <p class="next-step-played">You played 7 guided rounds of the solo demo: one crew, real cards, goal 70 Harmony.</p>
-            <p class="next-step-get">The full game PDFs include the cards, crew boards, tiles, tokens and rulebook to print at home.</p>
-          </div>
-          <div class="next-step-action">
-            <a class="btn btn-primary next-step-link" id="next-step-order" href="https://beli7393.github.io/resonance-play/order.html">Order the print-and-play game</a>
-            <p class="next-step-free">The browser demo is free.</p>
-          </div>
-        </section>
-
-        <div class="result-cta-grid">
-          <div class="share-box" id="share-box">
-            <div class="share-copy">
-              <p class="kicker">Share your result</p>
-              <p class="share-line" id="share-line">I scored 3/9 in the Resonance free solo demo as Helmsman (CREW): 70 Harmony, 6 Dissonance, 7 rounds.</p>
-              <div class="share-actions">
-                <button class="btn btn-primary btn-sm" id="share-copy-btn" type="button">Copy result</button>
-                <button class="btn btn-outline btn-sm" id="share-btn" type="button">Share result</button>
-                <a class="btn btn-outline btn-sm" id="share-bluesky-btn" href="https://bsky.app/intent/compose?text=" target="_blank" rel="noopener">Share on Bluesky</a>
-                <button class="btn btn-outline btn-sm" id="share-discord-btn" type="button">Copy Discord text</button>
-                <a class="btn btn-outline btn-sm" id="share-img-btn" href="#" download="resonance-solo-result.png">Download square image</a>
-              </div>
-              <small class="share-feedback" id="share-feedback" role="status" aria-live="polite">Copy the line or save the 1080 × 1080 PNG. No signup needed.</small>
-            </div>
-            <div class="share-preview-wrap">
-              <img class="share-preview" id="share-preview" width="1080" height="1080" alt="Shareable square result image for the Resonance free solo demo.">
-            </div>
-            <canvas id="share-canvas" width="1080" height="1080" hidden aria-hidden="true"></canvas>
-            <div class="share-fallback" id="share-fallback" hidden>
-              <label for="share-fallback-text">Select and copy this text:</label>
-              <textarea class="share-fallback-text" id="share-fallback-text" rows="3" readonly></textarea>
-            </div>
-          </div>
-          <div class="end-box end-box--signup">
-            <p class="kicker">Launch list</p>
-            <h3>Want the full game?</h3>
-            <p>Join the launch list. I will send one message when the Gamefound campaign opens, plus one reminder before it closes.</p>
-            <form id="demo-signup-form" class="end-form" action="https://sendm8.com/f/fsbq01e14g" method="POST" novalidate>
-              <label for="demo-email">Email address</label>
-              <div class="end-form-row">
-                <input id="demo-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" aria-describedby="demo-signup-note">
-                <button type="submit" id="demo-signup-btn">Join the launch list</button>
-              </div>
-              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <input type="hidden" name="launch_list" value="yes">
-              <input type="hidden" name="_subject" value="Resonance launch list signup">
-              <input type="hidden" name="welcome_opt_in" value="no">
-              <input type="hidden" name="welcome_consent" value="No">
-              <small id="demo-signup-note" role="status" aria-live="polite">Your email is used only for Resonance launch updates: one message when the campaign opens and one reminder before it closes. No newsletter, no spam. Nothing is charged now. Reply “remove” to delete your address.</small>
-            </form>
-            <p class="end-fine">No charge now. <a href="index.html#signup">Open the full signup form</a> if you also want the optional 4-email welcome series.</p>
-          </div>
-        </div>
-
-        <div class="result-summary">
-          <p class="result-final" id="res-final">Final turn: 9 cards played for +26 Harmony.</p>
-          <p class="result-note" id="res-note">This was a guided example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards, with the same 70 Harmony goal.</p>
-        </div>
-
-        <div class="result-packs">
-          <div class="end-box end-box--packs">
-            <p class="kicker">Paid packs</p>
-            <h3>Print the full game</h3>
-            <p>Digital print-and-play PDFs in A4 and US Letter, Colour and Low-ink. The CREW pack has the full 17-page (A4) rulebook with solo mode.</p>
-            <ul class="pack-prices">
-              <li><strong>CREW</strong> $9</li>
-              <li><strong>ARCHITECT</strong> $15</li>
-              <li><strong>BROADCAST</strong> $25</li>
-            </ul>
-            <p>ARCHITECT and BROADCAST now include Campaign Book Two: 12 pages with 3 story chapters and 3 solo missions.</p>
-            <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the bundles from $9</a>
-            <p class="end-more"><a href="preview.html">Look inside the PDFs</a> · <a href="learn.html">Learn to play in 60 seconds</a> · Free print demo: <a href="Resonance_First_Signal_Starter_Pack.pdf" download>A4 PDF</a> · <a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a></p>
-          </div>
-        </div>
-
-        <div class="result-foot">
-          <button class="btn btn-outline btn-sm" id="replay-btn" type="button">Play the demo again</button>
-          <p><a href="quick-start.pdf" download>Free quick-start sheet (1 page PDF)</a> · <a href="index.html">Back to the main page</a></p>
-        </div>
-
-        <div class="demo-share--result" data-demo-share>
-          <div class="demo-share-copy">
-            <p class="kicker">Share the free demo</p>
-            <p class="demo-share-line">Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.</p>
-          </div>
-          <div class="demo-share-action">
-            <button class="btn btn-primary btn-sm demo-share-btn" id="result-share-invite-btn" type="button" data-demo-share-btn>Copy demo invite</button>
-            <small class="demo-share-feedback" id="result-share-invite-feedback" role="status" aria-live="polite" data-demo-share-feedback></small>
-          </div>
-          <div class="demo-share-fallback" id="result-share-invite-fallback" data-demo-share-fallback hidden>
-            <label for="result-share-invite-text">Select and copy this text:</label>
-            <textarea class="demo-share-text" id="result-share-invite-text" rows="3" readonly data-demo-share-text></textarea>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
-</section>
-
 <section class="section print-guide" id="how-to-print" aria-labelledby="how-to-print-title">
   <div class="wrap">
     <div class="section-head">
@@ -2468,7 +2607,7 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
   var GUIDE_STEPS = [
     {
       title: "Play a card",
-      text: "Pick Attune, then press Play hand. Your first card gives +1 Signal or +1 Harmony, and the card log shows why."
+      text: "Tap Attune (the gold Guided pick), then press Play hand. Your first card gives +1 Signal or +1 Harmony, and the card log shows why."
     },
     {
       title: "Place a Signal",
@@ -2514,6 +2653,11 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     }
     var note = $("res-note");
     if (note) note.textContent = fam.result_note;
+    var otherBtn = $("other-family-btn");
+    if (otherBtn) {
+      var otherFam = data.families[familyKey === "crew" ? "architect" : "crew"];
+      if (otherFam) otherBtn.textContent = "Play as " + otherFam.label + " (" + otherFam.crew_name + ")";
+    }
   }
   function attuneLabel(choice) { return choice === "signal" ? "Signal" : "Harmony"; }
   function drawPhrase(n) { return "Draw " + n + (n === 1 ? " card" : " cards"); }
@@ -2684,8 +2828,21 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     bs.hidden = true; bh.hidden = true;
     bs.classList.remove("is-pick"); bh.classList.remove("is-pick");
     if (t.attune_any) {
-      bs.hidden = false; bs.textContent = "Also wins";
-      bh.hidden = false; bh.textContent = "For the finish";
+      var missionAttune = "";
+      if (daily && state.runDate) {
+        var dm = daily.missionForDate(state.runDate);
+        if (dm && dm.finalAttune) missionAttune = dm.finalAttune;
+      }
+      if (missionAttune === "signal") {
+        bs.hidden = false; bs.textContent = "Mission pick"; bs.classList.add("is-pick");
+        bh.hidden = false; bh.textContent = "Also wins";
+      } else if (missionAttune === "harmony") {
+        bh.hidden = false; bh.textContent = "Mission pick"; bh.classList.add("is-pick");
+        bs.hidden = false; bs.textContent = "Also wins";
+      } else {
+        bs.hidden = false; bs.textContent = "Also wins";
+        bh.hidden = false; bh.textContent = "For the finish";
+      }
     } else if (t.attune === "signal") {
       bs.hidden = false; bs.textContent = "Guided pick"; bs.classList.add("is-pick");
     } else {
@@ -3001,10 +3158,18 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     var btn = choice === "signal" ? $("attune-signal") : $("attune-harmony");
     if (!t.attune_any && choice !== t.attune) {
       setCoach(t.wrong, "warn");
+      var coach = $("coach");
+      if (coach) {
+        var pick = el("button", "coach-pick", "Choose Attune " + attuneLabel(t.attune));
+        pick.type = "button";
+        pick.id = "coach-pick";
+        pick.addEventListener("click", function () { chooseAttune(t.attune); });
+        coach.appendChild(pick);
+      }
       btn.classList.remove("is-wrong");
       void btn.offsetWidth;
       btn.classList.add("is-wrong");
-      announce(t.wrong);
+      announce(t.wrong + " Press Choose Attune " + attuneLabel(t.attune) + " to continue.");
       return;
     }
     state.attune = choice;
@@ -3217,23 +3382,25 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     return window.matchMedia ? window.matchMedia("(max-width: 380px)").matches : window.innerWidth <= 380;
   }
 
+  // Bottom edge of the bars pinned to the top of the screen: the header, the
+  // turn steps and, on phones, the HUD. They stack in top order.
   function stickyBarBottom() {
-    var bottom = 0;
-    var header = document.querySelector(".top");
-    if (header) {
-      var hs = window.getComputedStyle(header);
-      var hr = header.getBoundingClientRect();
-      if (hs.position === "sticky") bottom = Math.max(bottom, (parseFloat(hs.top) || 0) + hr.height);
+    var bars = [document.querySelector(".top"), $("turn-steps"), document.querySelector(".demo-shell .hud")];
+    var list = [];
+    for (var i = 0; i < bars.length; i++) {
+      var bar = bars[i];
+      if (!bar) continue;
+      var s = window.getComputedStyle(bar);
+      if (s.position !== "sticky" || s.display === "none") continue;
+      var hgt = bar.getBoundingClientRect().height;
+      if (!hgt) continue;
+      list.push({ top: parseFloat(s.top) || 0, h: hgt });
     }
-    var flow = $("turn-steps");
-    if (flow) {
-      var fs = window.getComputedStyle(flow);
-      if (fs.position === "sticky") {
-        var flowTop = parseFloat(fs.top) || 0;
-        var fr = flow.getBoundingClientRect();
-        // Count the turn steps only when they truly stick to the top.
-        if (Math.abs(fr.top - flowTop) <= 1) bottom = Math.max(bottom, flowTop + fr.height);
-      }
+    list.sort(function (a, b) { return a.top - b.top; });
+    var bottom = 0;
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].top + 1 < bottom) continue;
+      bottom = Math.max(bottom, list[j].top + list[j].h);
     }
     return bottom;
   }
@@ -3874,6 +4041,11 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     if (streakEl) {
       streakEl.textContent = daily.streakText(daily.readStreak(safeStorage()), currentDateKey());
     }
+    var playBtn = $("daily-play-btn");
+    if (playBtn) {
+      var need = mission.family && mission.family !== familyKey && data.families[mission.family] ? " (" + data.families[mission.family].label + ")" : "";
+      playBtn.textContent = "Play today's mission" + need;
+    }
     updateDailyCountdown();
   }
 
@@ -3917,8 +4089,10 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     var streakBefore = daily ? daily.readStreak(safeStorage()) : daily.freshStreak();
     var streakAfter = daily ? daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate)) : streakBefore;
     var missionBest = null;
+    var bestBefore = null;
     if (daily && mission) {
       var bestsBefore = daily.readMissionBests(safeStorage());
+      bestBefore = bestsBefore && bestsBefore[mission.id] ? bestsBefore[mission.id] : null;
       var bestsAfter = daily.writeMissionBests(safeStorage(), daily.recordMissionBest(bestsBefore, mission.id, { score: score, rounds: rounds }));
       missionBest = bestsAfter && bestsAfter[mission.id] ? bestsAfter[mission.id] : null;
     }
@@ -3978,6 +4152,35 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
       } else {
         bestResult.hidden = true;
       }
+    }
+    var newBest = $("res-newbest");
+    if (newBest) {
+      var better = false, betterLabel = "New best";
+      if (daily && mission && missionBest) {
+        if (!bestBefore) { better = true; }
+        else if (score > bestBefore.score) { better = true; betterLabel = "New best score"; }
+        else if (rounds < bestBefore.turns) { better = true; betterLabel = "Fewest turns"; }
+      }
+      newBest.hidden = !better;
+      newBest.textContent = betterLabel;
+    }
+    var scoreHelp = $("res-score-help");
+    if (scoreHelp) {
+      scoreHelp.textContent = "Score = " + data.score_base + " minus Dissonance at the win. This guided demo runs " + rounds + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher.";
+    }
+    var dailyHint = $("res-daily-hint");
+    if (dailyHint) {
+      var hintText = "";
+      if (daily && mission) {
+        if (mission.family && mission.family !== familyKey && data.families[mission.family]) {
+          var needFam = data.families[mission.family];
+          hintText = "Today's mission (" + mission.title + ") needs " + needFam.label + ". Use Play as " + needFam.label + " below to pass it.";
+        } else if (!missionPassed && mission.finalAttune) {
+          hintText = "Today's mission (" + mission.title + ") needs Attune " + attuneLabel(mission.finalAttune) + " on the final round.";
+        }
+      }
+      dailyHint.hidden = !hintText;
+      dailyHint.textContent = hintText;
     }
     renderDailyMission(missionPassed);
     $("share-line").textContent = shareLineText();
@@ -4077,6 +4280,33 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
     if (pick && opts && opts.focus) pick.focus({ preventScroll: true });
   }
 
+  // Restart as a given family without a confirm prompt (used by the result and mission buttons).
+  function playFamily(key, opts) {
+    opts = opts || {};
+    if (!data.families[key]) return;
+    if (key !== familyKey) {
+      familyKey = key;
+      applyFamilyCopy();
+    }
+    resetDemo({ focus: false });
+    var fam = currentFamily();
+    if (opts.coach) setCoach(opts.coach, "good");
+    announce(fam.label + " path loaded: " + fam.crew_name + ". " + fam.crew_ability_name + " ready." + (opts.coach ? " " + opts.coach : ""));
+    var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
+    if (recommended) recommended.focus({ preventScroll: true });
+    if (isPhone()) revealPhaseTop(); else scrollGameToTop();
+  }
+
+  function playTodaysMission() {
+    daily = window.ResonanceDaily || daily;
+    var today = currentDateKey();
+    var mission = daily && today ? daily.missionForDate(today) : null;
+    var target = mission && mission.family && data.families[mission.family] ? mission.family : familyKey;
+    var note = mission ? "Today's mission: " + mission.title + ". " + mission.task : "";
+    if (mission && mission.finalAttune) note += " On the final round, choose Attune " + attuneLabel(mission.finalAttune) + ".";
+    playFamily(target, { coach: note });
+  }
+
   // Play interactions
   // Empty touchstart handler: lets :active press styles show on iOS Safari.
   document.addEventListener("touchstart", function () {}, { passive: true });
@@ -4086,6 +4316,12 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
   $("buy-btn").addEventListener("click", buyAndEndRound);
   $("restart-top").addEventListener("click", function () { resetDemo({ focus: true }); });
   $("replay-btn").addEventListener("click", function () { resetDemo({ focus: true }); });
+  var otherFamilyBtn = $("other-family-btn");
+  if (otherFamilyBtn) otherFamilyBtn.addEventListener("click", function () {
+    playFamily(familyKey === "crew" ? "architect" : "crew");
+  });
+  var dailyPlayBtn = $("daily-play-btn");
+  if (dailyPlayBtn) dailyPlayBtn.addEventListener("click", playTodaysMission);
   $("guide-next").addEventListener("click", function () {
     if ((state.guideStep || 0) >= GUIDE_STEPS.length - 1) dismissGuide();
     else setGuideStep((state.guideStep || 0) + 1, true);
