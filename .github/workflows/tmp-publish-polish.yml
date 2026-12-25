@@ -1,0 +1,50 @@
+name: Publish demo and order polish
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tmp-publish-polish.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify files
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 "https://tmpfiles.org/dl/1798210492.9474f7ba4a6bbeb0/wdAmqALnMese/polish-pub.tar.gz" -o /tmp/polish-pub.tar.gz
+          echo "917b96ee96f992ab09448a5506b34c4abbc31c147bd2412b94d6d3e4ad845c25  /tmp/polish-pub.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/polish-pub.tar.gz -C .
+          sha256sum -c SHA256SUMS
+          printf '%s\n' \
+            '4830a8702e76c3e6029f4c5c3ebda057fc8c1221bb729ef6ff9545f13935eb2a  play.html' \
+            '5ad128f223cfacd6d710590fd5e3bed267913ba8f9870461cd25adb9b6e2aef3  order.html' \
+            '914fcbc50483782d541d7461e16e04048afa235395987a2697bec2f091e06423  sw.js' \
+            '599baa29e1d5bd568baa8d155674e6a4831cdd5ba0b7cbc9c9410d3aebe0b6f5  resonance-bundle-broadcast-1200x630.jpg' \
+            '373cc85d639c6f82e862bc683c50b3b4a5fe7f1ba15e762b533eaa3c7ff4564c  press/launch-kit.html' \
+            'ba04b6961718036bcecece1850bb52bf531f35d42c0f6a8a1432c7cf70fcceb9  HOSTING.md' \
+            'ae84ee7fc8ed1d2f79b74f8960aab98397867422bf6582dd551c798395fc7852  README.md' \
+            '9057993196792b0235c0e6132da00fc6f8cceab9e8b02a8ea8c2b0419035d637  SHA256SUMS' > /tmp/expected-polish.sha256
+          sha256sum -c /tmp/expected-polish.sha256
+          git status --short
+      - name: Run site checks
+        run: |
+          python -B tools/check_site.py
+          python -B tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/tmp-publish-polish.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Polish the demo and order page and fix the BROADCAST card count"
+          git push origin HEAD:main
