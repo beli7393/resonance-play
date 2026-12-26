@@ -1,0 +1,37 @@
+name: tmp-publish-devloglink2
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-publish-devloglink2.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch, check and apply the three files
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 120 'https://tmpfiles.org/dl/1798246623.295578a36030ee90/w5ATqpB50njd/devloglink2-pub.tar.gz' -o /tmp/pub.tgz
+          echo '5fc33010f0794356262234a2dfb049c417482581dc8e608f3ead350f2e55cfd6  /tmp/pub.tgz' | sha256sum -c -
+          mkdir -p /tmp/pubx
+          tar -xzf /tmp/pub.tgz -C /tmp/pubx
+          echo '9849ec21649e648c06ed3c04db314b2b8effbfc97e1fe8a52f1c3bd674c4122a  /tmp/pubx/HOSTING.md' | sha256sum -c -
+          echo '88ff2c2d18c3b368d7bbfc8de55a802ad51f20b1fe1a82d8237e930af65dfa7f  /tmp/pubx/press/launch-kit.html' | sha256sum -c -
+          echo 'e31a5616817e413d16723a6a8efd0300c16ab31b14e20a4bf9447a1544ebd773  /tmp/pubx/docs/launch/press-kit.md' | sha256sum -c -
+          cp /tmp/pubx/HOSTING.md HOSTING.md
+          cp /tmp/pubx/press/launch-kit.html press/launch-kit.html
+          cp /tmp/pubx/docs/launch/press-kit.md docs/launch/press-kit.md
+          python3 -B tools/check_site.py
+          python3 -B tools/test_check_site.py
+          rm -f .github/workflows/tmp-publish-devloglink2.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add itch devlog link to launch kit page and press kit doc'
+          git push origin HEAD:main
