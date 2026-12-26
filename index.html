@@ -908,6 +908,91 @@ html[data-contrast="high"] .hero-art .art-caption { background: #000 !important;
 html[data-contrast="high"] .section-head h2::after,
 html[data-contrast="high"] .game-intro h2::after { display: none !important; }
 html[data-contrast="high"] .tiers-section .buy-teach a { color: #8CFFEA !important; }
+/* ---------- Play right here: demo loads in a frame only on a button press ---------- */
+#play-here.section-paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(42% 44% at 100% 0%, rgba(115, 80, 232, .12), transparent 72%),
+    radial-gradient(40% 42% at 0% 100%, rgba(242, 184, 75, .14), transparent 72%),
+    radial-gradient(circle at 18% 26%, rgba(7, 13, 29, .09) 0 1px, transparent 1.6px);
+  background-size: auto, auto, 200px 180px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.play-here-panel {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0D1730 0%, #111E3D 58%, #1A1740 100%);
+  color: #fff; border-radius: 28px; padding: 38px 40px 40px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 24px 60px rgba(7, 13, 29, .22), 0 0 70px -34px rgba(115, 80, 232, .5);
+}
+.play-here-panel::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(50% 70% at 96% 8%, rgba(115, 80, 232, .34), transparent 65%),
+    radial-gradient(46% 62% at 0% 100%, rgba(43, 103, 224, .26), transparent 65%),
+    radial-gradient(circle at 14% 22%, rgba(255, 255, 255, .6) 0 1px, transparent 1.5px);
+  background-size: auto, auto, 240px 200px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.play-here-copy, .play-here-slot { position: relative; z-index: 1; }
+.play-here-copy { max-width: 720px; }
+.play-here-panel .kicker {
+  gap: 8px; padding: 6px 13px; border-radius: 999px; margin: 0 0 14px;
+  color: #BFE9E2; background: rgba(99, 230, 210, .08); border: 1px solid rgba(99, 230, 210, .28);
+  font-size: 13.5px; line-height: 1.2;
+}
+.play-here-panel .kicker::before {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+}
+.play-here-panel h2 {
+  font-size: clamp(28px, 3.4vw, 44px); color: #fff; margin-bottom: 14px;
+  text-shadow: .03em .03em 0 rgba(58, 120, 242, .55), .06em .06em 0 rgba(196, 61, 142, .34);
+}
+.play-here-lead { margin: 0 0 20px; font-size: 17px; line-height: 1.55; color: #DCE5F5; max-width: 620px; }
+.play-here-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.play-here-btn { padding: 13px 24px 13px 20px; min-height: 62px; gap: 12px; text-align: left; box-shadow: 4px 4px 0 var(--blue), 0 0 30px rgba(242, 184, 75, .22); }
+.play-here-btn:hover { box-shadow: 7px 7px 0 var(--violet), 0 0 40px rgba(242, 184, 75, .34); }
+.play-here-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.play-here-btn > svg { width: 22px; height: 22px; }
+.play-here-btn-copy { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.15; }
+.play-here-btn-copy strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -.02em; }
+.play-here-btn-copy small { font-size: 12px; font-weight: 600; letter-spacing: .01em; opacity: .82; }
+.play-here-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 4px 2px;
+  color: var(--gold); font-weight: 700; font-size: 16px; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.play-here-link:hover { color: #FFD27A; }
+.play-here-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.play-here-status { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #B8C4DA; }
+.play-here-slot { margin-top: 24px; }
+.play-here-frame {
+  display: block; width: 100%; height: min(78vh, 760px); min-height: 560px;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 18px;
+  background: #070D1D; box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
+}
+.play-here-frame:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .play-here-panel { padding: 26px 18px 22px; border-radius: 22px; }
+  .play-here-panel .kicker { padding: 5px 11px; font-size: 12.5px; margin-bottom: 11px; }
+  .play-here-lead { font-size: 15.5px; margin-bottom: 16px; }
+  .play-here-actions { gap: 10px; }
+  .play-here-btn { width: 100%; padding: 12px 16px; min-height: 58px; gap: 10px; }
+  .play-here-btn-copy strong { font-size: 15px; }
+  .play-here-link {
+    width: 100%; justify-content: center; min-height: 46px; padding: 8px 10px;
+    border: 2px solid rgba(255, 255, 255, .4); border-radius: 999px; text-decoration: none;
+  }
+  .play-here-slot { margin: 18px -12px 0; }
+  .play-here-frame { height: 70vh; min-height: 480px; border-radius: 14px; }
+}
+html[data-contrast="high"] #play-here.section-paper { background-image: none !important; }
+html[data-contrast="high"] .play-here-panel { background: #000 !important; border: 2px solid #fff !important; }
+html[data-contrast="high"] .play-here-panel .kicker { color: #FFE066 !important; border-color: #FFE066 !important; background: #000 !important; }
+html[data-contrast="high"] .play-here-lead, html[data-contrast="high"] .play-here-status { color: #fff !important; }
+html[data-contrast="high"] .play-here-link { color: #FFE066 !important; }
+html[data-contrast="high"] .play-here-btn { box-shadow: none !important; }
 </style>
 <!--
   Resonance: one-page sales page.
@@ -1140,6 +1225,27 @@ html[data-contrast="high"] .tiers-section .buy-teach a { color: #8CFFEA !importa
         <span class="ticker-item">Colour + Low-ink</span>
         <span class="ticker-item">No box. No shipping.</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="play-here" class="section section-paper play-here-section" aria-labelledby="play-here-title">
+  <div class="wrap">
+    <div class="play-here-panel">
+      <div class="play-here-copy">
+        <p class="kicker">Free demo</p>
+        <h2 id="play-here-title">Play right here</h2>
+        <p class="play-here-lead">Load the 60-second browser demo in this page. Nothing loads until you press the button.</p>
+        <div class="play-here-actions">
+          <button type="button" class="btn btn-primary play-here-btn" id="play-here-btn" aria-controls="play-here-slot" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 7v10l9-5-9-5Z"/></svg>
+            <span class="play-here-btn-copy"><strong>Load the demo here</strong><small>Loads only when you press</small></span>
+          </button>
+          <a class="play-here-link" id="play-here-link" href="play.html">Open the demo in its own page</a>
+        </div>
+        <p class="play-here-status" id="play-here-status" role="status">The demo is not loaded yet. Press the button to play here, or use the plain link.</p>
+      </div>
+      <div class="play-here-slot" id="play-here-slot" hidden></div>
     </div>
   </div>
 </section>
@@ -2141,6 +2247,34 @@ var SIGNUP_ENDPOINT = "https://sendm8.com/f/fsbq01e14g";
     });
     sync();
   })();
+</script>
+<script>
+/* Play right here: load the demo in a frame only when the button is pressed. */
+(function () {
+  "use strict";
+  var button = document.getElementById("play-here-btn");
+  var slot = document.getElementById("play-here-slot");
+  var status = document.getElementById("play-here-status");
+  var link = document.getElementById("play-here-link");
+  if (!button || !slot) return;
+  button.addEventListener("click", function () {
+    if (slot.firstChild) return;
+    var href = link ? link.getAttribute("href") : "";
+    if (!href) return;
+    var frame = document.createElement("iframe");
+    frame.className = "play-here-frame";
+    frame.id = "play-here-frame";
+    frame.title = "Resonance free browser demo";
+    frame.src = href;
+    slot.appendChild(frame);
+    slot.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    button.hidden = true;
+    if (status) status.textContent = "Demo loaded below. Play inside the frame. If it does not load, use the plain link.";
+    slot.scrollIntoView({ block: "nearest" });
+    try { frame.focus({ preventScroll: true }); } catch (e) { frame.focus(); }
+  });
+})();
 </script>
 <script>
 /* Light analytics events for the home page. No personal data. */
