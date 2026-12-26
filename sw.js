@@ -77,7 +77,14 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
   var scope = new URL(self.registration.scope).pathname;
   var rel = url.pathname.indexOf(scope) === 0 ? url.pathname.slice(scope.length) : "";
-  if (rel === "") rel = "play.html";
+  if (rel === "") {
+    event.respondWith(
+      fetch(request).catch(function () {
+        return caches.match("play.html");
+      })
+    );
+    return;
+  }
   if (!isDemoPath(rel)) return;
   event.respondWith(
     caches.open(CACHE).then(function (cache) {
