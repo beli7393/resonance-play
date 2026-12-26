@@ -3,7 +3,9 @@
 
 **Update (25 December 2026):** new store assets are in `docs/launch/itch-store-2026-12-25/` and the sheet is `docs/launch/itch-store-2026-12-25.md`: a 630 x 500 cover, four 1280 x 720 screenshots (demo hero, a turn in progress, pack cards, order form) and `resonance-demo-v22.zip` for HTML5 browser play. Where this older sheet differs (cover, screenshots, no browser demo ZIP, upload list), use the 25 December pack.
 
-**Update (25 December 2026, how-to-play block):** the page is live at https://mizeandmagic.itch.io/resonance-free-demo (checked 25 December 2026). The Full description block below now has a new `how to play in 60 seconds` section, placed after `play free first` and before `the three packs (usd)`. To add it to the live page, paste that section into the Description field on itch.io (Edit game, Description) at the same spot. The live page keeps its current text until someone with the account saves the change.
+**Update (25 December 2026, how-to-play block):** the page is live at https://mizeandmagic.itch.io/resonance-free-demo (checked 25 December 2026). The Full description block below now has the same `how to play in 60 seconds` section, placed after `play free first` and before `the three packs (usd)`. To add it to the live page, paste that section into the Description field on itch.io (Edit game, Description) at the same spot. The live page keeps its current text until someone with the account saves the change.
+
+**Update (26 December 2026, game night kit):** a new free one-page PDF, the Game Night Kit, is live on the site in A4 and US Letter: 4-player setup in six steps, what to print, a table layout sketch and the free browser demo link. It is free, so it can go on itch.io as a $0 file if Dave has room in the upload list; otherwise link it from the description. The Full description, the Prices table and the extra free PDFs table below now list it. Nothing was uploaded to itch.io.
 
 **Status:** Draft ready to upload by hand. Nothing was posted, uploaded, signed up for or paid for. No itch.io account exists for this project. `PAYMENT_URL` in `payment-config.js` stays empty and `main` is unchanged. Dave approves and uploads every item himself.
 
@@ -40,7 +42,7 @@ play free first
 - 60-second browser solo demo: 7 guided turns with real cards. pick crew or architect. reach 70 harmony before dissonance reaches 9. no signup to play, and you get a result to copy or share: https://beli7393.github.io/resonance-play/play.html
 - first signal print-and-play demo: 5 pages on a4 (6 on us letter), one page of rules, 27 cards with crop marks and one tile sheet. 1 to 4 players, 10 to 15 minutes.
 - deep sky demo, the quiet drift: 6 pages on a4, one page of rules, 2 crew starter sheets, 9 deep sky station cards and 2 tile sheets.
-- also free: one-page 3-card sampler, quick-start sheet, the first light starter pack and a 2-page campaign book two preview.
+- also free: one-page 3-card sampler, quick-start sheet, one-page game night kit (4-player setup, what to print, table layout), the first light starter pack and a 2-page campaign book two preview.
 
 how to play in 60 seconds
 - the goal: reach the crew goal in harmony before dissonance reaches its limit. you all win or lose together.
@@ -84,7 +86,7 @@ contact: mizeandmagic@outlook.com
 | Item | Price (USD) | What it is |
 | --- | --- | --- |
 | Free browser demo | $0 | 7-turn solo demo at https://beli7393.github.io/resonance-play/play.html, no signup |
-| Free demo PDFs | $0 | First Signal (A4 and US Letter), Deep Sky demo (A4), Starter Pack: First Light (A4 and US Letter), 3-card sampler, quick-start sheet and the other free sheets listed below |
+| Free demo PDFs | $0 | First Signal (A4 and US Letter), Deep Sky demo (A4), Starter Pack: First Light (A4 and US Letter), 3-card sampler, quick-start sheet, game night kit (A4 and US Letter) and the other free sheets listed below |
 | CREW | $9 | Complete base game. 28 PDFs |
 | ARCHITECT | $15 | CREW plus templates, 6 SVG frames, 1 PNG background, Maker Guide and Campaign Book Two. 51 files: 44 PDFs, 6 SVG, 1 PNG |
 | BROADCAST | $25 | ARCHITECT plus Deep Sky expansion, Aurora Wake mini expansion, Designer's Notes and group print licence. 79 files: 72 PDFs, 6 SVG, 1 PNG |
@@ -138,10 +140,12 @@ The 3 paid ZIPs are not in the git repository; they are in the build output fold
 
 ### Extra free PDFs to link in the description (or upload if itch allows more than 10 files)
 
-These are already live free files. Link them with the site home page, or upload them too if Dave's account has room. Do not drop the 3 paid ZIPs to make room for these unless Dave chooses a link-out paid model.
+These are already live free files. Link them with the site home page, or upload them too if Dave's account has room. The new free game night kit (A4 and US Letter) is free and can go up as a $0 upload if there is room; otherwise link it from the description. Do not drop the 3 paid ZIPs to make room for these unless Dave chooses a link-out paid model.
 
 | File | Exact size (bytes) | Live URL |
 | --- | --- | --- |
+| `resonance-game-night-kit.pdf` | 85,613 | https://beli7393.github.io/resonance-play/resonance-game-night-kit.pdf |
+| `resonance-game-night-kit-letter.pdf` | 85,611 | https://beli7393.github.io/resonance-play/resonance-game-night-kit-letter.pdf |
 | `resonance-starter-rules-summary.pdf` | 105,145 | https://beli7393.github.io/resonance-play/resonance-starter-rules-summary.pdf |
 | `resonance-starter-rules-summary-letter.pdf` | 105,176 | https://beli7393.github.io/resonance-play/resonance-starter-rules-summary-letter.pdf |
 | `teach-sheet.pdf` | 101,263 | https://beli7393.github.io/resonance-play/teach-sheet.pdf |
@@ -156,7 +160,7 @@ These are already live free files. Link them with the site home page, or upload 
 1. **Account and project:** create or sign in to an itch.io account, make a new project at https://itch.io/game/new, and choose the project URL slug.
 2. **Visibility:** keep the page private or draft until you approve it. itch.io has no approval queue; pages stay private until you make them public.
 3. **Cover, screenshots and GIF:** upload the 7 files from `docs/launch/itch-assets/` to the cover and screenshot fields. Pick the GIF as one of the screenshots or as the cover if you want motion; the cover PNG is the safe still choice.
-4. **Game files:** upload the 7 free PDFs and the 3 paid ZIPs listed above. Check the free-demo box on the free uploads, or set their price to $0. Copy the paid ZIPs from `downloads/zips/` and check the SHA-256 lines above.
+4. **Game files:** upload the 7 free PDFs and the 3 paid ZIPs listed above. Check the free-demo box on the free uploads, or set their price to $0. Copy the paid ZIPs from `downloads/zips/` and check the SHA-256 lines above. If the account has room, also add the free game night kit (A4 and US Letter) at $0; otherwise link it from the description.
 5. **Price and checkout:** set the page and the free demo uploads to free or no payment needed. Decide whether this one page sells the 3 ZIPs at $9, $15 and $25 or stays a free demo page with paid bundles by email or a later itch checkout. Selling or taking donations needs an itch payout method (PayPal, Stripe or itch payouts), tax details and your refund terms. Do not make paid files live until you approve that. Keep `PAYMENT_URL` empty on the site.
 6. **Classification, genre and metadata:** pick Downloadable Game and the closest tabletop or board game genre, set players 1 to 4, English, and all-ages content. Paste the 10 tags from the Tags section.
 7. **AI disclosure:** itch.io asks whether generative AI was used to make the game or its assets. Answer it yourself, truthfully, for the game, art, text and tools used.

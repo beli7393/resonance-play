@@ -60,6 +60,17 @@ All three are live now (HTTP 200 on 25 December 2026, bytes and SHA-256 match th
 - Other free PDFs already live if you want them on the page instead of or beside these three: First Signal US Letter (`Resonance_First_Signal_Starter_Pack_Letter.pdf`, 6 pages, 171,602 B), 3-card sampler (`resonance-free-sampler.pdf`, 1 page, 182,210 B), Starter Pack: First Light (`resonance-starter-pack.pdf`, 4 pages, 142,077 B), one-page rules summary (`resonance-starter-rules-summary.pdf`, 1 page, 105,145 B).
 - Do not upload any ZIP from `downloads/`: those are the paid packs.
 
+### Free game night kit (optional extra $0 upload, added 26 December 2026)
+
+The free one-page Game Night Kit is live on the site now. It is free, so it can go on the itch page as a $0 upload if Dave has room; otherwise link it from the description.
+
+| File (web root and `public/`) | Live URL | Pages | Bytes | SHA-256 |
+| --- | --- | --- | --- | --- |
+| `resonance-game-night-kit.pdf` | https://beli7393.github.io/resonance-play/resonance-game-night-kit.pdf | 1 (A4) | 85,613 | `8ca0f03087b07663f7e7742339ba6b2b7f0df6f24794465f2161bb1a325dc55c` |
+| `resonance-game-night-kit-letter.pdf` | https://beli7393.github.io/resonance-play/resonance-game-night-kit-letter.pdf | 1 (US Letter) | 85,611 | `593f6a45923a819e222b7b2943a3853614e8e751ea918a4cdd57e30d2c05daa3` |
+
+- Four-player setup in six steps, what to print, a table layout sketch and one line to the free browser demo (`beli7393.github.io/resonance-play/play.html`). No price, no paid content. Print at 100% on A4 or US Letter.
+
 ## 5. Page fields: players, play time, tags
 
 - **Player count:** 1 (the browser demo is solo). The print-and-play PDFs on the page are for 1 to 4 players.
@@ -73,7 +84,7 @@ All three are live now (HTTP 200 on 25 December 2026, bytes and SHA-256 match th
 2. Kind of project: HTML5. Upload `resonance-demo-v22.zip` as the playable file and tick "This file will be played in the browser".
 3. Cover: upload `resonance-itch-cover-630x500.png`.
 4. Screenshots: upload the four PNGs in order 01 to 04, with the alt text above.
-5. Uploads: add the three starter PDFs from section 4, each at $0 / free.
+5. Uploads: add the three starter PDFs from section 4, each at $0 / free. If the page has room, add the free game night kit (A4 and US Letter) at $0; otherwise link it from the description.
 6. Tags: paste the 10 tags from section 5. Set players and play time text in the description.
 7. Preview the page, then publish only when Dave says go.
 

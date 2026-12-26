@@ -69,6 +69,8 @@ REQUIRED = (
     "print-settings-card-letter.pdf",
     "teach-sheet.pdf",
     "teach-sheet-letter.pdf",
+    "resonance-game-night-kit.pdf",
+    "resonance-game-night-kit-letter.pdf",
     "resonance-free-sampler.pdf",
     "resonance-starter-pack.pdf",
     "resonance-starter-pack-letter.pdf",
