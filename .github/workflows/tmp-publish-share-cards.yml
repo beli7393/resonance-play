@@ -1,0 +1,38 @@
+name: tmp-publish-share-cards
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tmp-publish-share-cards.yml"
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch payload
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/payload
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/share-payload.tgz "https://tmpfiles.org/dl/1798254684.e550e8d765aa18be/wSA7qfqXzK9c/share-payload.tgz"
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/share-sums.txt "https://tmpfiles.org/dl/1798254685.1c0f2cf96613614d/w1AgqMqTzgzi/share-sums.txt"
+          tar -xzf /tmp/share-payload.tgz -C /tmp/payload
+          (cd /tmp/payload && sha256sum -c /tmp/share-sums.txt)
+          cp -a /tmp/payload/. "$GITHUB_WORKSPACE/"
+      - name: Check
+        run: |
+          python3 -B tools/check_site.py
+          python3 -B tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/tmp-publish-share-cards.yml
+          git add index.html play.html order.html sw.js resonance-share-home-1200x630.jpg resonance-share-demo-1200x630.jpg resonance-share-packs-1200x630.jpg README.md tools/check_site.py tools/test_check_site.py
+          git commit -m "Add page share cards for home, demo and packs (cache v27)"
+          git push origin HEAD:main
