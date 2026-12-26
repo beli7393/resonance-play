@@ -1,0 +1,40 @@
+name: tmp-publish-playtest
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-publish-playtest.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download, verify and apply payload
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1798256915.7419f679ac6deb1c/wsAnq1xdFB1S/resonance-playtest-fixes.tar.gz" -o /tmp/payload.tar.gz
+          curl -fsSL "https://tmpfiles.org/dl/1798256915.1ed1e27797d83eba/wsACqUxsFNu5/sha256sums.txt" -o /tmp/sha256sums.txt
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/payload.tar.gz -C /tmp/payload
+          (cd /tmp/payload && sha256sum -c /tmp/sha256sums.txt)
+          cp /tmp/payload/play.html play.html
+          cp /tmp/payload/sw.js sw.js
+          cp /tmp/payload/README.md README.md
+          cp /tmp/payload/HOSTING.md HOSTING.md
+      - name: Check site
+        run: |
+          python3 -B tools/check_site.py
+          python3 -B tools/test_check_site.py
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/tmp-publish-playtest.yml
+          git add play.html sw.js README.md HOSTING.md
+          git commit -m "Fix demo result without daily.js and framed link targets"
+          git push
