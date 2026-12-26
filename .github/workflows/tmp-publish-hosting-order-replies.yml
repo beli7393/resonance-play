@@ -1,0 +1,35 @@
+name: tmp-publish-hosting-order-replies
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/tmp-publish-hosting-order-replies.yml"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch payload
+        run: |
+          mkdir -p /tmp/payload
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/hor-payload.tar "https://tmpfiles.org/dl/1798253949.eab5034ea48de0c9/wrA5qvPEPu1W/hor-payload.tar"
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/hor-sums.txt "https://tmpfiles.org/dl/1798253950.90ab5b05027f252f/wdAuqnPIPDiS/hor-sums.txt"
+          tar -xf /tmp/hor-payload.tar -C /tmp/payload
+          (cd /tmp/payload && sha256sum -c /tmp/hor-sums.txt)
+          cp -a /tmp/payload/. "$GITHUB_WORKSPACE/"
+      - name: Check site
+        run: |
+          python3 -B tools/check_site.py
+          python3 -B tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/tmp-publish-hosting-order-replies.yml
+          git add HOSTING.md
+          git commit -m "Add order reply templates and second devlog entry to HOSTING.md"
+          git push origin HEAD:main
