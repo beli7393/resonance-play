@@ -1878,6 +1878,12 @@ html[data-contrast="high"] .play-fan--art .pf-real img { box-shadow: 0 0 0 2px #
   .play-hero .play-hook > span { font-size: .94em; }
 }
 
+/* Embedded home frame on phones: hide the demo header so two headers do not stack. */
+@media (max-width: 640px) {
+  html.is-framed .play-page .top { display: none; }
+  html.is-framed .flow { top: 0; }
+}
+
 /* Phone demo intro: the four story frames as one slim strip */
 @media (max-width: 640px) {
   .demo-story-art-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px 12px 0; }
@@ -3401,8 +3407,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function renderTurnStory() {
     var box = $("turn-story");
     if (!box) return;
+    // Hot seat turns 3, 5 and 7 use the same story beats as solo rounds 3, 5 and 7.
     var storyKey = state.round;
-    if (isDuo()) storyKey = (state.turn && state.round % 2 === 0) ? Math.floor(state.round / 2) : -1;
     var story = TURN_STORY[storyKey];
     if (!story) {
       box.hidden = true;
@@ -4012,6 +4018,41 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (wrap) wrap.hidden = true;
   }
 
+  // Clear the result card from the previous run so a replay leaves no stale share data.
+  function resetShareResult() {
+    var line = $("share-line");
+    if (line) line.textContent = "";
+    var preview = $("share-preview");
+    if (preview) {
+      preview.removeAttribute("src");
+      preview.alt = "Shareable square result image for the Resonance free solo demo.";
+    }
+    var dl = $("share-img-btn");
+    if (dl) {
+      dl.setAttribute("href", "#");
+      dl.setAttribute("download", "resonance-solo-result.png");
+    }
+    var bsky = $("share-bluesky-btn");
+    if (bsky) {
+      bsky.setAttribute("href", "https://bsky.app/intent/compose?text=");
+      bsky.removeAttribute("aria-disabled");
+    }
+    var fb = $("share-feedback");
+    if (fb) {
+      fb.classList.remove("is-ok");
+      fb.textContent = "Copy the line or save the 1080 × 1080 PNG. No signup needed.";
+    }
+    var wrap = $("share-fallback");
+    if (wrap) wrap.hidden = true;
+    var ta = $("share-fallback-text");
+    if (ta) ta.value = "";
+    var canvas = $("share-canvas");
+    if (canvas && canvas.getContext) {
+      var ctx = canvas.getContext("2d");
+      if (ctx && ctx.clearRect) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
   function copyShareText() {
     var full = shareLineText() + "\n" + SHARE_URL;
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -4249,15 +4290,11 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       ctx.fillText(stats[si][1], sx + 22, 710);
     }
 
-    // Ability line on a win, loss line on a loss.
+    // Loss line on a loss. Win cards go straight from the stat tiles to the mission line.
     if (state.win.lost) {
       ctx.fillStyle = "#F2B84B";
       ctx.font = '700 21px "Instrument Sans", sans-serif';
       wrapCanvasText(ctx, "Dissonance reached " + state.win.dissonance + " of " + data.limit + ". The wave hit the ring.", 66, 766, 930, 26, 1);
-    } else {
-      ctx.fillStyle = "#D8E1F2";
-      ctx.font = '600 19px "Instrument Sans", sans-serif';
-      wrapCanvasText(ctx, fam.crew_ability_name + ": " + fam.crew_ability, 66, 766, 930, 26, 1);
     }
 
     if (duoImg && state.win.lost) {
@@ -4793,6 +4830,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     }
     var form = $("demo-signup-form");
     if (form) form.reset();
+    resetShareResult();
     setStartCoach();
     clearHudFlash();
     startRound();
@@ -5072,6 +5110,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var framed = false;
     try { framed = window.top !== window.self; } catch (e) { framed = true; }
     if (!framed) return;
+    document.documentElement.classList.add("is-framed");
     var links = document.querySelectorAll("a[href]");
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
