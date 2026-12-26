@@ -1,0 +1,37 @@
+name: tmp-publish-hosting2
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-publish-hosting2.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download, verify and apply payload
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1798257013.de2ab14c8d3ccc63/wWArq9x6SzEX/resonance-hosting-playtest.tar.gz" -o /tmp/payload.tar.gz
+          curl -fsSL "https://tmpfiles.org/dl/1798257013.ff1e56aac3238191/wgAnqmxXCFA1/sha256sums.txt" -o /tmp/sha256sums.txt
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/payload.tar.gz -C /tmp/payload
+          (cd /tmp/payload && sha256sum -c /tmp/sha256sums.txt)
+          cp /tmp/payload/HOSTING.md HOSTING.md
+      - name: Check site
+        run: |
+          python3 -B tools/check_site.py
+          python3 -B tools/test_check_site.py
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/tmp-publish-hosting2.yml
+          git add HOSTING.md
+          git commit -m "Add playtest fixes entry to HOSTING.md deploy log"
+          git push
