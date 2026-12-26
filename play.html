@@ -4352,8 +4352,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           finalTurnHarmony: state.finalTurnHarmony
         });
       }
-      streakBefore = daily ? daily.readStreak(safeStorage()) : daily.freshStreak();
-      streakAfter = daily ? daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate)) : streakBefore;
+      // daily.js can fail to load (offline cache gap, blocked script). The run must still finish.
+      streakBefore = daily ? daily.readStreak(safeStorage()) : null;
+      streakAfter = daily ? daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate)) : null;
       if (daily && mission) {
         var bestsBefore = daily.readMissionBests(safeStorage());
         bestBefore = bestsBefore && bestsBefore[mission.id] ? bestsBefore[mission.id] : null;
@@ -4814,6 +4815,22 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     }
   })();
 
+  // Inside the home page frame (#play-here), plain links must open at the top
+  // level instead of loading another page inside the 560 px frame.
+  function routeFramedLinks() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    if (!framed) return;
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.hasAttribute("target") || a.hasAttribute("download")) continue;
+      var href = a.getAttribute("href") || "";
+      if (!href || href.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(href)) continue;
+      a.setAttribute("target", "_top");
+    }
+  }
+
   function startDaily() {
     daily = window.ResonanceDaily || daily;
     if (!daily) return;
@@ -4823,6 +4840,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (state && state.runDate) renderDailyMission(null);
   }
   Sound.init();
+  routeFramedLinks();
   applyFamilyCopy();
   applyModeCopy();
   resetDemo({ focus: false });
