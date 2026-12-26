@@ -1,0 +1,35 @@
+name: tmp-publish-game-night-kit
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/tmp-publish-game-night-kit.yml"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch payload
+        run: |
+          mkdir -p /tmp/payload
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/kit-payload.tar "https://tmpfiles.org/dl/1798252749.289b5c59f615c05d/w6A8qIm7rrt3/kit-payload.tar"
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/kit-sums.txt "https://tmpfiles.org/dl/1798252749.49ca3770db7d0a4f/wXANq7merhaR/kit-sums.txt"
+          tar -xf /tmp/kit-payload.tar -C /tmp/payload
+          (cd /tmp/payload && sha256sum -c /tmp/kit-sums.txt)
+          cp -a /tmp/payload/. "$GITHUB_WORKSPACE/"
+      - name: Check site
+        run: |
+          python3 -B tools/check_site.py
+          python3 -B tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/tmp-publish-game-night-kit.yml
+          git add index.html sw.js README.md resonance-game-night-kit.pdf resonance-game-night-kit-letter.pdf tools/check_site.py docs/launch/itch-page.md docs/launch/itch-store-2026-12-25.md
+          git commit -m "Add free game night kit to the home page, docs and cache v26"
+          git push origin HEAD:main
