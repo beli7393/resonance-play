@@ -1,0 +1,44 @@
+name: Publish itch devlog link
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tmp-publish-devloglink.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify files
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 "https://tmpfiles.org/dl/1798246154.904847a68262b5b8/wyAPq0BpAIe7/devloglink-pub.tar.gz" -o /tmp/devloglink-pub.tar.gz
+          echo "e6dc79fe636d8723024095c9ed0527f5ac892de92053e7950dc9bc76a2d7ecfe  /tmp/devloglink-pub.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/devloglink-pub.tar.gz -C .
+          printf '%s\n' \
+            '7d78d1685392dda4642956e243ca7f28b0c6a8306e78e5a6161692b1978a95b0  HOSTING.md' \
+            'cefdcd05cb685b0f5febce71a77014357e072d6ed12cc3aa08104f312b2792e3  index.html' \
+            '412faa7052ebeb1706fe20806e0d1e9f5bf99aad2241856f428f4f3b4e44f118  docs/launch/press-kit.md' > /tmp/expected-devloglink.sha256
+          sha256sum -c /tmp/expected-devloglink.sha256
+          git status --short
+      - name: Run site checks
+        run: |
+          python -B tools/check_site.py
+          python -B tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/tmp-publish-devloglink.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Add itch devlog link to home page, press kit and hosting log"
+          git push origin HEAD:main
