@@ -1,0 +1,43 @@
+name: tmp publish v34 log
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-publish-v34-log.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download log payload
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/payload
+          curl -fsSL -A "Mozilla/5.0" "https://tmpfiles.org/dl/1798287832.46a806e8b31a662f/wRAtN1JgOzVr/payload-v34log.tar.gz" -o /tmp/payload-v34log.tar.gz
+          tar -xzf /tmp/payload-v34log.tar.gz -C /tmp/payload
+          ls -l /tmp/payload
+      - name: Verify payload hash
+        run: |
+          set -euo pipefail
+          cd /tmp/payload
+          sha256sum -c sha256sums
+      - name: Copy log and run checks
+        run: |
+          set -euo pipefail
+          cp /tmp/payload/HOSTING.md "$GITHUB_WORKSPACE/"
+          cd "$GITHUB_WORKSPACE"
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit log and remove workflow
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add HOSTING.md
+          git rm .github/workflows/tmp-publish-v34-log.yml
+          git commit -m "Add phone review follow-ups round 2 deploy log to HOSTING.md"
+          git push origin HEAD:main
