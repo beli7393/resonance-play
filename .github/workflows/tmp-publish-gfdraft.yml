@@ -1,0 +1,35 @@
+name: tmp-publish-gfdraft
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-publish-gfdraft.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch, check and apply the two files
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 120 'https://tmpfiles.org/dl/1798247101.e5192140995a3369/wwAqqYB8GbJC/gfdraft-pub.tar.gz' -o /tmp/pub.tgz
+          echo '47a95fbb7a36ed18ce316f2cdb4dfe4ac7331a4ba21b90d4119d7e68e605d8e5  /tmp/pub.tgz' | sha256sum -c -
+          mkdir -p /tmp/pubx
+          tar -xzf /tmp/pub.tgz -C /tmp/pubx
+          echo '4bd203fb67c2dd3beaa7bdbebbbbd5de4b2df071aa2fe025c265bc049e540159  /tmp/pubx/HOSTING.md' | sha256sum -c -
+          echo '89bd921934ed906adbdc2c3f2ba7fb0e82053d30d56500b5e03096dba063f8a7  /tmp/pubx/docs/launch/gamefound-2026-12-25.md' | sha256sum -c -
+          cp /tmp/pubx/HOSTING.md HOSTING.md
+          cp /tmp/pubx/docs/launch/gamefound-2026-12-25.md docs/launch/gamefound-2026-12-25.md
+          python3 -B tools/check_site.py
+          python3 -B tools/test_check_site.py
+          rm -f .github/workflows/tmp-publish-gfdraft.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add Gamefound page draft'
+          git push origin HEAD:main
