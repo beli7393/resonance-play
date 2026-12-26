@@ -1,0 +1,36 @@
+name: tmp-publish-hosting4
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-publish-hosting4.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify HOSTING.md
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" "https://tmpfiles.org/dl/1798261509.584e01cc1edacd53/wiADNKwSO2QU/resonance-hosting4b.tar.gz" -o /tmp/payload.tar.gz
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/payload.tar.gz -C /tmp/payload
+          cd /tmp/payload && sha256sum -c sha256sums.txt
+      - name: Copy HOSTING.md and check
+        run: |
+          set -euo pipefail
+          cp /tmp/payload/HOSTING.md HOSTING.md
+          python3 -B tools/check_site.py
+          python3 -B -m unittest tools/test_check_site.py
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/tmp-publish-hosting4.yml
+          git add HOSTING.md
+          git commit -m "Add daily replay and frame deploy log to HOSTING.md"
+          git push origin HEAD:main
