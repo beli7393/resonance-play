@@ -430,8 +430,9 @@ html[data-contrast="high"] .order-compare-table thead th { background: #000; col
     display: block; overflow: hidden; background: #fff;
     border: 2px solid var(--ink); border-radius: 15px;
   }
-  .order-compare-table tbody tr:nth-child(even) th, .order-compare-table tbody tr:nth-child(even) td { background: transparent; }
-  .order-compare-table tbody th[scope="row"] {
+  .order-compare-table tbody tr:nth-child(even) td { background: transparent; }
+  .order-compare-table tbody tr th[scope="row"],
+  .order-compare-table tbody tr:nth-child(even) th[scope="row"] {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px;
     padding: 11px 13px 10px 13px; background: var(--ink); color: #fff; border-bottom: 0;
   }
