@@ -1,0 +1,44 @@
+name: Publish itch devlog and how-to-play block
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tmp-publish-devlog.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify files
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 "https://tmpfiles.org/dl/1798245388.ca95c967487108d6/whAFqGG57oqn/devlog-pub.tar.gz" -o /tmp/devlog-pub.tar.gz
+          echo "c304ef2238161d92526cce84eee04013feef7074fa9b987526d20e8afe7c2b01  /tmp/devlog-pub.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/devlog-pub.tar.gz -C .
+          printf '%s\n' \
+            '8472dcd344bc2f1bca95a9a5ba38684211b82fc8da8fc0f673b07fa4a09a50d8  HOSTING.md' \
+            '3d05a964a37a1ae9cb6f3d01a71df03f3840c1d32fa22ba937a1a1fa1785a0e7  docs/launch/devlog-2026-12-25.md' \
+            'b6b34adf9623408c417dd0043008ac4ba30f84ce2ec7515a6a556a749b03d25e  docs/launch/itch-page.md' > /tmp/expected-devlog.sha256
+          sha256sum -c /tmp/expected-devlog.sha256
+          git status --short
+      - name: Run site checks
+        run: |
+          python -B tools/check_site.py
+          python -B tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/tmp-publish-devlog.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "beli7393"
+          git config user.email "belisarius7393@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Add first itch devlog post and how-to-play block on the page sheet"
+          git push origin HEAD:main
