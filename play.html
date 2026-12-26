@@ -405,6 +405,17 @@
 .result-stats dd { margin: 2px 0 0; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 17px; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
 .result-final { margin: 12px 0 0; font-size: 13.5px; font-weight: 700; color: var(--teal-d); }
 .result-note { margin: 5px 0 0; font-size: 12.5px; line-height: 1.45; color: #5A677C; }
+.duo-result { margin-top: 14px; padding: 12px 13px 13px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--mint); }
+.duo-result[hidden] { display: none; }
+.duo-result-title { margin: 0 0 9px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 14px; line-height: 1.15; letter-spacing: -.01em; color: var(--ink); }
+.duo-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.duo-player { --duo-acc: var(--blue); min-width: 0; padding: 10px 11px 11px; background: var(--paper-2); border: 2px solid var(--ink); border-top: 6px solid var(--duo-acc); border-radius: 13px; }
+.duo-player--2 { --duo-acc: var(--magenta); }
+.duo-player h4 { margin: 0 0 7px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 13px; line-height: 1.15; color: var(--ink); }
+.duo-player-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.duo-player-stats div { min-width: 0; padding: 6px 8px 7px; background: #fff; border: 1.5px solid rgba(7, 13, 29, .28); border-radius: 10px; }
+.duo-player-stats dt { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; line-height: 1.25; color: #5A677C; }
+.duo-player-stats dd { margin: 2px 0 0; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 15px; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
 .result-cta-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 14px; margin-top: 16px; align-items: start; }
 .result-summary { margin-top: 14px; }
 .result-summary .result-final { margin-top: 0; }
@@ -484,6 +495,7 @@
   transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease;
 }
 .family-btn#pick-architect { --acc: var(--gold-2); }
+.family-btn#pick-duo { --acc: var(--blue); }
 @media (hover: hover) { .family-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--acc); } }
 .family-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--acc); }
 .family-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
@@ -495,6 +507,18 @@
 .family-btn.is-active .family-name { color: var(--gold); }
 .family-sub { font-size: 10.8px; line-height: 1.3; color: #536176; overflow-wrap: anywhere; }
 .family-btn.is-active .family-sub { color: #DCE4F5; }
+
+/* Two-player hot seat: mode picker, active player tag, handoff panel, duo result */
+.family-bar.mode-bar { padding: 8px 20px 12px; }
+.turn-tag { background: var(--gold); color: #0B1428; }
+.turn-tag[hidden] { display: none; }
+.turn-area[hidden], .handoff-panel[hidden] { display: none; }
+.handoff-panel { padding: 18px 20px 22px; }
+.handoff-kicker { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-2); }
+.handoff-title { margin: 0 0 8px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(22px, 3vw, 30px); line-height: 1.08; letter-spacing: -.025em; color: var(--ink); }
+.handoff-text { margin: 0 0 8px; max-width: 640px; font-size: 15px; line-height: 1.5; color: #3E4A60; }
+.handoff-share { margin: 0 0 14px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--teal-d); }
+.handoff-btn { min-height: 50px; padding: 12px 20px; font-size: 15px; line-height: 1.2; }
 
 /* Share result */
 .share-box {
@@ -1144,7 +1168,13 @@
   .recap-links { font-size: 12.5px; gap: 0 12px; }
   .play-footer { padding: 22px 0 28px; }
   .family-bar { padding: 10px 13px 0; }
+  .family-bar.mode-bar { padding: 8px 13px 11px; }
   .family-bar-label { font-size: 11px; }
+  .handoff-panel { padding: 14px 13px 16px; }
+  .handoff-title { font-size: 21px; }
+  .handoff-text { font-size: 14px; }
+  .handoff-btn { width: 100%; }
+  .duo-players { grid-template-columns: 1fr; }
   .family-options { gap: 8px; }
   .family-btn { padding: 7px 8px; min-height: 46px; border-radius: 10px; box-shadow: 2px 2px 0 var(--acc); }
   .family-name { font-size: 12px; }
@@ -1287,6 +1317,17 @@ html[data-contrast="high"] .family-btn { background: #fff !important; color: #00
 html[data-contrast="high"] .family-btn.is-active { background: #000 !important; color: #fff !important; }
 html[data-contrast="high"] .family-btn.is-active .family-name { color: #FFE066 !important; }
 html[data-contrast="high"] .family-btn.is-active .family-sub { color: #fff !important; }
+html[data-contrast="high"] .turn-tag { background: #FFE066 !important; color: #000 !important; }
+html[data-contrast="high"] .handoff-kicker { color: #000 !important; }
+html[data-contrast="high"] .handoff-text { color: #1F2430 !important; }
+html[data-contrast="high"] .handoff-share { color: #000 !important; }
+html[data-contrast="high"] .handoff-btn { background: #000 !important; color: #fff !important; border: 2px solid #000 !important; }
+html[data-contrast="high"] .duo-result { background: #fff !important; border-color: #000 !important; box-shadow: none !important; }
+html[data-contrast="high"] .duo-player { background: #F7F7F7 !important; border-color: #000 !important; }
+html[data-contrast="high"] .duo-player h4 { color: #000 !important; }
+html[data-contrast="high"] .duo-player-stats div { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .duo-player-stats dt,
+html[data-contrast="high"] .duo-player-stats dd { color: #000 !important; }
 
 html[data-contrast="high"] .play-fan .pf-card { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
 html[data-contrast="high"] .play-fan .card-eff { color: #1F2430 !important; }
@@ -1995,14 +2036,14 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   </div>
 </section>
 
-<section class="play-section" id="game" aria-label="Free solo demo">
+  <section class="play-section" id="game" aria-label="Free browser demo">
   <span class="signal-rail" aria-hidden="true"></span>
   <img class="board-backdrop" src="art/web-03-crew-deck-960.webp" width="960" height="518" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async">
   <div class="wrap">
     <div class="demo-shell" id="demo-shell">
       <div class="shell-top">
-        <div class="shell-round"><span>Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
-        <div class="shell-crew"><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
+        <div class="shell-round"><span id="hud-round-label">Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
+        <div class="shell-crew"><span class="crew-tag turn-tag" id="active-player" hidden>Player 1's turn</span><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
         <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
         <button class="shell-restart shell-mute" id="sound-toggle" type="button" aria-pressed="true">
           <svg class="sound-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path class="sound-wave" d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path class="sound-wave" d="M18 6.9a7.3 7.3 0 0 1 0 10.2"/><path class="sound-x" d="M16 9.5l5 5m0-5l-5 5"/></svg>
@@ -2068,6 +2109,20 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           <button class="family-btn" id="pick-architect" type="button" data-family="architect" aria-pressed="false">
             <span class="family-name">ARCHITECT</span>
             <span class="family-sub">Astronomer · Align</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="family-bar mode-bar" id="mode-picker" role="group" aria-label="Choose players">
+        <span class="family-bar-label">Choose players</span>
+        <div class="family-options">
+          <button class="family-btn is-active" id="pick-solo" type="button" data-mode="solo" aria-pressed="true">
+            <span class="family-name">1 PLAYER</span>
+            <span class="family-sub">Solo · you run the crew</span>
+          </button>
+          <button class="family-btn" id="pick-duo" type="button" data-mode="duo" aria-pressed="false">
+            <span class="family-name">2 PLAYERS</span>
+            <span class="family-sub">Hot seat · one device, shared Harmony</span>
           </button>
         </div>
       </div>
@@ -2197,14 +2252,44 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             <p class="log-note">Base = the card's printed effect. Resonance: +1 Harmony when you already played a card of that band this turn. Chain: the card's extra effect when you already played a card of that band this turn. <span id="log-ability-text">Afterburner: +1 Signal on your first Low card each turn.</span> Attune does not trigger Resonance or Chain.</p>
           </section>
         </div>
+        <section class="handoff-panel" id="handoff-panel" hidden aria-labelledby="handoff-title">
+          <p class="handoff-kicker" id="handoff-kicker">Hot seat · Turn 2 of 7</p>
+          <h2 class="handoff-title" id="handoff-title">Pass the device to Player 2</h2>
+          <p class="handoff-text" id="handoff-text">Player 1 finished the last turn. Shared Harmony is 4 / 70 and Dissonance is 0 / 9. Player 2, your hand is ready.</p>
+          <p class="handoff-share">Harmony and Dissonance are shared. Each player has their own hand.</p>
+          <button class="btn btn-primary handoff-btn" id="handoff-btn" type="button">Start Player 2's turn</button>
+        </section>
         <p class="sr-only" id="status-live" role="status" aria-live="polite"></p>
       </div>
 
       <section class="result-panel" id="result-panel" hidden aria-labelledby="result-title">
         <div class="result-main">
-          <p class="kicker">Demo complete · Solo win</p>
+          <p class="kicker" id="result-kicker">Demo complete · Solo win</p>
           <h2 id="result-title" tabindex="-1">You held the line.</h2>
           <p class="result-lead" id="result-lead">Harmony reached <strong id="res-harmony-lead">70</strong> on round <strong id="res-rounds-lead">7</strong>, before Dissonance reached 9. In solo mode, 70 Harmony wins at once.</p>
+          <section class="duo-result" id="duo-result" hidden aria-labelledby="duo-result-title">
+            <h3 class="duo-result-title" id="duo-result-title">Both players</h3>
+            <div class="duo-players">
+              <div class="duo-player duo-player--1" role="group" aria-labelledby="duo-p1-name">
+                <h4 id="duo-p1-name">Player 1</h4>
+                <dl class="duo-player-stats">
+                  <div><dt>Turns</dt><dd id="duo-p1-turns">0</dd></div>
+                  <div><dt>Harmony added</dt><dd id="duo-p1-harmony">+0</dd></div>
+                  <div><dt>Cards played</dt><dd id="duo-p1-cards">0</dd></div>
+                  <div><dt>Stations bought</dt><dd id="duo-p1-buys">0</dd></div>
+                </dl>
+              </div>
+              <div class="duo-player duo-player--2" role="group" aria-labelledby="duo-p2-name">
+                <h4 id="duo-p2-name">Player 2</h4>
+                <dl class="duo-player-stats">
+                  <div><dt>Turns</dt><dd id="duo-p2-turns">0</dd></div>
+                  <div><dt>Harmony added</dt><dd id="duo-p2-harmony">+0</dd></div>
+                  <div><dt>Cards played</dt><dd id="duo-p2-cards">0</dd></div>
+                  <div><dt>Stations bought</dt><dd id="duo-p2-buys">0</dd></div>
+                </dl>
+              </div>
+            </div>
+          </section>
           <figure class="result-story">
             <img src="art/web-04-ring-damage-960.webp" width="960" height="640" loading="lazy" fetchpriority="low" decoding="async" alt="A torn station ring with cyan glowing panels, and a rescue shuttle with warm engine light flying through the broken ring.">
             <figcaption>The ring is torn. First Signal still holds.</figcaption>
@@ -2222,7 +2307,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             <dl class="result-stats">
               <div><dt>Harmony</dt><dd id="res-harmony">70 / 70</dd></div>
               <div><dt>Dissonance at win</dt><dd id="res-dissonance">6 / 9</dd></div>
-              <div><dt>Rounds</dt><dd id="res-rounds">7</dd></div>
+              <div><dt id="res-rounds-label">Rounds</dt><dd id="res-rounds">7</dd></div>
               <div><dt>Station cards bought</dt><dd id="res-buys">6</dd></div>
             </dl>
           </div>
@@ -2232,7 +2317,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           <div class="next-step-copy">
             <p class="kicker">Next step</p>
             <h3 id="next-step-title">The full game is print-and-play.</h3>
-            <p class="next-step-played">You played 7 guided rounds of the solo demo: one crew, real cards, goal 70 Harmony.</p>
+            <p class="next-step-played" id="next-step-played">You played 7 guided rounds of the solo demo: one crew, real cards, goal 70 Harmony.</p>
             <p class="next-step-get">The full game PDFs include the cards, crew boards, tiles, tokens and rulebook to print at home.</p>
           </div>
           <div class="next-step-action">
@@ -2603,6 +2688,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   var daily = window.ResonanceDaily || null;
   var dailyTimer = null;
   var familyKey = "crew";
+  var modeKey = "solo";
   var state = {};
   var GUIDE_STEPS = [
     {
@@ -2626,6 +2712,36 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 
   function currentFamily() { return data.families[familyKey]; }
   function card(code) { return data.cards[code]; }
+  function isDuo() { return modeKey === "duo"; }
+  function playerName(p) { return "Player " + (p + 1); }
+  function activePlayer() { return isDuo() ? (state.round % 2) : 0; }
+
+  function updateResultNote() {
+    var note = $("res-note");
+    if (!note) return;
+    var fam = currentFamily();
+    note.textContent = isDuo()
+      ? "This was a guided two-player hot seat example with fixed draws as " + fam.crew_name + " (" + fam.label + "). The full 2-player game adds Dampeners, all four crews and 36 station cards, with a 120 Harmony goal for 2 players."
+      : fam.result_note;
+  }
+
+  function duoBuyHint(hint, actor, roundEnds) {
+    var h = hint || "";
+    var hadPhrase = h.indexOf("Then end the round") !== -1;
+    var tail = roundEnds ? "Then the round ends" : "Then your turn ends and the device passes to " + playerName(1 - actor);
+    if (hadPhrase) h = h.replace("Then end the round", tail);
+    if (!roundEnds) h = h.replace(/Dissonance moves up( to \d+)?\.$/, "Dissonance stays at " + state.dissonance + ".");
+    if (!hadPhrase) {
+      if (h && !/[.!?]$/.test(h)) h += ".";
+      h += roundEnds ? " Then the round ends." : " Then your turn ends and the device passes to " + playerName(1 - actor) + ".";
+    }
+    return h;
+  }
+
+  function setStartCoach() {
+    if (isDuo()) setCoach("Hot seat: Player 1 starts. Each player has their own hand. Harmony and Dissonance are shared.", "good");
+    else setCoach("", "");
+  }
 
   function applyFamilyCopy() {
     var fam = currentFamily();
@@ -2651,13 +2767,31 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       pickArch.classList.toggle("is-active", familyKey === "architect");
       pickArch.setAttribute("aria-pressed", familyKey === "architect" ? "true" : "false");
     }
-    var note = $("res-note");
-    if (note) note.textContent = fam.result_note;
+    updateResultNote();
     var otherBtn = $("other-family-btn");
     if (otherBtn) {
       var otherFam = data.families[familyKey === "crew" ? "architect" : "crew"];
       if (otherFam) otherBtn.textContent = "Play as " + otherFam.label + " (" + otherFam.crew_name + ")";
     }
+  }
+  function applyModeCopy() {
+    var duo = isDuo();
+    var pickSolo = $("pick-solo"), pickDuo = $("pick-duo");
+    if (pickSolo) {
+      pickSolo.classList.toggle("is-active", !duo);
+      pickSolo.setAttribute("aria-pressed", duo ? "false" : "true");
+    }
+    if (pickDuo) {
+      pickDuo.classList.toggle("is-active", duo);
+      pickDuo.setAttribute("aria-pressed", duo ? "true" : "false");
+    }
+    var nextPlayed = $("next-step-played");
+    if (nextPlayed) {
+      nextPlayed.textContent = duo
+        ? "You played 7 guided turns of the two-player hot seat demo: one crew, shared cards, goal 70 Harmony."
+        : "You played 7 guided rounds of the solo demo: one crew, real cards, goal 70 Harmony.";
+    }
+    updateResultNote();
   }
   function attuneLabel(choice) { return choice === "signal" ? "Signal" : "Harmony"; }
   function drawPhrase(n) { return "Draw " + n + (n === 1 ? " card" : " cards"); }
@@ -2709,7 +2843,19 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   }
 
   function updateHUD() {
+    var duo = isDuo();
     $("hud-round").textContent = String(state.round + 1);
+    var roundLabel = $("hud-round-label");
+    if (roundLabel) roundLabel.textContent = duo ? "Turn" : "Round";
+    var turnTag = $("active-player");
+    if (turnTag) {
+      if (duo && state.phase !== "result") {
+        turnTag.textContent = playerName(activePlayer()) + "'s turn";
+        turnTag.hidden = false;
+      } else {
+        turnTag.hidden = true;
+      }
+    }
     $("hud-harmony").textContent = String(state.harmony);
     var meter = $("harmony-meter");
     meter.setAttribute("aria-valuenow", String(state.harmony));
@@ -2740,6 +2886,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       for (var r = 0; r < items.length; r++) items[r].classList.add("is-done");
       return;
     }
+    if (phase === "handoff") return;
     var cur = map[phase];
     items[cur].classList.add("is-current");
     for (var d = 0; d < cur; d++) items[d].classList.add("is-done");
@@ -2748,6 +2895,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function renderPhase() {
     var t = state.turn;
     var phase = state.phase;
+    var duo = isDuo();
+    var actor = activePlayer();
+    var roundEnds = !duo || actor === 1;
     var attunePanel = $("attune-panel");
     var handCards = $("hand-cards");
     var handDone = $("hand-done");
@@ -2755,15 +2905,25 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var playBtn = $("play-btn");
     var buyArea = $("buy-area");
     var logPanel = $("log-panel");
-    var attSignal = $("attune-signal");
-    var attHarmony = $("attune-harmony");
+    var turnArea = document.querySelector("#game-live .turn-area");
+    var handoff = $("handoff-panel");
 
     updateFlow();
     updateHUD();
+    $("hand-title").textContent = duo ? playerName(actor) + "'s hand" : "Your hand";
+
+    if (phase === "handoff") {
+      if (turnArea) turnArea.hidden = true;
+      if (handoff) handoff.hidden = false;
+      renderHandoff();
+      return;
+    }
+    if (turnArea) turnArea.hidden = false;
+    if (handoff) handoff.hidden = true;
 
     if (phase === "attune") {
       $("phase-num").textContent = "1";
-      $("phase-title").textContent = "Round " + (state.round + 1) + ": Attune";
+      $("phase-title").textContent = duo ? playerName(actor) + " · Turn " + (state.round + 1) + ": Attune" : "Round " + (state.round + 1) + ": Attune";
       $("phase-desc").textContent = t.tip;
       attunePanel.hidden = false;
       attunePanel.classList.remove("is-locked");
@@ -2778,7 +2938,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       renderAttuneButtons();
     } else if (phase === "play") {
       $("phase-num").textContent = "2";
-      $("phase-title").textContent = "Play your hand";
+      $("phase-title").textContent = duo ? playerName(actor) + " · Play your hand" : "Play your hand";
       var pfam = currentFamily();
       $("phase-desc").textContent = "The hand plays in a guided order. Resonance and Chain trigger when you already played a card of that band this turn. " + pfam.crew_ability_name + " adds +1 " + pfam.ability_gain + " on your first " + pfam.ability_band_word + " card.";
       attunePanel.hidden = false;
@@ -2794,8 +2954,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       renderAttuneButtons();
     } else if (phase === "buy") {
       $("phase-num").textContent = "3";
-      $("phase-title").textContent = "Buy, then end the round";
-      $("phase-desc").textContent = t.buy_hint;
+      $("phase-title").textContent = duo ? playerName(actor) + " · Buy, then end " + (roundEnds ? "the round" : "your turn") : "Buy, then end the round";
+      $("phase-desc").textContent = duo ? duoBuyHint(t.buy_hint, actor, roundEnds) : t.buy_hint;
       attunePanel.hidden = true;
       handCards.hidden = true;
       handDone.hidden = false;
@@ -2809,6 +2969,16 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     renderArray();
     renderFeedback();
     renderGuide();
+  }
+
+  function renderHandoff() {
+    var p = activePlayer();
+    var prev = 1 - p;
+    var total = currentFamily().turns.length;
+    $("handoff-kicker").textContent = "Hot seat · Turn " + (state.round + 1) + " of " + total;
+    $("handoff-title").textContent = "Pass the device to " + playerName(p);
+    $("handoff-text").textContent = playerName(prev) + " finished the last turn. Shared Harmony is " + state.harmony + " / " + data.goal + " and Dissonance is " + state.dissonance + " / " + data.limit + ". " + playerName(p) + ", your hand is ready.";
+    $("handoff-btn").textContent = "Start " + playerName(p) + "'s turn";
   }
 
   function renderAttuneButtons() {
@@ -2829,7 +2999,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     bs.classList.remove("is-pick"); bh.classList.remove("is-pick");
     if (t.attune_any) {
       var missionAttune = "";
-      if (daily && state.runDate) {
+      if (daily && state.runDate && !isDuo()) {
         var dm = daily.missionForDate(state.runDate);
         if (dm && dm.finalAttune) missionAttune = dm.finalAttune;
       }
@@ -2900,11 +3070,17 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var t = state.turn;
     if (!t.buy) { $("buy-area").hidden = true; return; }
     var c = card(state.array[t.buy.slot]);
+    var duo = isDuo();
+    var actor = activePlayer();
+    var roundEnds = !duo || actor === 1;
+    var endText = duo && !roundEnds
+      ? "Then " + playerName(actor) + "'s turn ends and the device passes to " + playerName(1 - actor) + ". Dissonance stays at " + state.dissonance + "."
+      : "Then the round ends: Dissonance moves from " + state.dissonance + " to " + (state.dissonance + 1) + ".";
     $("buy-note").innerHTML = "";
     $("buy-note").appendChild(document.createTextNode("Buy "));
     $("buy-note").appendChild(el("strong", "", c.name));
-    $("buy-note").appendChild(document.createTextNode(" for " + c.cost + " Signal. It goes to your discard pile, not your hand, and can be drawn in a later round. Then the round ends: Dissonance moves from " + state.dissonance + " to " + (state.dissonance + 1) + "."));
-    $("buy-btn").textContent = "Buy " + c.name + " for " + c.cost + " Signal · end round";
+    $("buy-note").appendChild(document.createTextNode(" for " + c.cost + " Signal. It goes to your discard pile, not your hand, and can be drawn in a later round. " + endText));
+    $("buy-btn").textContent = "Buy " + c.name + " for " + c.cost + " Signal · " + (roundEnds ? "end round" : "end turn");
   }
 
   function renderLog() {
@@ -3128,7 +3304,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function renderTurnStory() {
     var box = $("turn-story");
     if (!box) return;
-    var story = TURN_STORY[state.round];
+    var storyKey = state.round;
+    if (isDuo()) storyKey = (state.turn && state.round % 2 === 0) ? Math.floor(state.round / 2) : -1;
+    var story = TURN_STORY[storyKey];
     if (!story) {
       box.hidden = true;
       return;
@@ -3274,6 +3452,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       if (state.harmony >= data.goal) { win = true; break; }
     }
 
+    var actorNow = activePlayer();
+    state.playerHarmony[actorNow] += turnHar;
+    state.playerCards[actorNow] += events.length;
+    state.playerTurns[actorNow] += 1;
     state.signal = signal;
     state.events = events;
     state.finalTurnCards = events.length;
@@ -3327,6 +3509,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       boughtSlot = t.buy.slot;
       state.signal -= spent;
       state.bought += 1;
+      state.playerBuys[activePlayer()] += 1;
       // Bought card goes to the discard pile; the empty Array slot refills.
       if (state.refills.length) state.array[t.buy.slot] = state.refills.shift();
       else state.array[t.buy.slot] = null;
@@ -3334,8 +3517,13 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     }
     var leftover = state.signal;
     var oldD = state.dissonance;
-    state.dissonance = Math.min(data.limit, state.dissonance + 1);
-    if (state.dissonance > oldD) Sound.lowTone();
+    var duo = isDuo();
+    var actor = activePlayer();
+    var roundEnds = !duo || actor === 1;
+    if (roundEnds) {
+      state.dissonance = Math.min(data.limit, state.dissonance + 1);
+      if (state.dissonance > oldD) Sound.lowTone();
+    }
     state.round += 1;
     if (state.round >= currentFamily().turns.length) {
       // The guided line wins on the last turn. Guard for safety.
@@ -3346,21 +3534,32 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     state.freshSlot = newCode ? boughtSlot : -1;
     state.freshCode = newCode;
     startRound();
-    renderAll();
+    if (duo) state.phase = "handoff";
     var chips = [];
     if (boughtName) chips.push({ kind: "bought", text: "Bought " + boughtName + " (" + spent + " Signal)" });
-    chips.push({ kind: "dissonance", text: "Dissonance " + oldD + " to " + state.dissonance });
+    chips.push({ kind: "dissonance", text: roundEnds ? "Dissonance " + oldD + " to " + state.dissonance : "Dissonance stays at " + state.dissonance });
     if (newCode) chips.push({ kind: "new", text: "New station: " + card(newCode).name });
     var why = boughtName
       ? "Bought cards go to your discard pile, and the empty Array slot refills from the station deck."
-      : "No station card was bought this round.";
-    why += " Dissonance moves up 1 at the end of every round.";
+      : (duo ? "No station card was bought this turn." : "No station card was bought this round.");
+    why += roundEnds ? " Dissonance moves up 1 at the end of every round." : " The round ends after Player 2's turn.";
     if (leftover > 0) why += " " + leftover + " unspent Signal was lost.";
     setFeedback(chips, why);
     setCoach("", "");
-    flashStat("dissonance", 1);
+    renderAll();
+    flashStat("dissonance", state.dissonance - oldD);
     if (sigBefore) flashStat("signal", -sigBefore);
     advanceGuide(endedRound === 0 ? 2 : 3);
+    if (duo) {
+      var nextP = activePlayer();
+      announce(playerName(actor) + " ended turn " + state.round + " of " + currentFamily().turns.length + ". Shared Harmony " + state.harmony + ", Dissonance " + state.dissonance + ". Pass the device to " + playerName(nextP) + ".");
+      var handoffBtn = $("handoff-btn");
+      if (handoffBtn) {
+        handoffBtn.focus({ preventScroll: true });
+        if (isPhone()) revealHandoffTop(); else revealAction(handoffBtn);
+      }
+      return;
+    }
     announce("Round " + (state.round + 1) + ". Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". " + state.turn.tip);
     var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
     if (recommended) {
@@ -3462,6 +3661,38 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     root.style.scrollBehavior = prev;
   }
 
+  function revealHandoffTop() {
+    var panel = $("handoff-panel");
+    if (!panel) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var target = stickyBarBottom() + 10;
+    var delta = panel.getBoundingClientRect().top - target;
+    if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    root.style.scrollBehavior = prev;
+  }
+
+  function startHandoffTurn() {
+    if (state.phase !== "handoff") return;
+    state.phase = "attune";
+    Sound.click();
+    renderAll();
+    var p = activePlayer();
+    var t = state.turn;
+    announce("Turn " + (state.round + 1) + " of " + currentFamily().turns.length + ". " + playerName(p) + ", choose Attune. " + t.tip);
+    var rec = t.attune === "signal" ? $("attune-signal") : $("attune-harmony");
+    if (rec) {
+      rec.focus({ preventScroll: true });
+      if (isPhone()) {
+        revealPhaseTop();
+        revealActionOnPhone(rec);
+      } else {
+        revealAction(rec);
+      }
+    }
+  }
+
   function snapHandHeadingAway() {
     if (!isSmallPhone()) return;
     var head = document.querySelector("#hand-zone .zone-head");
@@ -3504,7 +3735,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function shareLineText() {
     if (!state.win) return "";
     var fam = currentFamily();
-    var line = "I scored " + state.win.score + "/9 in the Resonance free solo demo as " + fam.crew_name + " (" + fam.label + "): " + state.win.harmony + " Harmony, " + state.win.dissonance + " Dissonance, " + state.win.rounds + " rounds.";
+    var line;
+    if (state.win.players === 2) {
+      line = "We scored " + state.win.score + "/9 in the Resonance free two-player hot seat demo as " + fam.crew_name + " (" + fam.label + "): " + state.win.harmony + " Harmony, " + state.win.dissonance + " Dissonance, " + state.win.rounds + " turns.";
+    } else {
+      line = "I scored " + state.win.score + "/9 in the Resonance free solo demo as " + fam.crew_name + " (" + fam.label + "): " + state.win.harmony + " Harmony, " + state.win.dissonance + " Dissonance, " + state.win.rounds + " rounds.";
+    }
     if (state.win.missionTitle && daily && state.win.date) {
       line += " Daily starter mission (" + daily.formatDateLabel(state.win.date) + "): " + state.win.missionTitle + " - " + (state.win.missionPassed ? "PASSED" : "NOT PASSED") + ".";
       if (state.win.streak) {
@@ -3537,13 +3773,21 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 
   function resultBlueskyText() {
     var facts = shareResultFacts();
-    if (!facts || !daily || !daily.blueskyShareText) return "";
+    if (!facts) return "";
+    if (state.win && state.win.players === 2) {
+      return (shareLineText() + " Play the free hot seat demo: " + SHARE_URL).slice(0, 300);
+    }
+    if (!daily || !daily.blueskyShareText) return "";
     return daily.blueskyShareText(facts, SHARE_URL);
   }
 
   function resultDiscordText() {
     var facts = shareResultFacts();
-    if (!facts || !daily || !daily.discordShareText) return "";
+    if (!facts) return "";
+    if (state.win && state.win.players === 2) {
+      return "**Resonance free two-player hot seat demo**\n" + shareLineText() + "\nScore: **" + state.win.score + "/9** | Harmony " + state.win.harmony + " / " + data.goal + " | Dissonance " + state.win.dissonance + " / " + data.limit + " | Turns " + state.win.rounds + "\nPlayer 1: +" + state.win.playerHarmony[0] + " Harmony, " + state.win.playerBuys[0] + " stations | Player 2: +" + state.win.playerHarmony[1] + " Harmony, " + state.win.playerBuys[1] + " stations\nPlay the free demo: " + SHARE_URL;
+    }
+    if (!daily || !daily.discordShareText) return "";
     return daily.discordShareText(facts, SHARE_URL);
   }
 
@@ -3671,7 +3915,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var fam = currentFamily();
     var text = shareLineText();
     if (navigator.share) {
-      navigator.share({ title: "Resonance solo demo: " + fam.label, text: text, url: SHARE_URL })
+      navigator.share({ title: (state.win && state.win.players === 2 ? "Resonance hot seat demo: " : "Resonance solo demo: ") + fam.label, text: text, url: SHARE_URL })
         .then(function () { hideShareFallback(); setShareFeedback("Shared.", true); })
         .catch(function (err) {
           if (err && err.name === "AbortError") return;
@@ -3720,9 +3964,11 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var canvas = $("share-canvas");
     if (!canvas || !canvas.getContext || !state.win) return;
     var ctx = canvas.getContext("2d");
+    if (!ctx) return;
     var fam = currentFamily();
     var W = 1080, H = 1080;
     var score = String(state.win.score);
+    var duoImg = state.win.players === 2;
 
     ctx.fillStyle = "#070D1D";
     ctx.fillRect(0, 0, W, H);
@@ -3777,7 +4023,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     ctx.fillText("RESONANCE", 128, 84);
     ctx.fillStyle = "#63E6D2";
     ctx.font = '700 18px "Instrument Sans", sans-serif';
-    ctx.fillText("FREE 60-SECOND SOLO DEMO", 128, 112);
+    ctx.fillText(duoImg ? "FREE HOT SEAT DEMO · 2 PLAYERS" : "FREE 60-SECOND SOLO DEMO", 128, 112);
 
     // Family pill.
     var pillText = fam.label + " · " + fam.crew_name.toUpperCase();
@@ -3815,7 +4061,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var stats = [
       ["HARMONY", state.win.harmony + " / 70"],
       ["DISSONANCE", state.win.dissonance + " / 9"],
-      ["ROUNDS", String(state.win.rounds)]
+      [duoImg ? "TURNS" : "ROUNDS", String(state.win.rounds)]
     ];
     for (var si = 0; si < stats.length; si++) {
       var sx = 64 + si * 326;
@@ -3840,23 +4086,38 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     ctx.font = '600 19px "Instrument Sans", sans-serif';
     wrapCanvasText(ctx, fam.crew_ability_name + ": " + fam.crew_ability, 66, 766, 930, 26, 1);
 
-    // Daily starter mission result and streak.
-    var dateLabel = state.win.date && daily ? daily.formatDateLabel(state.win.date) : "";
-    ctx.fillStyle = "#63E6D2";
-    ctx.font = '800 17px "Instrument Sans", sans-serif';
-    ctx.fillText("DAILY STARTER MISSION" + (dateLabel ? " · " + dateLabel.toUpperCase() : ""), 66, 796);
-    var missionLine = (state.win.missionTitle || "Starter mission") + " · " + (state.win.missionPassed ? "PASSED" : "NOT PASSED");
-    if (state.win.streak) {
-      missionLine += " · Streak " + state.win.streak.current + " (best " + state.win.streak.best + ")";
-    }
-    var missionSize = 25;
-    ctx.font = '800 ' + missionSize + 'px "Instrument Sans", sans-serif';
-    while (ctx.measureText(missionLine).width > 940 && missionSize > 16) {
-      missionSize -= 1;
+    if (duoImg) {
+      ctx.fillStyle = "#F2B84B";
+      ctx.font = '800 17px "Instrument Sans", sans-serif';
+      ctx.fillText("TWO PLAYERS · SHARED HARMONY AND DISSONANCE", 66, 796);
+      var duoLine = "Player 1: +" + state.win.playerHarmony[0] + " Harmony, " + state.win.playerBuys[0] + " stations · Player 2: +" + state.win.playerHarmony[1] + " Harmony, " + state.win.playerBuys[1] + " stations";
+      var duoSize = 25;
+      ctx.font = '800 ' + duoSize + 'px "Instrument Sans", sans-serif';
+      while (ctx.measureText(duoLine).width > 940 && duoSize > 16) {
+        duoSize -= 1;
+        ctx.font = '800 ' + duoSize + 'px "Instrument Sans", sans-serif';
+      }
+      ctx.fillStyle = "#fff";
+      ctx.fillText(duoLine, 66, 828);
+    } else {
+      // Daily starter mission result and streak.
+      var dateLabel = state.win.date && daily ? daily.formatDateLabel(state.win.date) : "";
+      ctx.fillStyle = "#63E6D2";
+      ctx.font = '800 17px "Instrument Sans", sans-serif';
+      ctx.fillText("DAILY STARTER MISSION" + (dateLabel ? " · " + dateLabel.toUpperCase() : ""), 66, 796);
+      var missionLine = (state.win.missionTitle || "Starter mission") + " · " + (state.win.missionPassed ? "PASSED" : "NOT PASSED");
+      if (state.win.streak) {
+        missionLine += " · Streak " + state.win.streak.current + " (best " + state.win.streak.best + ")";
+      }
+      var missionSize = 25;
       ctx.font = '800 ' + missionSize + 'px "Instrument Sans", sans-serif';
+      while (ctx.measureText(missionLine).width > 940 && missionSize > 16) {
+        missionSize -= 1;
+        ctx.font = '800 ' + missionSize + 'px "Instrument Sans", sans-serif';
+      }
+      ctx.fillStyle = "#fff";
+      ctx.fillText(missionLine, 66, 828);
     }
-    ctx.fillStyle = "#fff";
-    ctx.fillText(missionLine, 66, 828);
 
     // CTA panel.
     canvasRoundRect(ctx, 64, 862, 952, 152, 26);
@@ -3881,7 +4142,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var dl = $("share-img-btn");
     if (dl) {
       dl.href = url;
-      dl.download = "resonance-solo-" + fam.key + "-" + state.win.score + "-of-9-" + (state.win.date || "daily") + ".png";
+      dl.download = "resonance-" + (duoImg ? "hotseat" : "solo") + "-" + fam.key + "-" + state.win.score + "-of-9-" + (state.win.date || "daily") + ".png";
     }
   }
 
@@ -4052,7 +4313,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function dailyTick() {
     if (!daily) return;
     var todayKey = currentDateKey();
-    if (state && state.runDate && todayKey && todayKey !== state.runDate && state.phase === "attune" && !hasProgress()) {
+    if (state && state.runDate !== todayKey && todayKey && state.phase === "attune" && !hasProgress()) {
       state.runDate = todayKey;
       renderDailyMission(null);
     }
@@ -4067,44 +4328,54 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var shell = document.querySelector(".demo-shell");
     if (shell) shell.classList.add("is-result");
     var fam = currentFamily();
+    var duo = isDuo();
+    var actor = activePlayer();
     var rounds = state.round + 1;
+    var roundsPlayed = duo ? Math.ceil(rounds / 2) : rounds;
     var score = data.score_base - state.dissonance;
     var mission = daily ? daily.missionForDate(state.runDate) : null;
     var missionPassed = false;
-    if (daily && mission) {
-      missionPassed = daily.evaluateMission(mission, {
-        win: true,
-        family: familyKey,
-        finalAttune: state.attune,
-        harmony: state.harmony,
-        dissonance: state.dissonance,
-        score: score,
-        rounds: rounds,
-        bought: state.bought,
-        chains: state.chains,
-        finalTurnCards: state.finalTurnCards,
-        finalTurnHarmony: state.finalTurnHarmony
-      });
-    }
-    var streakBefore = daily ? daily.readStreak(safeStorage()) : daily.freshStreak();
-    var streakAfter = daily ? daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate)) : streakBefore;
-    var missionBest = null;
-    var bestBefore = null;
-    if (daily && mission) {
-      var bestsBefore = daily.readMissionBests(safeStorage());
-      bestBefore = bestsBefore && bestsBefore[mission.id] ? bestsBefore[mission.id] : null;
-      var bestsAfter = daily.writeMissionBests(safeStorage(), daily.recordMissionBest(bestsBefore, mission.id, { score: score, rounds: rounds }));
-      missionBest = bestsAfter && bestsAfter[mission.id] ? bestsAfter[mission.id] : null;
+    var streakBefore = null, streakAfter = null, missionBest = null, bestBefore = null;
+    if (!duo) {
+      if (daily && mission) {
+        missionPassed = daily.evaluateMission(mission, {
+          win: true,
+          family: familyKey,
+          finalAttune: state.attune,
+          harmony: state.harmony,
+          dissonance: state.dissonance,
+          score: score,
+          rounds: rounds,
+          bought: state.bought,
+          chains: state.chains,
+          finalTurnCards: state.finalTurnCards,
+          finalTurnHarmony: state.finalTurnHarmony
+        });
+      }
+      streakBefore = daily ? daily.readStreak(safeStorage()) : daily.freshStreak();
+      streakAfter = daily ? daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate)) : streakBefore;
+      if (daily && mission) {
+        var bestsBefore = daily.readMissionBests(safeStorage());
+        bestBefore = bestsBefore && bestsBefore[mission.id] ? bestsBefore[mission.id] : null;
+        var bestsAfter = daily.writeMissionBests(safeStorage(), daily.recordMissionBest(bestsBefore, mission.id, { score: score, rounds: rounds }));
+        missionBest = bestsAfter && bestsAfter[mission.id] ? bestsAfter[mission.id] : null;
+      }
     }
     state.win = {
       harmony: state.harmony,
       dissonance: state.dissonance,
       score: score,
       rounds: rounds,
+      roundsPlayed: roundsPlayed,
+      players: duo ? 2 : 1,
+      playerHarmony: state.playerHarmony.slice(),
+      playerTurns: state.playerTurns.slice(),
+      playerCards: state.playerCards.slice(),
+      playerBuys: state.playerBuys.slice(),
       family: familyKey,
       finalAttune: state.attune,
-      missionId: mission ? mission.id : "",
-      missionTitle: mission ? mission.title : "",
+      missionId: !duo && mission ? mission.id : "",
+      missionTitle: !duo && mission ? mission.title : "",
       missionPassed: missionPassed,
       missionBest: missionBest,
       date: state.runDate,
@@ -4115,6 +4386,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         family: familyKey,
         score: score,
         rounds: rounds,
+        players: duo ? 2 : 1,
         mission_passed: missionPassed
       });
     }
@@ -4122,19 +4394,43 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     $("result-panel").hidden = false;
     updateFlow();
     updateHUD();
+    $("result-kicker").textContent = duo ? "Demo complete · Hot seat win" : "Demo complete · Solo win";
     $("result-title").textContent = fam.result_title;
-    $("result-lead").innerHTML = "Harmony reached <strong id=\"res-harmony-lead\">" + state.harmony + "</strong> on round <strong id=\"res-rounds-lead\">" + rounds + "</strong>, before Dissonance reached " + data.limit + ". In solo mode, " + data.goal + " Harmony wins at once.";
+    if (duo) {
+      $("result-lead").innerHTML = "Both players reached <strong id=\"res-harmony-lead\">" + state.harmony + "</strong> Harmony together on turn <strong id=\"res-rounds-lead\">" + rounds + "</strong> (round " + roundsPlayed + "), before Dissonance reached " + data.limit + ". Harmony and Dissonance are shared.";
+    } else {
+      $("result-lead").innerHTML = "Harmony reached <strong id=\"res-harmony-lead\">" + state.harmony + "</strong> on round <strong id=\"res-rounds-lead\">" + rounds + "</strong>, before Dissonance reached " + data.limit + ". In solo mode, " + data.goal + " Harmony wins at once.";
+    }
+    var duoBox = $("duo-result");
+    if (duoBox) duoBox.hidden = !duo;
+    if (duo) {
+      for (var pi = 0; pi < 2; pi++) {
+        var pn = String(pi + 1);
+        var tEl = $("duo-p" + pn + "-turns");
+        if (tEl) tEl.textContent = String(state.playerTurns[pi]);
+        var hEl = $("duo-p" + pn + "-harmony");
+        if (hEl) hEl.textContent = "+" + state.playerHarmony[pi];
+        var cEl = $("duo-p" + pn + "-cards");
+        if (cEl) cEl.textContent = String(state.playerCards[pi]);
+        var bEl = $("duo-p" + pn + "-buys");
+        if (bEl) bEl.textContent = String(state.playerBuys[pi]);
+      }
+    }
     $("res-score").textContent = String(score);
     $("res-score-calc").textContent = data.score_base + " − " + state.dissonance + " Dissonance = " + score;
     $("res-harmony").textContent = state.harmony + " / " + data.goal;
     $("res-dissonance").textContent = state.dissonance + " / " + data.limit;
+    var roundsLabel = $("res-rounds-label");
+    if (roundsLabel) roundsLabel.textContent = duo ? "Turns" : "Rounds";
     $("res-rounds").textContent = String(rounds);
     $("res-buys").textContent = String(state.bought);
-    $("res-final").textContent = "Final turn: " + state.events.length + " cards played for +" + state.finalTurnHarmony + " Harmony. Harmony reached " + state.harmony + " and the demo ended at once.";
-    $("res-note").textContent = fam.result_note;
+    $("res-final").textContent = duo
+      ? "Final turn: " + playerName(actor) + " played " + state.events.length + " cards for +" + state.finalTurnHarmony + " Harmony. Both players reached " + state.harmony + " Harmony together and the demo ended at once."
+      : "Final turn: " + state.events.length + " cards played for +" + state.finalTurnHarmony + " Harmony. Harmony reached " + state.harmony + " and the demo ended at once.";
+    updateResultNote();
     var dailyResult = $("res-daily");
     if (dailyResult) {
-      if (daily && mission) {
+      if (!duo && daily && mission) {
         dailyResult.hidden = false;
         var ids = daily.STARTER_MISSION_IDS || [];
         var mIdx = ids.indexOf(mission.id);
@@ -4146,7 +4442,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     }
     var bestResult = $("res-best");
     if (bestResult) {
-      if (daily && mission && missionBest) {
+      if (!duo && daily && mission && missionBest) {
         bestResult.hidden = false;
         bestResult.textContent = daily.formatMissionBest(missionBest, data.score_base);
       } else {
@@ -4156,7 +4452,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var newBest = $("res-newbest");
     if (newBest) {
       var better = false, betterLabel = "New best";
-      if (daily && mission && missionBest) {
+      if (!duo && daily && mission && missionBest) {
         if (!bestBefore) { better = true; }
         else if (score > bestBefore.score) { better = true; betterLabel = "New best score"; }
         else if (rounds < bestBefore.turns) { better = true; betterLabel = "Fewest turns"; }
@@ -4166,12 +4462,14 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     }
     var scoreHelp = $("res-score-help");
     if (scoreHelp) {
-      scoreHelp.textContent = "Score = " + data.score_base + " minus Dissonance at the win. This guided demo runs " + rounds + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher.";
+      scoreHelp.textContent = duo
+        ? "Score = " + data.score_base + " minus Dissonance at the win. This guided two-player demo runs " + rounds + " turns in " + roundsPlayed + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher."
+        : "Score = " + data.score_base + " minus Dissonance at the win. This guided demo runs " + rounds + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher.";
     }
     var dailyHint = $("res-daily-hint");
     if (dailyHint) {
       var hintText = "";
-      if (daily && mission) {
+      if (!duo && daily && mission) {
         if (mission.family && mission.family !== familyKey && data.families[mission.family]) {
           var needFam = data.families[mission.family];
           hintText = "Today's mission (" + mission.title + ") needs " + needFam.label + ". Use Play as " + needFam.label + " below to pass it.";
@@ -4182,7 +4480,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       dailyHint.hidden = !hintText;
       dailyHint.textContent = hintText;
     }
-    renderDailyMission(missionPassed);
+    renderDailyMission(duo ? null : missionPassed);
     $("share-line").textContent = shareLineText();
     hideShareFallback();
     updateBlueskyShareLink();
@@ -4191,7 +4489,11 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { if (state.phase === "result") renderShareImage(); });
     }
-    announce("You win as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9." + (daily && mission ? " Daily starter mission " + (missionPassed ? "passed" : "not passed") + ". Days played in a row: " + streakAfter.current + "." : ""));
+    if (duo) {
+      announce("You win together as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9. Player 1 added " + state.playerHarmony[0] + " Harmony. Player 2 added " + state.playerHarmony[1] + " Harmony. This was " + rounds + " turns in " + roundsPlayed + " rounds.");
+    } else {
+      announce("You win as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9." + (daily && mission ? " Daily starter mission " + (missionPassed ? "passed" : "not passed") + ". Days played in a row: " + streakAfter.current + "." : ""));
+    }
     var title = $("result-title");
     if (title) title.focus({ preventScroll: true });
     scrollResultIntoView();
@@ -4211,6 +4513,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       refills: fam.station_refills.slice(),
       bought: 0,
       chains: 0,
+      playerHarmony: [0, 0],
+      playerTurns: [0, 0],
+      playerCards: [0, 0],
+      playerBuys: [0, 0],
       finalTurnCards: 0,
       finalTurnHarmony: 0,
       events: [],
@@ -4236,11 +4542,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     }
     var form = $("demo-signup-form");
     if (form) form.reset();
-    setCoach("", "");
+    setStartCoach();
     clearHudFlash();
     startRound();
     renderAll();
     renderDailyMission(null);
+    if (isDuo()) announce("Two-player hot seat. Turn 1 of " + fam.turns.length + ". Player 1 starts. Harmony and Dissonance are shared.");
     var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
     if (opts.focus && recommended) {
       recommended.focus({ preventScroll: true });
@@ -4274,10 +4581,42 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     applyFamilyCopy();
     resetDemo({ focus: false });
     var fam = currentFamily();
-    setCoach("", "");
-    announce(fam.label + " path loaded: " + fam.crew_name + ". " + fam.crew_ability_name + " ready.");
+    setStartCoach();
+    announce(fam.label + " path loaded: " + fam.crew_name + ". " + fam.crew_ability_name + " ready." + (isDuo() ? " Hot seat with 2 players." : ""));
     var pick = $("pick-" + key);
     if (pick && opts && opts.focus) pick.focus({ preventScroll: true });
+  }
+
+  function selectMode(key, opts) {
+    if (key !== "solo" && key !== "duo") return;
+    opts = opts || {};
+    if (key === modeKey) {
+      if (opts.focus) {
+        var cur = $("pick-" + key);
+        if (cur) cur.focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (hasProgress()) {
+      var msg = key === "duo"
+        ? "Switch to 2 players (hot seat)? This restarts the demo and clears your current run."
+        : "Switch to 1 player (solo)? This restarts the demo and clears your current run.";
+      var ok = window.confirm(msg);
+      if (!ok) {
+        var stay = $("pick-" + modeKey);
+        if (stay && opts.focus) stay.focus({ preventScroll: true });
+        return;
+      }
+    }
+    modeKey = key;
+    applyModeCopy();
+    resetDemo({ focus: false });
+    var fam = currentFamily();
+    var pick = $("pick-" + key);
+    if (pick && opts.focus) pick.focus({ preventScroll: true });
+    announce(isDuo()
+      ? "Two-player hot seat on. Shared Harmony and Dissonance. Turn 1 of " + fam.turns.length + ": Player 1 starts. " + state.turn.tip
+      : "Solo mode on. " + fam.label + " path loaded: " + fam.crew_name + ". Turn 1 of " + fam.turns.length + ". " + state.turn.tip);
   }
 
   // Restart as a given family without a confirm prompt (used by the result and mission buttons).
@@ -4291,7 +4630,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     resetDemo({ focus: false });
     var fam = currentFamily();
     if (opts.coach) setCoach(opts.coach, "good");
-    announce(fam.label + " path loaded: " + fam.crew_name + ". " + fam.crew_ability_name + " ready." + (opts.coach ? " " + opts.coach : ""));
+    announce(fam.label + " path loaded: " + fam.crew_name + ". " + fam.crew_ability_name + " ready." + (isDuo() ? " Hot seat with 2 players." : "") + (opts.coach ? " " + opts.coach : ""));
     var recommended = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
     if (recommended) recommended.focus({ preventScroll: true });
     if (isPhone()) revealPhaseTop(); else scrollGameToTop();
@@ -4304,6 +4643,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var target = mission && mission.family && data.families[mission.family] ? mission.family : familyKey;
     var note = mission ? "Today's mission: " + mission.title + ". " + mission.task : "";
     if (mission && mission.finalAttune) note += " On the final round, choose Attune " + attuneLabel(mission.finalAttune) + ".";
+    if (modeKey !== "solo") { modeKey = "solo"; applyModeCopy(); }
     playFamily(target, { coach: note });
   }
 
@@ -4347,6 +4687,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   if (pickCrewBtn) pickCrewBtn.addEventListener("click", function () { selectFamily("crew", { focus: true }); });
   var pickArchBtn = $("pick-architect");
   if (pickArchBtn) pickArchBtn.addEventListener("click", function () { selectFamily("architect", { focus: true }); });
+  var pickSoloBtn = $("pick-solo");
+  if (pickSoloBtn) pickSoloBtn.addEventListener("click", function () { selectMode("solo", { focus: true }); });
+  var pickDuoBtn = $("pick-duo");
+  if (pickDuoBtn) pickDuoBtn.addEventListener("click", function () { selectMode("duo", { focus: true }); });
+  var handoffBtnTop = $("handoff-btn");
+  if (handoffBtnTop) handoffBtnTop.addEventListener("click", startHandoffTurn);
   var shareCopyBtn = $("share-copy-btn");
   if (shareCopyBtn) shareCopyBtn.addEventListener("click", copyShareText);
   var shareBtn = $("share-btn");
@@ -4478,6 +4824,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   }
   Sound.init();
   applyFamilyCopy();
+  applyModeCopy();
   resetDemo({ focus: false });
   startDaily();
   document.documentElement.setAttribute("data-demo-ready", "1");
