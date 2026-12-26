@@ -51,6 +51,7 @@ All five are on the launch kit share section at https://beli7393.github.io/reson
 ## Demo link and links
 
 - Free 60-second browser demo: https://beli7393.github.io/resonance-play/play.html
+- First itch.io devlog (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs
 - Home, free PDFs and order: https://beli7393.github.io/resonance-play/
 - Order page: https://beli7393.github.io/resonance-play/order.html
 - Review kit and fact sheet: https://beli7393.github.io/resonance-play/review.html
