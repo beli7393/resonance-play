@@ -460,6 +460,15 @@
 .result-foot .btn { min-height: 44px; padding: 9px 16px; font-size: 13.5px; }
 .result-foot p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #536176; }
 .result-foot a { color: var(--blue-d); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+/* Result folds: open on desktop, compact summaries on phones. */
+.result-more { display: block; min-width: 0; }
+.result-more > summary { display: none; }
+.result-more--next { margin-top: 16px; }
+.result-more--next > .next-step { margin-top: 0; }
+.result-more--packs { margin-top: 14px; }
+.result-more--packs > .result-packs { margin-top: 0; }
+.result-more--invite { margin-top: 14px; }
+.result-more--invite > .demo-share--result { margin-top: 0; }
 /* Next step panel after the demo result */
 .next-step {
   display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 12px 22px; align-items: center;
@@ -1212,6 +1221,70 @@
   .share-box { grid-template-columns: minmax(0, 1fr) 84px; }
   .share-preview { width: 84px; }
 }
+@media (max-width: 640px) {
+  .result-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; row-gap: 0; align-items: start; padding: 14px 13px 16px; }
+  .result-main, .result-summary, #share-box, .result-foot { grid-column: 1 / -1; }
+  .result-main { order: 1; padding-bottom: 11px; }
+  .result-main .kicker { margin-bottom: 6px; }
+  .result-main h2 { font-size: 26px; }
+  #result-panel .result-main h2::after { height: 10px; margin-top: 5px; }
+  .result-lead { font-size: 13.5px; line-height: 1.45; }
+  .result-story, .score-card .score-help, .result-note { display: none; }
+  .daily-result { margin-top: 8px; padding: 5px 8px; border-radius: 10px; font-size: 11px; line-height: 1.3; }
+  .result-best { margin-top: 5px; font-size: 11.5px; line-height: 1.35; }
+  .daily-hint { margin-top: 6px; padding: 6px 8px; font-size: 11.5px; border-radius: 9px; }
+  .result-score-row { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 8px; margin-top: 10px; }
+  .score-card { padding: 8px 10px 8px; border-radius: 13px; box-shadow: 3px 3px 0 var(--gold); }
+  .score-label { font-size: 9.5px; letter-spacing: .08em; }
+  .score-line strong { font-size: 34px; }
+  .score-line span { font-size: 12px; }
+  .score-card p { font-size: 10.5px; line-height: 1.3; }
+  .result-stats { gap: 6px; }
+  .result-stats div { padding: 5px 6px; border-radius: 10px; }
+  .result-stats dt { font-size: 8.5px; letter-spacing: .02em; }
+  .result-stats dd { font-size: 12.5px; }
+  .duo-result { margin-top: 9px; padding: 8px 8px 9px; border-radius: 13px; box-shadow: 3px 3px 0 var(--mint); }
+  .duo-result-title { margin-bottom: 6px; font-size: 11.5px; }
+  .duo-players { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .duo-player { padding: 6px 6px 7px; border-top-width: 4px; border-radius: 10px; }
+  .duo-player h4 { margin-bottom: 5px; font-size: 10.5px; }
+  .duo-player-stats { gap: 4px; }
+  .duo-player-stats div { padding: 4px 5px 5px; border-radius: 7px; }
+  .duo-player-stats dt { font-size: 8.5px; letter-spacing: .02em; }
+  .duo-player-stats dd { font-size: 12px; }
+  .result-cta-grid { display: contents; }
+  .result-summary { order: 2; margin-top: 10px; }
+  .result-summary .result-final { margin: 0; font-size: 12.5px; line-height: 1.4; }
+  #share-box { order: 3; margin-top: 12px; padding: 9px 10px 10px; grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: 15px; align-items: stretch; box-shadow: 3px 3px 0 var(--mint); }
+  .share-preview-wrap { display: none; }
+  #share-box .kicker { margin-bottom: 3px; font-size: 10.5px; }
+  .share-line { margin-bottom: 8px; font-size: 12.5px; line-height: 1.35; }
+  .share-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .share-actions .btn { flex: none; min-height: 39px; padding: 6px; font-size: 12px; line-height: 1.2; }
+  .share-actions #share-img-btn { grid-column: 1 / -1; flex-basis: auto; }
+  .share-feedback { margin-top: 5px; font-size: 10.5px; line-height: 1.3; }
+  .result-foot { order: 4; margin-top: 10px; gap: 6px 10px; }
+  #result-panel .result-foot-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  #result-panel .result-foot-btns .btn { width: 100%; flex: none; min-height: 40px; padding: 6px 5px; font-size: 11.5px; line-height: 1.15; }
+  .result-foot p { font-size: 11px; line-height: 1.4; }
+  .result-foot a { min-height: 0; font-size: 11px; line-height: 1.45; }
+  .result-more { grid-column: span 1; margin-top: 8px; }
+  .result-more[open] { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+  .result-more > summary { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 22px 7px 9px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 2px 2px 0 var(--ink); font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 10.5px; line-height: 1.25; color: var(--ink); cursor: pointer; list-style: none; }
+  .result-more > summary::-webkit-details-marker { display: none; }
+  .result-more > summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1; }
+  .result-more[open] > summary::after { content: "−"; }
+  .result-more-summary > .result-more-kicker { flex: none; font-family: "Instrument Sans", sans-serif; font-size: 8.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--teal-d); }
+  .result-more--next { order: 5; }
+  .result-more--signup { order: 6; }
+  .result-more--packs { order: 7; }
+  .result-more--invite { order: 8; }
+  .result-more--next > .next-step { margin-top: 0; padding: 11px 11px 12px; gap: 8px; grid-template-columns: 1fr; border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); }
+  .result-more--next .next-step h3 { font-size: 18px; }
+  .result-more .end-box { padding: 11px 11px 12px; border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); }
+  .result-more .end-box h3 { font-size: 17px; }
+  .result-more .demo-share--result { margin-top: 0; padding: 11px 11px 12px; grid-template-columns: 1fr; gap: 8px; border-radius: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .play-orbit .ring { animation: none !important; }
   .play-fan .pf-card { animation: none !important; }
@@ -1447,6 +1520,8 @@ html[data-contrast="high"] .daily-mission-meta { border-top-color: #fff !importa
 html[data-contrast="high"] .daily-result { background: #000 !important; border-color: #fff !important; color: #fff !important; }
 html[data-contrast="high"] .daily-result strong { color: #FFE066 !important; }
 html[data-contrast="high"] .result-best { color: #1F2430 !important; }
+html[data-contrast="high"] .result-more > summary { background: #000 !important; color: #FFE066 !important; border-color: #fff !important; box-shadow: none !important; }
+html[data-contrast="high"] .result-more-kicker { color: #8CFFEA !important; }
 
 /* Story art for the free demo (24 December 2026). */
 .play-page .play-section { position: relative; overflow: hidden; isolation: isolate; background: #071021; background-image: none; }
@@ -2306,13 +2381,15 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             </div>
             <dl class="result-stats">
               <div><dt>Harmony</dt><dd id="res-harmony">70 / 70</dd></div>
-              <div><dt>Dissonance at win</dt><dd id="res-dissonance">6 / 9</dd></div>
+              <div><dt id="res-dissonance-label">Dissonance at win</dt><dd id="res-dissonance">6 / 9</dd></div>
               <div><dt id="res-rounds-label">Rounds</dt><dd id="res-rounds">7</dd></div>
               <div><dt>Station cards bought</dt><dd id="res-buys">6</dd></div>
             </dl>
           </div>
         </div>
 
+        <details class="result-more result-more--next" id="more-next-step" open>
+          <summary class="result-more-summary"><span class="result-more-kicker">Next step</span> Order full game</summary>
         <section class="next-step" id="next-step" aria-labelledby="next-step-title">
           <div class="next-step-copy">
             <p class="kicker">Next step</p>
@@ -2325,6 +2402,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             <p class="next-step-free">The browser demo is free.</p>
           </div>
         </section>
+        </details>
 
         <div class="result-cta-grid">
           <div class="share-box" id="share-box">
@@ -2349,6 +2427,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
               <textarea class="share-fallback-text" id="share-fallback-text" rows="3" readonly></textarea>
             </div>
           </div>
+          <details class="result-more result-more--signup" id="more-signup" open>
+            <summary class="result-more-summary"><span class="result-more-kicker">Launch list</span> Launch updates</summary>
           <div class="end-box end-box--signup">
             <p class="kicker">Launch list</p>
             <h3>Want the full game?</h3>
@@ -2368,6 +2448,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             </form>
             <p class="end-fine">No charge now. <a href="index.html#signup">Open the full signup form</a> if you also want the optional 4-email welcome series.</p>
           </div>
+          </details>
         </div>
 
         <div class="result-summary">
@@ -2375,6 +2456,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           <p class="result-note" id="res-note">This was a guided example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards, with the same 70 Harmony goal.</p>
         </div>
 
+        <details class="result-more result-more--packs" id="more-packs" open>
+          <summary class="result-more-summary"><span class="result-more-kicker">Paid packs</span> Packs from $9</summary>
         <div class="result-packs">
           <div class="end-box end-box--packs">
             <p class="kicker">Paid packs</p>
@@ -2390,6 +2473,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             <p class="end-more"><a href="preview.html">Look inside the PDFs</a> · <a href="learn.html">Learn to play in 60 seconds</a> · Free print demo: <a href="Resonance_First_Signal_Starter_Pack.pdf" download>A4 PDF</a> · <a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a></p>
           </div>
         </div>
+        </details>
 
         <div class="result-foot">
           <div class="result-foot-btns">
@@ -2399,6 +2483,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           <p><a href="quick-start.pdf" download>Free quick-start sheet (1 page PDF)</a> · <a href="index.html">Back to the main page</a></p>
         </div>
 
+        <details class="result-more result-more--invite" id="more-invite" open>
+          <summary class="result-more-summary"><span class="result-more-kicker">Share demo</span> Invite a friend</summary>
         <div class="demo-share--result" data-demo-share>
           <div class="demo-share-copy">
             <p class="kicker">Share the free demo</p>
@@ -2413,6 +2499,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             <textarea class="demo-share-text" id="result-share-invite-text" rows="3" readonly data-demo-share-text></textarea>
           </div>
         </div>
+        </details>
       </section>
     </div>
   </div>
@@ -2720,9 +2807,14 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var note = $("res-note");
     if (!note) return;
     var fam = currentFamily();
-    note.textContent = isDuo()
-      ? "This was a guided two-player hot seat example with fixed draws as " + fam.crew_name + " (" + fam.label + "). The full 2-player game adds Dampeners, all four crews and 36 station cards, with a 120 Harmony goal for 2 players."
-      : fam.result_note;
+    var lost = !!(state && state.win && state.win.lost);
+    if (isDuo()) {
+      note.textContent = (lost ? "Dissonance reached " + data.limit + ", so the watch ends in a loss. " : "") + "This was a guided two-player hot seat example with fixed draws as " + fam.crew_name + " (" + fam.label + "). The full 2-player game adds Dampeners, all four crews and 36 station cards, with a 120 Harmony goal for 2 players.";
+    } else {
+      note.textContent = lost
+        ? "Dissonance reached " + data.limit + ", so the watch ends in a loss. " + fam.result_note
+        : fam.result_note;
+    }
   }
 
   function duoBuyHint(hint, actor, roundEnds) {
@@ -2913,6 +3005,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     $("hand-title").textContent = duo ? playerName(actor) + "'s hand" : "Your hand";
 
     if (phase === "handoff") {
+      // Keep the title in step with the next player while the handoff panel shows.
+      $("phase-num").textContent = "1";
+      $("phase-title").textContent = playerName(actor) + " · Turn " + (state.round + 1) + ": Attune";
+      $("phase-desc").textContent = t.tip;
       if (turnArea) turnArea.hidden = true;
       if (handoff) handoff.hidden = false;
       renderHandoff();
@@ -3270,6 +3366,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     state.turn = t;
     state.phase = "attune";
     state.attune = null;
+    state.attuneWrong = false;
     state.signal = 0;
     state.events = [];
     state.initialHand = t.hand.slice();
@@ -3335,7 +3432,23 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var t = state.turn;
     var btn = choice === "signal" ? $("attune-signal") : $("attune-harmony");
     if (!t.attune_any && choice !== t.attune) {
-      setCoach(t.wrong, "warn");
+      var wrongRaised = false;
+      if (!state.attuneWrong) {
+        // A wrong Attune raises Dissonance by 1, once per round.
+        state.attuneWrong = true;
+        var beforeWrong = state.dissonance;
+        state.dissonance = Math.min(data.limit, state.dissonance + 1);
+        wrongRaised = state.dissonance > beforeWrong;
+        if (wrongRaised) Sound.lowTone();
+      }
+      if (state.dissonance >= data.limit) {
+        finishDemo("loss");
+        return;
+      }
+      var wrongText = t.wrong + (wrongRaised
+        ? " Dissonance rises to " + state.dissonance + " / " + data.limit + "."
+        : " Dissonance stays at " + state.dissonance + " / " + data.limit + " this round.");
+      setCoach(wrongText, "warn");
       var coach = $("coach");
       if (coach) {
         var pick = el("button", "coach-pick", "Choose Attune " + attuneLabel(t.attune));
@@ -3347,7 +3460,11 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       btn.classList.remove("is-wrong");
       void btn.offsetWidth;
       btn.classList.add("is-wrong");
-      announce(t.wrong + " Press Choose Attune " + attuneLabel(t.attune) + " to continue.");
+      if (wrongRaised) {
+        updateHUD();
+        flashStat("dissonance", 1);
+      }
+      announce(wrongText + " Press Choose Attune " + attuneLabel(t.attune) + " to continue.");
       return;
     }
     state.attune = choice;
@@ -3524,6 +3641,11 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       state.dissonance = Math.min(data.limit, state.dissonance + 1);
       if (state.dissonance > oldD) Sound.lowTone();
     }
+    if (roundEnds && state.dissonance >= data.limit) {
+      // Dissonance reached the limit at the end of the round: the run is a loss.
+      finishDemo("loss");
+      return;
+    }
     state.round += 1;
     if (state.round >= currentFamily().turns.length) {
       // The guided line wins on the last turn. Guard for safety.
@@ -3579,6 +3701,17 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 
   function isSmallPhone() {
     return window.matchMedia ? window.matchMedia("(max-width: 380px)").matches : window.innerWidth <= 380;
+  }
+
+  var foldsPhoneState = null;
+  function syncResultFolds(force) {
+    var phone = isPhone();
+    if (!force && phone === foldsPhoneState) return;
+    foldsPhoneState = phone;
+    var folds = document.querySelectorAll(".result-more");
+    for (var i = 0; i < folds.length; i++) {
+      if (phone) folds[i].removeAttribute("open"); else folds[i].setAttribute("open", "");
+    }
   }
 
   // Bottom edge of the bars pinned to the top of the screen: the header, the
@@ -3736,6 +3869,18 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (!state.win) return "";
     var fam = currentFamily();
     var line;
+    if (state.win.lost) {
+      // A loss has its own share line and never mentions a personal record or streak.
+      if (state.win.players === 2) {
+        line = "Dissonance hit " + state.win.dissonance + " on turn " + state.win.rounds + " in the Resonance free two-player hot seat demo as " + fam.crew_name + " (" + fam.label + "). Harmony stayed at " + state.win.harmony + "/" + data.goal + ". The wave hit the ring.";
+      } else {
+        line = "Dissonance hit " + state.win.dissonance + " on round " + state.win.rounds + " in the Resonance free solo demo as " + fam.crew_name + " (" + fam.label + "). Harmony stayed at " + state.win.harmony + "/" + data.goal + ". The wave hit the ring.";
+      }
+      if (state.win.missionTitle && daily && state.win.date) {
+        line += " Daily starter mission (" + daily.formatDateLabel(state.win.date) + "): " + state.win.missionTitle + " - NOT PASSED.";
+      }
+      return line;
+    }
     if (state.win.players === 2) {
       line = "We scored " + state.win.score + "/9 in the Resonance free two-player hot seat demo as " + fam.crew_name + " (" + fam.label + "): " + state.win.harmony + " Harmony, " + state.win.dissonance + " Dissonance, " + state.win.rounds + " turns.";
     } else {
@@ -3774,6 +3919,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function resultBlueskyText() {
     var facts = shareResultFacts();
     if (!facts) return "";
+    if (state.win && state.win.lost) {
+      var linkPart = " Play the free demo: " + SHARE_URL;
+      var lossLine = shareLineText();
+      if (lossLine.length + linkPart.length > 300) lossLine = lossLine.slice(0, 300 - linkPart.length - 1).trim() + "…";
+      return lossLine + linkPart;
+    }
     if (state.win && state.win.players === 2) {
       return (shareLineText() + " Play the free hot seat demo: " + SHARE_URL).slice(0, 300);
     }
@@ -3784,6 +3935,22 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function resultDiscordText() {
     var facts = shareResultFacts();
     if (!facts) return "";
+    if (state.win && state.win.lost) {
+      var famL = currentFamily();
+      var linesL = [
+        "**Resonance free " + (state.win.players === 2 ? "two-player hot seat" : "solo") + " demo** - " + famL.crew_name + " (" + famL.label + ")",
+        "Result: **Loss** | Dissonance " + state.win.dissonance + "/" + data.limit + " | Harmony " + state.win.harmony + "/" + data.goal + " | " + (state.win.players === 2 ? "Turns " : "Rounds ") + state.win.rounds,
+        "Score: **0/" + data.score_base + "**"
+      ];
+      if (state.win.players === 2) {
+        linesL.push("Player 1: +" + state.win.playerHarmony[0] + " Harmony, " + state.win.playerBuys[0] + " stations | Player 2: +" + state.win.playerHarmony[1] + " Harmony, " + state.win.playerBuys[1] + " stations");
+      }
+      if (state.win.missionTitle && daily && state.win.date) {
+        linesL.push("Daily starter mission (" + daily.formatDateLabel(state.win.date) + "): **" + state.win.missionTitle + " - NOT PASSED**");
+      }
+      linesL.push("Play the free demo: " + SHARE_URL);
+      return linesL.join("\n");
+    }
     if (state.win && state.win.players === 2) {
       return "**Resonance free two-player hot seat demo**\n" + shareLineText() + "\nScore: **" + state.win.score + "/9** | Harmony " + state.win.harmony + " / " + data.goal + " | Dissonance " + state.win.dissonance + " / " + data.limit + " | Turns " + state.win.rounds + "\nPlayer 1: +" + state.win.playerHarmony[0] + " Harmony, " + state.win.playerBuys[0] + " stations | Player 2: +" + state.win.playerHarmony[1] + " Harmony, " + state.win.playerBuys[1] + " stations\nPlay the free demo: " + SHARE_URL;
     }
@@ -4036,14 +4203,15 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     ctx.fillText(pillText, 85, 205);
 
     // Result title.
+    var imgTitle = state.win.lost ? "The wave hit the ring." : fam.result_title;
     var titleSize = 58;
     ctx.font = '900 ' + titleSize + 'px Unbounded, "Instrument Sans", sans-serif';
-    while (ctx.measureText(fam.result_title).width > 940 && titleSize > 32) {
+    while (ctx.measureText(imgTitle).width > 940 && titleSize > 32) {
       titleSize -= 2;
       ctx.font = '900 ' + titleSize + 'px Unbounded, "Instrument Sans", sans-serif';
     }
     ctx.fillStyle = "#fff";
-    ctx.fillText(fam.result_title, 64, 312);
+    ctx.fillText(imgTitle, 64, 312);
 
     // Score.
     ctx.font = '900 210px Unbounded, "Instrument Sans", sans-serif';
@@ -4081,12 +4249,31 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       ctx.fillText(stats[si][1], sx + 22, 710);
     }
 
-    // Ability line.
-    ctx.fillStyle = "#D8E1F2";
-    ctx.font = '600 19px "Instrument Sans", sans-serif';
-    wrapCanvasText(ctx, fam.crew_ability_name + ": " + fam.crew_ability, 66, 766, 930, 26, 1);
+    // Ability line on a win, loss line on a loss.
+    if (state.win.lost) {
+      ctx.fillStyle = "#F2B84B";
+      ctx.font = '700 21px "Instrument Sans", sans-serif';
+      wrapCanvasText(ctx, "Dissonance reached " + state.win.dissonance + " of " + data.limit + ". The wave hit the ring.", 66, 766, 930, 26, 1);
+    } else {
+      ctx.fillStyle = "#D8E1F2";
+      ctx.font = '600 19px "Instrument Sans", sans-serif';
+      wrapCanvasText(ctx, fam.crew_ability_name + ": " + fam.crew_ability, 66, 766, 930, 26, 1);
+    }
 
-    if (duoImg) {
+    if (duoImg && state.win.lost) {
+      ctx.fillStyle = "#F2B84B";
+      ctx.font = '800 17px "Instrument Sans", sans-serif';
+      ctx.fillText("TWO PLAYERS · LOSS · NO RECORD KEPT", 66, 800);
+      var duoLossLine = "Dissonance reached " + state.win.dissonance + " on turn " + state.win.rounds + " (round " + state.win.roundsPlayed + ").";
+      var duoLossSize = 25;
+      ctx.font = '800 ' + duoLossSize + 'px "Instrument Sans", sans-serif';
+      while (ctx.measureText(duoLossLine).width > 940 && duoLossSize > 16) {
+        duoLossSize -= 1;
+        ctx.font = '800 ' + duoLossSize + 'px "Instrument Sans", sans-serif';
+      }
+      ctx.fillStyle = "#fff";
+      ctx.fillText(duoLossLine, 66, 832);
+    } else if (duoImg) {
       ctx.fillStyle = "#F2B84B";
       ctx.font = '800 17px "Instrument Sans", sans-serif';
       ctx.fillText("TWO PLAYERS · SHARED HARMONY AND DISSONANCE", 66, 796);
@@ -4099,6 +4286,20 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       }
       ctx.fillStyle = "#fff";
       ctx.fillText(duoLine, 66, 828);
+    } else if (state.win.lost) {
+      ctx.fillStyle = "#63E6D2";
+      ctx.font = '800 17px "Instrument Sans", sans-serif';
+      var lossDateLabel = state.win.date && daily ? daily.formatDateLabel(state.win.date) : "";
+      ctx.fillText(state.win.missionTitle ? "DAILY STARTER MISSION" + (lossDateLabel ? " · " + lossDateLabel.toUpperCase() : "") : "SOLO DEMO · LOSS · NO RECORD KEPT", 66, 800);
+      var lossImgLine = state.win.missionTitle ? state.win.missionTitle + " · NOT PASSED" : "Dissonance reached " + state.win.dissonance + " of " + data.limit;
+      var lossSize = 25;
+      ctx.font = '800 ' + lossSize + 'px "Instrument Sans", sans-serif';
+      while (ctx.measureText(lossImgLine).width > 940 && lossSize > 16) {
+        lossSize -= 1;
+        ctx.font = '800 ' + lossSize + 'px "Instrument Sans", sans-serif';
+      }
+      ctx.fillStyle = "#fff";
+      ctx.fillText(lossImgLine, 66, 832);
     } else {
       // Daily starter mission result and streak.
       var dateLabel = state.win.date && daily ? daily.formatDateLabel(state.win.date) : "";
@@ -4142,7 +4343,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var dl = $("share-img-btn");
     if (dl) {
       dl.href = url;
-      dl.download = "resonance-" + (duoImg ? "hotseat" : "solo") + "-" + fam.key + "-" + state.win.score + "-of-9-" + (state.win.date || "daily") + ".png";
+      dl.download = state.win.lost
+        ? "resonance-" + (duoImg ? "hotseat" : "solo") + "-" + fam.key + "-loss-" + (state.win.date || "daily") + ".png"
+        : "resonance-" + (duoImg ? "hotseat" : "solo") + "-" + fam.key + "-" + state.win.score + "-of-9-" + (state.win.date || "daily") + ".png";
     }
   }
 
@@ -4320,7 +4523,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     updateDailyCountdown();
   }
 
-  function finishDemo() {
+  function finishDemo(outcome) {
+    var lost = outcome === "loss";
     state.phase = "result";
     state.feedback = null;
     clearHudFlash();
@@ -4332,14 +4536,14 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var actor = activePlayer();
     var rounds = state.round + 1;
     var roundsPlayed = duo ? Math.ceil(rounds / 2) : rounds;
-    var score = data.score_base - state.dissonance;
+    var score = lost ? 0 : data.score_base - state.dissonance;
     var mission = daily ? daily.missionForDate(state.runDate) : null;
     var missionPassed = false;
     var streakBefore = null, streakAfter = null, missionBest = null, bestBefore = null;
     if (!duo) {
       if (daily && mission) {
         missionPassed = daily.evaluateMission(mission, {
-          win: true,
+          win: !lost,
           family: familyKey,
           finalAttune: state.attune,
           harmony: state.harmony,
@@ -4352,17 +4556,26 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           finalTurnHarmony: state.finalTurnHarmony
         });
       }
-      // daily.js can fail to load (offline cache gap, blocked script). The run must still finish.
-      streakBefore = daily ? daily.readStreak(safeStorage()) : null;
-      streakAfter = daily ? daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate)) : null;
-      if (daily && mission) {
-        var bestsBefore = daily.readMissionBests(safeStorage());
-        bestBefore = bestsBefore && bestsBefore[mission.id] ? bestsBefore[mission.id] : null;
-        var bestsAfter = daily.writeMissionBests(safeStorage(), daily.recordMissionBest(bestsBefore, mission.id, { score: score, rounds: rounds }));
-        missionBest = bestsAfter && bestsAfter[mission.id] ? bestsAfter[mission.id] : null;
+      if (daily && !lost) {
+        // daily.js can fail to load (offline cache gap, blocked script). The run must still finish.
+        // A win records the day and the streak. A loss records nothing.
+        streakBefore = daily.readStreak(safeStorage());
+        streakAfter = daily.writeStreak(safeStorage(), daily.recordPlay(streakBefore, state.runDate));
+        if (mission) {
+          var bestsBefore = daily.readMissionBests(safeStorage());
+          bestBefore = bestsBefore && bestsBefore[mission.id] ? bestsBefore[mission.id] : null;
+          if (missionPassed) {
+            // Only a passed mission sets a personal record. A failed mission keeps any earlier record.
+            var bestsAfter = daily.writeMissionBests(safeStorage(), daily.recordMissionBest(bestsBefore, mission.id, { score: score, rounds: rounds }));
+            missionBest = bestsAfter && bestsAfter[mission.id] ? bestsAfter[mission.id] : null;
+          } else {
+            missionBest = bestBefore;
+          }
+        }
       }
     }
     state.win = {
+      lost: lost,
       harmony: state.harmony,
       dissonance: state.dissonance,
       score: score,
@@ -4378,9 +4591,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       missionId: !duo && mission ? mission.id : "",
       missionTitle: !duo && mission ? mission.title : "",
       missionPassed: missionPassed,
-      missionBest: missionBest,
+      missionBest: lost ? null : missionBest,
       date: state.runDate,
-      streak: streakAfter
+      streak: lost ? null : streakAfter
     };
     if (window.ResonanceAnalytics && window.ResonanceAnalytics.track) {
       window.ResonanceAnalytics.track("demo_finish", {
@@ -4388,6 +4601,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         score: score,
         rounds: rounds,
         players: duo ? 2 : 1,
+        outcome: lost ? "loss" : "win",
         mission_passed: missionPassed
       });
     }
@@ -4395,9 +4609,17 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     $("result-panel").hidden = false;
     updateFlow();
     updateHUD();
-    $("result-kicker").textContent = duo ? "Demo complete · Hot seat win" : "Demo complete · Solo win";
-    $("result-title").textContent = fam.result_title;
-    if (duo) {
+    $("result-kicker").textContent = lost
+      ? (duo ? "Demo over · Hot seat loss" : "Demo over · Solo loss")
+      : (duo ? "Demo complete · Hot seat win" : "Demo complete · Solo win");
+    $("result-title").textContent = lost ? "The wave hit the ring." : fam.result_title;
+    if (lost) {
+      if (duo) {
+        $("result-lead").innerHTML = "Dissonance reached <strong id=\"res-dissonance-lead\">" + state.dissonance + "</strong> on turn <strong id=\"res-rounds-lead\">" + rounds + "</strong> (round " + roundsPlayed + "), before both players reached " + data.goal + " Harmony. Harmony stays at <strong id=\"res-harmony-lead\">" + state.harmony + "</strong>.";
+      } else {
+        $("result-lead").innerHTML = "Dissonance reached <strong id=\"res-dissonance-lead\">" + state.dissonance + "</strong> on round <strong id=\"res-rounds-lead\">" + rounds + "</strong>, before Harmony reached " + data.goal + ". Harmony stays at <strong id=\"res-harmony-lead\">" + state.harmony + "</strong>.";
+      }
+    } else if (duo) {
       $("result-lead").innerHTML = "Both players reached <strong id=\"res-harmony-lead\">" + state.harmony + "</strong> Harmony together on turn <strong id=\"res-rounds-lead\">" + rounds + "</strong> (round " + roundsPlayed + "), before Dissonance reached " + data.limit + ". Harmony and Dissonance are shared.";
     } else {
       $("result-lead").innerHTML = "Harmony reached <strong id=\"res-harmony-lead\">" + state.harmony + "</strong> on round <strong id=\"res-rounds-lead\">" + rounds + "</strong>, before Dissonance reached " + data.limit + ". In solo mode, " + data.goal + " Harmony wins at once.";
@@ -4421,13 +4643,21 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     $("res-score-calc").textContent = data.score_base + " − " + state.dissonance + " Dissonance = " + score;
     $("res-harmony").textContent = state.harmony + " / " + data.goal;
     $("res-dissonance").textContent = state.dissonance + " / " + data.limit;
+    var disLabel = $("res-dissonance-label");
+    if (disLabel) disLabel.textContent = lost ? "Dissonance" : "Dissonance at win";
     var roundsLabel = $("res-rounds-label");
     if (roundsLabel) roundsLabel.textContent = duo ? "Turns" : "Rounds";
     $("res-rounds").textContent = String(rounds);
     $("res-buys").textContent = String(state.bought);
-    $("res-final").textContent = duo
-      ? "Final turn: " + playerName(actor) + " played " + state.events.length + " cards for +" + state.finalTurnHarmony + " Harmony. Both players reached " + state.harmony + " Harmony together and the demo ended at once."
-      : "Final turn: " + state.events.length + " cards played for +" + state.finalTurnHarmony + " Harmony. Harmony reached " + state.harmony + " and the demo ended at once.";
+    if (lost) {
+      $("res-final").textContent = duo
+        ? "Dissonance reached " + data.limit + " on turn " + rounds + " (round " + roundsPlayed + "). The wave hit the ring and the watch ended."
+        : "Dissonance reached " + data.limit + " on round " + rounds + ". The wave hit the ring and the watch ended.";
+    } else {
+      $("res-final").textContent = duo
+        ? "Final turn: " + playerName(actor) + " played " + state.events.length + " cards for +" + state.finalTurnHarmony + " Harmony. Both players reached " + state.harmony + " Harmony together and the demo ended at once."
+        : "Final turn: " + state.events.length + " cards played for +" + state.finalTurnHarmony + " Harmony. Harmony reached " + state.harmony + " and the demo ended at once.";
+    }
     updateResultNote();
     var dailyResult = $("res-daily");
     if (dailyResult) {
@@ -4436,14 +4666,14 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         var ids = daily.STARTER_MISSION_IDS || [];
         var mIdx = ids.indexOf(mission.id);
         var mNum = (mIdx >= 0 ? (mIdx + 1) : "") + " of " + (ids.length || 12);
-        dailyResult.textContent = "Daily starter mission " + mNum + " · " + daily.formatDateLabel(state.runDate) + ": " + mission.title + " · " + (missionPassed ? "PASSED" : "NOT PASSED") + " · " + daily.streakText(streakAfter, currentDateKey());
+        dailyResult.textContent = "Daily starter mission " + mNum + " · " + daily.formatDateLabel(state.runDate) + ": " + mission.title + " · " + (missionPassed ? "PASSED" : "NOT PASSED") + (lost ? "" : " · " + daily.streakText(streakAfter, currentDateKey()));
       } else {
         dailyResult.hidden = true;
       }
     }
     var bestResult = $("res-best");
     if (bestResult) {
-      if (!duo && daily && mission && missionBest) {
+      if (!duo && !lost && daily && mission && missionBest) {
         bestResult.hidden = false;
         bestResult.textContent = daily.formatMissionBest(missionBest, data.score_base);
       } else {
@@ -4453,7 +4683,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var newBest = $("res-newbest");
     if (newBest) {
       var better = false, betterLabel = "New best";
-      if (!duo && daily && mission && missionBest) {
+      if (!duo && !lost && daily && mission && missionPassed && missionBest) {
         if (!bestBefore) { better = true; }
         else if (score > bestBefore.score) { better = true; betterLabel = "New best score"; }
         else if (rounds < bestBefore.turns) { better = true; betterLabel = "Fewest turns"; }
@@ -4463,14 +4693,20 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     }
     var scoreHelp = $("res-score-help");
     if (scoreHelp) {
-      scoreHelp.textContent = duo
-        ? "Score = " + data.score_base + " minus Dissonance at the win. This guided two-player demo runs " + rounds + " turns in " + roundsPlayed + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher."
-        : "Score = " + data.score_base + " minus Dissonance at the win. This guided demo runs " + rounds + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher.";
+      if (lost) {
+        scoreHelp.textContent = duo
+          ? "Score = " + data.score_base + " minus Dissonance. Dissonance reached " + data.limit + " on turn " + rounds + " (round " + roundsPlayed + "), so this run ends at 0/" + data.score_base + ". Reach " + data.goal + " Harmony before Dissonance reaches " + data.limit + " to win."
+          : "Score = " + data.score_base + " minus Dissonance. Dissonance reached " + data.limit + " on round " + rounds + ", so this run ends at 0/" + data.score_base + ". Reach " + data.goal + " Harmony before Dissonance reaches " + data.limit + " to win.";
+      } else {
+        scoreHelp.textContent = duo
+          ? "Score = " + data.score_base + " minus Dissonance at the win. This guided two-player demo runs " + rounds + " turns in " + roundsPlayed + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher."
+          : "Score = " + data.score_base + " minus Dissonance at the win. This guided demo runs " + rounds + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher.";
+      }
     }
     var dailyHint = $("res-daily-hint");
     if (dailyHint) {
       var hintText = "";
-      if (!duo && daily && mission) {
+      if (!lost && !duo && daily && mission) {
         if (mission.family && mission.family !== familyKey && data.families[mission.family]) {
           var needFam = data.families[mission.family];
           hintText = "Today's mission (" + mission.title + ") needs " + needFam.label + ". Use Play as " + needFam.label + " below to pass it.";
@@ -4481,6 +4717,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       dailyHint.hidden = !hintText;
       dailyHint.textContent = hintText;
     }
+    var nextPlayed = $("next-step-played");
+    if (nextPlayed) {
+      nextPlayed.textContent = duo
+        ? "You played " + rounds + " guided turns of the two-player hot seat demo: one crew, shared cards, goal " + data.goal + " Harmony."
+        : "You played " + rounds + " guided rounds of the solo demo: one crew, real cards, goal " + data.goal + " Harmony.";
+    }
     renderDailyMission(duo ? null : missionPassed);
     $("share-line").textContent = shareLineText();
     hideShareFallback();
@@ -4490,11 +4732,18 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { if (state.phase === "result") renderShareImage(); });
     }
-    if (duo) {
+    if (lost) {
+      if (duo) {
+        announce("You lose together as " + fam.crew_name + " (" + fam.label + "). Dissonance reached " + state.dissonance + ". Harmony " + state.harmony + ". Score 0 of 9. This was " + rounds + " turns in " + roundsPlayed + " rounds.");
+      } else {
+        announce("You lose as " + fam.crew_name + " (" + fam.label + "). Dissonance reached " + state.dissonance + ". Harmony " + state.harmony + ". Score 0 of 9. No personal record was kept." + (daily && mission ? " Daily starter mission " + (missionPassed ? "passed" : "not passed") + "." : ""));
+      }
+    } else if (duo) {
       announce("You win together as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9. Player 1 added " + state.playerHarmony[0] + " Harmony. Player 2 added " + state.playerHarmony[1] + " Harmony. This was " + rounds + " turns in " + roundsPlayed + " rounds.");
     } else {
       announce("You win as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9." + (daily && mission ? " Daily starter mission " + (missionPassed ? "passed" : "not passed") + ". Days played in a row: " + streakAfter.current + "." : ""));
     }
+    syncResultFolds(true);
     var title = $("result-title");
     if (title) title.focus({ preventScroll: true });
     scrollResultIntoView();
@@ -4514,6 +4763,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       refills: fam.station_refills.slice(),
       bought: 0,
       chains: 0,
+      attuneWrong: false,
       playerHarmony: [0, 0],
       playerTurns: [0, 0],
       playerCards: [0, 0],
@@ -4694,6 +4944,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   if (pickDuoBtn) pickDuoBtn.addEventListener("click", function () { selectMode("duo", { focus: true }); });
   var handoffBtnTop = $("handoff-btn");
   if (handoffBtnTop) handoffBtnTop.addEventListener("click", startHandoffTurn);
+  window.addEventListener("resize", function () { syncResultFolds(false); });
   var shareCopyBtn = $("share-copy-btn");
   if (shareCopyBtn) shareCopyBtn.addEventListener("click", copyShareText);
   var shareBtn = $("share-btn");
