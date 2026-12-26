@@ -89,6 +89,9 @@ REQUIRED = (
     "resonance-bundle-broadcast-1200x630.jpg",
     "preview-cover.jpg",
     "resonance-share-1200x630.jpg",
+    "resonance-share-home-1200x630.jpg",
+    "resonance-share-demo-1200x630.jpg",
+    "resonance-share-packs-1200x630.jpg",
     "resonance-shelf-talker-a5.pdf",
     "resonance-shelf-talker-a6.pdf",
     "resonance-shop-flyer.pdf",
@@ -125,6 +128,13 @@ SHARE_IMAGES = (
 )
 SHARE_SIZE = (1200, 630)
 PAGE_SHARE_IMAGE = "resonance-share-1200x630.jpg"
+PAGE_SHARE_BY_PAGE = {
+    "index.html": "resonance-share-home-1200x630.jpg",
+    "play.html": "resonance-share-demo-1200x630.jpg",
+    "order.html": "resonance-share-packs-1200x630.jpg",
+}
+PAGE_SHARE_IMAGES = (PAGE_SHARE_IMAGE,) + tuple(PAGE_SHARE_BY_PAGE.values())
+SHARE_MAX_BYTES = 200000
 PRINT_GUIDE_PAGES = ("index.html", "learn.html", "preview.html", "play.html", "review.html", "shops.html", "order.html")
 KEPT_SHARE_IMAGES = ("preview-cover.jpg",)
 TERMS_PAGE = "terms.html"
@@ -853,19 +863,28 @@ def run_checks(root: Path | str = ROOT) -> dict:
             check((root / target).is_file(), "SOCIAL", rel + ": og:image points to a missing file: " + img)
         check(not p.meta_dupes, "SOCIAL", rel + ": duplicate meta tags with different values: " + ", ".join(sorted(set(p.meta_dupes))))
 
-    # 13. Share images are real 1200 x 630 JPEGs; every page uses the one site share card.
-    for rel in SHARE_IMAGES + ("preview-cover.jpg", PAGE_SHARE_IMAGE):
+    # 13. Share images are real 1200 x 630 JPEGs; home, demo and order each use their own
+    # card and every other page uses the default site share card. Page cards stay under 200 KB.
+    for rel in SHARE_IMAGES + ("preview-cover.jpg",) + PAGE_SHARE_IMAGES:
         path = root / rel
         if not check(path.is_file(), "SHARE", "missing share image: " + rel):
             continue
         size = jpeg_size(path)
         check(size == SHARE_SIZE, "SHARE", "%s: expected a 1200 x 630 JPEG, got %s" % (rel, size))
+        if rel in PAGE_SHARE_IMAGES:
+            nbytes = path.stat().st_size
+            check(
+                nbytes < SHARE_MAX_BYTES,
+                "SHARE",
+                "%s: share image is %d bytes, over the 200 KB limit" % (rel, nbytes),
+            )
     for rel in html_files:
+        want = PAGE_SHARE_BY_PAGE.get(rel, PAGE_SHARE_IMAGE)
         got = parsed[rel].meta.get("og:image", "")
         check(
-            got == SITE + PAGE_SHARE_IMAGE,
+            got == SITE + want,
             "SHARE",
-            "%s: og:image should be %s%s, got %s" % (rel, SITE, PAGE_SHARE_IMAGE, got),
+            "%s: og:image should be %s%s, got %s" % (rel, SITE, want, got),
         )
     launch_kit = texts.get("press/launch-kit.html", "")
     for name in SHARE_IMAGES:

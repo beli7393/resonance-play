@@ -279,7 +279,7 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
         % rel
     )
     canonical = C.SITE if rel == "index.html" else C.SITE + rel
-    img = C.PAGE_SHARE_IMAGE
+    img = C.PAGE_SHARE_BY_PAGE.get(rel, C.PAGE_SHARE_IMAGE)
     alt = "Resonance test share card for %s with real cards and price." % rel
     robots = '<meta name="robots" content="noindex">' if rel == "thank-you.html" else ""
     head_extra = ""
@@ -356,7 +356,7 @@ def make_site(root: Path) -> None:
         elif rel in ("icon-192.png", "icon-512.png"):
             w, h = C.MANIFEST_ICONS[rel][:2]
             path.write_bytes(png_stub(w, h))
-        elif rel in C.SHARE_IMAGES or rel in ("preview-cover.jpg", C.PAGE_SHARE_IMAGE):
+        elif rel in C.SHARE_IMAGES or rel in ("preview-cover.jpg",) + C.PAGE_SHARE_IMAGES:
             path.write_bytes(jpeg_stub())
         else:
             path.write_bytes(b"x")
@@ -715,7 +715,7 @@ class CheckSiteTests(unittest.TestCase):
                 self.assertIn(message, messages)
 
     def test_share_image_size_detected(self) -> None:
-        for name in ("resonance-bundle-crew-1200x630.jpg", "resonance-share-1200x630.jpg"):
+        for name in ("resonance-bundle-crew-1200x630.jpg",) + C.PAGE_SHARE_IMAGES:
             with self.subTest(name=name):
                 def mutate(root, name=name):
                     (root / name).write_bytes(jpeg_stub(600, 315))
@@ -724,15 +724,28 @@ class CheckSiteTests(unittest.TestCase):
                 self.assertIn(name, messages)
                 self.assertIn("1200 x 630", messages)
 
+    def test_page_share_image_over_200kb_detected(self) -> None:
+        for name in C.PAGE_SHARE_IMAGES:
+            with self.subTest(name=name):
+                def mutate(root, name=name):
+                    (root / name).write_bytes(jpeg_stub() + b"0" * 200001)
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("SHARE", codes)
+                self.assertIn(name, messages)
+                self.assertIn("200 KB", messages)
+
     def test_share_image_wrong_page_detected(self) -> None:
-        play = self.root / "play.html"
-        text = play.read_text(encoding="utf-8")
-        self.assertIn("resonance-share-1200x630.jpg", text)
-        play.write_text(text.replace("resonance-share-1200x630.jpg", "resonance-demo-1200x630.jpg"), encoding="utf-8")
-        result = self.run_check()
-        messages = self.messages(result)
-        self.assertIn("SHARE", self.codes(result))
-        self.assertIn("play.html: og:image should be", messages)
+        for rel in ("index.html", "play.html", "order.html"):
+            with self.subTest(rel=rel):
+                def mutate(root, rel=rel):
+                    page_path = root / rel
+                    text = page_path.read_text(encoding="utf-8")
+                    want = C.PAGE_SHARE_BY_PAGE[rel]
+                    self.assertIn(want, text)
+                    page_path.write_text(text.replace(want, C.PAGE_SHARE_IMAGE), encoding="utf-8")
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("SHARE", codes)
+                self.assertIn(rel + ": og:image should be", messages)
 
     def test_print_guide_missing_detected(self) -> None:
         index = self.root / "index.html"
