@@ -334,6 +334,9 @@
 .card--m { --band-color: var(--violet); --band-ink: #4B2DB8; }
 .card--h { --band-color: var(--magenta); --band-ink: #9A2C6E; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 24px; padding-top: 1px; margin-bottom: 4px; }
+.card-id { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.card-suit { flex: none; display: inline-flex; width: 22px; height: 14px; color: var(--band-ink); }
+.card-suit svg { display: block; width: 100%; height: 100%; }
 .card-band { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--band-ink); line-height: 1.1; }
 .card-cost {
   flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px;
@@ -545,6 +548,8 @@
   .share-feedback { display: block; margin-top: 7px; font-size: 12px; line-height: 1.4; color: #536176; }
 .share-feedback.is-ok { color: var(--teal-d); font-weight: 700; }
 .share-preview-wrap { flex: none; }
+.share-preview-more { display: contents; }
+.share-preview-more > summary { display: none; }
 .share-preview {
   display: block; width: 190px; max-width: 100%; height: auto; aspect-ratio: 1 / 1;
   border: 2px solid var(--ink); border-radius: 14px; background: var(--ink);
@@ -553,6 +558,7 @@
 
 /* Share the demo */
 .share-invite { padding: 20px 0 8px; background: var(--paper); }
+.share-invite[hidden] { display: none; }
 .share-invite-panel {
   position: relative; overflow: hidden; isolation: isolate;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 22px; align-items: center;
@@ -1190,7 +1196,10 @@
   .end-form button { flex-basis: 100%; }
   .end-form small { font-size: 12px; }
   .end-fine { font-size: 12px !important; }
-  .end-more { font-size: 12.5px !important; }
+  .end-more { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin-top: 11px !important; font-size: 12.5px !important; }
+  .end-more-sep { display: none; }
+  .end-more-label { display: block; margin-top: 2px; font-weight: 800; color: var(--ink); }
+  .end-more a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 10px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--blue-d); font-weight: 700; line-height: 1.25; text-align: center; }
   .result-foot { margin-top: 12px; }
   .result-foot .btn { width: 100%; }
   .result-foot p { font-size: 12.5px; }
@@ -1290,7 +1299,14 @@
   .result-summary { order: 2; margin-top: 10px; }
   .result-summary .result-final { margin: 0; font-size: 12.5px; line-height: 1.4; }
   #share-box { order: 3; margin-top: 12px; padding: 9px 10px 10px; grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: 15px; align-items: stretch; box-shadow: 3px 3px 0 var(--mint); }
-  .share-preview-wrap { display: none; }
+  .share-preview-more { display: block; margin-top: 8px; }
+  .share-preview-more > summary { position: relative; display: flex; align-items: center; min-height: 44px; padding: 8px 34px 8px 10px; background: #fff; border: 1.5px solid rgba(7, 13, 29, .28); border-radius: 10px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 10.5px; line-height: 1.25; color: var(--ink); cursor: pointer; list-style: none; }
+  .share-preview-more > summary::-webkit-details-marker { display: none; }
+  .share-preview-more > summary::after { content: "+"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1; }
+  .share-preview-more[open] > summary::after { content: "−"; }
+  .share-preview-more .share-preview-wrap { display: none; }
+  .share-preview-more[open] .share-preview-wrap { display: flex; justify-content: center; margin-top: 8px; }
+  .share-preview-more .share-preview { width: 132px; }
   #share-box .kicker { margin-bottom: 3px; font-size: 10.5px; }
   .share-line { margin-bottom: 8px; font-size: 12.5px; line-height: 1.35; }
   .share-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -2182,9 +2198,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         <div class="shell-round"><span id="hud-round-label">Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
         <div class="shell-crew"><span class="crew-tag turn-tag" id="active-player" hidden>Player 1's turn</span><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
         <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
-        <button class="shell-restart shell-mute" id="sound-toggle" type="button" aria-pressed="true">
+        <button class="shell-restart shell-mute" id="sound-toggle" type="button" aria-pressed="false">
           <svg class="sound-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path class="sound-wave" d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path class="sound-wave" d="M18 6.9a7.3 7.3 0 0 1 0 10.2"/><path class="sound-x" d="M16 9.5l5 5m0-5l-5 5"/></svg>
-          <span id="sound-toggle-text">Sound on</span>
+          <span id="sound-toggle-text">Sound off</span>
         </button>
       </div>
 
@@ -2487,9 +2503,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
               </div>
               <small class="share-feedback" id="share-feedback" role="status" aria-live="polite">Copy the line or save the 1080 × 1080 PNG. No signup needed.</small>
             </div>
-            <div class="share-preview-wrap">
-              <img class="share-preview" id="share-preview" width="1080" height="1080" alt="Shareable square result image for the Resonance free solo demo.">
-            </div>
+            <details class="share-preview-more" id="share-preview-more" open>
+              <summary>Preview share image</summary>
+              <div class="share-preview-wrap">
+                <img class="share-preview" id="share-preview" width="1080" height="1080" alt="Shareable square result image for the Resonance free solo demo.">
+              </div>
+            </details>
             <canvas id="share-canvas" width="1080" height="1080" hidden aria-hidden="true"></canvas>
             <div class="share-fallback" id="share-fallback" hidden>
               <label for="share-fallback-text">Select and copy this text:</label>
@@ -2539,7 +2558,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             </ul>
             <p>ARCHITECT and BROADCAST now include Campaign Book Two: 12 pages with 3 story chapters and 3 solo missions.</p>
             <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the bundles from $9</a>
-            <p class="end-more"><a href="preview.html">Look inside the PDFs</a> · <a href="learn.html">Learn to play in 60 seconds</a> · Free print demo: <a href="Resonance_First_Signal_Starter_Pack.pdf" download>A4 PDF</a> · <a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a></p>
+            <p class="end-more"><a href="preview.html">Look inside the PDFs</a><span class="end-more-sep" aria-hidden="true"> · </span><a href="learn.html">Learn to play in 60 seconds</a><span class="end-more-sep" aria-hidden="true"> · </span><span class="end-more-label">Free print demo:</span> <a href="Resonance_First_Signal_Starter_Pack.pdf" download>A4 PDF</a><span class="end-more-sep" aria-hidden="true"> · </span><a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a></p>
           </div>
         </div>
         </details>
@@ -2867,6 +2886,11 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 
   var BAND = { L: "LOW", M: "MID", H: "HIGH" };
   var BAND_NAME = { L: "Low", M: "Mid", H: "High" };
+  var BAND_SUIT = {
+    L: '<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h5l2-5 3 9 3-9 2 5h6"/><circle cx="1" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="23" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg>',
+    M: '<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a6 6 0 0 1 0 6"/><path d="M8 3a8 8 0 0 1 0 8"/><path d="M12 2a10 10 0 0 1 0 10"/><circle cx="2" cy="7" r="1.6" fill="currentColor" stroke="none"/><path d="M18 2v10"/></svg>',
+    H: '<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7c2.5-6 5-6 7.5 0s5 6 7.5 0 4-5 6-3"/><circle cx="17" cy="7" r="2" fill="currentColor" stroke="none"/></svg>'
+  };
   var SHARE_URL = "https://beli7393.github.io/resonance-play/play.html";
   var daily = window.ResonanceDaily || null;
   var dailyTimer = null;
@@ -3018,7 +3042,15 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (opts.dim) art.classList.add("is-dim");
     if (opts.fresh) art.classList.add("is-new");
     var head = el("div", "card-head");
-    head.appendChild(el("span", "card-band", BAND[c.band]));
+    var id = el("span", "card-id");
+    if (opts.suit) {
+      var suit = el("span", "card-suit");
+      suit.setAttribute("aria-hidden", "true");
+      suit.innerHTML = BAND_SUIT[c.band] || "";
+      id.appendChild(suit);
+    }
+    id.appendChild(el("span", "card-band", BAND[c.band]));
+    head.appendChild(id);
     var cost = el("span", "card-cost" + (c.cost === null || c.cost === undefined ? " is-free" : ""));
     if (c.cost === null || c.cost === undefined) {
       cost.textContent = "FREE";
@@ -3228,7 +3260,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var wrap = $("hand-cards");
     wrap.innerHTML = "";
     var hand = state.phase === "play" ? state.initialHand : state.hand;
-    for (var i = 0; i < hand.length; i++) wrap.appendChild(cardNode(hand[i]));
+    for (var i = 0; i < hand.length; i++) wrap.appendChild(cardNode(hand[i], { suit: true }));
     $("hand-count").textContent = hand.length + (hand.length === 1 ? " card" : " cards");
   }
 
@@ -3730,6 +3762,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     flashStat("harmony", handFb.totalHar);
     flashStat("signal", handFb.totalSig);
     advanceGuide(1);
+    if (isPhone() && state.round === 0 && !state.guideDismissed && !state.guideCompact) {
+      state.guideCompact = true;
+      renderGuide();
+    }
     var brief = "Hand played: +" + events.reduce(function (a, e) { return a + e.har; }, 0) + " Harmony, +" + signal + " Signal.";
     var tBuy = t.buy ? card(state.array[t.buy.slot]) : null;
     if (tBuy) brief += " Buy " + tBuy.name + " for " + tBuy.cost + " Signal.";
@@ -3739,7 +3775,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       buyBtn.focus({ preventScroll: true });
       if (isPhone()) {
         revealPhaseTop();
-        if (state.round > 0 || state.guideDismissed) revealActionOnPhone(buyBtn);
+        revealActionOnPhone(buyBtn);
       } else {
         revealAction(buyBtn);
         snapHandHeadingAway();
@@ -3841,6 +3877,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     return window.matchMedia ? window.matchMedia("(max-width: 380px)").matches : window.innerWidth <= 380;
   }
 
+  function isShortPhone() {
+    return window.matchMedia ? window.matchMedia("(max-width: 640px) and (max-height: 700px)").matches : (window.innerWidth <= 640 && window.innerHeight <= 700);
+  }
+
   var foldsPhoneState = null;
   function syncResultFolds(force) {
     var phone = isPhone();
@@ -3849,6 +3889,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var folds = document.querySelectorAll(".result-more");
     for (var i = 0; i < folds.length; i++) {
       if (phone) folds[i].removeAttribute("open"); else folds[i].setAttribute("open", "");
+    }
+    var sharePreview = $("share-preview-more");
+    if (sharePreview) {
+      if (phone) sharePreview.removeAttribute("open"); else sharePreview.setAttribute("open", "");
     }
   }
 
@@ -3908,17 +3952,29 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (!el || !el.getBoundingClientRect) return;
     var bottom = window.innerHeight - 16;
     var r = el.getBoundingClientRect();
+    var guide = $("first-turn-guide");
+    function clearCompactGuide() {
+      if (!guide || !guide.classList.contains("is-compact")) return;
+      var g = guide.getBoundingClientRect();
+      var bar = stickyBarBottom();
+      if (g.top < bar + 2 && g.bottom > bar + 2) {
+        var root3 = document.documentElement;
+        var prev3 = root3.style.scrollBehavior;
+        root3.style.scrollBehavior = "auto";
+        window.scrollBy(0, g.bottom - bar + 2);
+        root3.style.scrollBehavior = prev3;
+      }
+    }
     // Already fully visible with the phase heading: keep the heading in view.
-    if (r.bottom <= bottom) return;
+    if (r.bottom <= bottom) { clearCompactGuide(); return; }
     var fb = $("turn-feedback").getBoundingClientRect();
-    if (!fb.height) return;
+    if (!fb.height) { clearCompactGuide(); return; }
     // Use the phase heading bottom (not the feedback strip, which slides in 4px)
     // so the heading scrolls fully out and nothing peeks above the strip.
     var head = document.querySelector(".phase-head");
     var delta = head ? head.getBoundingClientRect().bottom - stickyBarBottom() : fb.top - (stickyBarBottom() + 8);
-    var guide = $("first-turn-guide");
     // Keep the whole first-turn guide visible during round 1 while the action can fit with it.
-    var keepGuide = state.round === 0 && !state.guideDismissed && guide && !guide.hidden;
+    var keepGuide = state.round === 0 && !state.guideDismissed && !state.guideCompact && guide && !guide.hidden;
     if (delta > 0 && r.bottom - delta <= bottom) {
       if (keepGuide) {
         var g = guide.getBoundingClientRect();
@@ -3932,6 +3988,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         root.style.scrollBehavior = "auto";
         window.scrollBy(0, delta);
         root.style.scrollBehavior = prev;
+        clearCompactGuide();
         return;
       }
     }
@@ -3945,6 +4002,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         root2.style.scrollBehavior = "auto";
         window.scrollBy(0, need);
         root2.style.scrollBehavior = prev2;
+        clearCompactGuide();
       }
     }
   }
@@ -4552,12 +4610,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   }
 
   // Demo sound (24 December 2026): a calm station loop, a soft card click and
-  // a low tone when Dissonance rises. Nothing loads or plays on page load: the
-  // audio elements are made on the first user tap. The mute choice is
-  // remembered in localStorage.
+  // a low tone when Dissonance rises. Sound starts off. Nothing loads or plays
+  // until the player presses Sound on: the audio elements are made on that
+  // tap. The choice is remembered in localStorage.
   var Sound = (function () {
     var KEY = "resonance-demo-sound";
-    var pref = "on";
+    var pref = "off";
     var store = safeStorage();
     var seen = false;
     var loopEl = null, clickEl = null, lowEl = null;
@@ -4731,6 +4789,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     renderFeedback();
     var shell = document.querySelector(".demo-shell");
     if (shell) shell.classList.add("is-result");
+    var shareInvite = $("share-invite");
+    if (shareInvite) shareInvite.hidden = true;
     var fam = currentFamily();
     var duo = isDuo();
     var actor = activePlayer();
@@ -4954,6 +5014,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     opts = opts || {};
     var shell = document.querySelector(".demo-shell");
     if (shell) shell.classList.remove("is-result", "is-after-round-1");
+    var shareInvite = $("share-invite");
+    if (shareInvite) shareInvite.hidden = false;
     var fam = currentFamily();
     state = {
       round: 0,
@@ -4983,7 +5045,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       win: null,
       guideStep: 0,
       guideDismissed: false,
-      guideCompact: false,
+      guideCompact: isShortPhone(),
       freshSlot: -1,
       freshCode: null,
       feedback: null
@@ -5112,7 +5174,13 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   $("attune-harmony").addEventListener("click", function () { chooseAttune("harmony"); });
   $("play-btn").addEventListener("click", playHand);
   $("buy-btn").addEventListener("click", buyAndEndRound);
-  $("restart-top").addEventListener("click", function () { resetDemo({ focus: true, daily: !!state.dailyMode }); });
+  $("restart-top").addEventListener("click", function () {
+    if (hasProgress()) {
+      var ok = window.confirm("Restart the demo? This clears your current run.");
+      if (!ok) return;
+    }
+    resetDemo({ focus: true, daily: !!state.dailyMode });
+  });
   $("replay-btn").addEventListener("click", function () { resetDemo({ focus: true, daily: !!state.dailyMode }); });
   var otherFamilyBtn = $("other-family-btn");
   if (otherFamilyBtn) otherFamilyBtn.addEventListener("click", function () {
