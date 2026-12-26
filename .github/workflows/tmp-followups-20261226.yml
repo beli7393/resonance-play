@@ -16,11 +16,12 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL -o /tmp/payload.tar.gz 'https://tmpfiles.org/dl/1798285469.5fba4f76f6368e2b/wVAsNIobKxUi/payload.tar.gz'
+          rm -rf /tmp/payload
           mkdir -p /tmp/payload
           tar -xzf /tmp/payload.tar.gz -C /tmp/payload
           cd /tmp/payload
           sha256sum -c sha256sums
-          cp /tmp/payload/play.html /tmp/payload/sw.js /tmp/payload/README.md /tmp/payload/HOSTING.md .
+          cp /tmp/payload/play.html /tmp/payload/sw.js /tmp/payload/README.md /tmp/payload/HOSTING.md "$GITHUB_WORKSPACE/"
       - name: Run site checks
         run: |
           set -euo pipefail
