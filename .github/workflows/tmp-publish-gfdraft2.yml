@@ -1,0 +1,35 @@
+name: tmp-publish-gfdraft2
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-publish-gfdraft2.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch, check and apply the two files
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 120 'https://tmpfiles.org/dl/1798247480.45948fcd494312cb/wTAeqmsagX3q/gfdraft2-pub.tar.gz' -o /tmp/pub.tgz
+          echo '9aab60eda14090b9254e4b0be200e7c7e45d11075cbe12a1365f23ca7a401eef  /tmp/pub.tgz' | sha256sum -c -
+          mkdir -p /tmp/pubx
+          tar -xzf /tmp/pub.tgz -C /tmp/pubx
+          echo '24e5a0d137e639f517f1f72dbfd71c493933b5659cbf6f3e4ab76fa972c37510  /tmp/pubx/HOSTING.md' | sha256sum -c -
+          echo 'c571550487d6fea3cfad114934b29f534d8341b0f0f1252a2dcbb3023d7b415a  /tmp/pubx/docs/launch/gamefound-2026-12-25.md' | sha256sum -c -
+          cp /tmp/pubx/HOSTING.md HOSTING.md
+          cp /tmp/pubx/docs/launch/gamefound-2026-12-25.md docs/launch/gamefound-2026-12-25.md
+          python3 -B tools/check_site.py
+          python3 -B tools/test_check_site.py
+          rm -f .github/workflows/tmp-publish-gfdraft2.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add reward cards, stretch goals and risk note to Gamefound draft'
+          git push origin HEAD:main
