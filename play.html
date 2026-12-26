@@ -1040,6 +1040,36 @@
   .quick5-steps strong { font-size: 12.6px; }
 }
 
+/* Phone info folds: keep the long reference sections compact until opened. */
+.phone-fold-toggle { display: none; }
+@media (max-width: 640px) {
+  .phone-fold-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; min-height: 58px; margin: 0 0 12px; padding: 9px 12px;
+    border: 2px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); text-align: left; cursor: pointer;
+    font-family: "Instrument Sans", sans-serif; touch-action: manipulation;
+  }
+  .phone-fold-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .phone-fold-toggle--dark {
+    padding: 11px 13px; border-radius: 18px;
+    background: radial-gradient(70% 140% at 100% 0%, rgba(242, 184, 75, .26), transparent 62%), radial-gradient(55% 120% at 0% 100%, rgba(99, 230, 210, .18), transparent 66%), #0B1428;
+    color: #fff; box-shadow: 4px 4px 0 var(--gold); margin-bottom: 13px;
+  }
+  .phone-fold-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .phone-fold-kicker { font-family: "Unbounded", sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .09em; line-height: 1.35; text-transform: uppercase; color: var(--teal-d); }
+  .phone-fold-toggle--dark .phone-fold-kicker { color: var(--gold); }
+  .phone-fold-title { font-family: "Unbounded", sans-serif; font-size: 16px; font-weight: 800; line-height: 1.16; letter-spacing: -.02em; color: var(--ink); }
+  .phone-fold-toggle--dark .phone-fold-title { color: #fff; }
+  .phone-fold-icon { position: relative; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--gold); box-shadow: 0 0 0 2px var(--gold-2); }
+  .phone-fold-icon::before, .phone-fold-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2.5px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
+  .phone-fold-icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .16s ease; }
+  .phone-fold-toggle[aria-expanded="true"] .phone-fold-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .phone-fold-toggle--dark .phone-fold-icon { background: var(--gold); color: var(--ink); box-shadow: none; }
+  .phone-fold-toggle[aria-expanded="false"] { margin-bottom: 0; }
+  .is-phone-folded .phone-fold-body { display: none; }
+}
+
 /* Responsive */
 @media (max-width: 1100px) and (min-width: 901px) {
   .play-fan { --fan-shift: 106px; --fan-card: 106px; height: 260px; }
@@ -1100,7 +1130,9 @@
   .hud-note { font-size: 11.5px; }
   .pips { gap: 2px; height: 7px; margin-top: 7px; }
   .meter { height: 8px; margin-top: 6px; }
-  .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 11px 13px 0; top: 65px; }
+  .play-page .top { position: static; }
+  .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 11px 13px 0; top: 0; }
+  .demo-shell.is-after-round-1:not(.is-result):not(.is-handoff) .flow { position: static; }
   .flow li { padding: 6px 4px; font-size: 12px; gap: 5px; justify-content: flex-start; }
   .flow li span { width: 19px; height: 19px; font-size: 10.5px; }
   .card-key { margin-bottom: 10px; padding: 7px 9px; font-size: 12px; line-height: 1.4; }
@@ -1237,13 +1269,13 @@
   .daily-hint { margin-top: 6px; padding: 6px 8px; font-size: 11.5px; border-radius: 9px; }
   .result-score-row { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 8px; margin-top: 10px; }
   .score-card { padding: 8px 10px 8px; border-radius: 13px; box-shadow: 3px 3px 0 var(--gold); }
-  .score-label { font-size: 9.5px; letter-spacing: .08em; }
+  .score-label { font-size: 10.5px; letter-spacing: .08em; }
   .score-line strong { font-size: 34px; }
   .score-line span { font-size: 12px; }
   .score-card p { font-size: 10.5px; line-height: 1.3; }
   .result-stats { gap: 6px; }
   .result-stats div { padding: 5px 6px; border-radius: 10px; }
-  .result-stats dt { font-size: 8.5px; letter-spacing: .02em; }
+  .result-stats dt { font-size: 10px; letter-spacing: .01em; line-height: 1.22; }
   .result-stats dd { font-size: 12.5px; }
   .duo-result { margin-top: 9px; padding: 8px 8px 9px; border-radius: 13px; box-shadow: 3px 3px 0 var(--mint); }
   .duo-result-title { margin-bottom: 6px; font-size: 11.5px; }
@@ -1251,8 +1283,8 @@
   .duo-player { padding: 6px 6px 7px; border-top-width: 4px; border-radius: 10px; }
   .duo-player h4 { margin-bottom: 5px; font-size: 10.5px; }
   .duo-player-stats { gap: 4px; }
-  .duo-player-stats div { padding: 4px 5px 5px; border-radius: 7px; }
-  .duo-player-stats dt { font-size: 8.5px; letter-spacing: .02em; }
+  .duo-player-stats div { padding: 4px 4px 5px; border-radius: 7px; }
+  .duo-player-stats dt { font-size: 10px; letter-spacing: 0; line-height: 1.2; }
   .duo-player-stats dd { font-size: 12px; }
   .result-cta-grid { display: contents; }
   .result-summary { order: 2; margin-top: 10px; }
@@ -1276,7 +1308,7 @@
   .result-more > summary::-webkit-details-marker { display: none; }
   .result-more > summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1; }
   .result-more[open] > summary::after { content: "−"; }
-  .result-more-summary > .result-more-kicker { flex: none; font-family: "Instrument Sans", sans-serif; font-size: 8.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--teal-d); }
+  .result-more-summary > .result-more-kicker { flex: none; font-family: "Instrument Sans", sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-d); }
   .result-more--next { order: 5; }
   .result-more--signup { order: 6; }
   .result-more--packs { order: 7; }
@@ -1691,6 +1723,19 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
 @media (hover: hover) { .guide-back:hover { background: rgba(255, 255, 255, .16); } }
 .guide-next { border: 2px solid var(--gold); background: var(--gold); color: var(--ink); box-shadow: 3px 3px 0 var(--teal-d); }
 @media (hover: hover) { .guide-next:hover { background: var(--mint); border-color: var(--mint); transform: translateY(-1px); } }
+/* Compact one-line guide after round 1 */
+.guide-compact { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.guide-compact[hidden] { display: none; }
+.guide-compact-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; margin: 0; }
+.guide-compact-kicker { font-family: "Unbounded", sans-serif; font-size: 9.5px; font-weight: 800; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
+.guide-compact-count { font-family: "Instrument Sans", sans-serif; font-weight: 700; letter-spacing: .04em; text-transform: none; color: #BFE9E2; font-size: 10.5px; }
+.guide-compact-copy strong { font-family: "Unbounded", sans-serif; font-size: 12.5px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; color: #fff; }
+.guide-open { flex: none; min-width: 78px; min-height: 44px; padding: 0 12px; border: 2px solid var(--gold); background: var(--gold); color: var(--ink); box-shadow: 3px 3px 0 var(--teal-d); font-size: 12px; }
+@media (hover: hover) { .guide-open:hover { background: var(--mint); border-color: var(--mint); transform: translateY(-1px); } }
+.first-turn-guide.is-compact { padding: 2px 8px 2px 10px; margin-bottom: 10px; }
+.first-turn-guide.is-compact .guide-top,
+.first-turn-guide.is-compact .guide-body,
+.first-turn-guide.is-compact .guide-foot { display: none; }
 
 .turn-feedback {
   margin: 0 0 12px; padding: 9px 11px 10px; border-radius: 13px;
@@ -1925,9 +1970,9 @@ html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; col
 /* Phone game status: compact HUD pinned under the turn steps on phones tall enough
    to show the feedback strip, the guide and the next control together. */
 @media (max-width: 640px) and (min-height: 700px) {
-  .demo-shell.is-handoff:not(.is-result) .hud { top: 65px; }
+  .demo-shell.is-handoff:not(.is-result) .hud { top: 0; }
   .demo-shell:not(.is-result) .hud {
-    position: sticky; top: 109px; z-index: 19;
+    position: sticky; top: 44px; z-index: 19;
     padding: 8px 13px 9px; gap: 10px;
     border-top: 2px solid var(--ink);
     border-bottom: 2px solid var(--ink);
@@ -1941,6 +1986,7 @@ html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; col
   .demo-shell:not(.is-result) .hud .hud-note { display: none; }
   .demo-shell:not(.is-result) .hud .meter,
   .demo-shell:not(.is-result) .hud .pips { height: 6px; margin-top: 4px; }
+  .demo-shell.is-after-round-1:not(.is-result) .hud { top: 0; }
 }
 .demo-shell.is-result .hud { position: static; }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -1973,7 +2019,7 @@ html[data-contrast="high"] .coach-pick { background: #FFE066 !important; color: 
 .score-label-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; }
 .score-newbest {
   display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--mint); color: var(--ink);
-  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.5;
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.5;
 }
 .score-newbest[hidden] { display: none; }
 .score-card .score-help { margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, .18); font-size: 11.5px; line-height: 1.42; color: #E6EDF9; }
@@ -2259,6 +2305,13 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           </div>
 
           <section class="first-turn-guide" id="first-turn-guide" aria-labelledby="guide-title">
+            <div class="guide-compact" id="guide-compact" hidden>
+              <p class="guide-compact-copy">
+                <span class="guide-compact-kicker">First turn guide <span class="guide-compact-count" id="guide-compact-count">Tip 1 of 4</span></span>
+                <strong id="guide-compact-title">Play a card</strong>
+              </p>
+              <button class="guide-btn guide-open" id="guide-open" type="button">Show tip</button>
+            </div>
             <div class="guide-top">
               <p class="guide-kicker">First turn guide <span class="guide-count" id="guide-count">1 of 4</span></p>
               <button class="guide-dismiss" id="guide-dismiss" type="button" aria-label="Dismiss the first turn guide"><span aria-hidden="true">×</span> Dismiss</button>
@@ -2544,6 +2597,14 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 <section class="quick5" id="play-in-5" aria-labelledby="quick5-title">
   <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
+    <button class="phone-fold-toggle phone-fold-toggle--dark" id="fold-quick5" type="button" aria-expanded="true" aria-controls="quick5-body">
+      <span class="phone-fold-copy">
+        <span class="phone-fold-kicker">Start here · print and play</span>
+        <span class="phone-fold-title">How to play in 5 minutes</span>
+      </span>
+      <span class="phone-fold-icon" aria-hidden="true"></span>
+    </button>
+    <div class="phone-fold-body" id="quick5-body">
     <div class="quick5-panel">
       <div class="quick5-head">
         <div class="quick5-copy">
@@ -2678,11 +2739,20 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         </div>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
 <section class="section print-guide" id="how-to-print" aria-labelledby="how-to-print-title">
   <div class="wrap">
+    <button class="phone-fold-toggle" id="fold-print" type="button" aria-expanded="true" aria-controls="print-guide-body">
+      <span class="phone-fold-copy">
+        <span class="phone-fold-kicker">How to print</span>
+        <span class="phone-fold-title">Print at home in a few minutes</span>
+      </span>
+      <span class="phone-fold-icon" aria-hidden="true"></span>
+    </button>
+    <div class="phone-fold-body" id="print-guide-body">
     <div class="section-head">
       <p class="kicker">How to print</p>
       <h2 id="how-to-print-title">Print it at home in a few minutes</h2>
@@ -2695,12 +2765,21 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       <li><strong>Print at 100% scale</strong>Set scale to 100% or "Actual size". Turn off "Fit to page" and "Shrink to fit". Cards should be 63 x 88 mm. Print one test page and check the size with a ruler first.</li>
       <li><strong>Home printers are fine</strong>Any home inkjet or laser printer works. Plain paper in sleeves, or glued to card, is a cheap option.</li>
     </ul>
+    </div>
   </div>
 </section>
 
 <section class="rules-recap" aria-labelledby="recap-title">
   <span class="signal-rail" aria-hidden="true"></span>
   <div class="wrap">
+    <button class="phone-fold-toggle" id="fold-recap" type="button" aria-expanded="true" aria-controls="recap-body">
+      <span class="phone-fold-copy">
+        <span class="phone-fold-kicker">The real solo rules</span>
+        <span class="phone-fold-title">What you just played</span>
+      </span>
+      <span class="phone-fold-icon" aria-hidden="true"></span>
+    </button>
+    <div class="phone-fold-body" id="recap-body">
     <div class="recap-head">
       <p class="kicker">The real solo rules</p>
       <h2 id="recap-title">What you just played</h2>
@@ -2736,6 +2815,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         <a href="quick-start.pdf" download>Free quick-start PDF</a>
         <a href="learn.html">Learn to play in 60 seconds</a>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -3023,7 +3103,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var turnArea = document.querySelector("#game-live .turn-area");
     var handoff = $("handoff-panel");
     var shell = document.querySelector(".demo-shell");
-    if (shell) shell.classList.toggle("is-handoff", phase === "handoff");
+    if (shell) {
+      shell.classList.toggle("is-handoff", phase === "handoff");
+      shell.classList.toggle("is-after-round-1", state.round > 0);
+    }
 
     updateFlow();
     updateHUD();
@@ -3234,7 +3317,13 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function renderGuide() {
     var box = $("first-turn-guide");
     if (!box) return;
-    if (state.guideDismissed || state.phase === "result") { box.hidden = true; return; }
+    var compactRow = $("guide-compact");
+    if (state.guideDismissed || state.phase === "result") {
+      box.hidden = true;
+      box.classList.remove("is-compact");
+      if (compactRow) compactRow.hidden = true;
+      return;
+    }
     var total = GUIDE_STEPS.length;
     var idx = Math.max(0, Math.min(total - 1, state.guideStep || 0));
     var step = GUIDE_STEPS[idx];
@@ -3251,6 +3340,13 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (back) { back.hidden = idx === 0; back.disabled = idx === 0; }
     var next = $("guide-next");
     if (next) next.textContent = idx === total - 1 ? "Done" : "Next";
+    var compact = !!state.guideCompact;
+    box.classList.toggle("is-compact", compact);
+    if (compactRow) compactRow.hidden = !compact;
+    var cTitle = $("guide-compact-title");
+    if (cTitle) cTitle.textContent = step.title;
+    var cCount = $("guide-compact-count");
+    if (cCount) cCount.textContent = "Tip " + (idx + 1) + " of " + total;
     box.hidden = false;
   }
 
@@ -3265,9 +3361,24 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     }
   }
 
-  function advanceGuide(idx) {
+  function advanceGuide(idx, compact) {
     if (state.guideDismissed) return;
     if ((state.guideStep || 0) < idx) setGuideStep(idx, false);
+    if (compact) {
+      state.guideCompact = true;
+      renderGuide();
+      var live = $("guide-live");
+      if (live) live.textContent = "First turn guide folded to a one line tip. Press Show tip to open it.";
+    }
+  }
+
+  function openGuide() {
+    if (state.guideDismissed) return;
+    state.guideCompact = false;
+    setGuideStep(state.guideStep || 0, true);
+    var next = $("guide-next");
+    if (next && next.focus) next.focus({ preventScroll: true });
+    if (isPhone()) revealPhaseTop();
   }
 
   function dismissGuide() {
@@ -3698,7 +3809,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     renderAll();
     flashStat("dissonance", state.dissonance - oldD);
     if (sigBefore) flashStat("signal", -sigBefore);
-    advanceGuide(endedRound === 0 ? 2 : 3);
+    advanceGuide(endedRound === 0 ? 2 : 3, endedRound === 0);
     if (duo) {
       var nextP = activePlayer();
       announce(playerName(actor) + " ended turn " + state.round + " of " + currentFamily().turns.length + ". Shared Harmony " + state.harmony + ", Dissonance " + state.dissonance + ". Pass the device to " + playerName(nextP) + ".");
@@ -3739,6 +3850,17 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     for (var i = 0; i < folds.length; i++) {
       if (phone) folds[i].removeAttribute("open"); else folds[i].setAttribute("open", "");
     }
+  }
+
+  var infoFoldsPhoneState = null;
+  function syncInfoFolds(force) {
+    var phone = window.matchMedia ? window.matchMedia("(max-width: 640px)").matches : window.innerWidth <= 640;
+    if (!force && phone === infoFoldsPhoneState) return;
+    infoFoldsPhoneState = phone;
+    var secs = document.querySelectorAll(".quick5, .print-guide, .rules-recap");
+    for (var i = 0; i < secs.length; i++) secs[i].classList.toggle("is-phone-folded", phone);
+    var btns = document.querySelectorAll(".phone-fold-toggle");
+    for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-expanded", phone ? "false" : "true");
   }
 
   // Bottom edge of the bars pinned to the top of the screen: the header, the
@@ -4831,7 +4953,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function resetDemo(opts) {
     opts = opts || {};
     var shell = document.querySelector(".demo-shell");
-    if (shell) shell.classList.remove("is-result");
+    if (shell) shell.classList.remove("is-result", "is-after-round-1");
     var fam = currentFamily();
     state = {
       round: 0,
@@ -4861,6 +4983,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       win: null,
       guideStep: 0,
       guideDismissed: false,
+      guideCompact: false,
       freshSlot: -1,
       freshCode: null,
       feedback: null
@@ -5003,6 +5126,17 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   });
   $("guide-back").addEventListener("click", function () { setGuideStep((state.guideStep || 0) - 1, true); });
   $("guide-dismiss").addEventListener("click", dismissGuide);
+  var guideOpenBtn = $("guide-open");
+  if (guideOpenBtn) guideOpenBtn.addEventListener("click", openGuide);
+  var infoFoldBtns = document.querySelectorAll(".phone-fold-toggle");
+  for (var ifb = 0; ifb < infoFoldBtns.length; ifb++) {
+    infoFoldBtns[ifb].addEventListener("click", function () {
+      var wasOpen = this.getAttribute("aria-expanded") === "true";
+      this.setAttribute("aria-expanded", wasOpen ? "false" : "true");
+      var sec = this.closest ? this.closest("section") : null;
+      if (sec) sec.classList.toggle("is-phone-folded", wasOpen);
+    });
+  }
   var gameLinks = document.querySelectorAll('a[href="#game"]');
   for (var gl = 0; gl < gameLinks.length; gl++) {
     gameLinks[gl].addEventListener("click", function (ev) {
@@ -5028,7 +5162,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   if (pickDuoBtn) pickDuoBtn.addEventListener("click", function () { selectMode("duo", { focus: true }); });
   var handoffBtnTop = $("handoff-btn");
   if (handoffBtnTop) handoffBtnTop.addEventListener("click", startHandoffTurn);
-  window.addEventListener("resize", function () { syncResultFolds(false); });
+  window.addEventListener("resize", function () { syncResultFolds(false); syncInfoFolds(false); });
   var shareCopyBtn = $("share-copy-btn");
   if (shareCopyBtn) shareCopyBtn.addEventListener("click", copyShareText);
   var shareBtn = $("share-btn");
@@ -5179,6 +5313,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   routeFramedLinks();
   applyFamilyCopy();
   applyModeCopy();
+  syncInfoFolds(true);
   resetDemo({ focus: false });
   startDaily();
   document.documentElement.setAttribute("data-demo-ready", "1");
