@@ -2,6 +2,8 @@
 
 Prepared 22 December 2026 for Dave to review. Draft only: nothing was posted or sent. The description under "What is Resonance?" is exactly 40 words.
 
+Read the first devlog on itch.io: https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs
+
 ## What is Resonance?
 
 Resonance is a cooperative sci-fi deck-builder for 1 to 4 players. You print the cards, boards and rulebook at home. Tune Vesper Station, build Harmony and seal the vault before the wave hits. There is no box and no shipping.
@@ -51,7 +53,7 @@ All five are on the launch kit share section at https://beli7393.github.io/reson
 ## Demo link and links
 
 - Free 60-second browser demo: https://beli7393.github.io/resonance-play/play.html
-- First itch.io devlog (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs
+- Read the first devlog on itch.io: https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs
 - Home, free PDFs and order: https://beli7393.github.io/resonance-play/
 - Order page: https://beli7393.github.io/resonance-play/order.html
 - Review kit and fact sheet: https://beli7393.github.io/resonance-play/review.html
