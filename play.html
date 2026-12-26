@@ -213,6 +213,7 @@
   position: sticky; top: 73px; z-index: 20;
 }
 .demo-shell.is-result .flow { position: static; }
+.demo-shell.is-handoff .flow { display: none; }
 .flow li {
   display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0;
   padding: 7px 5px; border: 1.5px solid rgba(7, 13, 29, .18); border-radius: 999px;
@@ -226,7 +227,7 @@
 .flow li.is-current { background: var(--ink); border-color: var(--ink); color: #fff; }
 .flow li.is-current span { background: var(--gold); color: var(--ink); }
 .flow li.is-done { background: rgba(14, 142, 130, .09); border-color: rgba(14, 142, 130, .4); color: var(--teal-d); }
-.flow li.is-done span { background: var(--teal); color: #fff; }
+.flow li.is-done span { background: var(--teal-d); color: #fff; }
 
 .turn-story { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 14px; align-items: center; margin: 2px 0 14px; padding: 10px; border: 2px solid rgba(242, 184, 75, .45); border-radius: 15px; background: linear-gradient(135deg, #071021 0%, #0C1C3A 58%, #171238 100%); color: #fff; overflow: hidden; box-shadow: 0 12px 22px -16px rgba(7, 13, 29, .8); }
 .turn-story[hidden] { display: none; }
@@ -343,14 +344,14 @@
 .card-eff { margin: 0; font-size: 11.5px; line-height: 1.36; color: #3E4A60; }
 .card-eff strong { color: var(--band-ink); font-weight: 700; }
 .card.is-target { border-color: var(--gold-2); background: #FFFCF3; box-shadow: 0 0 0 3px rgba(242, 184, 75, .35), 3px 3px 0 var(--ink); }
-.card.is-dim { opacity: .5; }
+.card.is-dim { opacity: .75; }
 .card.is-bought { opacity: .22; filter: grayscale(1); }
 
 .zone-action { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
 .zone-hint { margin: 0; flex: 1 1 240px; min-width: 0; font-size: 13px; line-height: 1.45; color: #3E4A60; }
 .zone-hint strong { color: var(--ink); }
 .btn-game { flex: none; min-height: 46px; padding: 11px 20px; font-size: 15px; }
-.btn-game:disabled { opacity: .48; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--blue); }
+.btn-game:disabled { opacity: .68; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--blue); }
 .btn-game:not(:disabled):focus-visible, .btn-outline:focus-visible, .btn-primary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .hand-done {
   padding: 11px 13px; border-radius: 12px; border: 1.5px dashed rgba(7, 13, 29, .3);
@@ -971,6 +972,7 @@
   background: var(--q5); color: #fff; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 12px; line-height: 1;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, .6), 0 3px 0 rgba(7, 13, 29, .16);
 }
+.quick5-step--1 .quick5-num { background: var(--teal-d); }
 .quick5-step--2 .quick5-num, .quick5-step--3 .quick5-num, .quick5-step--4 .quick5-num { color: var(--ink); }
 .quick5-story {
   grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr);
@@ -1260,17 +1262,17 @@
   #share-box .kicker { margin-bottom: 3px; font-size: 10.5px; }
   .share-line { margin-bottom: 8px; font-size: 12.5px; line-height: 1.35; }
   .share-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .share-actions .btn { flex: none; min-height: 39px; padding: 6px; font-size: 12px; line-height: 1.2; }
+  .share-actions .btn { flex: none; min-height: 44px; padding: 8px 6px; font-size: 12px; line-height: 1.2; }
   .share-actions #share-img-btn { grid-column: 1 / -1; flex-basis: auto; }
   .share-feedback { margin-top: 5px; font-size: 10.5px; line-height: 1.3; }
   .result-foot { order: 4; margin-top: 10px; gap: 6px 10px; }
   #result-panel .result-foot-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
-  #result-panel .result-foot-btns .btn { width: 100%; flex: none; min-height: 40px; padding: 6px 5px; font-size: 11.5px; line-height: 1.15; }
+  #result-panel .result-foot-btns .btn { width: 100%; flex: none; min-height: 44px; padding: 8px 5px; font-size: 11.5px; line-height: 1.15; }
   .result-foot p { font-size: 11px; line-height: 1.4; }
-  .result-foot a { min-height: 0; font-size: 11px; line-height: 1.45; }
+  .result-foot a { min-height: 44px; font-size: 11px; line-height: 1.45; }
   .result-more { grid-column: span 1; margin-top: 8px; }
   .result-more[open] { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
-  .result-more > summary { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 22px 7px 9px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 2px 2px 0 var(--ink); font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 10.5px; line-height: 1.25; color: var(--ink); cursor: pointer; list-style: none; }
+  .result-more > summary { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; min-height: 44px; padding: 8px 22px 8px 9px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 2px 2px 0 var(--ink); font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 10.5px; line-height: 1.25; color: var(--ink); cursor: pointer; list-style: none; }
   .result-more > summary::-webkit-details-marker { display: none; }
   .result-more > summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1; }
   .result-more[open] > summary::after { content: "−"; }
@@ -1478,7 +1480,7 @@ html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !imp
 .daily-mission-main { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 18px; }
 .daily-mission-copy { flex: 1 1 300px; min-width: 0; }
 .daily-kicker { margin: 0 0 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.35; color: #AFC0D8; }
-.daily-kicker time { color: var(--gold); }
+.daily-kicker time { color: var(--gold); white-space: nowrap; }
 .daily-title { margin: 0 0 4px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(16px, 2vw, 19px); line-height: 1.15; letter-spacing: -.02em; color: var(--gold); }
 .daily-task { margin: 0; max-width: 660px; font-size: 13.5px; line-height: 1.45; color: #DCE4F5; }
 .daily-mission-side { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -1709,7 +1711,7 @@ html[data-contrast="high"] .result-story img { border-color: #000; box-shadow: 4
 .tf-signal { background: var(--mint); color: var(--ink); }
 .tf-dissonance { background: #FF8FB0; color: #4A0D1F; }
 .tf-bought { background: var(--ink); color: var(--gold); }
-.tf-new { background: var(--teal); color: #fff; }
+.tf-new { background: var(--teal-d); color: #fff; }
 .tf-attune { background: var(--violet); color: #fff; }
 .tf-hand { background: var(--paper-3); color: var(--ink); }
 .tf-why { margin: 6px 0 0; font-size: 12.5px; line-height: 1.42; color: #3E4A60; }
@@ -1923,6 +1925,7 @@ html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; col
 /* Phone game status: compact HUD pinned under the turn steps on phones tall enough
    to show the feedback strip, the guide and the next control together. */
 @media (max-width: 640px) and (min-height: 700px) {
+  .demo-shell.is-handoff:not(.is-result) .hud { top: 65px; }
   .demo-shell:not(.is-result) .hud {
     position: sticky; top: 109px; z-index: 19;
     padding: 8px 13px 9px; gap: 10px;
@@ -3019,6 +3022,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var logPanel = $("log-panel");
     var turnArea = document.querySelector("#game-live .turn-area");
     var handoff = $("handoff-panel");
+    var shell = document.querySelector(".demo-shell");
+    if (shell) shell.classList.toggle("is-handoff", phase === "handoff");
 
     updateFlow();
     updateHUD();
@@ -3276,6 +3281,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     else if (state.phase === "buy") target = $("buy-btn");
     else if (state.turn) target = state.turn.attune === "signal" ? $("attune-signal") : $("attune-harmony");
     if (target && target.focus) target.focus({ preventScroll: true });
+    if (isPhone() && target) revealActionOnPhone(target);
   }
 
   function setFeedback(changes, why) {
@@ -3622,6 +3628,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       buyBtn.focus({ preventScroll: true });
       if (isPhone()) {
         revealPhaseTop();
+        if (state.round > 0 || state.guideDismissed) revealActionOnPhone(buyBtn);
       } else {
         revealAction(buyBtn);
         snapHandHeadingAway();
@@ -3787,19 +3794,37 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     // so the heading scrolls fully out and nothing peeks above the strip.
     var head = document.querySelector(".phase-head");
     var delta = head ? head.getBoundingClientRect().bottom - stickyBarBottom() : fb.top - (stickyBarBottom() + 8);
-    if (delta <= 0 || r.bottom - delta > bottom) return;
     var guide = $("first-turn-guide");
-    if (guide && !guide.hidden) {
-      var g = guide.getBoundingClientRect();
-      if (g.bottom - delta > window.innerHeight - 8) return;
+    // Keep the whole first-turn guide visible during round 1 while the action can fit with it.
+    var keepGuide = state.round === 0 && !state.guideDismissed && guide && !guide.hidden;
+    if (delta > 0 && r.bottom - delta <= bottom) {
+      if (keepGuide) {
+        var g = guide.getBoundingClientRect();
+        if (g.bottom - delta > window.innerHeight - 8) delta = 0;
+      }
+      if (delta > 0) {
+        // Line the feedback strip up under the header so the guide, the feedback
+        // strip and the next control show together.
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollBy(0, delta);
+        root.style.scrollBehavior = prev;
+        return;
+      }
     }
-    // Line the feedback strip up under the header so the guide, the feedback
-    // strip and the next control all show whole.
-    var root = document.documentElement;
-    var prev = root.style.scrollBehavior;
-    root.style.scrollBehavior = "auto";
-    window.scrollBy(0, delta);
-    root.style.scrollBehavior = prev;
+    // On later rounds, or once the guide is dismissed, scroll the next action
+    // itself into view instead of leaving it below the fold.
+    if (!keepGuide) {
+      var need = r.bottom - bottom;
+      if (need > 0) {
+        var root2 = document.documentElement;
+        var prev2 = root2.style.scrollBehavior;
+        root2.style.scrollBehavior = "auto";
+        window.scrollBy(0, need);
+        root2.style.scrollBehavior = prev2;
+      }
+    }
   }
 
   function revealPhaseTop() {
