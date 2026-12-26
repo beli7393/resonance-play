@@ -3,6 +3,8 @@
 
 **Update (25 December 2026):** new store assets are in `docs/launch/itch-store-2026-12-25/` and the sheet is `docs/launch/itch-store-2026-12-25.md`: a 630 x 500 cover, four 1280 x 720 screenshots (demo hero, a turn in progress, pack cards, order form) and `resonance-demo-v22.zip` for HTML5 browser play. Where this older sheet differs (cover, screenshots, no browser demo ZIP, upload list), use the 25 December pack.
 
+**Update (25 December 2026, how-to-play block):** the page is live at https://mizeandmagic.itch.io/resonance-free-demo (checked 25 December 2026). The Full description block below now has a new `how to play in 60 seconds` section, placed after `play free first` and before `the three packs (usd)`. To add it to the live page, paste that section into the Description field on itch.io (Edit game, Description) at the same spot. The live page keeps its current text until someone with the account saves the change.
+
 **Status:** Draft ready to upload by hand. Nothing was posted, uploaded, signed up for or paid for. No itch.io account exists for this project. `PAYMENT_URL` in `payment-config.js` stays empty and `main` is unchanged. Dave approves and uploads every item himself.
 
 **Prepared:** 22 December 2026. Facts, prices and links match the live site, `docs/launch/press-kit.md`, `docs/launch/free-listings.md`, the real demo at `play.html` and the built files. No em dashes. No claims that are not backed by the files or the live pages.
@@ -39,6 +41,11 @@ play free first
 - first signal print-and-play demo: 5 pages on a4 (6 on us letter), one page of rules, 27 cards with crop marks and one tile sheet. 1 to 4 players, 10 to 15 minutes.
 - deep sky demo, the quiet drift: 6 pages on a4, one page of rules, 2 crew starter sheets, 9 deep sky station cards and 2 tile sheets.
 - also free: one-page 3-card sampler, quick-start sheet, the first light starter pack and a 2-page campaign book two preview.
+
+how to play in 60 seconds
+- the goal: reach the crew goal in harmony before dissonance reaches its limit. you all win or lose together.
+- your turn in four steps: 1 play any number of cards from your hand, one at a time. 2 when a card matches a band already played this turn (low, mid or high), add +1 harmony. that is resonance. 3 spend signal to buy face-up station cards from the array. bought cards enter your deck at your next shuffle, and unspent signal is lost. 4 put your hand and played cards in your discard pile, then draw 4. after every player has had one turn, dissonance goes up 1.
+- in the free browser demo you play solo. each turn starts with one attune pick (+1 signal or +1 harmony on your first card), then the same four steps. 7 guided turns, about 60 seconds.
 
 the three packs (usd)
 - crew, $9: the complete base game. 28 pdfs. 90 card faces, 4 crew boards, 17-page rulebook on a4 (18 on us letter), 4 tile sheets, tokens, quick reference and one-crew solo mode. personal print licence.
