@@ -1878,11 +1878,18 @@ html[data-contrast="high"] .play-fan--art .pf-real img { box-shadow: 0 0 0 2px #
   .play-hero .play-hook > span { font-size: .94em; }
 }
 
-/* Embedded home frame on phones: hide the demo header so two headers do not stack. */
-@media (max-width: 640px) {
-  html.is-framed .play-page .top { display: none; }
-  html.is-framed .flow { top: 0; }
-}
+/* Embedded home frame: open at the game, with no site chrome or long page below. */
+html.is-framed .play-page .top { display: none; }
+html.is-framed .flow { top: 0; }
+html.is-framed .play-page .a11y-bar,
+html.is-framed .play-page .play-hero,
+html.is-framed .play-page .demo-story,
+html.is-framed .play-page .daily-mission,
+html.is-framed .play-page .share-invite,
+html.is-framed .play-page .quick5,
+html.is-framed .play-page .print-guide,
+html.is-framed .play-page .rules-recap,
+html.is-framed .play-page footer { display: none; }
 
 /* Phone demo intro: the four story frames as one slim strip */
 @media (max-width: 640px) {
@@ -2839,6 +2846,13 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function setStartCoach() {
     if (isDuo()) setCoach("Hot seat: Player 1 starts. Each player has their own hand. Harmony and Dissonance are shared.", "good");
     else setCoach("", "");
+  }
+
+  function dailyMissionCoachNote(mission) {
+    if (!mission) return "";
+    var note = "Today's mission: " + mission.title + ". " + mission.task;
+    if (mission.finalAttune) note += " On the final round, choose Attune " + attuneLabel(mission.finalAttune) + ".";
+    return note;
   }
 
   function applyFamilyCopy() {
@@ -4534,6 +4548,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       } else if (passed === false) {
         chip.textContent = "Mission not passed";
         chip.classList.add("is-miss");
+      } else if (state && state.dailyMode) {
+        chip.textContent = "Mission in progress";
       } else {
         chip.textContent = "Free starter mission";
       }
@@ -4575,6 +4591,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var roundsPlayed = duo ? Math.ceil(rounds / 2) : rounds;
     var score = lost ? 0 : data.score_base - state.dissonance;
     var mission = daily ? daily.missionForDate(state.runDate) : null;
+    if (!duo && mission) state.dailyMode = true;
     var missionPassed = false;
     var streakBefore = null, streakAfter = null, missionBest = null, bestBefore = null;
     if (!duo) {
@@ -4815,6 +4832,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       initialHand: [],
       drawQueue: [],
       runDate: currentDateKey(),
+      dailyMode: !!opts.daily,
       win: null,
       guideStep: 0,
       guideDismissed: false,
@@ -4832,6 +4850,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (form) form.reset();
     resetShareResult();
     setStartCoach();
+    if (state.dailyMode && !isDuo() && daily) {
+      var dailyMission = daily.missionForDate(state.runDate);
+      if (dailyMission) setCoach(dailyMissionCoachNote(dailyMission), "good");
+    }
     clearHudFlash();
     startRound();
     renderAll();
@@ -4916,7 +4938,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       familyKey = key;
       applyFamilyCopy();
     }
-    resetDemo({ focus: false });
+    resetDemo({ focus: false, daily: !!opts.daily });
     var fam = currentFamily();
     if (opts.coach) setCoach(opts.coach, "good");
     announce(fam.label + " path loaded: " + fam.crew_name + ". " + fam.crew_ability_name + " ready." + (isDuo() ? " Hot seat with 2 players." : "") + (opts.coach ? " " + opts.coach : ""));
@@ -4930,10 +4952,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var today = currentDateKey();
     var mission = daily && today ? daily.missionForDate(today) : null;
     var target = mission && mission.family && data.families[mission.family] ? mission.family : familyKey;
-    var note = mission ? "Today's mission: " + mission.title + ". " + mission.task : "";
-    if (mission && mission.finalAttune) note += " On the final round, choose Attune " + attuneLabel(mission.finalAttune) + ".";
+    var note = dailyMissionCoachNote(mission);
     if (modeKey !== "solo") { modeKey = "solo"; applyModeCopy(); }
-    playFamily(target, { coach: note });
+    playFamily(target, { coach: note, daily: true });
   }
 
   // Play interactions
@@ -4943,8 +4964,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   $("attune-harmony").addEventListener("click", function () { chooseAttune("harmony"); });
   $("play-btn").addEventListener("click", playHand);
   $("buy-btn").addEventListener("click", buyAndEndRound);
-  $("restart-top").addEventListener("click", function () { resetDemo({ focus: true }); });
-  $("replay-btn").addEventListener("click", function () { resetDemo({ focus: true }); });
+  $("restart-top").addEventListener("click", function () { resetDemo({ focus: true, daily: !!state.dailyMode }); });
+  $("replay-btn").addEventListener("click", function () { resetDemo({ focus: true, daily: !!state.dailyMode }); });
   var otherFamilyBtn = $("other-family-btn");
   if (otherFamilyBtn) otherFamilyBtn.addEventListener("click", function () {
     playFamily(familyKey === "crew" ? "architect" : "crew");
