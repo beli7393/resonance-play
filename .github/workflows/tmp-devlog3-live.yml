@@ -1,0 +1,38 @@
+name: tmp-devlog3-live
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-devlog3-live.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798361889.9e48e78efef51641/wYAzxHJXC5Eo/payload1.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "6a68065cdd2bec272198e1dba8330bf02a78582b9840c9025a5a2157a40dc69c  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp HOSTING.md index.html review.html "$GITHUB_WORKSPACE/"
+          cp docs/launch/devlog-3-2026-12-27.md docs/launch/itch-page.md docs/launch/press-kit.md "$GITHUB_WORKSPACE/docs/launch/"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md index.html review.html docs/launch/devlog-3-2026-12-27.md docs/launch/itch-page.md docs/launch/press-kit.md
+          git rm -q .github/workflows/tmp-devlog3-live.yml
+          git commit -m "Mark devlog 3 live, remove old check notes and show two-player demo"
+          git push origin HEAD:main
