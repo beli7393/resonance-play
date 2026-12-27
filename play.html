@@ -4060,6 +4060,36 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (state.round !== 0 || state.phase !== "attune" || state.guideDismissed) return;
     if (window.scrollY > 2) return;
     revealPickerTop();
+    tidyFramedTop();
+  }
+
+  // A short frame can start on a sliced block: the bottom of the round bar,
+  // player picker, status bar or turn steps cut at the top edge. Scroll on to
+  // the next block start when the Attune cards still fit, so the frame opens
+  // on a clean edge.
+  function tidyFramedTop() {
+    var grid = $("attune-grid");
+    if (!grid) return;
+    var blocks = [];
+    var list = [document.querySelector(".shell-top"), $("family-picker"), $("mode-picker"), document.querySelector(".hud"), $("turn-steps"), $("card-key"), document.querySelector(".phase-head"), $("first-turn-guide"), grid];
+    for (var i = 0; i < list.length; i++) if (list[i]) blocks.push(list[i]);
+    for (var j = 0; j < blocks.length - 1; j++) {
+      var r = blocks[j].getBoundingClientRect();
+      if (r.height === 0) continue;
+      if (r.top > 1) return; // the first block on screen starts at a clean edge
+      if (r.top < -1 && r.bottom > 1) {
+        var delta = blocks[j + 1].getBoundingClientRect().top;
+        if (delta < 2) return;
+        var g = grid.getBoundingClientRect();
+        if (g.height && g.bottom - delta + 4 > window.innerHeight) return;
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollBy(0, delta);
+        root.style.scrollBehavior = prev;
+        return;
+      }
+    }
   }
 
   function revealHandoffTop() {
