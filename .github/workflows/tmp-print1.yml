@@ -1,0 +1,39 @@
+name: tmp home print deploy docs
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-print1.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch, check and copy home print docs
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798390172.f1e79c4c909b7aa5/wZAhx5S0M2jJ/payload_print1.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "a52116afaf2349d1460348f7f8d38a2fca594a4bb4c2b4a2c74cb0853da1eea5  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          (cd "$RUNNER_TEMP/p" && sha256sum -c sha256sums)
+          cp "$RUNNER_TEMP/p/docs/print-qa.md" docs/print-qa.md
+          cp "$RUNNER_TEMP/p/docs/launch/itch-page.md" docs/launch/itch-page.md
+      - name: Check site and tests
+        run: |
+          set -euo pipefail
+          python3 tools/check_site.py | tee "$RUNNER_TEMP/check.txt"
+          grep -q "ALL CHECKS PASSED" "$RUNNER_TEMP/check.txt"
+          python3 tools/test_check_site.py
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/print-qa.md docs/launch/itch-page.md
+          git rm -q .github/workflows/tmp-print1.yml
+          git commit -m "Record home-printer check and rebuilt paid ZIPs in QA docs"
+          git push origin HEAD:main
