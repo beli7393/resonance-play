@@ -1,0 +1,38 @@
+name: tmp-order-freefirst
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-order-freefirst.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798374275.17489c049738a2a6/w8AjxwjYur1g/payload-order.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "ddc828182c0011d52f30f05769f7bda4608b5e08dcd6814ff2a76536ec1a8726  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp order.html HOSTING.md "$GITHUB_WORKSPACE/"
+          cp docs/launch/itch-store-2026-12-27.md docs/launch/itch-page.md "$GITHUB_WORKSPACE/docs/launch/"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add order.html HOSTING.md docs/launch/itch-store-2026-12-27.md docs/launch/itch-page.md
+          git rm -q .github/workflows/tmp-order-freefirst.yml
+          git commit -m "Show the full free path on the order page and log itch v45 live"
+          git push origin HEAD:main
