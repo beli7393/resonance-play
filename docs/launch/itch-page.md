@@ -1,6 +1,8 @@
 # Resonance: itch.io page sheet and asset pack
 
-**Update (27 December 2026, free starter pack):** a new free ZIP, `resonance-free-starter-pack.zip` (1,447,517 B, SHA-256 `5c9035d53e227d902a23967f63c262bb7f3d3c77808b7ac96baebc626d0c6374`), holds 13 free PDFs in one download with a `START-HERE.txt` sheet. It is live at https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip and is listed in the Full description and in the extra free files table below. Nothing was uploaded to itch.io.
+**Update (27 December 2026, starter pack uploaded and tags set):** Dave uploaded `resonance-free-starter-pack.zip` to the itch page as a free file; the page shows it in the downloads list (1.3 MB, checked 27 December 2026). The page tags now read `board-game, card-game, co-op, deck-building, print-and-play, science-fiction, short, singleplayer, two-player, tabletop` (solo-rpg removed, two-player added). The live description is still the older text (it says `60-second browser solo demo` and has no starter pack line); the Full description below is the version to paste.
+
+**Update (27 December 2026, free starter pack):** a new free ZIP, `resonance-free-starter-pack.zip` (1,447,517 B, SHA-256 `5c9035d53e227d902a23967f63c262bb7f3d3c77808b7ac96baebc626d0c6374`), holds 13 free PDFs in one download with a `START-HERE.txt` sheet. It is live at https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip and is listed in the Full description and in the extra free files table below. Dave uploaded it to the itch page on 27 December 2026 (see the block above).
 
 **Update (27 December 2026, devlog 3):** Dave posted the third itch.io devlog, "A loss screen, phone fixes and a comic shop line": https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919045/a-loss-screen-phone-fixes-and-a-comic-shop-line (title and body as written in `docs/launch/devlog-3-2026-12-27.md`, no image). Live: HTTP 200 checked 27 December 2026; the itch devlog index and RSS feed list all 3 posts, this post first. All three posts are listed under "Devlog posts on itch.io" below.
 
@@ -79,7 +81,9 @@ contact: mizeandmagic@outlook.com
 
 ### Tags (itch allows up to 10)
 
-`print-and-play, deck-building, cooperative, solo, board-game, tabletop, pnp, card-game, sci-fi, digital`
+`board-game, card-game, co-op, deck-building, print-and-play, science-fiction, short, singleplayer, two-player, tabletop`
+
+Live on the itch page (checked 27 December 2026): these 10 tags. The page shows the labels Card Game, Board Game, Co-op, Deck Building, Print & Play, Sci-fi, Short, Singleplayer, Tabletop and Two Player. `solo-rpg` was removed and `two-player` was added.
 
 ### Classification and genre
 
@@ -148,7 +152,7 @@ The 3 paid ZIPs are not in the git repository; they are in the build output fold
 
 ### Extra free PDFs and the starter pack ZIP to link in the description (or upload if itch allows more than 10 files)
 
-These are already live free files. Link them with the site home page, or upload them too if Dave's account has room. The new free game night kit (A4 and US Letter) is free and can go up as a $0 upload if there is room; otherwise link it from the description. The new free starter pack ZIP holds 13 free PDFs in one download with a `START-HERE.txt` sheet; it can go up as one $0 upload if there is room (one file instead of 13), or be linked from the description. Do not drop the 3 paid ZIPs to make room for these unless Dave chooses a link-out paid model.
+These are already live free files. Link them with the site home page, or upload them too if Dave's account has room. The new free game night kit (A4 and US Letter) is free and can go up as a $0 upload if there is room; otherwise link it from the description. The new free starter pack ZIP holds 13 free PDFs in one download with a `START-HERE.txt` sheet; Dave uploaded it to the itch page on 27 December 2026 and the page shows it in the downloads (1.3 MB). Do not drop the 3 paid ZIPs to make room for these unless Dave chooses a link-out paid model.
 
 | File | Exact size (bytes) | Live URL |
 | --- | --- | --- |
