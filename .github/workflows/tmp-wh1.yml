@@ -1,0 +1,38 @@
+name: tmp-wh1
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-wh1.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798394257.11992d9c3784c5f6/wRAzxCBLnT7i/pl5.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "ebfe54bd7935720024517ba19a30d8866b24f8b8abed177a08eea8f4de1f89cc  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp docs/print-qa.md "$GITHUB_WORKSPACE/docs/print-qa.md"
+          cp docs/launch/order-replies.md "$GITHUB_WORKSPACE/docs/launch/order-replies.md"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add docs/print-qa.md docs/launch/order-replies.md
+          git rm -q .github/workflows/tmp-wh1.yml
+          git commit -m "Record wholesale download links and update wholesale reply delivery line"
+          git push origin HEAD:main
