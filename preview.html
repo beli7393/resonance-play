@@ -228,6 +228,10 @@
 .final h2 {
   text-shadow: .03em .03em 0 rgba(58, 120, 242, .5), .06em .06em 0 rgba(196, 61, 142, .32);
 }
+.final .final-free { margin: 18px 0 22px; padding-top: 16px; max-width: 720px; border-top: 1px solid rgba(255, 255, 255, .18); }
+.final .final-free p { margin: 0 0 5px; max-width: none; font-size: 15px; line-height: 1.55; color: #B8C4DA; }
+.final .final-free .final-free-title { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: #fff; }
+.final .final-free a { color: var(--gold); font-weight: 700; }
 footer {
   background-color: var(--ink);
   background-image:
@@ -267,6 +271,8 @@ footer strong { color: var(--gold); }
   .hero-tier strong { font-size: 16px; }
   .preview-section .kicker { padding: 4px 10px; font-size: 12.5px; margin-bottom: 11px; }
   .preview-section .section-head h2::after, .final h2::after { width: 132px; height: 15px; margin-top: 11px; }
+  .final .final-free p { font-size: 14px; }
+  .final .final-free .final-free-title { font-size: 15px; }
   .preview-head-grid { margin-bottom: 24px; gap: 12px; }
   .preview-cards-row img { width: 68px; }
   .preview-cards-row img + img { margin-left: -10px; }
@@ -1115,6 +1121,12 @@ footer strong { color: var(--gold); }
       <h2>Print the free demo first.</h2>
       <p>If it works at your table, the full game is there when you want it. If it does not, you saved your money.
         Join the launch list for one message when the campaign opens and one reminder before it closes.</p>
+      <div class="final-free" id="free-first">
+        <p class="final-free-title">Try it free first.</p>
+        <p class="final-free-row"><a href="play.html">Play the 60-second demo in your browser</a> · <a href="Resonance_First_Signal_Starter_Pack.pdf" download>First Signal print demo: A4 PDF (5 pages)</a> · <a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a> · <a href="first-10-minutes.pdf" download>First 10 Minutes teach-along: A4 PDF</a> · <a href="first-10-minutes-letter.pdf" download>US Letter PDF</a></p>
+        <p class="final-free-row"><a href="resonance-free-starter-pack.zip" download>Free starter pack: 15 PDFs in one ZIP (1.64 MB)</a> · <a href="resonance-starter-pack.pdf" download>First Light: 6 more cards and a 5-minute solo mission, A4 PDF</a> · <a href="resonance-starter-pack-letter.pdf" download>US Letter PDF</a></p>
+        <p class="final-free-row"><a href="Resonance_DeepSky_Starter_Pack.pdf" download>Deep Sky print demo: A4 PDF (6 pages)</a> · <a href="resonance-campaign-book-two-preview.pdf" download>Campaign Book Two 2-page preview PDF</a></p>
+      </div>
       <div class="btnrow">
         <a class="btn btn-primary" href="index.html">Back to the main page</a>
         <a class="btn btn-ghost" href="index.html#signup">Join the launch list</a>
