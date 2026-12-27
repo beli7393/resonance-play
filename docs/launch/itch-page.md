@@ -1,6 +1,8 @@
 # Resonance: itch.io page sheet and asset pack
 
-**Update (27 December 2026, v41 live on itch; site at cache v42):** Dave uploaded `resonance-demo-v41.zip` to the itch page and deleted the v40 upload. Checked 27 December 2026: the page plays upload `22019105` (frame `index.html` 323,851 B with `landFramedStart` and the hero lead; frame `sw.js` 3,127 B with cache `resonance-offline-v41`), and uploads `22018540` and `22014181` are gone. The live site demo is now cache `resonance-offline-v42`: tapping `ARCHITECT` or `2 PLAYERS` keeps the pickers and the first Attune cards in view. No new itch ZIP this turn; the itch page keeps v41 until the next ZIP. Source sheet: `docs/launch/itch-store-2026-12-27.md`.
+**Update (27 December 2026, v44 demo ZIP ready and starter pack refreshed):** the site is at cache `resonance-offline-v43` (the framed demo opens on a clean block edge). Dave: upload `resonance-demo-v44.zip` (957,576 B, SHA-256 `2635572b44f346a0cf69538a41189f8e5eb122a674f94415c2370015d2761bad`) from `docs/launch/itch-store-2026-12-27/` as the HTML5 file, tick "This file will be played in the browser", remove the old demo upload if itch lists both, save. The v44 ZIP holds the v43 build, so the itch embed loses the 20 px cut strip at the top (see section 10 of `docs/launch/itch-store-2026-12-27.md`). Also new: `resonance-free-starter-pack.zip` now holds 15 free PDFs (1,635,881 B, SHA-256 `1536ab3140b8f35d90392651b17b7a2a5faef6939347e28989d25f75c50ef04e`): it adds the First 10 Minutes teach-along for First Signal (A4 and US Letter) and a START-HERE sheet that opens with the first printed game. Re-upload it to itch when you upload the demo ZIP. The Full description below is updated for the next paste (15 free pdfs, First 10 Minutes). The live itch page still plays upload `22019105` (v41) until then.
+
+**Update (27 December 2026, v41 live on itch; site at cache v42):** Dave uploaded `resonance-demo-v41.zip` to the itch page and deleted the v40 upload. Checked 27 December 2026: the page plays upload `22019105` (frame `index.html` 323,851 B with `landFramedStart` and the hero lead; frame `sw.js` 3,127 B with cache `resonance-offline-v41`); the page embeds only that upload (the direct URLs for `22018540` and `22014181` still answer 200, see section 9 of `docs/launch/itch-store-2026-12-27.md`). The live site demo is now cache `resonance-offline-v42`: tapping `ARCHITECT` or `2 PLAYERS` keeps the pickers and the first Attune cards in view. No new itch ZIP this turn; the itch page keeps v41 until the next ZIP. Source sheet: `docs/launch/itch-store-2026-12-27.md`.
 
 **Update (27 December 2026, starter pack uploaded and tags set):** Dave uploaded `resonance-free-starter-pack.zip` to the itch page as a free file; the page shows it in the downloads list (1.3 MB, checked 27 December 2026). The page tags now read `board-game, card-game, co-op, deck-building, print-and-play, science-fiction, short, singleplayer, two-player, tabletop` (solo-rpg removed, two-player added). Dave pasted the new description the same day: the live text now says hot seat, 2 players on one device, a win or loss result, the wrong Attune loss screen and the starter pack ZIP line (checked live 27 December 2026), so the live page matches the Full description below.
 
@@ -52,8 +54,8 @@ play free first
 - 60-second browser demo: 7 guided turns with real cards, solo or 2 players on one device (hot seat). pick crew or architect. reach 70 harmony before dissonance reaches 9. no signup to play, and you get a win or loss result to copy or share: https://beli7393.github.io/resonance-play/play.html
 - first signal print-and-play demo: 5 pages on a4 (6 on us letter), one page of rules, 27 cards with crop marks and one tile sheet. 1 to 4 players, 10 to 15 minutes.
 - deep sky demo, the quiet drift: 6 pages on a4, one page of rules, 2 crew starter sheets, 9 deep sky station cards and 2 tile sheets.
-- also free: one-page 3-card sampler, quick-start sheet, one-page how-to-play sheet, one-page two-player teach sheet, one-page game night kit (4-player setup, what to print, table layout), the first light starter pack and a 2-page campaign book two preview.
-- starter pack zip: 13 free pdfs in one download (first signal, first light, deep sky demo, sampler, quick-start, how-to-play, teach sheet, game night kit) plus a start-here sheet: https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip
+- also free: first 10 minutes teach-along for the first signal demo (a4 and us letter), one-page 3-card sampler, quick-start sheet for the full game, one-page how-to-play sheet, one-page two-player teach sheet, one-page game night kit (4-player setup, what to print, table layout), the first light starter pack and a 2-page campaign book two preview.
+- starter pack zip: 15 free pdfs in one download (first signal, first 10 minutes teach-along, first light, deep sky demo, sampler, quick-start for the full game, how-to-play, teach sheet, game night kit) plus a start-here sheet: https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip
 
 how to play in 60 seconds
 - the goal: reach the crew goal in harmony before dissonance reaches its limit. you all win or lose together.
@@ -76,7 +78,7 @@ balance numbers come from a computer simulation, not a large human playtest. art
 more links
 home and free pdfs: https://beli7393.github.io/resonance-play/
 free solo demo: https://beli7393.github.io/resonance-play/play.html
-starter pack zip (13 free pdfs): https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip
+starter pack zip (15 free pdfs): https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip
 press kit: https://beli7393.github.io/resonance-play/docs/launch/press-kit.md
 contact: mizeandmagic@outlook.com
 ```
@@ -154,11 +156,11 @@ The 3 paid ZIPs are not in the git repository; they are in the build output fold
 
 ### Extra free PDFs and the starter pack ZIP to link in the description (or upload if itch allows more than 10 files)
 
-These are already live free files. Link them with the site home page, or upload them too if Dave's account has room. The new free game night kit (A4 and US Letter) is free and can go up as a $0 upload if there is room; otherwise link it from the description. The new free starter pack ZIP holds 13 free PDFs in one download with a `START-HERE.txt` sheet; Dave uploaded it to the itch page on 27 December 2026 and the page shows it in the downloads (1.3 MB). Do not drop the 3 paid ZIPs to make room for these unless Dave chooses a link-out paid model.
+These are already live free files. Link them with the site home page, or upload them too if Dave's account has room. The new free game night kit (A4 and US Letter) is free and can go up as a $0 upload if there is room; otherwise link it from the description. The free starter pack ZIP holds 15 free PDFs in one download with a `START-HERE.txt` sheet (1,635,881 B, 1.64 MB); Dave uploaded the first 13-PDF version to the itch page on 27 December 2026 and the page shows it in the downloads (1.3 MB). Re-upload the refreshed ZIP when you upload the v44 demo ZIP. Do not drop the 3 paid ZIPs to make room for these unless Dave chooses a link-out paid model.
 
 | File | Exact size (bytes) | Live URL |
 | --- | --- | --- |
-| `resonance-free-starter-pack.zip` | 1,447,517 | https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip |
+| `resonance-free-starter-pack.zip` | 1,635,881 | https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip |
 | `resonance-game-night-kit.pdf` | 85,613 | https://beli7393.github.io/resonance-play/resonance-game-night-kit.pdf |
 | `resonance-game-night-kit-letter.pdf` | 85,611 | https://beli7393.github.io/resonance-play/resonance-game-night-kit-letter.pdf |
 | `resonance-starter-rules-summary.pdf` | 105,145 | https://beli7393.github.io/resonance-play/resonance-starter-rules-summary.pdf |

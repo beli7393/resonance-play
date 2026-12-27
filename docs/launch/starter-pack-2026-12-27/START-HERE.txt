@@ -2,20 +2,28 @@ RESONANCE FREE STARTER PACK
 Cooperative sci-fi deck-builder for 1 to 4 players. Print-and-play PDFs.
 Built 27 December 2026. No box and no shipping.
 
-WHAT IS IN THIS ZIP (13 PDFs)
-1. First Signal demo, A4 (5 pages): 1 to 4 players, 10 to 15 minutes. One page of rules, 27 cards with crop marks and one tile sheet.
+START HERE: YOUR FIRST PRINTED GAME (FIRST SIGNAL, 10 TO 15 MINUTES)
+1. Print first-signal-demo-a4.pdf. It has 5 pages: page 1 is the rules, pages 2 to 5 are cards and tiles to cut. US Letter: print first-signal-demo-letter.pdf (6 pages).
+2. Print first-10-minutes-a4.pdf (1 page) and play along. It walks you through setup, the first turn and how the game ends, using only the First Signal cards.
+3. After that, print first-light-starter-pack-a4.pdf (4 pages): 6 extra station cards and a 5-minute solo mission, First Light.
+The files further down the list are for the full base game or another free demo. Each one says which game it is for.
+
+WHAT IS IN THIS ZIP (15 PDFs)
+1. First Signal demo, A4 (5 pages): 1 to 4 players, 10 to 15 minutes. One page of rules, 27 cards with crop marks and one tile sheet. Your first printed game.
 2. First Signal demo, US Letter (6 pages): the same demo.
-3. Starter Pack: First Light, A4 (4 pages): 6 extra station cards, a 5-minute solo mission and a one-page rules summary.
-4. Starter Pack: First Light, US Letter (4 pages): the same pack.
-5. Deep Sky demo, The Quiet Drift, A4 (6 pages): one page of rules, 2 crew starter sheets, 9 station cards and 2 tile sheets.
-6. 3-card sampler (1 page): 3 real cards and the turn in plain words.
-7. Quick-start sheet, A4 (1 page): your first turn.
-8. How-to-play sheet, A4 (1 page): setup, a turn and winning.
-9. How-to-play sheet, US Letter (1 page): the same sheet.
-10. Two-player teach sheet, A4 (1 page): first score in 5 minutes.
-11. Two-player teach sheet, US Letter (1 page): the same sheet.
-12. Game night kit, A4 (1 page): 4-player setup, what to print and a table map.
-13. Game night kit, US Letter (1 page): the same kit.
+3. First 10 Minutes, A4 (1 page): teach-along for the First Signal demo. Setup, first turn and how the game ends.
+4. First 10 Minutes, US Letter (1 page): the same sheet.
+5. Starter Pack: First Light, A4 (4 pages): 6 extra First Signal station cards, the First Light solo mission (5 rounds, 18 Harmony) and a one-page rules summary.
+6. Starter Pack: First Light, US Letter (4 pages): the same pack.
+7. Deep Sky demo, The Quiet Drift, A4 (6 pages): one page of rules, 2 crew starter sheets, 9 station cards and 2 tile sheets.
+8. 3-card sampler (1 page): 3 real cards and the turn in plain words.
+9. Quick-start sheet, A4 (1 page): your first turn of the full base game (36 station cards, 4 Array slots, Dissonance limit 9).
+10. How-to-play sheet, A4 (1 page): setup, a turn and winning, for the full base game.
+11. How-to-play sheet, US Letter (1 page): the same sheet.
+12. Two-player teach sheet, A4 (1 page): first score in 5 minutes, for the full base game.
+13. Two-player teach sheet, US Letter (1 page): the same sheet.
+14. Game night kit, A4 (1 page): 4-player setup, what to print and a table map, for the full base game.
+15. Game night kit, US Letter (1 page): the same kit.
 
 HOW TO PRINT
 - Print at 100% (actual size). Turn off "Fit to page".
