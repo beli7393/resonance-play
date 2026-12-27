@@ -4031,6 +4031,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   }
 
   // Start the demo at the crew and player pickers, with the first Attune pick below.
+  // On short screens the pickers leave the Attune cards below the fold, so scroll
+  // on until the guided Attune card shows too, never pushing its top off screen.
   function revealPickerTop() {
     var picker = $("family-picker");
     if (!picker) return;
@@ -4041,6 +4043,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var cover = head && window.getComputedStyle(head).position === "sticky" ? head.getBoundingClientRect().height : 0;
     var delta = picker.getBoundingClientRect().top - (cover + 12);
     if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    var grid = $("attune-grid");
+    if (grid) {
+      var r = grid.getBoundingClientRect();
+      var over = r.height ? r.bottom + 10 - window.innerHeight : 0;
+      if (over > 1) window.scrollBy(0, Math.min(over, Math.max(0, r.top - 10)));
+    }
     root.style.scrollBehavior = prev;
   }
 

@@ -1,5 +1,7 @@
 # Resonance itch.io demo refresh, 27 December 2026
 
+**Update (27 December 2026, new upload ready: `resonance-demo-v40.zip`):** the site demo changed after the v36 upload. It now has the hero lead `solo or 2 players on one device`, the badge `Solo or 2 players · browser`, a `Start the demo` button that lands on the `Choose family` and `Choose players` pickers, a fold fix so the Attune cards show on 320 px phones and landscape phones, and cache `resonance-offline-v40`. The itch page still embeds upload `22014181` (cache v36). Upload `docs/launch/itch-store-2026-12-27/resonance-demo-v40.zip` to replace it: 41 files, 956,971 B, SHA-256 `948804421ab0c6545bcdf92e1981ddbc07208ede2c71882f5b3f0366b77838fa`. Download: `https://github.com/beli7393/resonance-play/raw/main/docs/launch/itch-store-2026-12-27/resonance-demo-v40.zip`. Details in section 6. The v36 sheet below stays for history.
+
 **Update (27 December 2026, upload live):** Dave uploaded `resonance-demo-v36.zip` to itch.io, set it to play in the browser, removed the old v22 upload and saved. Checked on 27 December 2026: the live page embeds upload `22014181` (`https://html-classic.itch.zone/html/22014181/index.html?v=1798359049`, HTTP 200, `index.html` 321,460 B, 6 `result-comic` hits, comic shop line present); embed `sw.js` is 3,127 B with cache `resonance-offline-v36`. The steps under "Dave must do" are done. Devlog 3 draft about these changes: `docs/launch/devlog-3-2026-12-27.md`.
 
 **Status:** file ready to upload by hand. Nothing was uploaded to itch.io or changed on the itch page, the site or the repo by this sheet. `PAYMENT_URL` stays empty. No price or paid file changed.
@@ -80,3 +82,28 @@ Alt text for the image fields:
 - Unchanged: `play.html`, `sw.js`, `README.md`, `payment-config.js` (`PAYMENT_URL = ""`), all prices and all paid files. No change to the itch page itself.
 
 Full QA report: `live/qa/itch-demo-v36-2026-12-27.md` (workspace, not deployed).
+
+## 6. v40 refresh (27 December 2026)
+
+| File | Files | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `docs/launch/itch-store-2026-12-27/resonance-demo-v40.zip` | 41 | 956,971 | `948804421ab0c6545bcdf92e1981ddbc07208ede2c71882f5b3f0366b77838fa` |
+| `docs/launch/itch-store-2026-12-27/SHA256SUMS` | 2 lines | 178 | `1dd849a8725f9a7bc095fa1b4407369239c1760c921a03787dd4366ddde44249` |
+
+Download: `https://github.com/beli7393/resonance-play/raw/main/docs/launch/itch-store-2026-12-27/resonance-demo-v40.zip`
+
+- Built like v36: same 41-file set, sorted names, timestamp 27 December 2026 00:00:00, file mode 0644. The builder first rebuilt the v36 ZIP byte for byte from the v36 entries (SHA-256 `8b8c730ca28b31ee7f92e226bc9dc1e79f6c8ba5a1d43204478dcd1e815e1328`, equal to the original), then built v40 from the live files.
+- `index.html` at the root is the live `play.html` byte for byte: 323,013 B, SHA-256 `9cbc17794e8f3c26b945e07b3a43b56ba18cc7d5d4e9cfddad5986e3a9d653ac`.
+- Zip-only patch: `play.html` changed to `index.html` in `sw.js` (4 places, 3,123 B to 3,127 B, cache `resonance-offline-v40`) and in `manifest.webmanifest` (2 places, 922 B to 924 B). The other 38 files equal the live files.
+- New since v36: the hero lead and edition badge name solo or 2 players; `Start the demo` lands on the pickers; the `revealPickerTop()` fold fix keeps the Attune cards in view at 320 x 700 (545 to 690 px) and 844 x 390 landscape (288 to 380 px); cache v37 to v40.
+- Checks (ZIP extracted in a subfolder, local server, headless Chromium):
+  - `zipfile.testzip()`: no errors. 41 files. Every entry compared byte for byte with the live repo files; only the three zip-patched entries differ from the repo file names, as above.
+  - Desktop 1280 x 720 and phone 390 x 844 at 2x: service worker controller true, scope `/resonance-demo/`, cache `resonance-offline-v40` with 36 entries including `index.html` and no `play.html`.
+  - Full guided solo CREW run on desktop and phone ends in the win: `You held the line.`, Harmony 70 / 70, Dissonance at win 6 / 9, Rounds 7, Station cards bought 6, score 3 / 9.
+  - 0 external requests, 0 failed requests, 0 console errors, 0 page errors (desktop 23 requests, phone 20).
+  - Offline reload serves the game from the cache (controller true, `Round 1: Attune`). Phone `scrollWidth` 390 at the win result (no sideways scroll).
+  - After `Start the demo` on phone 390 x 844: pickers 12 to 202 px, Attune cards 680 to 811 px. Inside the ZIP at 320 x 700: Attune cards 545 to 690 px (in view). At 844 x 390: Attune cards 288 to 380 px (in view). 0 errors, no sideways scroll.
+- Not tested: the upload inside itch.io itself (needs Dave's account), real phones, Safari and iOS.
+- Upload steps: upload `resonance-demo-v40.zip` from `docs/launch/itch-store-2026-12-27/` as an HTML5 file, tick "This file will be played in the browser", remove the v36 upload if itch lists both, save. Check the embedded demo shows the hero lead `solo or 2 players on one device` and, after `Start the demo`, the `Choose family` and `Choose players` pickers above `Round 1: Attune`.
+
+Full QA report: `live/qa/itch-v40-2026-12-27.md` (workspace, not deployed).
