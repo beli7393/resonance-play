@@ -22,7 +22,7 @@ Resonance is a cooperative sci-fi deck-builder for 1 to 4 players. You print the
 
 ## What you get free
 
-- **60-second browser solo demo** (no signup): 7 guided turns with real cards. Pick CREW or ARCHITECT. Reach 70 Harmony before Dissonance reaches 9. Shows a result to copy or share. Play it at https://beli7393.github.io/resonance-play/play.html
+- **60-second browser demo** (no signup): 7 guided turns with real cards, solo or 2 players on one device (hot seat). Pick CREW or ARCHITECT. Reach 70 Harmony before Dissonance reaches 9; a wrong Attune raises Dissonance, so you can lose. Shows a win or loss result to copy or share. Play it at https://beli7393.github.io/resonance-play/play.html
 - **First Signal print-and-play demo:** 5 pages on A4 (6 on US Letter). One page of rules, 27 cards with crop marks and one tile sheet. 1 to 4 players, 10 to 15 minutes.
 - **Deep Sky demo, The Quiet Drift:** 6 pages on A4. One page of rules, 2 crew starter sheets, 9 Deep Sky station cards and 2 tile sheets.
 - **Starter Pack: First Light:** 4 pages on A4 and US Letter. 6 extra station cards, the First Light solo mission (about 5 minutes) and a one-page rules summary.
