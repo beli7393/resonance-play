@@ -28,6 +28,7 @@
 **Learn to play in 60 seconds: https://beli7393.github.io/resonance-play/learn.html**
 **Look inside the PDFs: https://beli7393.github.io/resonance-play/preview.html**
 **Review and press kit (fact sheet, images, free demos): https://beli7393.github.io/resonance-play/review.html**
+**Reviewers page (demo, First Signal, starter pack, free review copy request, fact sheet, 3 press images): https://beli7393.github.io/resonance-play/press/reviewers.html**
 **Wholesale for game shops (prices, terms, order form, shelf talker): https://beli7393.github.io/resonance-play/shops.html**
 **Order Resonance today (order form, paid tiers and wholesale copies): https://beli7393.github.io/resonance-play/order.html**
 **Press and launch kit (press release, assets, ready-made posts): https://beli7393.github.io/resonance-play/press/launch-kit.html**
@@ -88,6 +89,7 @@ This public repository holds only the public site files, the three free demo PDF
 - `resonance-campaign-book-two-preview-letter.pdf` - free 2-page preview of Campaign Book Two: The Long Echo, US Letter version. Live URL: https://beli7393.github.io/resonance-play/resonance-campaign-book-two-preview-letter.pdf
 - `previews/book-two-preview-1.webp` and `previews/book-two-preview-2.webp`: 600 x 848 WebP page images of the free Book Two preview used in the Shops feature section
 - `press/launch-kit.html`: press and launch kit page: download the asset pack ZIP, press release PDF and TXT, the three packs, the six ready-made posts, the share kit cards and how to use the kit; linked from the Shops page
+- `press/reviewers.html`: reviewer hub in one place: fact sheet (players, time, ages, what it is), free browser demo, free First Signal print file (A4 and US Letter), free 15-PDF starter pack, the free BROADCAST review copy request line, the one-page fact sheet PDF and the three press images. Free to use; no sending or signup. Linked from `review.html`, `press/launch-kit.html` and the sitemap. Live URL: https://beli7393.github.io/resonance-play/press/reviewers.html
 - `press/resonance-press-release.pdf` and `press/resonance-press-release.txt`: one-page A4 press release and plain text copy
 - `press/resonance-launch-kit.zip`: asset pack under 25 MB with web-size box art and board images, the logo, three screenshots, the 30-second vertical video, the one-paragraph description, the press release and six ready-made posts
 - `press/share-discord.jpg` and `press/share-discord.txt`: share-ready Discord card image (1200 x 630 JPG) and short plain draft message (533 characters) with alt text, posting rules and notes; no money promise. Live URLs: https://beli7393.github.io/resonance-play/press/share-discord.jpg and https://beli7393.github.io/resonance-play/press/share-discord.txt
