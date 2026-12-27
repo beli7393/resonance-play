@@ -1,0 +1,36 @@
+RESONANCE FREE STARTER PACK
+Cooperative sci-fi deck-builder for 1 to 4 players. Print-and-play PDFs.
+Built 27 December 2026. No box and no shipping.
+
+WHAT IS IN THIS ZIP (13 PDFs)
+1. First Signal demo, A4 (5 pages): 1 to 4 players, 10 to 15 minutes. One page of rules, 27 cards with crop marks and one tile sheet.
+2. First Signal demo, US Letter (6 pages): the same demo.
+3. Starter Pack: First Light, A4 (4 pages): 6 extra station cards, a 5-minute solo mission and a one-page rules summary.
+4. Starter Pack: First Light, US Letter (4 pages): the same pack.
+5. Deep Sky demo, The Quiet Drift, A4 (6 pages): one page of rules, 2 crew starter sheets, 9 station cards and 2 tile sheets.
+6. 3-card sampler (1 page): 3 real cards and the turn in plain words.
+7. Quick-start sheet, A4 (1 page): your first turn.
+8. How-to-play sheet, A4 (1 page): setup, a turn and winning.
+9. How-to-play sheet, US Letter (1 page): the same sheet.
+10. Two-player teach sheet, A4 (1 page): first score in 5 minutes.
+11. Two-player teach sheet, US Letter (1 page): the same sheet.
+12. Game night kit, A4 (1 page): 4-player setup, what to print and a table map.
+13. Game night kit, US Letter (1 page): the same kit.
+
+HOW TO PRINT
+- Print at 100% (actual size). Turn off "Fit to page".
+- Cards are 63 x 88 mm with crop marks.
+- Plain paper is fine. Card stock is better for cards and tiles.
+- An A4 file and its US Letter file hold the same game. Page breaks can differ.
+- The paid packs are not in this ZIP. Every file here is free.
+
+PLAY THE FREE BROWSER DEMO
+7 guided turns, solo or 2 players on one device, no signup:
+https://beli7393.github.io/resonance-play/play.html
+
+MORE FREE FILES AND THE PACKS
+Home page: https://beli7393.github.io/resonance-play/
+Devlogs: https://mizeandmagic.itch.io/resonance-free-demo/devlog
+Free files on itch.io: https://mizeandmagic.itch.io/resonance-free-demo
+The paid packs: CREW $9, ARCHITECT $15, BROADCAST $25 (USD).
+Questions: mizeandmagic@outlook.com

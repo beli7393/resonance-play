@@ -78,6 +78,7 @@ REQUIRED = (
     "resonance-starter-rules-summary-letter.pdf",
     "resonance-campaign-book-two-preview.pdf",
     "resonance-campaign-book-two-preview-letter.pdf",
+    "resonance-free-starter-pack.zip",
     "resonance-how-to-play.pdf",
     "resonance-how-to-play-letter.pdf",
     "resonance-how-to-play-poster.jpg",

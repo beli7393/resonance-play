@@ -1,5 +1,7 @@
 # Resonance: itch.io page sheet and asset pack
 
+**Update (27 December 2026, free starter pack):** a new free ZIP, `resonance-free-starter-pack.zip` (1,447,517 B, SHA-256 `5c9035d53e227d902a23967f63c262bb7f3d3c77808b7ac96baebc626d0c6374`), holds 13 free PDFs in one download with a `START-HERE.txt` sheet. It is live at https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip and is listed in the Full description and in the extra free files table below. Nothing was uploaded to itch.io.
+
 **Update (27 December 2026, devlog 3):** Dave posted the third itch.io devlog, "A loss screen, phone fixes and a comic shop line": https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919045/a-loss-screen-phone-fixes-and-a-comic-shop-line (title and body as written in `docs/launch/devlog-3-2026-12-27.md`, no image). Live: HTTP 200 checked 27 December 2026; the itch devlog index and RSS feed list all 3 posts, this post first. All three posts are listed under "Devlog posts on itch.io" below.
 
 **Update (27 December 2026):** the live itch page shows the 27 December cover and six phone screenshots in `docs/launch-shots/`, and the refreshed HTML5 demo file is `docs/launch/itch-store-2026-12-27/resonance-demo-v36.zip` (cache v36). Earlier 25 December assets and notes below stay for reference. Details: `docs/launch/itch-store-2026-12-27.md`.
@@ -43,15 +45,16 @@ resonance is a cooperative sci-fi deck-builder for 1 to 4 players. you print the
 players tune vesper station, build harmony and seal the vault before the dissonance wave hits. the game comes as print-and-play pdfs in a4 and us letter, in colour and low-ink. cards are 63 x 88 mm with crop marks.
 
 play free first
-- 60-second browser solo demo: 7 guided turns with real cards. pick crew or architect. reach 70 harmony before dissonance reaches 9. no signup to play, and you get a result to copy or share: https://beli7393.github.io/resonance-play/play.html
+- 60-second browser demo: 7 guided turns with real cards, solo or 2 players on one device (hot seat). pick crew or architect. reach 70 harmony before dissonance reaches 9. no signup to play, and you get a win or loss result to copy or share: https://beli7393.github.io/resonance-play/play.html
 - first signal print-and-play demo: 5 pages on a4 (6 on us letter), one page of rules, 27 cards with crop marks and one tile sheet. 1 to 4 players, 10 to 15 minutes.
 - deep sky demo, the quiet drift: 6 pages on a4, one page of rules, 2 crew starter sheets, 9 deep sky station cards and 2 tile sheets.
-- also free: one-page 3-card sampler, quick-start sheet, one-page game night kit (4-player setup, what to print, table layout), the first light starter pack and a 2-page campaign book two preview.
+- also free: one-page 3-card sampler, quick-start sheet, one-page how-to-play sheet, one-page two-player teach sheet, one-page game night kit (4-player setup, what to print, table layout), the first light starter pack and a 2-page campaign book two preview.
+- starter pack zip: 13 free pdfs in one download (first signal, first light, deep sky demo, sampler, quick-start, how-to-play, teach sheet, game night kit) plus a start-here sheet: https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip
 
 how to play in 60 seconds
 - the goal: reach the crew goal in harmony before dissonance reaches its limit. you all win or lose together.
 - your turn in four steps: 1 play any number of cards from your hand, one at a time. 2 when a card matches a band already played this turn (low, mid or high), add +1 harmony. that is resonance. 3 spend signal to buy face-up station cards from the array. bought cards enter your deck at your next shuffle, and unspent signal is lost. 4 put your hand and played cards in your discard pile, then draw 4. after every player has had one turn, dissonance goes up 1.
-- in the free browser demo you play solo. each turn starts with one attune pick (+1 signal or +1 harmony on your first card), then the same four steps. 7 guided turns, about 60 seconds.
+- in the free browser demo you play solo or 2 players on one device (hot seat). each turn starts with one attune pick (+1 signal or +1 harmony on your first card), then the same four steps. a wrong attune raises dissonance by 1, so you can lose: if dissonance reaches 9, the run ends on a loss screen. 7 guided turns, about 60 seconds.
 
 the three packs (usd)
 - crew, $9: the complete base game. 28 pdfs. 90 card faces, 4 crew boards, 17-page rulebook on a4 (18 on us letter), 4 tile sheets, tokens, quick reference and one-crew solo mode. personal print licence.
@@ -69,6 +72,7 @@ balance numbers come from a computer simulation, not a large human playtest. art
 more links
 home and free pdfs: https://beli7393.github.io/resonance-play/
 free solo demo: https://beli7393.github.io/resonance-play/play.html
+starter pack zip (13 free pdfs): https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip
 press kit: https://beli7393.github.io/resonance-play/docs/launch/press-kit.md
 contact: mizeandmagic@outlook.com
 ```
@@ -142,12 +146,13 @@ Built ZIP fingerprints (SHA-256):
 
 The 3 paid ZIPs are not in the git repository; they are in the build output folder `downloads/zips/`. The 7 free PDFs are in the repository root and already live on the site.
 
-### Extra free PDFs to link in the description (or upload if itch allows more than 10 files)
+### Extra free PDFs and the starter pack ZIP to link in the description (or upload if itch allows more than 10 files)
 
-These are already live free files. Link them with the site home page, or upload them too if Dave's account has room. The new free game night kit (A4 and US Letter) is free and can go up as a $0 upload if there is room; otherwise link it from the description. Do not drop the 3 paid ZIPs to make room for these unless Dave chooses a link-out paid model.
+These are already live free files. Link them with the site home page, or upload them too if Dave's account has room. The new free game night kit (A4 and US Letter) is free and can go up as a $0 upload if there is room; otherwise link it from the description. The new free starter pack ZIP holds 13 free PDFs in one download with a `START-HERE.txt` sheet; it can go up as one $0 upload if there is room (one file instead of 13), or be linked from the description. Do not drop the 3 paid ZIPs to make room for these unless Dave chooses a link-out paid model.
 
 | File | Exact size (bytes) | Live URL |
 | --- | --- | --- |
+| `resonance-free-starter-pack.zip` | 1,447,517 | https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip |
 | `resonance-game-night-kit.pdf` | 85,613 | https://beli7393.github.io/resonance-play/resonance-game-night-kit.pdf |
 | `resonance-game-night-kit-letter.pdf` | 85,611 | https://beli7393.github.io/resonance-play/resonance-game-night-kit-letter.pdf |
 | `resonance-starter-rules-summary.pdf` | 105,145 | https://beli7393.github.io/resonance-play/resonance-starter-rules-summary.pdf |

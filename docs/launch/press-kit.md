@@ -26,6 +26,7 @@ Resonance is a cooperative sci-fi deck-builder for 1 to 4 players. You print the
 - **First Signal print-and-play demo:** 5 pages on A4 (6 on US Letter). One page of rules, 27 cards with crop marks and one tile sheet. 1 to 4 players, 10 to 15 minutes.
 - **Deep Sky demo, The Quiet Drift:** 6 pages on A4. One page of rules, 2 crew starter sheets, 9 Deep Sky station cards and 2 tile sheets.
 - **Starter Pack: First Light:** 4 pages on A4 and US Letter. 6 extra station cards, the First Light solo mission (about 5 minutes) and a one-page rules summary.
+- **Starter pack (ZIP):** 13 free PDFs in one download: First Signal (A4 and US Letter), First Light (A4 and US Letter), the Deep Sky demo, the 3-card sampler, quick-start, how-to-play (A4 and US Letter), two-player teach sheet (A4 and US Letter) and game night kit (A4 and US Letter), plus a start-here sheet. https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip
 - **Small free files:** one-page 3-card sampler, quick-start sheet, one-page rules summary, teach-along sheets, print settings cards and a 2-page Campaign Book Two preview.
 
 ## The three bundles and prices (USD)
