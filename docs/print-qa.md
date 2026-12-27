@@ -30,6 +30,54 @@ phone widths 360, 390 and 640 px.
   - `Resonance_ARCHITECT_v1.0.zip`: 4,839,549 bytes, `c5112d0a479560eb216ffcf5475e0bad407df81e15c8a38687ee7541dce118ee`
   - `Resonance_BROADCAST_v1.0.zip`: 7,774,345 bytes, `2dfc4abebde16349a1de83d072d93852d03c51dcc63235329630f360d5a92939`
 
+## Update, 27 December 2026 (paid packs vs fact sheet audit)
+
+- The three paid ZIPs were opened and counted against the reviewer fact sheet
+  and the matching site pages (`index.html`, `review.html`, `preview.html`,
+  `learn.html`). Every claim holds, so no claim and no paid file changed. The
+  ZIP sizes and SHA-256 fingerprints in the 23 December section above are
+  unchanged.
+- Files in the ZIPs: CREW 28 files (28 PDFs); ARCHITECT 51 files (44 PDFs,
+  6 SVG, 1 PNG); BROADCAST 79 files (72 PDFs, 6 SVG, 1 PNG).
+- Sheets for one copy, with the Printing Guide on its own line:
+  - CREW: 35 sheets A4, 41 sheets US Letter, plus the 5-page Printing Guide.
+    With the guide: 40 pages A4, 46 pages US Letter. All four variants
+    together: 172 pages.
+  - ARCHITECT: 61 sheets A4, 69 sheets US Letter, plus the 5-page Printing
+    Guide. With the guide: 66 pages A4, 74 pages US Letter. All four variants
+    together: 280 pages.
+  - BROADCAST: 92 sheets A4, 103 sheets US Letter, plus the 5-page Printing
+    Guide. With the guide: 97 pages A4, 108 pages US Letter. All four variants
+    together: 410 pages.
+- Counting rule: sheets are the page count of the Colour files in that paper
+  size, with the Printing Guide kept separate because the site says "plus the
+  5-page printing guide". Low-ink files have the same page count as the Colour
+  files for every document in every ZIP. Every page is A4 (210 x 297 mm) or
+  US Letter (215.9 x 279.4 mm). The US Letter files for Base Cards, Templates
+  Cards, Aurora Cards and Deep Sky Cards are landscape (279.4 x 215.9 mm),
+  which is still US Letter paper. Colour and Low-ink files have the same
+  orientation.
+- Campaign Book Two is inside the ARCHITECT ZIP and the BROADCAST ZIP: 4 PDFs
+  in the `ARCHITECT/` folder (A4 and US Letter, Colour and Low-ink), 12 pages
+  in each variant. It is not in the CREW ZIP. The page text has CHAPTER 1, 2
+  and 3 OF 3, SOLO MISSION 1, 2 and 3 OF 3, and the Campaign Log sheet on
+  page 10.
+- Aurora Wake is inside the BROADCAST ZIP only: 4 PDFs in the `BROADCAST/`
+  folder, 4 pages A4 and 5 pages US Letter (Colour and Low-ink). It has 30
+  card faces: AW-01 to AW-24 (24 station cards) and AW-M1 to AW-M6 (6 mission
+  cards). The sheet header reads "24 CARDS + 6 MISSIONS".
+- Card faces counted from the sheet headers: Base Cards 90 (36 station, 48
+  crew starter, 6 write-in blanks) on 10 A4 sheets (9 faces each) or 15 US
+  Letter sheets (6 faces each); Deep Sky Cards 30 (18 station, 8 crew, 4
+  write-in blanks) on 4 A4 sheets or 5 US Letter sheets; Templates Cards 24
+  frames (12 station, 6 crew, 6 basic) on 3 A4 sheets or 4 US Letter sheets.
+- Each ZIP passed `zipfile.testzip()`, and every member was byte-identical to
+  the file in the build tree `downloads/` source folder. The audit script and
+  report are kept in the build repo at `live/qa/audit_paid_packs.py` and
+  `live/qa/paid-packs-vs-fact-sheet-2026-12-27.md`.
+- Print quality and licence terms were not part of this audit; see the
+  23 December section above for print quality.
+
 ## Method
 
 - Paid PDFs: all three paid ZIPs were unpacked into a scratch copy outside the
