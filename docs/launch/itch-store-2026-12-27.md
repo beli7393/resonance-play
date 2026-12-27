@@ -1,5 +1,7 @@
 # Resonance itch.io demo refresh, 27 December 2026
 
+**Update (27 December 2026, upload live):** Dave uploaded `resonance-demo-v36.zip` to itch.io, set it to play in the browser, removed the old v22 upload and saved. Checked on 27 December 2026: the live page embeds upload `22014181` (`https://html-classic.itch.zone/html/22014181/index.html?v=1798359049`, HTTP 200, `index.html` 321,460 B, 6 `result-comic` hits, comic shop line present); embed `sw.js` is 3,127 B with cache `resonance-offline-v36`. The steps under "Dave must do" are done. Devlog 3 draft about these changes: `docs/launch/devlog-3-2026-12-27.md`.
+
 **Status:** file ready to upload by hand. Nothing was uploaded to itch.io or changed on the itch page, the site or the repo by this sheet. `PAYMENT_URL` stays empty. No price or paid file changed.
 
 **Short version for Dave:** the live itch page already shows the new 27 December cover and six phone screenshots. Its embedded browser demo is still the 25 December build (cache v22). Upload `resonance-demo-v36.zip` from `docs/launch/itch-store-2026-12-27/` to the itch.io project to bring the embedded demo up to the live site demo (cache v36).
