@@ -1,0 +1,35 @@
+name: Add devlog 3 links deploy log
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-devlog3-links-log-20261227.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          curl -fsSL -A "Mozilla/5.0" "https://tmpfiles.org/dl/1798361203.fc63658f1be3832a/wNAwxFJIUpv4/dl3l-log.tar.gz" -o /tmp/log.tar.gz
+          test "$(sha256sum /tmp/log.tar.gz | cut -d' ' -f1)" = "7e4051e5e74010bb6c941f4be77da49e43537282829aa5e604e173ed309c4cb4"
+          mkdir -p /tmp/logpayload
+          tar -xzf /tmp/log.tar.gz -C /tmp/logpayload
+          cd /tmp/logpayload && sha256sum -c sha256sums
+      - name: Copy HOSTING.md
+        run: cp /tmp/logpayload/HOSTING.md HOSTING.md
+      - name: Run site checks
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md
+          git rm -q .github/workflows/deploy-devlog3-links-log-20261227.yml
+          git commit -m "Add devlog 3 links deploy log to HOSTING.md"
+          git push origin HEAD:main
