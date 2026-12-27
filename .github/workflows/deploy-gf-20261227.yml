@@ -1,0 +1,42 @@
+name: Deploy Gamefound image kit
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-gf-20261227.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          curl -fsSL -A "Mozilla/5.0" "https://tmpfiles.org/dl/1798359845.279076d2c8b0d419/wBAQxPdmx2o8/gf-payload.tar.gz" -o /tmp/payload.tar.gz
+          test "$(sha256sum /tmp/payload.tar.gz | cut -d' ' -f1)" = "6aaddab8914d83dc0c871301551ea96beaf63e7ba39ce5daa551bbd2f916b579"
+          mkdir -p /tmp/payload
+          tar -xzf /tmp/payload.tar.gz -C /tmp/payload
+          cd /tmp/payload && sha256sum -c sha256sums
+      - name: Copy files
+        run: |
+          cp /tmp/payload/HOSTING.md HOSTING.md
+          mkdir -p docs/launch/gamefound-2026-12-27
+          cp /tmp/payload/docs/launch/gamefound-2026-12-26.md docs/launch/gamefound-2026-12-26.md
+          cp /tmp/payload/docs/launch/gamefound-2026-12-27/gamefound-thumbnail-700x700.png docs/launch/gamefound-2026-12-27/
+          cp /tmp/payload/docs/launch/gamefound-2026-12-27/gamefound-cover-banner-1743x498.jpg docs/launch/gamefound-2026-12-27/
+          cp /tmp/payload/docs/launch/gamefound-2026-12-27/gamefound-social-1200x630.jpg docs/launch/gamefound-2026-12-27/
+          cp /tmp/payload/docs/launch/gamefound-2026-12-27/SHA256SUMS docs/launch/gamefound-2026-12-27/
+      - name: Run site checks
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md docs/launch/gamefound-2026-12-26.md docs/launch/gamefound-2026-12-27
+          git rm -q .github/workflows/deploy-gf-20261227.yml
+          git commit -m "Add Gamefound image kit and Gamefound page sheet"
+          git push origin HEAD:main
