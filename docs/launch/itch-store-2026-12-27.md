@@ -196,3 +196,31 @@ QA report: `live/qa/framed-start-2026-12-27.md` (workspace, not deployed).
 - Headless Chromium render of the live page at 1280 x 900: the embed is 640 x 360 and opens at scroll 328 with turn steps 0 to 44, guide 160 to 212, Attune cards 222 to 330, phase `Round 1: Attune`. A guided run inside the embed reached the result: `You held the line.`, kicker `Demo complete · Solo win`, the Next step fold closed with summary `Next step  Print free or order`, print link `Print the free First Signal game (5 pages)` 254 x 61 px with `target="_blank"` and `rel="noopener"`, order link `Order the print-and-play game` 254 x 46 px with `target="_top"`, no sideways scroll, 0 console errors, 0 page errors. Screenshot `live/qa/itch-live-v45-result-2026-12-27.png` (viewed: the fold row `NEXT STEP / Print free or order` shows under the Play again button, above Launch list, Paid packs and Share demo).
 - Not tested: the tap on the print link opening the live PDF in a new tab (link attributes and the live PDF 200 only), real phones, Safari or iOS. itch now matches the site build (both cache `resonance-offline-v44`).
 - Next ZIP (v46) waits for 3 builds on the site after v44, or sooner only if a change is worth telling a player about.
+
+## 15. Result free print CTA in first view, cache v45, and itch demo ZIP v46 (27 December 2026)
+
+What was wrong: the v44/v45 Next step panel (free print and order) was not in the first result screen on phones or in the itch embed. Measured on live `play.html` before the fix (guided solo run, headless Chromium, 27 December 2026):
+
+- Phone 390 x 844: result title at 112 to 153, Share your result box at 570 to 959, footer buttons at 969 to 1107, Next step fold row at 1117 to 1177 (below the 844 px viewport, fold closed, after the share box). 375 x 667 and 360 x 640 were the same or worse (fold row at 1137 to 1196 and 1135 to 1198).
+- Live itch embed 640 x 360 (upload `22023601`): after the guided run the frame scroll is 373 and the Next step fold row is at 875 to 921, about 515 px below the 360 px frame bottom. The player sees the result title, the mission boxes and the top of the score boxes only.
+- Desktop 1280 x 720: Next step panel open, top at 867 (147 px below the 720 px viewport). Left as it is: title and score first, open panel right below.
+
+The fix in `play.html` (327,883 B, SHA-256 `1e831f988564b5aff80bc0ec21a417c502a3268f15375420c3c4d74d74af6898`, workspace `public/play.html`):
+
+1. Phone layout (`@media (max-width: 640px)`): the Next step fold is now first after the score summary: `.result-more--next { order: 3; grid-column: 1 / -1; }`; `#share-box` order 4, `.result-foot` order 5 (signup 6, packs 7, invite 8, comic 9 unchanged).
+2. New `bringNextStepIntoView()` called right after `scrollResultIntoView()` at the result: when the Next step fold is closed and its row is not fully in the viewport, it opens the fold and scrolls the panel into view (whole fold if it fits, else the gold print button with a margin). Tall layouts (fold open) return at once, so desktop is unchanged.
+3. New framed short-viewport CSS (`@media (max-height: 500px)` with `html.is-framed`): inside the opened Next step panel the lines `next-step-played`, `next-step-get` and `next-step-free` are hidden, so the panel fits one 360 px frame.
+4. `sw.js` cache name `resonance-offline-v44` to `resonance-offline-v45` (3,123 B, SHA-256 `a55108318cac91e76c479a7cd8960ee7fb786047db6cc261c511a79ff2eee032`); CORE list unchanged.
+
+Measured after the fix (local `public/`, headless Chromium, guided solo win, 27 December 2026):
+
+- Framed 640 x 360 (iframe wrap of play.html, like the itch embed): fold open, fold 6 to 325, summary 8 to 55, gold print button 208 to 254, order button 263 to 309, all inside the frame; 0 console errors. Screenshot `live/qa/fix-framed640-after.png` (viewed).
+- Phone 390 x 844: fold closed, Next step row at 568 to 614 (fully in the first screen, above Share your result at 640 to 1030); 0 console errors. Screenshot `live/qa/fix-phone390-after.png` (viewed).
+- Phone 360 x 640: fold closed, row at 585 to 632 (in view). Screenshot `live/qa/fix-phone360-after.png` (viewed).
+- Desktop 1280 x 720: identical to live before the fix (scroll 1730, result title at 131 to 207, fold at 867 to 1116). Screenshot `live/qa/fix-desk1280-after.png` (viewed).
+- Phone landscape 844 x 390: fold was closed with no visible row; now it opens and the print button is in view at 320 to 368.
+- Home page frame (`#play-here`): desktop frame 1098 x 702 unchanged; phone frame 340 x 591 shows the closed Next step row at 538 to 584 in view. Screenshots `live/qa/fix-home-frame-desk.png`, `live/qa/fix-home-frame-phone.png` (viewed).
+
+Itch demo ZIP v46: `resonance-demo-v46.zip` (958,213 B, SHA-256 `e70ad91649b65e6fd88f62e232643b4e6c2e3f5548af91a543a8225f1caea34a`), 41 files, same names and order as v45; `index.html` 327,883 B (equals live `play.html`), `sw.js` 3,127 B (cache `resonance-offline-v45`, `index.html` x4, `play.html` x0), manifest unchanged; only `index.html` and `sw.js` differ from v45. Extracted ZIP in an iframe at 640 x 360: same framed result as above; `index.html` at 390 x 844: same phone result. `SHA256SUMS` in the folder now lists v46.
+
+- Not tested: the upload inside itch.io itself (Dave: upload v46 as the HTML5 file, tick "This file will be played in the browser", delete the old upload); real phones, Safari or iOS.

@@ -4,6 +4,7 @@ Prepared 22 December 2026 for Dave to review. Draft only: nothing was posted or 
 
 Devlogs on itch.io: https://mizeandmagic.itch.io/resonance-free-demo/devlog
 
+- Print first signal free: the starter pack, the teach-along and the print link (27 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919995/print-first-signal-free-the-starter-pack-the-teach-along-and-the-print-link
 - A loss screen, phone fixes and a comic shop line (27 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919045/a-loss-screen-phone-fixes-and-a-comic-shop-line
 - Two players on one device, a pack table and a free game night kit (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912414/two-players-on-one-device-a-pack-table-and-a-free-game-night-kit
 - Resonance is live: a free browser demo and three free starter PDFs (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs
@@ -59,6 +60,7 @@ All five are on the launch kit share section at https://beli7393.github.io/reson
 
 - Free 60-second browser demo: https://beli7393.github.io/resonance-play/play.html
 - Devlogs on itch.io: https://mizeandmagic.itch.io/resonance-free-demo/devlog
+- Devlog 4, Print first signal free: the starter pack, the teach-along and the print link (27 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919995/print-first-signal-free-the-starter-pack-the-teach-along-and-the-print-link
 - Devlog 3, A loss screen, phone fixes and a comic shop line (27 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919045/a-loss-screen-phone-fixes-and-a-comic-shop-line
 - Devlog 2, Two players on one device, a pack table and a free game night kit (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912414/two-players-on-one-device-a-pack-table-and-a-free-game-night-kit
 - Devlog 1, Resonance is live: a free browser demo and three free starter PDFs (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs

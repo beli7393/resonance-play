@@ -1301,7 +1301,7 @@
   .result-cta-grid { display: contents; }
   .result-summary { order: 2; margin-top: 10px; }
   .result-summary .result-final { margin: 0; font-size: 12.5px; line-height: 1.4; }
-  #share-box { order: 3; margin-top: 12px; padding: 9px 10px 10px; grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: 15px; align-items: stretch; box-shadow: 3px 3px 0 var(--mint); }
+  #share-box { order: 4; margin-top: 12px; padding: 9px 10px 10px; grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: 15px; align-items: stretch; box-shadow: 3px 3px 0 var(--mint); }
   .share-preview-more { display: block; margin-top: 8px; }
   .share-preview-more > summary { position: relative; display: flex; align-items: center; min-height: 44px; padding: 8px 34px 8px 10px; background: #fff; border: 1.5px solid rgba(7, 13, 29, .28); border-radius: 10px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 10.5px; line-height: 1.25; color: var(--ink); cursor: pointer; list-style: none; }
   .share-preview-more > summary::-webkit-details-marker { display: none; }
@@ -1316,7 +1316,7 @@
   .share-actions .btn { flex: none; min-height: 44px; padding: 8px 6px; font-size: 12px; line-height: 1.2; }
   .share-actions #share-img-btn { grid-column: 1 / -1; flex-basis: auto; }
   .share-feedback { margin-top: 5px; font-size: 10.5px; line-height: 1.3; }
-  .result-foot { order: 4; margin-top: 10px; gap: 6px 10px; }
+  .result-foot { order: 5; margin-top: 10px; gap: 6px 10px; }
   #result-panel .result-foot-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
   #result-panel .result-foot-btns .btn { width: 100%; flex: none; min-height: 44px; padding: 8px 5px; font-size: 11px; line-height: 1.15; }
   #other-family-btn .ofam-as, #other-family-btn .ofam-crew, #replay-btn .rep-demo { display: none; }
@@ -1330,7 +1330,7 @@
   .result-more > summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1; }
   .result-more[open] > summary::after { content: "−"; }
   .result-more-summary > .result-more-kicker { flex: none; font-family: "Instrument Sans", sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-d); }
-  .result-more--next { order: 5; }
+  .result-more--next { order: 3; grid-column: 1 / -1; }
   .result-more--signup { order: 6; }
   .result-more--packs { order: 7; }
   .result-more--invite { order: 8; }
@@ -1961,6 +1961,13 @@ html.is-framed .play-page .quick5,
 html.is-framed .play-page .print-guide,
 html.is-framed .play-page .rules-recap,
 html.is-framed .play-page footer { display: none; }
+/* Embedded frame, short viewport: keep the opened Next step panel on one screen. */
+@media (max-height: 500px) {
+  html.is-framed .result-more--next .next-step-played,
+  html.is-framed .result-more--next .next-step-get,
+  html.is-framed .result-more--next .next-step-free { display: none; }
+  html.is-framed .result-more--next > .next-step { gap: 6px; }
+}
 
 /* Phone demo intro: the four story frames as one slim strip */
 @media (max-width: 640px) {
@@ -4156,6 +4163,40 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     root.style.scrollBehavior = prev;
   }
 
+  // On phones and in a short frame (the itch embed) the Next step fold is
+  // closed. On tall screens the panel is open right below the result and stays
+  // there. When the closed row is not fully in view after the result shows,
+  // open the fold and bring the panel with the gold print button into view.
+  function bringNextStepIntoView() {
+    var fold = $("more-next-step");
+    if (!fold || fold.hasAttribute("open")) return;
+    var root = document.documentElement;
+    var vh = window.innerHeight || root.clientHeight;
+    var summary = fold.querySelector("summary");
+    if (summary) {
+      var pr = summary.getBoundingClientRect();
+      if (pr.width > 0 && pr.height > 0 && pr.top >= 0 && pr.bottom <= vh) return;
+    }
+    fold.setAttribute("open", "");
+    var link = $("next-step-print");
+    if (!link) return;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var fr = fold.getBoundingClientRect();
+    if (fr.width > 0 && fr.height > 0) {
+      var delta;
+      if (fr.height <= vh - 16) {
+        delta = fr.top - 8;
+      } else {
+        var lr = link.getBoundingClientRect();
+        delta = lr.bottom - (vh - Math.max(10, Math.round(vh * 0.05)));
+        if (delta > lr.top - 8) delta = lr.top - 8;
+      }
+      if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    }
+    root.style.scrollBehavior = prev;
+  }
+
   function scrollGameToTop() {
     if (isPhone()) { revealPhaseTop(); return; }
     var game = $("game");
@@ -5085,6 +5126,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var title = $("result-title");
     if (title) title.focus({ preventScroll: true });
     scrollResultIntoView();
+    bringNextStepIntoView();
   }
 
   function resetDemo(opts) {
