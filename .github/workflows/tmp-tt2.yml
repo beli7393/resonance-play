@@ -1,0 +1,37 @@
+name: tmp-tt2
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-tt2.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798397185.9e089d08a2f8bdf4/wSAsxNkFTg1Y/tt2.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "880db4c3f11e7498354d50cb00af81e9984f0476b85a8beaf9ef666398b9406c  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp HOSTING.md "$GITHUB_WORKSPACE/HOSTING.md"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md
+          git rm -q .github/workflows/tmp-tt2.yml
+          git commit -m "Log the demo title screen deploy"
+          git push origin HEAD:main
