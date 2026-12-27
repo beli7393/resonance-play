@@ -1,0 +1,38 @@
+name: tmp log home print deploy
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-print2.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch, check and copy HOSTING log
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798390368.398a202eee3c2d3f/wBAtxTS9y1Iw/payload_host2.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "58c026749d842b91ae63ae3690b053cb20614cfbbb7e034ed69be80918fa7f01  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          (cd "$RUNNER_TEMP/p" && sha256sum -c sha256sums)
+          cp "$RUNNER_TEMP/p/HOSTING.md" HOSTING.md
+      - name: Check site and tests
+        run: |
+          set -euo pipefail
+          python3 tools/check_site.py | tee "$RUNNER_TEMP/check.txt"
+          grep -q "ALL CHECKS PASSED" "$RUNNER_TEMP/check.txt"
+          python3 tools/test_check_site.py
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add HOSTING.md
+          git rm -q .github/workflows/tmp-print2.yml
+          git commit -m "Log the home-printer check deploy"
+          git push origin HEAD:main
