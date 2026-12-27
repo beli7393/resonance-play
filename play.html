@@ -2148,9 +2148,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           <span class="play-name">RESONANCE</span>
           <span class="play-hook">TWO FAMILIES.<span>ONE WATCH.</span></span>
         </h1>
-        <div class="play-edition">Free demo<span>Solo mode · browser</span></div>
+        <div class="play-edition">Free demo<span>Solo or 2 players · browser</span></div>
       </div>
-      <p class="lead">Play the <strong>Resonance</strong> solo mode in your browser in about 60 seconds. Pick <strong>CREW</strong> (Helmsman) or <strong>ARCHITECT</strong> (Astronomer), use real cards, and reach <strong>70 Harmony</strong> before Dissonance reaches 9. No signup to play.</p>
+      <p class="lead">Play the <strong>Resonance</strong> demo in your browser in about 60 seconds, <strong>solo or 2 players</strong> on one device. Pick <strong>CREW</strong> (Helmsman) or <strong>ARCHITECT</strong> (Astronomer), use real cards, and reach <strong>70 Harmony</strong> before Dissonance reaches 9. No signup to play.</p>
       <ul class="play-facts" aria-label="Demo facts">
         <li><strong>7</strong> guided turns</li>
         <li><strong>2</strong> families</li>
@@ -4030,6 +4030,20 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     root.style.scrollBehavior = prev;
   }
 
+  // Start the demo at the crew and player pickers, with the first Attune pick below.
+  function revealPickerTop() {
+    var picker = $("family-picker");
+    if (!picker) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var head = document.querySelector(".top");
+    var cover = head && window.getComputedStyle(head).position === "sticky" ? head.getBoundingClientRect().height : 0;
+    var delta = picker.getBoundingClientRect().top - (cover + 12);
+    if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    root.style.scrollBehavior = prev;
+  }
+
   function revealHandoffTop() {
     var panel = $("handoff-panel");
     if (!panel) return;
@@ -5223,7 +5237,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       if (!firstControl) return;
       ev.preventDefault();
       var freshGuide = !state.guideDismissed && state.round === 0 && state.phase === "attune";
-      if (state.phase !== "result" && (isPhone() || freshGuide)) revealPhaseTop();
+      if (freshGuide) revealPickerTop();
+      else if (state.phase !== "result" && isPhone()) revealPhaseTop();
       else scrollGameToTop();
       if (window.history && history.replaceState) {
         try { history.replaceState(null, "", "#game"); } catch (e) {}
