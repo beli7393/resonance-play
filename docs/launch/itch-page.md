@@ -1,5 +1,7 @@
 # Resonance: itch.io page sheet and asset pack
 
+**Update (27 December 2026, devlog 3):** Dave posted the third itch.io devlog, "A loss screen, phone fixes and a comic shop line": https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919045/a-loss-screen-phone-fixes-and-a-comic-shop-line (title and body as written in `docs/launch/devlog-3-2026-12-27.md`, no image). A public fetch from the workspace on 27 December 2026 at 08:45 UTC returned HTTP 404 for that URL, and the itch devlog list and RSS feed showed 2 posts (1912021 and 1912414); confirm that the post is public. All three posts are listed under "Devlog posts on itch.io" below.
+
 **Update (27 December 2026):** the live itch page shows the 27 December cover and six phone screenshots in `docs/launch-shots/`, and the refreshed HTML5 demo file is `docs/launch/itch-store-2026-12-27/resonance-demo-v36.zip` (cache v36). Earlier 25 December assets and notes below stay for reference. Details: `docs/launch/itch-store-2026-12-27.md`.
 
 
@@ -156,6 +158,17 @@ These are already live free files. Link them with the site home page, or upload 
 | `print-settings-card-letter.pdf` | 98,823 | https://beli7393.github.io/resonance-play/print-settings-card-letter.pdf |
 | `resonance-campaign-book-two-preview.pdf` | 175,396 | https://beli7393.github.io/resonance-play/resonance-campaign-book-two-preview.pdf |
 | `resonance-campaign-book-two-preview-letter.pdf` | 175,442 | https://beli7393.github.io/resonance-play/resonance-campaign-book-two-preview-letter.pdf |
+
+## Devlog posts on itch.io
+
+| Post | Posted | Link | Draft and notes |
+| --- | --- | --- | --- |
+| 1. Resonance is live: a free browser demo and three free starter PDFs | 25 December 2026 | https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs | `docs/launch/devlog-2026-12-25.md`. Live, HTTP 200 checked 25 December 2026. |
+| 2. Two players on one device, a pack table and a free game night kit | 25 December 2026 | https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912414/two-players-on-one-device-a-pack-table-and-a-free-game-night-kit | `docs/launch/devlog-2-2026-12-25.md`. Live, HTTP 200 checked 25 December 2026. |
+| 3. A loss screen, phone fixes and a comic shop line | 27 December 2026 | https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919045/a-loss-screen-phone-fixes-and-a-comic-shop-line | `docs/launch/devlog-3-2026-12-27.md`. Posted by Dave with the title and body as written, no image. Public fetch from the workspace on 27 December 2026 at 08:45 UTC returned HTTP 404 and the devlog list and RSS feed showed 2 posts; confirm that the post is public. |
+
+- Devlog index: https://mizeandmagic.itch.io/resonance-free-demo/devlog (HTTP 200, lists posts newest first).
+- Optional: add `devlogs: https://mizeandmagic.itch.io/resonance-free-demo/devlog` under `more links` in the itch description. The live description (checked 27 December 2026) has no devlog link.
 
 ## Dave must fill on itch.io himself
 

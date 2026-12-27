@@ -1,8 +1,12 @@
 # Resonance press kit
 
-Prepared 22 December 2026 for Dave to review. Draft only: nothing was posted or sent. The description under "What is Resonance?" is exactly 40 words.
+Prepared 22 December 2026 for Dave to review. Draft only: nothing was posted or sent. The description under "What is Resonance?" is exactly 40 words. Devlog links updated 27 December 2026.
 
-Read the first devlog on itch.io: https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs
+Devlogs on itch.io: https://mizeandmagic.itch.io/resonance-free-demo/devlog
+
+- A loss screen, phone fixes and a comic shop line (27 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919045/a-loss-screen-phone-fixes-and-a-comic-shop-line
+- Two players on one device, a pack table and a free game night kit (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912414/two-players-on-one-device-a-pack-table-and-a-free-game-night-kit
+- Resonance is live: a free browser demo and three free starter PDFs (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs
 
 ## What is Resonance?
 
@@ -53,7 +57,10 @@ All five are on the launch kit share section at https://beli7393.github.io/reson
 ## Demo link and links
 
 - Free 60-second browser demo: https://beli7393.github.io/resonance-play/play.html
-- Read the first devlog on itch.io: https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs
+- Devlogs on itch.io: https://mizeandmagic.itch.io/resonance-free-demo/devlog
+- Devlog 3, A loss screen, phone fixes and a comic shop line (27 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919045/a-loss-screen-phone-fixes-and-a-comic-shop-line
+- Devlog 2, Two players on one device, a pack table and a free game night kit (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912414/two-players-on-one-device-a-pack-table-and-a-free-game-night-kit
+- Devlog 1, Resonance is live: a free browser demo and three free starter PDFs (25 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1912021/resonance-is-live-a-free-browser-demo-and-three-free-starter-pdfs
 - Home, free PDFs and order: https://beli7393.github.io/resonance-play/
 - Order page: https://beli7393.github.io/resonance-play/order.html
 - Review kit and fact sheet: https://beli7393.github.io/resonance-play/review.html
