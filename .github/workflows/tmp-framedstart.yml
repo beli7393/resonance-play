@@ -1,0 +1,40 @@
+name: tmp-framedstart
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-framedstart.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798367384.57e1ca45f16a4423/wDAAxy729KK0/pl1.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "63a001fce89b3efb893f35bfa508edad9c9601cf4f58c287a4607ef85f15fe67  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          mkdir -p "$GITHUB_WORKSPACE/docs/launch/itch-store-2026-12-27"
+          cp play.html sw.js HOSTING.md "$GITHUB_WORKSPACE/"
+          cp docs/launch/itch-page.md docs/launch/itch-store-2026-12-27.md "$GITHUB_WORKSPACE/docs/launch/"
+          cp docs/launch/itch-store-2026-12-27/SHA256SUMS docs/launch/itch-store-2026-12-27/resonance-demo-v41.zip "$GITHUB_WORKSPACE/docs/launch/itch-store-2026-12-27/"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add play.html sw.js HOSTING.md docs/launch/itch-page.md docs/launch/itch-store-2026-12-27.md docs/launch/itch-store-2026-12-27/SHA256SUMS docs/launch/itch-store-2026-12-27/resonance-demo-v41.zip
+          git rm -q .github/workflows/tmp-framedstart.yml
+          git commit -m "Start the framed demo on the first pick and add itch demo ZIP v41"
+          git push origin HEAD:main
