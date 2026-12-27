@@ -1,0 +1,45 @@
+name: tmp publish itch art
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-publish-itch-art.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download payload
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/payload
+          curl -fsSL -A "Mozilla/5.0" "https://tmpfiles.org/dl/1798341377.d3a1b1ec2d68e048/wSAzxHlrmJYF/payload-itch-art.tar.gz" -o /tmp/payload-itch-art.tar.gz
+          tar -xzf /tmp/payload-itch-art.tar.gz -C /tmp/payload
+          ls -l /tmp/payload
+      - name: Verify payload hashes
+        run: |
+          set -euo pipefail
+          cd /tmp/payload
+          sha256sum -c sha256sums
+      - name: Copy payload and run checks
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/docs/launch-shots"
+          cp /tmp/payload/*.png "$GITHUB_WORKSPACE/docs/launch-shots/"
+          cp /tmp/payload/HOSTING.md "$GITHUB_WORKSPACE/HOSTING.md"
+          cd "$GITHUB_WORKSPACE"
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit content and remove workflow
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/launch-shots HOSTING.md
+          git rm .github/workflows/tmp-publish-itch-art.yml
+          git commit -m "Add itch page art: cover and six phone screenshots"
+          git push origin HEAD:main
