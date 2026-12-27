@@ -864,6 +864,89 @@ def run_checks(root: Path | str = ROOT) -> dict:
             check((root / target).is_file(), "SOCIAL", rel + ": og:image points to a missing file: " + img)
         check(not p.meta_dupes, "SOCIAL", rel + ": duplicate meta tags with different values: " + ", ".join(sorted(set(p.meta_dupes))))
 
+    # 12b. Structured data (JSON-LD): any block must parse, and the home page must
+    # describe the page and the game with the three real pack prices.
+    ld_re = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+    for rel in html_files:
+        for raw in ld_re.findall(texts.get(rel, "")):
+            try:
+                data = json.loads(raw)
+            except ValueError:
+                check(False, "JSONLD", rel + ": JSON-LD block is not valid JSON")
+                continue
+            check(
+                isinstance(data, dict) and data.get("@context") == "https://schema.org",
+                "JSONLD",
+                rel + ": JSON-LD @context must be https://schema.org",
+            )
+            graph = data.get("@graph") if isinstance(data, dict) else None
+            if check(
+                isinstance(graph, list) and len(graph) > 0,
+                "JSONLD",
+                rel + ": JSON-LD needs a non-empty @graph list",
+            ):
+                for node in graph:
+                    check(
+                        isinstance(node, dict) and bool(node.get("@type")),
+                        "JSONLD",
+                        rel + ": every JSON-LD node needs an @type",
+                    )
+    home_ld = ld_re.findall(texts.get("index.html", ""))
+    if check(len(home_ld) == 1, "JSONLD", "index.html needs one JSON-LD block"):
+        try:
+            home_data = json.loads(home_ld[0])
+        except ValueError:
+            home_data = {}
+        nodes: dict[str, dict] = {}
+        if isinstance(home_data, dict) and isinstance(home_data.get("@graph"), list):
+            for node in home_data["@graph"]:
+                if isinstance(node, dict) and isinstance(node.get("@type"), str):
+                    nodes[node["@type"]] = node
+        web = nodes.get("WebPage", {})
+        game = nodes.get("Game", {})
+        page = parsed["index.html"]
+        home_title = " ".join("".join(page.title_parts).split())
+        home_desc = " ".join(page.description.split())
+        check(
+            web.get("url") == page.canonical,
+            "JSONLD",
+            "index.html JSON-LD WebPage url must match the canonical URL",
+        )
+        check(
+            web.get("name") == home_title,
+            "JSONLD",
+            "index.html JSON-LD WebPage name must match the title",
+        )
+        check(
+            web.get("description") == home_desc,
+            "JSONLD",
+            "index.html JSON-LD WebPage description must match the meta description",
+        )
+        check(
+            game.get("name") == "Resonance",
+            "JSONLD",
+            "index.html JSON-LD needs a Game node named Resonance",
+        )
+        same_as = game.get("sameAs")
+        check(
+            isinstance(same_as, list) and "https://mizeandmagic.itch.io/resonance-free-demo" in same_as,
+            "JSONLD",
+            "index.html JSON-LD Game sameAs must list the itch.io page",
+        )
+        offers = [o for o in game.get("offers", []) if isinstance(o, dict)] if isinstance(game.get("offers"), list) else []
+        check(
+            sorted(str(o.get("price")) for o in offers) == ["15", "25", "9"] and len(offers) == 3,
+            "JSONLD",
+            "index.html JSON-LD Game offers must list the three pack prices 9, 15 and 25 USD",
+        )
+        check(
+            bool(offers) and all(
+                o.get("priceCurrency") == "USD" and o.get("url") == SITE + "order.html" for o in offers
+            ),
+            "JSONLD",
+            "index.html JSON-LD offers must be in USD and link to order.html",
+        )
+
     # 13. Share images are real 1200 x 630 JPEGs; home, demo and order each use their own
     # card and every other page uses the default site share card. Page cards stay under 200 KB.
     for rel in SHARE_IMAGES + ("preview-cover.jpg",) + PAGE_SHARE_IMAGES:

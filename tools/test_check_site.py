@@ -283,6 +283,23 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
     alt = "Resonance test share card for %s with real cards and price." % rel
     robots = '<meta name="robots" content="noindex">' if rel == "thank-you.html" else ""
     head_extra = ""
+    if rel == "index.html":
+        ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "WebPage", "url": canonical, "name": title, "description": desc},
+                {
+                    "@type": "Game",
+                    "name": "Resonance",
+                    "sameAs": ["https://mizeandmagic.itch.io/resonance-free-demo"],
+                    "offers": [
+                        {"@type": "Offer", "price": str(price), "priceCurrency": "USD", "url": C.SITE + "order.html"}
+                        for price in (9, 15, 25)
+                    ],
+                },
+            ],
+        }
+        head_extra += '<script type="application/ld+json">' + json.dumps(ld) + "</script>"
     if rel in ("index.html", "order.html"):
         head_extra += '<script src="' + prefix + 'analytics.js" defer></script>'
     if rel in ("index.html", "play.html"):
@@ -712,6 +729,44 @@ class CheckSiteTests(unittest.TestCase):
             with self.subTest(message=message):
                 codes, messages = self.fresh_check(mutate)
                 self.assertIn("TITLE", codes)
+                self.assertIn(message, messages)
+
+    def test_jsonld_checks_detected(self) -> None:
+        def bad_context(root):
+            index = root / "index.html"
+            text = index.read_text(encoding="utf-8")
+            text = text.replace('"@context": "https://schema.org"', '"@context": "https://example.com"', 1)
+            index.write_text(text, encoding="utf-8")
+
+        def broken_json(root):
+            index = root / "index.html"
+            text = index.read_text(encoding="utf-8")
+            text = text.replace('<script type="application/ld+json">', '<script type="application/ld+json">{', 1)
+            index.write_text(text, encoding="utf-8")
+
+        def drop_block(root):
+            index = root / "index.html"
+            text = index.read_text(encoding="utf-8")
+            start = text.index('<script type="application/ld+json">')
+            end = text.index("</script>", start) + len("</script>")
+            index.write_text(text[:start] + text[end:], encoding="utf-8")
+
+        def wrong_price(root):
+            index = root / "index.html"
+            text = index.read_text(encoding="utf-8")
+            text = text.replace('"price": "9"', '"price": "12"', 1)
+            index.write_text(text, encoding="utf-8")
+
+        cases = (
+            (bad_context, "@context must be https://schema.org"),
+            (broken_json, "not valid JSON"),
+            (drop_block, "needs one JSON-LD block"),
+            (wrong_price, "offers must list the three pack prices"),
+        )
+        for mutate, message in cases:
+            with self.subTest(message=message):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn("JSONLD", codes)
                 self.assertIn(message, messages)
 
     def test_share_image_size_detected(self) -> None:

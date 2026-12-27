@@ -1018,6 +1018,57 @@ html[data-contrast="high"] .play-here-btn { box-shadow: none !important; }
   order.html load payment-config.js. Steps: PAYMENT_STEPS.md.
   Never put paid files in public/.
 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://beli7393.github.io/resonance-play/#website",
+      "url": "https://beli7393.github.io/resonance-play/",
+      "name": "Resonance"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://beli7393.github.io/resonance-play/#webpage",
+      "url": "https://beli7393.github.io/resonance-play/",
+      "name": "Resonance: a cooperative sci-fi deck-builder, print-and-play",
+      "description": "Resonance is a cooperative sci-fi deck-builder for 1–4 players, sold as print-ready PDFs. Play the free 60-second browser demo, solo or 2 players, try the PDF demo, or buy a pack from $9.",
+      "inLanguage": "en",
+      "isPartOf": {"@id": "https://beli7393.github.io/resonance-play/#website"},
+      "about": {"@id": "https://beli7393.github.io/resonance-play/#game"},
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://beli7393.github.io/resonance-play/resonance-share-home-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "Game",
+      "@id": "https://beli7393.github.io/resonance-play/#game",
+      "name": "Resonance",
+      "description": "A cooperative sci-fi deck-builder for 1 to 4 players, sold as print-and-play PDFs. Try the free 60-second browser demo, solo or 2 players on one device.",
+      "genre": ["Deck-building", "Cooperative", "Science fiction", "Print-and-play"],
+      "gamePlatform": ["Tabletop", "Web browser"],
+      "playMode": ["SinglePlayer", "CoOp"],
+      "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4},
+      "url": "https://beli7393.github.io/resonance-play/",
+      "image": "https://beli7393.github.io/resonance-play/resonance-share-home-1200x630.jpg",
+      "author": {"@type": "Person", "name": "Dave"},
+      "sameAs": [
+        "https://mizeandmagic.itch.io/resonance-free-demo",
+        "https://mizeandmagic.itch.io/resonance-free-demo/devlog"
+      ],
+      "offers": [
+        {"@type": "Offer", "name": "CREW pack: print-and-play PDFs", "price": "9", "priceCurrency": "USD", "url": "https://beli7393.github.io/resonance-play/order.html"},
+        {"@type": "Offer", "name": "ARCHITECT pack: print-and-play PDFs and design tools", "price": "15", "priceCurrency": "USD", "url": "https://beli7393.github.io/resonance-play/order.html"},
+        {"@type": "Offer", "name": "BROADCAST pack: print-and-play PDFs, expansions and group licence", "price": "25", "priceCurrency": "USD", "url": "https://beli7393.github.io/resonance-play/order.html"}
+      ]
+    }
+  ]
+}
+</script>
 <script src="a11y.js"></script>
 <script src="analytics.js" defer></script>
 </head>
