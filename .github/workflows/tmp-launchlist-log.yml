@@ -1,0 +1,37 @@
+name: tmp-launchlist-log
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-launchlist-log.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798363337.800b194153b33535/wvAlxf5BpFIG/payload2.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "5133ac23c1d2ef175867bec91d9776219957470230b8b19090a4ec2497e86ebe  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp HOSTING.md "$GITHUB_WORKSPACE/"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md
+          git rm -q .github/workflows/tmp-launchlist-log.yml
+          git commit -m "Add launch list deploy log to HOSTING.md"
+          git push origin HEAD:main
