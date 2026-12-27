@@ -238,6 +238,13 @@
 .learn-sampler:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--violet); }
 .learn-sampler:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .learn-sampler svg { width: 18px; height: 18px; flex: none; }
+.learn-freeprint { margin-top: 18px; padding: 16px 18px 17px; border-radius: 16px; border: 2px solid var(--ink); background: #FFFDF7; box-shadow: 4px 4px 0 var(--gold); }
+.learn-freeprint .kicker { margin: 0 0 6px; }
+.learn-freeprint p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #3A4658; }
+.learn-freeprint strong { color: var(--ink); }
+.learn-freeprint-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.learn-freeprint-actions .btn { min-height: 46px; }
+.learn-freeprint .learn-freeprint-note { margin: 10px 0 0; font-size: 13px; line-height: 1.45; }
 .learn-shop { margin-top: 18px; padding: 16px 18px 17px; border-radius: 16px; border: 2px solid var(--ink); background: #FFFDF7; box-shadow: 4px 4px 0 var(--violet); }
 .learn-shop p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #3A4658; }
 .learn-shop strong { color: var(--ink); }
@@ -315,6 +322,12 @@
   .learn-sampler-wrap { margin-top: 10px; }
   .learn-sampler { display: flex; width: 100%; justify-content: center; min-height: 48px; padding: 10px 12px; font-size: 13.5px; gap: 8px; border-radius: 12px; box-shadow: 3px 3px 0 var(--violet); }
   .learn-sampler svg { width: 17px; height: 17px; }
+  .learn-freeprint { margin-top: 14px; padding: 13px 14px 14px; border-radius: 14px; }
+  .learn-freeprint p { font-size: 13px; line-height: 1.45; margin-bottom: 10px; }
+  .learn-freeprint-actions { gap: 8px; }
+  .learn-freeprint-actions .btn { flex: 1 1 calc(50% - 4px); min-width: 0; min-height: 46px; padding: 10px 8px; font-size: 12.5px; justify-content: center; }
+  .learn-freeprint-actions .btn:last-child { flex-basis: 100%; }
+  .learn-freeprint .learn-freeprint-note { margin-top: 10px; font-size: 12.5px; }
   .learn-shop { margin-top: 14px; padding: 13px 14px 14px; border-radius: 14px; }
   .learn-shop p { font-size: 13px; line-height: 1.45; margin-bottom: 10px; }
   .learn-shop-actions { gap: 8px; }
@@ -515,7 +528,7 @@
       </a>
       <a class="btn btn-outline btn-sm" href="quick-start.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
-        Quick-start PDF
+        Quick-start PDF (full game)
       </a>
       <a class="btn btn-outline btn-sm" href="index.html#tiers">See packs from $9</a>
     </div>
@@ -524,6 +537,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
         Free 3-card sampler: 1 page PDF ›
       </a>
+    </div>
+    <div class="learn-freeprint" id="free-print">
+      <p class="kicker">Free print-and-play demo</p>
+      <p><strong>Try the first printed game at your table.</strong> Print <strong>First Signal</strong>, 5 pages on A4 (6 on US Letter): one page of rules, 27 cards with crop marks and one tile sheet. 1 to 4 players, 10 to 15 minutes. Then play along with the free <strong>First 10 Minutes</strong> teach-along sheet.</p>
+      <div class="learn-freeprint-actions">
+        <a class="btn btn-primary btn-sm" href="Resonance_First_Signal_Starter_Pack.pdf" download>First Signal: A4 PDF (5 pages)</a>
+        <a class="btn btn-outline btn-sm" href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>First Signal: US Letter PDF</a>
+        <a class="btn btn-outline btn-sm" href="first-10-minutes.pdf" download>First 10 Minutes teach-along: A4 PDF</a>
+        <a class="btn btn-outline btn-sm" href="first-10-minutes-letter.pdf" download>First 10 Minutes teach-along: US Letter PDF</a>
+        <a class="btn btn-outline btn-sm" href="resonance-free-starter-pack.zip" download>Free starter pack: 15 PDFs in one ZIP (1.64 MB)</a>
+      </div>
+      <p class="learn-freeprint-note"><strong>First Signal solo:</strong> play the two crews one after the other, goal 58, the wave hits at 7. The full game solo uses one crew, goal 70, and a Dissonance limit of 9.</p>
     </div>
     <div class="learn-shop" id="shop-print">
       <p><strong>For game shops and counter displays.</strong> Print the free one-page taster or the shop flyer and leave it out. Both have a QR code that opens the live Resonance page. No account needed. New: a free how-to-play sheet and a 30-second video show one turn with the free demo cards.</p>
