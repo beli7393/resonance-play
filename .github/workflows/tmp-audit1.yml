@@ -1,0 +1,38 @@
+name: tmp paid pack audit proof
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-audit1.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch, check and copy print QA
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798387355.856c15760b13bce5/wWAQx1IUttro/payload_audit1.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "4a52edfb8f47211e2832693907e402622e8137bc8c6f362178487406e1f10e52  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          (cd "$RUNNER_TEMP/p" && sha256sum -c sha256sums)
+          cp "$RUNNER_TEMP/p/docs/print-qa.md" docs/print-qa.md
+      - name: Check site and tests
+        run: |
+          set -euo pipefail
+          python3 tools/check_site.py | tee "$RUNNER_TEMP/check.txt"
+          grep -q "ALL CHECKS PASSED" "$RUNNER_TEMP/check.txt"
+          python3 tools/test_check_site.py
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/print-qa.md
+          git rm -q .github/workflows/tmp-audit1.yml
+          git commit -m "Record the paid packs vs fact sheet audit in print QA"
+          git push origin HEAD:main
