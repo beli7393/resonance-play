@@ -1,0 +1,41 @@
+name: tmp-starter-pack
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-starter-pack.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798362707.5d6b5547ad22723a/wnAZxR5QQaOA/payload1.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "5fc473be08bdafca43abf06c04bd5faf646268faf990494a23f9c819035b9a11  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp HOSTING.md index.html resonance-free-starter-pack.zip "$GITHUB_WORKSPACE/"
+          cp tools/check_site.py "$GITHUB_WORKSPACE/tools/"
+          cp docs/launch/press-kit.md docs/launch/itch-page.md "$GITHUB_WORKSPACE/docs/launch/"
+          mkdir -p "$GITHUB_WORKSPACE/docs/launch/starter-pack-2026-12-27"
+          cp docs/launch/starter-pack-2026-12-27/START-HERE.txt "$GITHUB_WORKSPACE/docs/launch/starter-pack-2026-12-27/"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md index.html resonance-free-starter-pack.zip tools/check_site.py docs/launch/press-kit.md docs/launch/itch-page.md docs/launch/starter-pack-2026-12-27/START-HERE.txt
+          git rm -q .github/workflows/tmp-starter-pack.yml
+          git commit -m "Add free starter pack ZIP and link it on the home page"
+          git push origin HEAD:main
