@@ -160,8 +160,10 @@
 .order-final p { margin: 0 0 18px; max-width: 700px; font-size: 16px; line-height: 1.55; color: #D3DCEA; }
 .order-final p strong { color: var(--gold); }
 .order-final .btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
-.order-final .final-contact { margin: 14px 0 0; font-size: 14px; color: #B8C4DA; }
-.order-final .final-contact a { color: var(--gold); font-weight: 700; }
+.order-final .final-free { margin: 16px 0 0; padding-top: 14px; max-width: 700px; border-top: 1px solid rgba(255, 255, 255, .18); }
+.order-final .final-free p { margin: 0 0 5px; max-width: none; font-size: 14px; line-height: 1.55; color: #B8C4DA; }
+.order-final .final-free .final-free-title { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: #fff; }
+.order-final .final-free a { color: var(--gold); font-weight: 700; }
 
 /* Order form: clean fallback when no payment link is set. */
 .order-form-section { background: var(--paper); border-bottom: 1px solid var(--line); padding: 74px 0 78px; }
@@ -261,7 +263,9 @@
   .order-final h2 { font-size: 25px; }
   .order-final .btnrow { flex-direction: column; align-items: stretch; }
   .order-final .btnrow .btn { width: 100%; }
-  .order-final .final-contact { font-size: 13px; }
+  .order-final .final-free { max-width: none; }
+  .order-final .final-free p { font-size: 13px; }
+  .order-final .final-free .final-free-title { font-size: 14px; }
 }
 /* ---------- 25 December 2026 pass: pack cards, picked pack line, final art ---------- */
 .order-hero h1::after { content: ""; display: block; width: 168px; height: 18px; margin-top: 13px; background: var(--signal-wave) left center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(99, 230, 210, .22)); }
@@ -917,7 +921,12 @@ Anything optional: [for example country]</div>
         </a>
         <a class="btn btn-ghost" href="shops.html#prices">Shop wholesale page</a>
       </div>
-      <p class="final-contact">Free first? <a href="resonance-campaign-book-two-preview.pdf" download>Campaign Book Two 2-page preview PDF</a> · <a href="resonance-starter-pack.pdf" download>Free Starter Pack</a> · <a href="preview.html">Look inside the PDFs</a>.</p>
+      <div class="final-free" id="free-first">
+        <p class="final-free-title">Not ready to order? Play free first.</p>
+        <p class="final-free-row"><a href="play.html">Play the 60-second demo</a> · <a href="Resonance_First_Signal_Starter_Pack.pdf" download>First Signal print demo: A4 PDF (5 pages)</a> · <a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a> · <a href="first-10-minutes.pdf" download>First 10 Minutes teach-along: A4 PDF</a> · <a href="first-10-minutes-letter.pdf" download>US Letter PDF</a></p>
+        <p class="final-free-row"><a href="resonance-free-starter-pack.zip" download>Free starter pack: 15 PDFs in one ZIP (1.64 MB)</a> · <a href="resonance-starter-pack.pdf" download>First Light: 6 more cards and a 5-minute solo mission, A4 PDF</a> · <a href="resonance-starter-pack-letter.pdf" download>US Letter PDF</a></p>
+        <p class="final-free-row"><a href="resonance-campaign-book-two-preview.pdf" download>Campaign Book Two 2-page preview PDF</a> · <a href="preview.html">Look inside the PDFs</a></p>
+      </div>
     </div>
   </div>
 </section>
