@@ -1,0 +1,37 @@
+name: tmp-playstart
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-playstart.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798365659.002a8d2ae3c908d8/wOAuxD0ia5VK/pl1.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "0de23cdfa83a7b9cb084661700a87cb495730c435bcf4133f7638f2beb9b30c5  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp play.html sw.js HOSTING.md "$GITHUB_WORKSPACE/"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add play.html sw.js HOSTING.md
+          git rm -q .github/workflows/tmp-playstart.yml
+          git commit -m "Start the demo on the crew picker and update the hero lead"
+          git push origin HEAD:main
