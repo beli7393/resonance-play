@@ -1,0 +1,38 @@
+name: tmp-pickpolish-log
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-pp2.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798406875.005e6e4cb348d151/wnAgxEN1IAG0/pp2.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "e8dee2e5d73a2ac30157a2a9fdb9ea23ae7e04024a04df292f8e74831b1e635d  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp HOSTING.md "$GITHUB_WORKSPACE/"
+          cp docs/launch/itch-store-2026-12-27.md "$GITHUB_WORKSPACE/docs/launch/"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md docs/launch/itch-store-2026-12-27.md
+          git rm -q .github/workflows/tmp-pp2.yml
+          git commit -m "Log the picker polish deploy and keep cloud-storage domains out of the docs"
+          git push origin HEAD:main
