@@ -224,3 +224,37 @@ Measured after the fix (local `public/`, headless Chromium, guided solo win, 27 
 Itch demo ZIP v46: `resonance-demo-v46.zip` (958,213 B, SHA-256 `e70ad91649b65e6fd88f62e232643b4e6c2e3f5548af91a543a8225f1caea34a`), 41 files, same names and order as v45; `index.html` 327,883 B (equals live `play.html`), `sw.js` 3,127 B (cache `resonance-offline-v45`, `index.html` x4, `play.html` x0), manifest unchanged; only `index.html` and `sw.js` differ from v45. Extracted ZIP in an iframe at 640 x 360: same framed result as above; `index.html` at 390 x 844: same phone result. `SHA256SUMS` in the folder now lists v46.
 
 - Not tested: the upload inside itch.io itself (Dave: upload v46 as the HTML5 file, tick "This file will be played in the browser", delete the old upload); real phones, Safari or iOS.
+
+## 16. Demo title screen, first screen on the free demo, cache v46, and itch demo ZIP v47 (27 December 2026)
+
+What changed: the first screen of `play.html` is now a title screen for the free demo. The old hero (eyebrow, `TWO FAMILIES. ONE WATCH.`, lead paragraph, 4 fact chips, the `Start the demo` button, the `See the bundles from $9` button, the card fan, 3 bundle chips, meta links and hero note) is replaced by:
+
+1. One pill: `Free browser demo`.
+2. One large `RESONANCE` title in Unbounded 900, sized to fill the width on a phone (42.9 px at 390 x 844, 70.4 px at 640 wide, 112 px on desktop) in white with the blue, purple and magenta stacked shadow.
+3. One line: `A 1-4 player co-op deck-builder` in gold.
+4. One button: `Play free demo` with the play triangle and the line `7 guided turns · about 60 seconds`. It is the only link or button in the hero.
+
+The hero keeps the starfield overlay, the orbit rings and the `art/panel-vesper-exterior.svg` banner. No new image, font, script or other dependency was added. `public/play.html` went from 327,883 B to 321,290 B (SHA-256 `1bb14268908519ca28d6d757ef819df55b93da557cb351029760afe283b62517`) because the old hero markup and its styles are gone. The `@media (max-width: 380px)` rule that set the title to 30 px is gone too, so the title fills the width at 320 to 380 px.
+
+Play behavior:
+
+- The `Play free demo` link keeps `href="#game"` as the no-script fallback. The page script takes the click, adds `html.demo-started` (hides `.play-hero`) and runs the new `startDemo()`, which lands on the crew and player pickers with the Attune cards in view (`revealPickerTop()`; in a frame also `tidyFramedTop()`).
+- The older click handler for `a[href="#game"]` (used by other in-page links) now returns at once for `#play-start-btn`. Before this, it scrolled and moved focus before the title screen hid, and the browser smooth scroll ended at the top of the page.
+- In a frame (home page `#play-here` box and itch.io embed) `.play-hero` is no longer hidden on load: the framed demo opens on the title screen at scroll 0 in a compact layout (no header or display bar; hero 640 x 360, title 72.96 px at 640 wide). `landFramedStart()` is removed; Play does the landing.
+- `play.html#game` still skips the title screen and opens on the pickers.
+- `public/sw.js` cache name `resonance-offline-v45` to `resonance-offline-v46` (3,123 B, SHA-256 `5cf4dd741b6c64549a83011c76dd30d2756db8553a7ac33a8369ae808ede60f8`); CORE list unchanged.
+
+Checks (local `public/`, headless Chromium 161, touch at 390 x 844, 27 December 2026):
+
+- Phone 390 x 844: header 0 to 65, display bar 65 to 134, hero 134 to 844. Pill 388 to 418, title 432 to 471 (Unbounded 900 42.9 px, 334 px wide in a 334 px content box), tagline 485 to 505, button 527 to 590 (334 x 63). 1 control in the hero. No sideways scroll. 0 console errors. Screenshots `live/qa/demo-title-390x844-2026-12-27.png`, `live/qa/demo-title-zip47-390x844-2026-12-27.png` (viewed).
+- Title stays on one line with no sideways scroll at 320 x 700 (36 px, 279 px wide in 296 px), 360 x 800 (39.6 px, 306 px wide), 375 x 667 (41.25 px, 320 px wide), 430 x 932 (47.3 px, 364 px wide), 640 x 900 (70.4 px, 545 px wide) and 1024 x 768 / 1280 x 720 (112 px, 865 px wide).
+- After Play at 390 x 844: scroll 838, Choose family 12 to 95, Choose players 95 to 201, Attune Signal and Attune Harmony 680 to 811 (in view). Tap Attune Signal: feedback `Attuned to Signal`, phase `Play your hand`, Play hand button visible. 0 console errors. Screenshot `live/qa/demo-started-390x844-2026-12-27.png` (viewed).
+- Framed 640 x 360 (iframe wrap of play.html, like the itch embed): hero 0 to 360, title 116 to 182 (72.96 px), tagline 192 to 214, button 228 to 282 (262 x 54), 1 control, scroll 0, no sideways scroll. After Play: scroll 328, turn steps at the top edge, Attune Signal and Attune Harmony 222 to 330. Screenshots `live/qa/demo-title-frame-640x360-2026-12-27.png`, `live/qa/demo-started-frame-640x360-2026-12-27.png`, `live/qa/demo-title-zip47-frame-640x360-2026-12-27.png`, `live/qa/demo-started-zip47-frame-640x360-2026-12-27.png` (viewed).
+- Home page frame (`#play-here`): desktop 1098 x 702 and phone 340 x 591 both open on the title screen (desktop title 278 to 357, tagline 367 to 393, button 407 to 461; phone title 249 to 284, tagline 294 to 310, button 324 to 379). Play lands on the game (desktop frame scroll 98, grid 562 to 667; phone frame scroll 402, grid 410 to 555). 0 console errors. Screenshot `live/qa/demo-title-home-frame-2026-12-27.png` (viewed).
+- Desktop 1280 x 720: header 0 to 73, display bar 73 to 118, hero 118 to 720; title 322 to 422, tagline 442 to 474, button 502 to 570 (291 x 68). After Play: scroll 721, pickers 40 to 172, grid 605 to 710. Screenshot `live/qa/demo-title-1280x720-2026-12-27.png` (viewed).
+- `play.html#game` at 390 x 844 opens on the pickers (scroll 838, picker 12 to 95, grid 680 to 811).
+- `tools/check_site.py` 2,021 checks, 0 errors; `tools/test_check_site.py` 43 tests OK (run on the live tree with the new `play.html` and `sw.js`).
+
+Itch demo ZIP v47: `resonance-demo-v47.zip` (957,137 B, SHA-256 `aaad7d4561a73b2bf3649922cfef4f93a406c65754428bfda17bd028106e31e6`), 41 files, same names and order as v46; `index.html` 321,290 B (equals `public/play.html`), `sw.js` 3,127 B (SHA-256 `3adf80c9efae7858acc65b659498687364b07d2dec92adf90f6c069e6265e235`, cache `resonance-offline-v46`, `index.html` x4, `play.html` x0), manifest unchanged; only `index.html` and `sw.js` differ from v46. Checks on the extracted ZIP: `index.html` at 390 x 844 shows the title screen (title 432 to 471, tagline 485 to 505, button 527 to 590), Play lands at picker 12 to 95 and grid 680 to 811, Attune works, service worker cache `resonance-offline-v46`; the 640 x 360 wrap opens on the title screen (title 116 to 182, tagline 192 to 214, button 228 to 282) and Play lands with Attune Signal and Attune Harmony 222 to 330; 0 console errors. `SHA256SUMS` in the folder now lists v47.
+
+- Not tested: the upload inside itch.io itself (Dave: upload v47 as the HTML5 file, tick "This file will be played in the browser", delete the old upload); real phones, Safari or iOS. The live itch page still plays v46 (upload 22027527) until then.
