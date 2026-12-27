@@ -486,7 +486,8 @@
 .next-step h3 { margin: 0 0 7px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 22px; line-height: 1.12; letter-spacing: -.025em; color: var(--ink); }
 .next-step p { margin: 0 0 7px; font-size: 14px; line-height: 1.5; color: #3E4A60; }
 .next-step .next-step-played { margin-bottom: 4px; }
-.next-step .next-step-get { margin-bottom: 0; color: var(--ink); font-weight: 700; }
+.next-step .next-step-print-free { margin-bottom: 4px; color: var(--ink); font-weight: 700; }
+.next-step .next-step-get { margin-bottom: 0; }
 .next-step-action { display: flex; flex-direction: column; align-items: stretch; gap: 9px; min-width: 0; }
 .next-step-link { width: 100%; min-height: 48px; padding: 12px 16px; font-size: 15px; line-height: 1.25; text-align: center; justify-content: center; }
 .next-step .next-step-free { margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--teal-d); }
@@ -1486,6 +1487,7 @@ html[data-contrast="high"] .end-box p,
 html[data-contrast="high"] .end-box label,
 html[data-contrast="high"] .end-fine { color: #1F2430 !important; }
 html[data-contrast="high"] .next-step h3,
+html[data-contrast="high"] .next-step .next-step-print-free,
 html[data-contrast="high"] .next-step .next-step-get { color: #000 !important; }
 html[data-contrast="high"] .end-box h3 { color: #000 !important; }
 html[data-contrast="high"] .end-form input,
@@ -2480,17 +2482,19 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         </div>
 
         <details class="result-more result-more--next" id="more-next-step" open>
-          <summary class="result-more-summary"><span class="result-more-kicker">Next step</span> Order full game</summary>
+          <summary class="result-more-summary"><span class="result-more-kicker">Next step</span> Print free or order</summary>
         <section class="next-step" id="next-step" aria-labelledby="next-step-title">
           <div class="next-step-copy">
             <p class="kicker">Next step</p>
-            <h3 id="next-step-title">The full game is print-and-play.</h3>
+            <h3 id="next-step-title">Print the free demo, or get the full game.</h3>
             <p class="next-step-played" id="next-step-played">You played 7 guided rounds of the solo demo: one crew, real cards, goal 70 Harmony.</p>
+            <p class="next-step-print-free">Free print game: First Signal, 5 pages, 1 to 4 players, 10 to 15 minutes. Rules, cards and tiles to cut.</p>
             <p class="next-step-get">The full game PDFs include the cards, crew boards, tiles, tokens and rulebook to print at home.</p>
           </div>
           <div class="next-step-action">
-            <a class="btn btn-primary next-step-link" id="next-step-order" href="https://beli7393.github.io/resonance-play/order.html">Order the print-and-play game</a>
-            <p class="next-step-free">The browser demo is free.</p>
+            <a class="btn btn-primary next-step-link" id="next-step-print" href="https://beli7393.github.io/resonance-play/Resonance_First_Signal_Starter_Pack.pdf" target="_blank" rel="noopener">Print the free First Signal game (5&nbsp;pages)</a>
+            <a class="btn btn-outline next-step-link" id="next-step-order" href="https://beli7393.github.io/resonance-play/order.html">Order the print-and-play game</a>
+            <p class="next-step-free">The browser demo and First Signal are both free.</p>
           </div>
         </section>
         </details>
@@ -2564,7 +2568,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             </ul>
             <p>ARCHITECT and BROADCAST now include Campaign Book Two: 12 pages with 3 story chapters and 3 solo missions.</p>
             <a class="btn btn-outline" id="packs-link" href="index.html#tiers">See the bundles from $9</a>
-            <p class="end-more"><a href="preview.html">Look inside the PDFs</a><span class="end-more-sep" aria-hidden="true"> · </span><a href="learn.html">Learn to play in 60 seconds</a><span class="end-more-sep" aria-hidden="true"> · </span><span class="end-more-label">Free print demo:</span> <a href="Resonance_First_Signal_Starter_Pack.pdf" download>A4 PDF</a><span class="end-more-sep" aria-hidden="true"> · </span><a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a><span class="end-more-sep" aria-hidden="true"> · </span><a href="resonance-free-starter-pack.zip" download>Starter pack ZIP (13 PDFs)</a></p>
+            <p class="end-more"><a href="preview.html">Look inside the PDFs</a><span class="end-more-sep" aria-hidden="true"> · </span><a href="learn.html">Learn to play in 60 seconds</a><span class="end-more-sep" aria-hidden="true"> · </span><span class="end-more-label">Free print demo:</span> <a href="Resonance_First_Signal_Starter_Pack.pdf" download>A4 PDF</a><span class="end-more-sep" aria-hidden="true"> · </span><a href="Resonance_First_Signal_Starter_Pack_Letter.pdf" download>US Letter PDF</a><span class="end-more-sep" aria-hidden="true"> · </span><a href="resonance-free-starter-pack.zip" download>Starter pack ZIP (15 PDFs)</a></p>
           </div>
         </div>
         </details>
@@ -2574,7 +2578,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
             <button class="btn btn-primary btn-sm" id="other-family-btn" type="button">Play<span class="ofam-as"> as</span> <span class="ofam-name">ARCHITECT</span><span class="ofam-crew"> (Astronomer)</span></button>
             <button class="btn btn-outline btn-sm" id="replay-btn" type="button">Play<span class="rep-demo"> the demo</span> again</button>
           </div>
-          <p><a href="quick-start.pdf" download>Free quick-start sheet (1 page PDF)</a> · <a href="index.html">Back to the main page</a></p>
+          <p><a href="quick-start.pdf" download>Free quick-start sheet for the full game (1 page PDF)</a> · <a href="index.html">Back to the main page</a></p>
         </div>
 
         <details class="result-more result-more--invite" id="more-invite" open>
@@ -2687,7 +2691,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           Open the US Letter starter pack
         </a>
         <a class="btn quick5-pack" href="resonance-free-starter-pack.zip" download>
-          Get the free starter pack ZIP (13 PDFs)
+          Get the free starter pack ZIP (15 PDFs)
         </a>
         <a class="btn quick5-pack" href="index.html#tiers">
           Compare all bundles from $9

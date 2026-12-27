@@ -141,12 +141,14 @@ DAILY_HTML = (
 NEXT_HTML = (
     '<section class="next-step" id="next-step" aria-labelledby="next-step-title">'
     '<div class="next-step-copy"><p class="kicker">Next step</p>'
-    '<h3 id="next-step-title">The full game is print-and-play.</h3>'
+    '<h3 id="next-step-title">Print the free demo, or get the full game.</h3>'
     '<p class="next-step-played">You played 7 guided rounds of the solo demo: one crew, real cards, goal 70 Harmony.</p>'
+    '<p class="next-step-print-free">Free print game: First Signal, 5 pages, 1 to 4 players, 10 to 15 minutes. Rules, cards and tiles to cut.</p>'
     '<p class="next-step-get">The full game PDFs include the cards, crew boards, tiles, tokens and rulebook to print at home.</p></div>'
     '<div class="next-step-action">'
-    '<a class="btn btn-primary next-step-link" id="next-step-order" href="https://beli7393.github.io/resonance-play/order.html">Order the print-and-play game</a>'
-    '<p class="next-step-free">The browser demo is free.</p></div></section>'
+    '<a class="btn btn-primary next-step-link" id="next-step-print" href="https://beli7393.github.io/resonance-play/Resonance_First_Signal_Starter_Pack.pdf" target="_blank" rel="noopener">Print the free First Signal game (5&nbsp;pages)</a>'
+    '<a class="btn btn-outline next-step-link" id="next-step-order" href="https://beli7393.github.io/resonance-play/order.html">Order the print-and-play game</a>'
+    '<p class="next-step-free">The browser demo and First Signal are both free.</p></div></section>'
 )
 ANALYTICS_JS_FIXTURE = (
     'var GA_MEASUREMENT_ID = "";\n'
@@ -629,21 +631,36 @@ class CheckSiteTests(unittest.TestCase):
         self.assertIn("NEXT", codes)
         self.assertIn("next-step result panel", messages)
 
-    def test_next_step_price_and_second_link_detected(self) -> None:
+    def test_next_step_price_and_third_link_detected(self) -> None:
         def mutate(root):
             path = root / "play.html"
             text = path.read_text(encoding="utf-8")
             text = text.replace(
-                '<p class="next-step-free">The browser demo is free.</p>',
+                '<p class="next-step-free">The browser demo and First Signal are both free.</p>',
                 '<a href="https://beli7393.github.io/resonance-play/order.html">Buy</a>'
-                '<p class="next-step-free">The browser demo is free. Packs from $9.</p>',
+                '<p class="next-step-free">The browser demo and First Signal are both free. Packs from $9.</p>',
             )
             path.write_text(text, encoding="utf-8")
 
         codes, messages = self.fresh_check(mutate)
         self.assertIn("NEXT", codes)
-        self.assertIn("exactly one link", messages)
+        self.assertIn("exactly two links", messages)
         self.assertIn("must not show a price", messages)
+
+    def test_next_step_print_link_needs_new_tab(self) -> None:
+        def mutate(root):
+            path = root / "play.html"
+            text = path.read_text(encoding="utf-8")
+            text = text.replace(
+                'Resonance_First_Signal_Starter_Pack.pdf" target="_blank" rel="noopener"',
+                'Resonance_First_Signal_Starter_Pack.pdf" download',
+            )
+            path.write_text(text, encoding="utf-8")
+
+        codes, messages = self.fresh_check(mutate)
+        self.assertIn("NEXT", codes)
+        self.assertIn("must open in a new tab", messages)
+        self.assertIn("must not be a forced download", messages)
 
     def test_zip_members_detected(self) -> None:
         zip_path = self.root / ZIP_NAME
