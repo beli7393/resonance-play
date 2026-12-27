@@ -1,0 +1,38 @@
+name: tmp review outreach publish
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-review1.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch, check and copy file
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798382847.202d5daeb9c9cc62/wBAHxxu0vLI6/payload_review1.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "36da5aa53dddbd681d429aca5722942b630803cf986e6b6d597ab6b5e23f5f9d  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          (cd "$RUNNER_TEMP/p" && sha256sum -c sha256sums)
+          cp "$RUNNER_TEMP/p/review-copy-outreach-2026-12-27.md" docs/launch/review-copy-outreach-2026-12-27.md
+      - name: Check site and tests
+        run: |
+          set -euo pipefail
+          python3 tools/check_site.py | tee "$RUNNER_TEMP/check.txt"
+          grep -q "ALL CHECKS PASSED" "$RUNNER_TEMP/check.txt"
+          python3 tools/test_check_site.py
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/launch/review-copy-outreach-2026-12-27.md
+          git rm -q .github/workflows/tmp-review1.yml
+          git commit -m "Add review copy outreach list and short email draft"
+          git push origin HEAD:main
