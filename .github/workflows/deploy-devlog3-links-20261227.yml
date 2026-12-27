@@ -1,0 +1,41 @@
+name: Deploy devlog 3 links
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-devlog3-links-20261227.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          curl -fsSL -A "Mozilla/5.0" "https://tmpfiles.org/dl/1798361040.8543f768e21eb984/wbAfxwJHgf8j/dl3l-payload.tar.gz" -o /tmp/payload.tar.gz
+          test "$(sha256sum /tmp/payload.tar.gz | cut -d' ' -f1)" = "3eaa276d2242c1b6e0d204eb793aa9155a3c8a469d50f543ffae6c36a95724ae"
+          mkdir -p /tmp/payload
+          tar -xzf /tmp/payload.tar.gz -C /tmp/payload
+          cd /tmp/payload && sha256sum -c sha256sums
+      - name: Copy files
+        run: |
+          cp /tmp/payload/HOSTING.md HOSTING.md
+          cp /tmp/payload/index.html index.html
+          cp /tmp/payload/press/launch-kit.html press/launch-kit.html
+          cp /tmp/payload/docs/launch/devlog-3-2026-12-27.md docs/launch/devlog-3-2026-12-27.md
+          cp /tmp/payload/docs/launch/press-kit.md docs/launch/press-kit.md
+          cp /tmp/payload/docs/launch/itch-page.md docs/launch/itch-page.md
+      - name: Run site checks
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit and push
+        run: |
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md index.html press/launch-kit.html docs/launch/devlog-3-2026-12-27.md docs/launch/press-kit.md docs/launch/itch-page.md
+          git rm -q .github/workflows/deploy-devlog3-links-20261227.yml
+          git commit -m "Add devlog 3 link to press kit, itch sheet and site links"
+          git push origin HEAD:main
