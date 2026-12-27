@@ -1,0 +1,37 @@
+name: tmp-playcopy
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-playcopy.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798364677.2aec18268af34cf7/wJABxAWrqd7Y/payload1.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "51decd1c1edd58a5d367ea72c3b1758d53bfc55c0a86e3ddf0300449aaf8c3f0  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp play.html sw.js HOSTING.md "$GITHUB_WORKSPACE/"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add play.html sw.js HOSTING.md
+          git rm -q .github/workflows/tmp-playcopy.yml
+          git commit -m "Update demo page copy and link the starter pack ZIP"
+          git push origin HEAD:main
