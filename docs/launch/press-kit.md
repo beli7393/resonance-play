@@ -2,6 +2,8 @@
 
 Prepared 22 December 2026 for Dave to review. Draft only: nothing was posted or sent. The description under "What is Resonance?" is exactly 40 words. Devlog links updated 27 December 2026.
 
+Launch kit updated 27 December 2026 (Version 2.0). `press/resonance-launch-kit.zip` is 2,026,763 B, SHA-256 `0fe194a5182934041308834f83eeaede9aa6681da9f71afa7c20b5ef4d1f62ba`, 23 files (was 22, Version 1.0 of 20 December). New: phone screenshots from the live site at 720 x 1280 (home page top, free browser demo page top, demo result with the free print link open), the devlog 4 print-link card `images/devlog4-lead-1280x720.png`, a press release dated 27 December 2026 (PDF and TXT, also standalone in `press/`), README Version 2.0, updated description and six posts that name the itch.io page `https://mizeandmagic.itch.io/resonance-free-demo`, the free 15-PDF starter pack and the free print link. `press/launch-kit.html` shows Version 2.0, 13 files in the contents sheet, 23 files, built 27 December 2026.
+
 Devlogs on itch.io: https://mizeandmagic.itch.io/resonance-free-demo/devlog
 
 - Print first signal free: the starter pack, the teach-along and the print link (27 December 2026): https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919995/print-first-signal-free-the-starter-pack-the-teach-along-and-the-print-link
