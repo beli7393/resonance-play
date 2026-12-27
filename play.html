@@ -5149,6 +5149,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     announce(fam.label + " path loaded: " + fam.crew_name + ". " + fam.crew_ability_name + " ready." + (isDuo() ? " Hot seat with 2 players." : ""));
     var pick = $("pick-" + key);
     if (pick && opts && opts.focus) pick.focus({ preventScroll: true });
+    // Keep the pickers and the first Attune cards in view after the crew changes,
+    // because the new crew copy can push the cards below the fold.
+    revealPickerTop();
   }
 
   function selectMode(key, opts) {
@@ -5181,6 +5184,9 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     announce(isDuo()
       ? "Two-player hot seat on. Shared Harmony and Dissonance. Turn 1 of " + fam.turns.length + ": Player 1 starts. " + state.turn.tip
       : "Solo mode on. " + fam.label + " path loaded: " + fam.crew_name + ". Turn 1 of " + fam.turns.length + ". " + state.turn.tip);
+    // Keep the pickers and the first Attune cards in view after the player count
+    // changes, because the extra player label can push the cards below the fold.
+    revealPickerTop();
   }
 
   // Restart as a given family without a confirm prompt (used by the result and mission buttons).
