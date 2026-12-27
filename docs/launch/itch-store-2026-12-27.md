@@ -1,6 +1,6 @@
 # Resonance itch.io demo refresh, 27 December 2026
 
-**Update (27 December 2026, new upload ready: `resonance-demo-v40.zip`):** the site demo changed after the v36 upload. It now has the hero lead `solo or 2 players on one device`, the badge `Solo or 2 players · browser`, a `Start the demo` button that lands on the `Choose family` and `Choose players` pickers, a fold fix so the Attune cards show on 320 px phones and landscape phones, and cache `resonance-offline-v40`. The itch page still embeds upload `22014181` (cache v36). Upload `docs/launch/itch-store-2026-12-27/resonance-demo-v40.zip` to replace it: 41 files, 956,971 B, SHA-256 `948804421ab0c6545bcdf92e1981ddbc07208ede2c71882f5b3f0366b77838fa`. Download: `https://github.com/beli7393/resonance-play/raw/main/docs/launch/itch-store-2026-12-27/resonance-demo-v40.zip`. Details in section 6. The v36 sheet below stays for history.
+**Update (27 December 2026, v40 upload live; new upload ready: `resonance-demo-v41.zip`):** Dave uploaded `resonance-demo-v40.zip` to itch.io, set it to play in the browser, deleted the v36 ZIP and saved. Checked on 27 December 2026: the live page embeds upload `22018540` (`https://html-classic.itch.zone/html/22018540/index.html?v=1798366465`), the frame `sw.js` is 3,127 B with cache `resonance-offline-v40`, and the frame `index.html` has the hero lead, the badge `Solo or 2 players · browser` and `revealPickerTop`. One player step was still missing in the frame: on a short frame the page loaded at the game shell top, so the Attune cards sat below the fold (itch frame 640 x 360: cards 550 to 658 px; home page frame at 390 x 844: cards 812 to 957 px in a 589 px frame; home page frame at 1280 x 900: cards 660 to 765 px in a 700 px frame, bottom cut). The live site now has `landFramedStart()` in `play.html` and cache `resonance-offline-v41`. Upload `docs/launch/itch-store-2026-12-27/resonance-demo-v41.zip` to bring the itch frame to v41: 41 files, 957,168 B, SHA-256 `da056e986d356065f3a45c694800d85c1b587220e66ddbe3c3c8e869e10fee92`. Download: `https://github.com/beli7393/resonance-play/raw/main/docs/launch/itch-store-2026-12-27/resonance-demo-v41.zip`. Details in section 7. The v40 and v36 notes below stay for history.
 
 **Update (27 December 2026, upload live):** Dave uploaded `resonance-demo-v36.zip` to itch.io, set it to play in the browser, removed the old v22 upload and saved. Checked on 27 December 2026: the live page embeds upload `22014181` (`https://html-classic.itch.zone/html/22014181/index.html?v=1798359049`, HTTP 200, `index.html` 321,460 B, 6 `result-comic` hits, comic shop line present); embed `sw.js` is 3,127 B with cache `resonance-offline-v36`. The steps under "Dave must do" are done. Devlog 3 draft about these changes: `docs/launch/devlog-3-2026-12-27.md`.
 
@@ -107,3 +107,28 @@ Download: `https://github.com/beli7393/resonance-play/raw/main/docs/launch/itch-
 - Upload steps: upload `resonance-demo-v40.zip` from `docs/launch/itch-store-2026-12-27/` as an HTML5 file, tick "This file will be played in the browser", remove the v36 upload if itch lists both, save. Check the embedded demo shows the hero lead `solo or 2 players on one device` and, after `Start the demo`, the `Choose family` and `Choose players` pickers above `Round 1: Attune`.
 
 Full QA report: `live/qa/itch-v40-2026-12-27.md` (workspace, not deployed).
+
+## 7. v41 refresh (27 December 2026)
+
+| File | Files | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `docs/launch/itch-store-2026-12-27/resonance-demo-v41.zip` | 41 | 957,168 | `da056e986d356065f3a45c694800d85c1b587220e66ddbe3c3c8e869e10fee92` |
+| `docs/launch/itch-store-2026-12-27/SHA256SUMS` | 3 lines | 267 | `fa85604221e3b5ff51b6fb9fbac8144a7bbc8ac489adfa2735c4942eabde09f2` |
+
+Download: `https://github.com/beli7393/resonance-play/raw/main/docs/launch/itch-store-2026-12-27/resonance-demo-v41.zip`
+
+- Built like v40: same 41-file set, sorted names, timestamp 27 December 2026 00:00:00, file mode 0644. The builder first rebuilt the v36 ZIP byte for byte from the v36 entries, then built v41 from the live files.
+- `index.html` at the root is the live `play.html` byte for byte: 323,764 B, SHA-256 `fef14e43205198d8e4f7334d1cf21ea3a85d6db6050c171ef70ed3219e891a9e`.
+- Zip-only patch: `play.html` changed to `index.html` in `sw.js` (4 places, 3,123 B to 3,127 B, cache `resonance-offline-v41`) and in `manifest.webmanifest` (2 places, 922 B to 924 B). The other 38 files equal the live files.
+- New since v40: `landFramedStart()` runs once on load when the page sits in a frame (the home page `Play right here` box and the itch.io embed) and calls `revealPickerTop()`. The frame now opens on the pickers and the first Attune cards instead of the game shell top.
+- Checks (ZIP extracted in a subfolder, local server, headless Chromium):
+  - `zipfile.testzip()`: no errors. 41 files. Every entry compared byte for byte with the live files; only the two zip-patched entries differ from the repo file names, as above.
+  - Unframed desktop 1280 x 720 and phone 390 x 844 at 2x: service worker controller true, cache `resonance-offline-v41` with 36 entries including `index.html` and no `play.html`. Full guided solo CREW run on both ends in the win: `You held the line.`, Harmony 70 / 70, Dissonance at win 6 / 9, Rounds 7, Station cards bought 6. Offline reload serves the game from the cache. 0 external requests, 0 failed requests, 0 console errors, 0 page errors.
+  - Framed 640 x 360 (the itch.io embed size): lands at scroll 308 px; Attune cards 242 to 350 px in view (550 to 658 px at the shell top before), guide 180 to 232, Round 1 heading 132 to 151, card key 73 to 122, turn steps 20 to 64. One full turn works: `Play your hand`, `Buy, then end the round`, `Round 2: Attune`.
+  - Framed 1280 x 720: lands at scroll 86 px; pickers 12 to 144 px, Attune cards 577 to 682 px (before: 663 to 768 px, bottom 48 px below the 720 px frame). Framed 900 x 506: Attune cards 393 to 496 px in view.
+  - Home page frame (real `index.html`, `Load the demo here`): 1280 x 900 desktop, frame 1096 x 700: pickers 12 to 144 px, Attune cards 574 to 679 px (before: 660 to 765 px, bottom cut). Phone 390 x 844, frame 338 x 589: Attune cards 434 to 579 px (before: 812 to 957 px). Phone 360 x 640, frame 308 x 478: Attune cards 307 to 468 px (before: 862 to 1023 px). 0 errors, no sideways scroll.
+  - Unframed start landing unchanged at 390 x 844 (pickers 12 to 202 px, Attune cards 680 to 811 px), 360 x 800, 320 x 700, 844 x 390, 375 x 667, 768 x 1024 and 1280 x 900.
+- Not tested: the upload inside itch.io itself (needs Dave's account), real phones, Safari and iOS.
+- Upload steps: to bring the itch frame to the same start, upload `resonance-demo-v41.zip` from `docs/launch/itch-store-2026-12-27/` as an HTML5 file, tick "This file will be played in the browser", remove the v40 upload if itch lists both, save.
+
+QA report: `live/qa/framed-start-2026-12-27.md` (workspace, not deployed).

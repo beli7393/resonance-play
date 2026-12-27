@@ -4052,6 +4052,16 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     root.style.scrollBehavior = prev;
   }
 
+  // In a frame (the home page "Play right here" box, the itch.io embed) the
+  // hero is hidden and the page loads at the game shell top. On short frames the
+  // Attune cards fall below the fold there, so land the frame on the first pick.
+  function landFramedStart() {
+    if (!document.documentElement.classList.contains("is-framed")) return;
+    if (state.round !== 0 || state.phase !== "attune" || state.guideDismissed) return;
+    if (window.scrollY > 2) return;
+    revealPickerTop();
+  }
+
   function revealHandoffTop() {
     var panel = $("handoff-panel");
     if (!panel) return;
@@ -5419,6 +5429,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   resetDemo({ focus: false });
   startDaily();
   document.documentElement.setAttribute("data-demo-ready", "1");
+  if (document.documentElement.classList.contains("is-framed")) {
+    if (document.readyState === "complete") requestAnimationFrame(landFramedStart);
+    else window.addEventListener("load", function () { requestAnimationFrame(landFramedStart); });
+  }
   if (!daily && document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", startDaily);
   }
