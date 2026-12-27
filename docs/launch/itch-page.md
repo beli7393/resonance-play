@@ -1,5 +1,7 @@
 # Resonance: itch.io page sheet and asset pack
 
+*Update (27 December 2026, paid ZIPs rebuilt for home printing):* the 40 sheet PDFs (cards, tiles, crew boards, quick-reference cards) now carry 1.0 mm bleed past every cut line, and sheet headers and the rotated US Letter sheet label sit inside the 5.0 mm printable margin. New paid ZIP sizes and SHA-256 fingerprints are in the Core game uploads table below: CREW 3,145,632 B `977a82c78f1ec6083dec5bc56011225436f5845f23cbb0a31ea3116db480fbf7`, ARCHITECT 4,843,484 B `acdcc66f503cb5bda48ff61fd01ad89171d57dab4890a96f8f9b461fca6c4fba`, BROADCAST 7,780,612 B `44a004f8463346415074290060db910a78accbb7d2c06980d5bb111695c39f69`. File counts, sheet counts, pages and prices are unchanged.
+
 **Update (27 December 2026, reviewers page live):** the public reviewers page is live at https://beli7393.github.io/resonance-play/press/reviewers.html. It puts the fact sheet, the free browser demo, the free First Signal print file, the 15-PDF starter pack, the free BROADCAST review copy request line and 3 press images on one page. The Full description below lists it under "more links".
 
 **Update (27 December 2026, devlog 4 live and demo ZIP v46 ready; site at cache v45):** Dave posted the fourth itch.io devlog, "print first signal free: the starter pack, the teach-along and the print link": https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919995/print-first-signal-free-the-starter-pack-the-teach-along-and-the-print-link (title and body as written in `docs/launch/devlog-4-2026-12-27.md`; body text only, the lead image did not attach). Live: HTTP 200 checked 27 December 2026; the itch devlog index lists all 4 posts, this post first. Site now at cache `resonance-offline-v45`: `play.html` (327,883 B, SHA-256 `1e831f988564b5aff80bc0ec21a417c502a3268f15375420c3c4d74d74af6898`) shows the Next step fold in the first result screen on phones (it sits right under the score boxes, before Share your result) and, in a short frame such as the itch embed (640 x 360), opens the Next step fold and scrolls the panel with the gold print button into view. Dave: upload `resonance-demo-v46.zip` (958,213 B, SHA-256 `e70ad91649b65e6fd88f62e232643b4e6c2e3f5548af91a543a8225f1caea34a`) from `docs/launch/itch-store-2026-12-27/` as the HTML5 file, tick "This file will be played in the browser", and delete the old upload.
@@ -156,14 +158,14 @@ Keep the page free until Dave approves. On free demo uploads, tick the itch.io b
 | `resonance-starter-pack-letter.pdf` | 142,127 | $0 | Starter Pack: First Light, US Letter, live at repository root |
 | `resonance-free-sampler.pdf` | 182,210 | $0 | 3-card sampler, live at repository root |
 | `quick-start.pdf` | 102,837 | $0 | Quick-start sheet, live at repository root |
-| `Resonance_CREW_v1.0.zip` | 3,142,717 | $9 | 28 PDFs. Built file in `downloads/zips/` |
-| `Resonance_ARCHITECT_v1.0.zip` | 4,839,549 | $15 | 44 PDFs, 6 SVG, 1 PNG (51 files). Built file in `downloads/zips/` |
-| `Resonance_BROADCAST_v1.0.zip` | 7,774,345 | $25 | 72 PDFs, 6 SVG, 1 PNG (79 files). Built file in `downloads/zips/` |
+| `Resonance_CREW_v1.0.zip` | 3,145,632 | $9 | 28 PDFs. Built file in `downloads/zips/` |
+| `Resonance_ARCHITECT_v1.0.zip` | 4,843,484 | $15 | 44 PDFs, 6 SVG, 1 PNG (51 files). Built file in `downloads/zips/` |
+| `Resonance_BROADCAST_v1.0.zip` | 7,780,612 | $25 | 72 PDFs, 6 SVG, 1 PNG (79 files). Built file in `downloads/zips/` |
 
 Built ZIP fingerprints (SHA-256):
-- `Resonance_CREW_v1.0.zip`: `f92be41c061e6b99160fad892ccade9fd7e08486ab96c26fbe4d6b755ef6652e`
-- `Resonance_ARCHITECT_v1.0.zip`: `c5112d0a479560eb216ffcf5475e0bad407df81e15c8a38687ee7541dce118ee`
-- `Resonance_BROADCAST_v1.0.zip`: `2dfc4abebde16349a1de83d072d93852d03c51dcc63235329630f360d5a92939`
+- `Resonance_CREW_v1.0.zip`: `977a82c78f1ec6083dec5bc56011225436f5845f23cbb0a31ea3116db480fbf7`
+- `Resonance_ARCHITECT_v1.0.zip`: `acdcc66f503cb5bda48ff61fd01ad89171d57dab4890a96f8f9b461fca6c4fba`
+- `Resonance_BROADCAST_v1.0.zip`: `44a004f8463346415074290060db910a78accbb7d2c06980d5bb111695c39f69`
 
 The 3 paid ZIPs are not in the git repository; they are in the build output folder `downloads/zips/`. The 7 free PDFs are in the repository root and already live on the site.
 

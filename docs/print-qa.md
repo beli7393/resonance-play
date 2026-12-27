@@ -34,9 +34,10 @@ phone widths 360, 390 and 640 px.
 
 - The three paid ZIPs were opened and counted against the reviewer fact sheet
   and the matching site pages (`index.html`, `review.html`, `preview.html`,
-  `learn.html`). Every claim holds, so no claim and no paid file changed. The
-  ZIP sizes and SHA-256 fingerprints in the 23 December section above are
-  unchanged.
+  `learn.html`). Every claim held. At this audit no claim and no paid file
+  changed; the ZIP sizes and SHA-256 fingerprints in the 23 December section
+  above stood until the home-printer rebuild later on 27 December 2026 (see
+  the next update).
 - Files in the ZIPs: CREW 28 files (28 PDFs); ARCHITECT 51 files (44 PDFs,
   6 SVG, 1 PNG); BROADCAST 79 files (72 PDFs, 6 SVG, 1 PNG).
 - Sheets for one copy, with the Printing Guide on its own line:
@@ -77,6 +78,96 @@ phone widths 360, 390 and 640 px.
   `live/qa/paid-packs-vs-fact-sheet-2026-12-27.md`.
 - Print quality and licence terms were not part of this audit; see the
   23 December section above for print quality.
+
+## Update, 27 December 2026 (home-printer check: bleed, margins, small text, colour)
+
+- Scope: all 72 paid PDFs (410 pages) measured against home inkjet and laser
+  printer limits: page size A4 or US Letter; 5.0 mm printable margin from
+  every page edge; 1.0 mm bleed past every cut line on full-bleed art; no
+  text under 7.0 pt; opaque DeviceRGB colour only. Script:
+  `live/qa/audit_home_print.py`; full report with every file and page:
+  `live/qa/home-print-2026-12-27.md` (build repo). No page was printed on
+  paper.
+- PASS, page size: 410 of 410 pages. 194 A4 (210 x 297 mm), 58 US Letter
+  landscape (279.4 x 215.9 mm), 158 US Letter portrait (215.9 x 279.4 mm).
+- PASS, colour: every fill and stroke is opaque DeviceRGB with components
+  0 to 1 (34,414 `rg` and 15,990 `RG` operators). No Separation, DeviceN,
+  ICC, Indexed, Pattern, Shading, ExtGState, transparency, overprint, group
+  transparency or raster image in any file.
+- FIXED, printable margin: 36 sheet PDFs had text inside 5.0 mm of a page
+  edge. Sheet top header lines sat 4.66 to 5.00 mm from the top edge, and
+  the rotated right-edge label `SHEET n OF m` sat 3.38 mm from the right
+  edge on `Resonance_Templates_Cards_Letter_*` (all 4 pages) and 3.76 mm on
+  `Resonance_DeepSky_Cards_Letter_*` (all 5 pages). The second-line offset
+  sign was reversed in `pack/build_templates.py` and
+  `pack/build_expansion.py`, so the label now moves inward; top header
+  baselines moved down 0.6 to 1.1 mm. After rebuild: 0 text spans under
+  5.0 mm in 72 files; smallest text margin 5.06 mm (Aurora Wake A4 cards
+  and Base token sheets). The rotated labels now sit 12.2 mm (Templates)
+  and 12.6 mm (Deep Sky) from the right edge.
+- FIXED, bleed: 40 sheet PDFs (cards, tiles, crew boards, quick-reference
+  cards), 804 trimmed pieces, 3,184 of 3,184 cut-line sides had art that
+  stopped exactly on the cut line (0.00 mm). The card paper background,
+  header band and rule; the tile shell fill; the quick-reference background,
+  band and rule; and the Aurora mission background and band now run 1.0 mm
+  past every cut line they fill (`BLEED = 1.0` in
+  `pack/build_base_game.py`, used by `pack/build_expansion.py`,
+  `pack/build_templates.py` and `pack/build_aurora.py`). After rebuild:
+  3,184 of 3,184 sides measure 1.00 mm. Gaps between pieces are 4.0 mm or
+  more (5.0 mm for quick reference), so pieces do not overlap.
+- Correction to the Method section and the 23 December update, which mention
+  card bleed: the 23 December files had 0.00 mm bleed on every trimmed sheet,
+  all 40 sheet PDFs and not only cards. The rebuilt files now have 1.0 mm
+  bleed on all four cut-line sides of cards, tiles, crew boards and
+  quick-reference cards.
+- REBUILT: 40 PDFs (16 Base in CREW, 8 Templates in ARCHITECT, 12 Deep Sky
+  and 4 Aurora Wake in BROADCAST). 32 PDFs (tokens, rulebooks, guides,
+  notes, campaign book) are unchanged. File counts, sheet counts, pages,
+  card faces, assets and prices are unchanged.
+- REBUILT: paid ZIP sizes and SHA-256 fingerprints. These replace the
+  23 December values in the updates above and in `docs/launch/itch-page.md`:
+  - `Resonance_CREW_v1.0.zip`: 3,145,632 bytes, `977a82c78f1ec6083dec5bc56011225436f5845f23cbb0a31ea3116db480fbf7`
+  - `Resonance_ARCHITECT_v1.0.zip`: 4,843,484 bytes, `acdcc66f503cb5bda48ff61fd01ad89171d57dab4890a96f8f9b461fca6c4fba`
+  - `Resonance_BROADCAST_v1.0.zip`: 7,780,612 bytes, `44a004f8463346415074290060db910a78accbb7d2c06980d5bb111695c39f69`
+- REPORTED, not fixed, text under 7.0 pt: all 72 paid PDFs carry spans
+  under 7.0 pt, smallest 3.5 pt (COST, CREW and NO COST prompts on template
+  card frames; LOW / MID / HIGH 3.7 pt; FLAVOUR 4.6 pt; other template
+  prompts 5.0 to 5.6 pt). Token labels are 4.4 to 4.8 pt; card sheet and
+  footer lines 4.6 to 6.8 pt; card band, code and footer labels 5.2 to
+  6.2 pt. Body text: card rules 7.4 pt; tile and crew board text 6.7 to
+  6.9 pt; template tile notes 6.2 to 6.8 pt; Aurora mission HOW TO PLAY
+  text 6.2 pt and closing note 5.3 pt; Campaign Book Two table notes and
+  short instructions 5.9 to 6.9 pt and log labels 4.5 to 5.4 pt;
+  `Base_Rulebook` page 5 sample card image 3.81 to 5.03 pt. Rulebook, guide
+  and notes body prose is 8.2 pt or more, with page headers and footers
+  6.0 to 6.6 pt. Sentence-like spans under 7.0 pt appear in 32 of 72 files.
+  Raising these sizes changes the page design, so the files and pages are
+  listed in the report and the sizes are not changed.
+- REPORTED, not fixed, token disc bleed: the 8 token PDFs (228 discs) are
+  cut on the printed outside ring. The fill and the 1 pt ring end on that
+  ring, so bleed outside it is 0.00 mm. Disc gaps are 1.0 to 2.0 mm, so a
+  1.0 mm halo would touch or overlap neighbouring discs and needs a new
+  token sheet layout.
+- REPORTED, not fixed, page-edge art: Deep Sky Rulebook Colour cover
+  (page 1, 210 x 138 mm navy field) and back band (page 12 A4 / 13 Letter,
+  210 x 46 mm), and Low-ink edge bars (pages 1 and 12 A4 / 13 Letter, 1.8 to
+  3.2 mm tall) run to the sheet edge. A home printer leaves a white border
+  and clips the excess; no text is inside 5.0 mm on these pages (smallest
+  page text margin 7.36 mm). The page background tint on every sheet is
+  also edge to edge by design.
+- REPORTED, not fixed, crop marks on A4 sheets: 3.70 mm (cards), 4.20 mm
+  (tiles and crew boards) and 4.70 mm (quick reference) from the page edge,
+  outside the 5.0 mm zone. Marks must sit outside the trim to guide the
+  cutter. US Letter sheets keep marks at 6.2 mm or more.
+- Checks after the rebuild: `tools/check_print_quality.py` PASS (72 PDFs,
+  3 tiers, 0 problems; cut-safe text 6.11 mm, art 6.30 mm, token text
+  6.13 mm); `tools/check_print_ready.py` PASS (0 problems);
+  `live/qa/audit_paid_packs.py` all claims match with the new ZIP sizes
+  and hashes; `tools/test_order_bundle.py` OK (3 tests);
+  `live/qa/audit_home_print.py` reports 0 failures on page size, colour,
+  bleed and text margin.
+- Not checked: nothing was printed on paper and no physical printer was
+  used. Colour was read from PDF operators, not ink coverage.
 
 ## Method
 
