@@ -200,6 +200,40 @@ phone widths 360, 390 and 640 px.
   order form and the buyer pages were not changed. Wholesale files have
   no hosted link; attach them or share a private link.
 
+## Update, 27 December 2026 (wholesale download links)
+
+- Where a wholesale order downloads: the public wholesale order form
+  (`resonance-wholesale-order-form.pdf`) and order page still send no
+  download link; they say the files come by email after payment. The
+  public wholesale reply template (`docs/launch/order-replies.md`, reply
+  5) carries no download link before payment; its delivery line now says
+  private download links for the tier ZIPs are emailed after payment.
+- Now hosted: each rebuilt tier ZIP also has a private wholesale-only
+  download link in the owner's OneDrive, in its own single-file folder
+  (`Resonance wholesale CREW download`, `Resonance wholesale ARCHITECT
+  download`, `Resonance wholesale BROADCAST download`), separate from
+  the buyer links. The same three tier ZIPs cover any wholesale order
+  of 10, 25, 50 or more copies in any mix. The three links and the
+  wholesale delivery lines are in `launch/07-fulfillment-email.md` and
+  `downloads/README.md` (workspace only); they are not printed in this
+  public document, in the public wholesale order form or in any public
+  reply template.
+- Fresh download check, 27 December 2026: each wholesale link was opened
+  in a clean headless browser session with no account or cookies. Each
+  page showed only its own tier file, and each download matched the
+  recorded size and SHA-256 byte for byte, passed `unzip -t` and is
+  byte-identical to its `downloads/zips/` copy:
+  - CREW: 3,145,632 B, `977a82c78f1ec6083dec5bc56011225436f5845f23cbb0a31ea3116db480fbf7`
+  - ARCHITECT: 4,843,484 B, `acdcc66f503cb5bda48ff61fd01ad89171d57dab4890a96f8f9b461fca6c4fba`
+  - BROADCAST: 7,780,612 B, `44a004f8463346415074290060db910a78accbb7d2c06980d5bb111695c39f69`
+- Wholesale order check: `tools/wholesale_order.py` built example
+  25-copy (10 CREW, 10 ARCHITECT, 5 BROADCAST; $182.50) and 50-copy
+  (20 CREW, 20 ARCHITECT, 10 BROADCAST; $365.00) orders with exit 0;
+  both copied the same three tier ZIPs with the hashes above.
+- Not checked: no shop order email was sent and no payment was made.
+  The public wholesale order form PDF and the public reply templates
+  were not given any private URL.
+
 ## Method
 
 - Paid PDFs: all three paid ZIPs were unpacked into a scratch copy outside the

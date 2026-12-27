@@ -11,7 +11,7 @@
 1. **Make one payment link.** Open checkout is off on the site (`PAYMENT_URL` is empty), so the link comes in Dave's email reply. `PAYMENT_STEPS.md` has the free Ko-fi shop steps for the three single packs. For a wholesale box or two packs, the link must charge the exact total in the reply (for example, a Stripe or PayPal link, or a Ko-fi product at that price).
 2. **Find the order email in Outlook.** Search `Resonance order` or `Resonance wholesale order`. Order form emails have the subject `Resonance order - CREW ($9)`, `Resonance order - ARCHITECT ($15)` or `Resonance order - BROADCAST ($25)`. The order block on the free pages uses a longer subject that starts the same way and lists the files. The shop email link and the wholesale choice on the order page use the subject `Resonance wholesale order`.
 3. **Reply from mizeandmagic@outlook.com**, the same address the buyer wrote to. Paste the payment link at `[PAYMENT LINK]`. Never ask for card or bank details by email.
-4. **After the payment is matched, send the files.** Use `launch/07-fulfillment-email.md` (ZIP sizes and SHA-256 updated 27 December 2026). For a wholesale box, run `tools/wholesale_order.py` to build the order folder with the licence note, shelf talker, counter taster and file list (usage at the top of the file). Do not send any file before the payment is matched.
+4. **After the payment is matched, send the files.** Use `launch/07-fulfillment-email.md` (ZIP sizes and SHA-256 updated 27 December 2026). For a wholesale box, run `tools/wholesale_order.py` to build the order folder with the licence note, shelf talker, counter taster and file list (usage at the top of the file). After payment, send the tier ZIP links from the private wholesale link list in `launch/07-fulfillment-email.md` (only the tiers ordered) and attach the licence note, shelf talker and counter taster, or attach every file in the order folder. Do not send any file or download link before the payment is matched.
 
 ## How to use
 
@@ -150,7 +150,7 @@ What you get: the tier PDFs for each tier you ordered, the shop stock licence, o
 Not included: printed copies, shipping, extra copies beyond your order, online resale and sales outside your shop. No income promise.
 Where to pay: use the payment link in this email. [PAYMENT LINK]
 After you pay: reply to this email with your payment reference and the quantities you ordered.
-Delivery: after I match your payment, I email the tier PDFs, your licence note, the shelf talker and the counter taster to this address. I send them from mizeandmagic@outlook.com, so check your spam or junk folder if you do not see them.
+Delivery: after I match your payment, I email private download links for the tier ZIPs you ordered, your licence note, the shelf talker and the counter taster to this address. I send them from mizeandmagic@outlook.com, so check your spam or junk folder if you do not see them.
 Refund: if a file is wrong or will not open, I send a new file or a fixed link. If that does not fix the problem, I refund the money you paid for that order. You do not need to give a reason.
 
 Reply to this email if you have any questions.
@@ -189,6 +189,7 @@ mizeandmagic@outlook.com
 - The pack or box and the price match the order email: CREW $9, ARCHITECT $15, BROADCAST $25, two or more packs at the sum of the pack prices, or a wholesale box at $4.50 / $7.50 / $12.50 per copy with 10 copies or more.
 - `[BUYER NAME]` is replaced, and in reply 5 the shop name, copy counts and sums add up to the total.
 - The payment link is in place for replies 1, 2, 3, 5 and 6, with no extra links, and it charges the exact total in the reply.
+- Reply 5 carries no download link before payment. Wholesale download links go only in the delivery email after the payment is matched, and only for the tiers the shop ordered.
 - The file list matches the pack in the site prices table.
 - No value, profit, hype or delivery time beyond the lines above.
 - No em dashes or en dashes.
