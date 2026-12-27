@@ -1,0 +1,37 @@
+name: tmp-result-v46-log
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-result-v46-log.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798378637.3374932e70b3d1d6/wQAkxA3Za1K9/payload-v46log.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "ee5cba9e35a337e8b1778cbbfe5120a626e5a96984d1322b2c238e4b0b2615fe  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp HOSTING.md "$GITHUB_WORKSPACE/HOSTING.md"
+      - name: Check site
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md
+          git rm -q .github/workflows/tmp-result-v46-log.yml
+          git commit -m "Log the result free print CTA and devlog 4 links deploy"
+          git push origin HEAD:main
