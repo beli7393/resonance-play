@@ -472,18 +472,23 @@
 .family-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; flex: 1 1 300px; min-width: 0; }
 .family-btn {
   --acc: var(--teal);
+  position: relative;
   display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
   min-width: 0; min-height: 50px; padding: 8px 12px; cursor: pointer;
   text-align: left; color: var(--ink); background: #fff;
   border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--acc);
-  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
 }
 .family-btn#pick-architect { --acc: var(--gold-2); }
 .family-btn#pick-duo { --acc: var(--blue); }
-@media (hover: hover) { .family-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--acc); } }
+@media (hover: hover) {
+  .family-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--acc); }
+  .family-btn.is-active:hover { box-shadow: 0 0 0 2px var(--gold), 5px 5px 0 var(--acc); }
+}
 .family-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--acc); }
+.family-btn.is-active:active { box-shadow: 0 0 0 2px var(--gold), 1px 1px 0 var(--acc); }
 .family-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.family-btn.is-active { background: var(--ink); color: #fff; }
+.family-btn.is-active { background: var(--ink); color: #fff; border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 3px 3px 0 var(--acc); }
 .family-name {
   font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 12.5px;
   line-height: 1.15; letter-spacing: -.01em; color: var(--ink);
@@ -491,6 +496,20 @@
 .family-btn.is-active .family-name { color: var(--gold); }
 .family-sub { font-size: 10.8px; line-height: 1.3; color: #536176; overflow-wrap: anywhere; }
 .family-btn.is-active .family-sub { color: #DCE4F5; }
+.family-picked {
+  display: none; position: absolute; top: -13px; right: -4px; z-index: 1;
+  align-items: center; gap: 4px; padding: 2px 7px 2px 5px; border-radius: 999px;
+  background: var(--gold); color: #0B1428; border: 2px solid #0B1428;
+  font-family: "Instrument Sans", sans-serif; font-weight: 800; font-size: 9.5px;
+  letter-spacing: .07em; text-transform: uppercase; line-height: 1.1; white-space: nowrap;
+  pointer-events: none;
+}
+.family-picked::before {
+  content: ""; flex: none; width: 8px; height: 5px;
+  border-left: 2px solid #0B1428; border-bottom: 2px solid #0B1428;
+  transform: rotate(-45deg) translateY(-1px);
+}
+.family-btn.is-active .family-picked { display: inline-flex; }
 
 /* Two-player hot seat: mode picker, active player tag, handoff panel, duo result */
 .family-bar.mode-bar { padding: 8px 20px 12px; }
@@ -678,6 +697,7 @@
 .play-hero h1 .play-hook > span { text-shadow: 0 .03em 0 rgba(196, 61, 142, .68), 0 .065em .07em rgba(1, 4, 12, .78); }
 .play-hero .btn-primary { box-shadow: 4px 4px 0 var(--teal), 0 0 32px rgba(242, 184, 75, .24); }
 @media (hover: hover) { .play-hero .btn-primary:hover { box-shadow: 7px 7px 0 var(--teal-d), 0 0 42px rgba(242, 184, 75, .36); } }
+.play-hero .play-start:focus-visible { outline: 4px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 8px var(--gold), 4px 4px 0 var(--teal), 0 0 32px rgba(242, 184, 75, .24); }
 .play-hero .eyebrow { box-shadow: 0 0 22px -8px rgba(99, 230, 210, .45); }
 .play-art { position: relative; isolation: isolate; }
 .play-art::before, .play-art::after { content: ""; position: absolute; pointer-events: none; z-index: -1; }
@@ -1395,9 +1415,10 @@ html[data-contrast="high"] .attune-badge.is-pick { background: #FFE066 !importan
 html[data-contrast="high"] .attune-btn.is-chosen::after { color: #003D37 !important; }
 html[data-contrast="high"] .attune-btn--harmony.is-chosen::after { color: #5C3B00 !important; }
 html[data-contrast="high"] .family-btn { background: #fff !important; color: #000 !important; border-color: #000 !important; }
-html[data-contrast="high"] .family-btn.is-active { background: #000 !important; color: #fff !important; }
+html[data-contrast="high"] .family-btn.is-active { background: #000 !important; color: #fff !important; border-color: #FFE066 !important; }
 html[data-contrast="high"] .family-btn.is-active .family-name { color: #FFE066 !important; }
 html[data-contrast="high"] .family-btn.is-active .family-sub { color: #fff !important; }
+html[data-contrast="high"] .family-picked { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
 html[data-contrast="high"] .turn-tag { background: #FFE066 !important; color: #000 !important; }
 html[data-contrast="high"] .handoff-kicker { color: #000 !important; }
 html[data-contrast="high"] .handoff-text { color: #1F2430 !important; }
@@ -2190,10 +2211,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           <button class="family-btn is-active" id="pick-crew" type="button" data-family="crew" aria-pressed="true">
             <span class="family-name">CREW</span>
             <span class="family-sub">Helmsman · Afterburner</span>
+            <span class="family-picked" aria-hidden="true">Selected</span>
           </button>
           <button class="family-btn" id="pick-architect" type="button" data-family="architect" aria-pressed="false">
             <span class="family-name">ARCHITECT</span>
             <span class="family-sub">Astronomer · Align</span>
+            <span class="family-picked" aria-hidden="true">Selected</span>
           </button>
         </div>
       </div>
@@ -2204,10 +2227,12 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           <button class="family-btn is-active" id="pick-solo" type="button" data-mode="solo" aria-pressed="true">
             <span class="family-name">1 PLAYER</span>
             <span class="family-sub">Solo · you run the crew</span>
+            <span class="family-picked" aria-hidden="true">Selected</span>
           </button>
           <button class="family-btn" id="pick-duo" type="button" data-mode="duo" aria-pressed="false">
             <span class="family-name">2 PLAYERS</span>
             <span class="family-sub">Hot seat · one device, shared Harmony</span>
+            <span class="family-picked" aria-hidden="true">Selected</span>
           </button>
         </div>
       </div>
@@ -3995,6 +4020,18 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       root.style.scrollBehavior = prev;
       revealPickerTop();
       if (root.classList.contains("is-framed")) tidyFramedTop();
+      if (!silent) {
+        // Keep keyboard focus in the demo: land on the selected picker control.
+        // On a short screen the crew picker can sit above the fold, so use the
+        // selected player-count control when the crew picker is out of view.
+        var target = $("pick-" + familyKey) || $("pick-crew");
+        var modePick = $(isDuo() ? "pick-duo" : "pick-solo");
+        if (target && modePick) {
+          var tr = target.getBoundingClientRect();
+          if (tr.top < 0 || tr.bottom > window.innerHeight) target = modePick;
+        }
+        if (target && target.focus) target.focus({ preventScroll: true });
+      }
     });
   }
 
@@ -5279,6 +5316,23 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   if (pickSoloBtn) pickSoloBtn.addEventListener("click", function () { selectMode("solo", { focus: true }); });
   var pickDuoBtn = $("pick-duo");
   if (pickDuoBtn) pickDuoBtn.addEventListener("click", function () { selectMode("duo", { focus: true }); });
+  // Arrow keys move to the other choice in the same picker and select it.
+  var pickerBtns = document.querySelectorAll(".family-btn");
+  for (var pb = 0; pb < pickerBtns.length; pb++) {
+    pickerBtns[pb].addEventListener("keydown", function (ev) {
+      var key = ev.key;
+      if (key !== "ArrowLeft" && key !== "ArrowRight" && key !== "ArrowUp" && key !== "ArrowDown") return;
+      var group = this.parentNode;
+      if (!group) return;
+      var btns = group.querySelectorAll(".family-btn");
+      var other = null;
+      for (var i = 0; i < btns.length; i++) if (btns[i] !== this) other = btns[i];
+      if (!other) return;
+      ev.preventDefault();
+      other.focus({ preventScroll: true });
+      other.click();
+    });
+  }
   var handoffBtnTop = $("handoff-btn");
   if (handoffBtnTop) handoffBtnTop.addEventListener("click", startHandoffTurn);
   window.addEventListener("resize", function () { syncResultFolds(false); syncInfoFolds(false); });
