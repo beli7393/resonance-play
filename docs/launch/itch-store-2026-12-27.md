@@ -1,0 +1,80 @@
+# Resonance itch.io demo refresh, 27 December 2026
+
+**Status:** file ready to upload by hand. Nothing was uploaded to itch.io or changed on the itch page, the site or the repo by this sheet. `PAYMENT_URL` stays empty. No price or paid file changed.
+
+**Short version for Dave:** the live itch page already shows the new 27 December cover and six phone screenshots. Its embedded browser demo is still the 25 December build (cache v22). Upload `resonance-demo-v36.zip` from `docs/launch/itch-store-2026-12-27/` to the itch.io project to bring the embedded demo up to the live site demo (cache v36).
+
+## What the live itch page shows now (checked 27 December 2026)
+
+- Page: https://mizeandmagic.itch.io/resonance-free-demo (HTTP 200).
+- Cover: the original image from the page is 1260 x 1000, 1,073,525 B, the same bytes as `docs/launch-shots/resonance-itch-cover-1260x1000.png`.
+- Screenshots: the page has six, 780 x 1688, the same sizes as the six phone screenshots in `docs/launch-shots/` (for example 395,116 B and 689,951 B match shot 05 and shot 04).
+- Embedded HTML5 demo: still built from 25 December `resonance-demo-v22.zip`. The hosted file `https://html-classic.itch.zone/html/21918151/index.html` is 266,650 B and its `sw.js` has cache `resonance-offline-v22` (3,006 B) with no comic shop line. The live site demo is cache v36 (`play.html` 321,373 B).
+
+## 1. New HTML5 demo ZIP
+
+| File | Files | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `docs/launch/itch-store-2026-12-27/resonance-demo-v36.zip` | 41 | 956,655 | `8b8c730ca28b31ee7f92e226bc9dc1e79f6c8ba5a1d43204478dcd1e815e1328` |
+| `docs/launch/itch-store-2026-12-27/SHA256SUMS` | 1 line | 89 | `c787407f3c46ce23d01f0335b7caae3b66bda18416dcbe1206808bfa3836a11d` |
+
+Download the ZIP from GitHub: `https://github.com/beli7393/resonance-play/raw/main/docs/launch/itch-store-2026-12-27/resonance-demo-v36.zip`
+
+- `index.html` at the root is the live `play.html` byte for byte: 321,373 B, SHA-256 `098ab3e56b40108b28f7d9d4351641b1c6dd5734861ff53671a8bfc55f0bcca0`, cache v36.
+- Same 41-file set and layout as the 25 December `resonance-demo-v22.zip`: the 36 files in the `sw.js` CORE list, `sw.js` itself, `art/card-pulse-180.webp`, `art/card-tune-180.webp`, `resonance-share-1200x630.jpg` and `resonance-itch-cover-630x500.jpg`. No docs, no QA files, no paid file, no other page.
+- Zip-only patch: the page name `play.html` is changed to `index.html` in `sw.js` (4 places, 3,123 B to 3,127 B) and in `manifest.webmanifest` (2 places, 924 B). The `sw.js` root branch stays network first with a cached `index.html` fallback. No other byte differs from the live files.
+- Newer than v22: the loss path, hot seat fixes, daily replay state, home frame opening at the game, share image fix, the phone review fixes (pacing, handoff, tap targets, contrast, guide, share preview fold, Packs fold, invite card, restart confirm, sound off by default, hand card marks, result footer labels) and the eBay comic shop line at the end of the result panel. Every change is listed in `HOSTING.md`.
+
+## 2. Cover and screenshots (`docs/launch-shots/`)
+
+These seven files are the page art. The live itch page already uses them as of 27 December 2026.
+
+| File | Size | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `resonance-itch-cover-1260x1000.png` | 1260 x 1000 PNG | 1,073,525 | `64196dba8a477015db69713380aff91e798049f6ac8eb8ff2dbe7a0a20d76cbf` |
+| `resonance-phone-01-attune-780x1688.png` | 780 x 1688 PNG | 603,762 | `00202bb2859b2ea4a9b1e9f6c17fc6edfe73952fa3251cd378907e292a3cb161` |
+| `resonance-phone-02-play-hand-780x1688.png` | 780 x 1688 PNG | 581,137 | `19cb7da62cbc54e35f9b26850f1afc945671dc08992efe005decbc2dc864e8bb` |
+| `resonance-phone-03-buy-and-end-780x1688.png` | 780 x 1688 PNG | 585,225 | `54ad97d98545d98cc040fb28384b9a4b4f3265cf97c97c6bdb927dbdf7be9e8f` |
+| `resonance-phone-04-round-5-story-780x1688.png` | 780 x 1688 PNG | 689,951 | `ec4e8a4c11554987108918f2153351f6b0e4ccdf32be164aee4ff32073c0af61` |
+| `resonance-phone-05-result-win-780x1688.png` | 780 x 1688 PNG | 395,116 | `4469f3d067a84a4195ec8d5717d93155510624a6bf16ca929f5b6cfc21c72b5d` |
+| `resonance-phone-06-share-and-next-780x1688.png` | 780 x 1688 PNG | 360,280 | `23a4a9ca62942071abf9d26f13bfac25883fc7d0894235b2230e2dacf5acf70d` |
+
+Alt text for the image fields:
+
+- Cover: `Resonance itch cover on a navy starfield: RESONANCE, Seal the vault. Survive the wave., co-op deck-builder 1 to 4 players, Free 7-turn browser demo, 45-60 min, PDFs from $9 (CREW, ARCHITECT, BROADCAST), and two real phone screens from the free browser demo: Round 5 with the story panel The wave hits the hull, and the win result You held the line.`
+- Screenshot 1: `Free Resonance browser demo on a phone, Round 1: Attune. Step row with Attune active, Harmony 0 of 70, Dissonance 0 of 9, Signal 0, first turn guide tip 1 of 4 Play a card, guided pick Attune Signal and Attune Harmony, and a hand of four cards: Pulse, Tune, Tune, Pulse, above the Play hand button.`
+- Screenshot 2: `Round 1: Play your hand. Step row with Play cards active, the Attuned to Signal note, the first turn guide, the hand Pulse, Tune, Tune, Pulse, the gold Play hand button, and the top of The Array with the guided buy Calm Waters.`
+- Screenshot 3: `Round 1: Buy, then end the round. Harmony 4 of 70, Signal 4, chips +4 Harmony, +4 Signal and 4 cards played, the Why line, compact first turn guide bar Tip 2 of 4, the hand played note, The Array with Calm Waters, Master Clock, Low Tide and Final Note, and the button Buy Calm Waters for 4 Signal, end round.`
+- Screenshot 4: `Round 5 of the Resonance demo: Harmony 31 of 70, Dissonance 4 of 9, compact guide bar Tip 4 of 4 End your turn, the story panel Demo story, After round 4: The wave hits the hull, Attune Signal and Attune Harmony choices, a hand of Pulse, Thruster Burn and two Tune cards, Play hand, and The Array with Filter Hum and Master Clock.`
+- Screenshot 5: `Win result: Demo complete, Solo win. You held the line. Harmony reached 70 on round 7 before Dissonance reached 9. Daily starter mission 6 of 12, 26 Dec 2026: Hold the Line, PASSED. Final score 3 of 9, New best, Harmony 70 of 70, Dissonance at win 6 of 9, Rounds 7, Station cards bought 6, and the top of the Share your result box.`
+- Screenshot 6: `End of the Resonance result screen: Share your result box with its share line, Copy result, Share result, Share on Bluesky, Copy Discord text, Download square image and Preview share image, then Play ARCHITECT, Play again, the quick-start PDF link, folds for Order full game, Launch updates, Packs from $9 and Invite a friend, and the line Comics from the same shop: Mize&Magic sells comics on eBay.`
+
+## 3. Upload steps for Dave (itch.io)
+
+1. Sign in to itch.io and open https://mizeandmagic.itch.io/resonance-free-demo. Choose Edit game, then Uploads.
+2. Download `resonance-demo-v36.zip` with the GitHub raw link above and check its SHA-256 against `8b8c730ca28b31ee7f92e226bc9dc1e79f6c8ba5a1d43204478dcd1e815e1328` (optional: `sha256sum -c SHA256SUMS`).
+3. Upload the ZIP as an HTML5 file and tick "This file will be played in the browser". Keep the embed size at 1280 x 720, or fullscreen as now.
+4. Open the embedded demo on the itch page and play 7 guided turns. The end screen must show the win result and, as its last line, `Comics from the same shop: Mize&Magic sells comics on eBay`. That line is not in the old v22 build, so it proves the new ZIP is live.
+5. After the new upload works, remove the old HTML5 upload (v22) if itch lists both. Save the game.
+6. Cover and screenshots: already on the page as of 27 December 2026. Nothing to change.
+
+## 4. Checks (ZIP extracted in a subfolder, `index.html` at the root)
+
+- `zipfile.testzip()` and `unzip -t`: no errors. 41 files. Every entry compared byte for byte to the live repo files: `index.html` equals `play.html`; `sw.js` and `manifest.webmanifest` equal the live files with only `play.html` changed to `index.html`; all other 38 files are identical. All 26 local asset references in `index.html` are in the ZIP.
+- Headless Chromium, desktop 1280 x 720 and phone 390 x 844 at 2x, fresh contexts, local server:
+  - Title and page heading load; Unbounded and Instrument Sans load; Sound starts `Sound off` with 0 audio requests; the comic line is hidden while the demo runs.
+  - Service worker scope `/resonance-demo/`, cache `resonance-offline-v36`, 36 entries including `index.html`.
+  - Full guided solo CREW run on desktop and on phone ending in the win: `You held the line.`, Harmony 70 / 70, Dissonance 6 / 9, Rounds 7, Station cards bought 6, score 3 / 9, share line filled, share preview image generated (1,206,938 characters), comic line as the last block of the result panel with `href="https://www.ebay.com/usr/mizemagic"`, `target="_blank"`, `rel="noopener"`.
+  - 0 external requests, 0 failed requests, 0 console errors, 0 page errors (desktop 23 requests, phone 20).
+  - Offline: reload serves the game from the cache (service worker controller true, Round 1: Attune), and the directory URL `/resonance-demo/` also loads from the cache offline.
+  - Phone: `scrollWidth` 390 at load and at the win result (no sideways scroll). The comic line is 11 px, visible, 324 px wide, 16 px high.
+- Screenshots: `live/qa/itch-demo-v36-phone-round1.png` (phone Round 1: Attune at the game shell) and `live/qa/itch-demo-v36-phone-result.png` (phone win result top). Both viewed.
+- Not tested: the upload inside itch.io itself (needs Dave's account), real phones, Safari and iOS.
+
+## 5. Files in this job
+
+- New: `docs/launch/itch-store-2026-12-27/resonance-demo-v36.zip`, `docs/launch/itch-store-2026-12-27/SHA256SUMS`, `docs/launch/itch-store-2026-12-27.md`.
+- Updated: `docs/launch/itch-store-2026-12-25.md` (update note at the top), `docs/launch/itch-page.md` (update note at the top), `HOSTING.md`.
+- Unchanged: `play.html`, `sw.js`, `README.md`, `payment-config.js` (`PAYMENT_URL = ""`), all prices and all paid files. No change to the itch page itself.
+
+Full QA report: `live/qa/itch-demo-v36-2026-12-27.md` (workspace, not deployed).

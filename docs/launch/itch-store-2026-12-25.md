@@ -1,5 +1,7 @@
 # Resonance itch.io store pack, 25 December 2026
 
+**Update (27 December 2026):** the live itch page now uses the cover and six phone screenshots from `docs/launch-shots/` (alt text and sizes in `docs/launch/itch-store-2026-12-27.md`). For the HTML5 demo upload use `docs/launch/itch-store-2026-12-27/resonance-demo-v36.zip` (cache v36) instead of `resonance-demo-v22.zip`, which is the old 25 December build. Sections 1 to 3 below keep the 25 December files for reference.
+
 **Status:** assets ready to upload by hand. Nothing was uploaded to itch.io, no account was used, no live page changed. `PAYMENT_URL` stays empty.
 
 Assets: `docs/launch/itch-store-2026-12-25/` (same files in the workspace under `launch/itch-store-2026-12-25/`).
