@@ -564,6 +564,73 @@
 .howto-close { width: 100%; min-height: 48px; padding: 11px 18px; font-size: 15px; }
 .howto-close:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
+/* Demo end screen: one result line, three stats, Play again, How to play, Copy link. */
+#end-screen { padding: 18px 20px 20px; }
+#end-screen[hidden] { display: none; }
+#end-screen .end-head { padding-bottom: 14px; }
+#end-screen .end-head .kicker { margin-bottom: 8px; }
+#end-screen h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1; margin: 0 0 10px; }
+#end-screen h2:focus { outline: none; }
+#end-screen h2:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+#end-screen h2::after { content: ""; display: block; width: 166px; height: 18px; margin-top: 12px; background: var(--signal-wave) left center / contain no-repeat; }
+#end-screen .end-result { margin: 0; font-size: 16px; line-height: 1.5; color: #3E4A60; }
+#end-screen .end-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; }
+#end-screen .end-stats div { display: flex; flex-direction: column; min-width: 0; padding: 9px 11px 10px; background: #fff; border: 1.5px solid var(--ink); border-radius: 13px; }
+#end-screen .end-stats dt { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5A677C; line-height: 1.3; }
+#end-screen .end-stats dd { margin: auto 0 0; padding-top: 2px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 17px; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+#end-screen .end-again { width: 100%; min-height: 54px; margin-top: 14px; padding: 13px 20px; font-size: 17px; box-shadow: 4px 4px 0 var(--teal); }
+#end-screen .end-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; margin-top: 10px; }
+#end-screen .end-link { min-height: 44px; padding: 8px 4px; border: 0; background: none; cursor: pointer; color: var(--blue-d); font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 14.5px; line-height: 1.2; text-decoration: underline; text-underline-offset: 3px; }
+#end-screen .end-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+#end-screen .end-copy { min-height: 44px; padding: 9px 16px; font-size: 14px; box-shadow: 3px 3px 0 var(--gold); }
+#end-screen .end-copy:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+#end-screen .end-copied { margin: 2px 0 0; min-height: 18px; text-align: center; font-size: 13px; font-weight: 800; line-height: 18px; color: #0A5C54; }
+@media (max-width: 640px) {
+  #end-screen { padding: 14px 13px 15px; }
+  #end-screen .end-head { padding-bottom: 11px; }
+  #end-screen .end-head .kicker { margin-bottom: 6px; }
+  #end-screen h2 { font-size: 26px; }
+  #end-screen h2::after { width: 132px; height: 15px; margin-top: 7px; }
+  #end-screen .end-result { font-size: 14px; line-height: 1.45; }
+  #end-screen .end-stats { gap: 6px; margin-top: 11px; }
+  #end-screen .end-stats div { padding: 8px 8px 9px; border-radius: 11px; }
+  #end-screen .end-stats dt { font-size: 10px; letter-spacing: .04em; }
+  #end-screen .end-stats dd { font-size: 15px; }
+  #end-screen .end-again { min-height: 52px; margin-top: 12px; padding: 12px 16px; font-size: 16px; }
+  #end-screen .end-links { margin-top: 8px; gap: 2px 16px; }
+  #end-screen .end-link { font-size: 14px; }
+  #end-screen .end-copy { padding: 8px 14px; font-size: 13.5px; }
+  #end-screen .end-copied { margin-top: 0; }
+}
+@media (max-width: 380px) {
+  #end-screen { padding: 12px 11px 13px; }
+  #end-screen h2 { font-size: 24px; }
+  #end-screen .end-result { font-size: 13.5px; }
+  #end-screen .end-stats { gap: 5px; }
+  #end-screen .end-stats div { padding: 7px 6px 8px; }
+  #end-screen .end-stats dd { font-size: 14px; }
+}
+@media (min-width: 720px) {
+  #end-screen { padding: 22px 28px 24px; }
+  #end-screen .end-head,
+  #end-screen .end-stats,
+  #end-screen .end-links,
+  #end-screen .end-copied { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
+  #end-screen .end-again { display: flex; max-width: 360px; margin-left: auto; margin-right: auto; }
+}
+@media (max-height: 500px) {
+  #end-screen { padding: 10px 14px 11px; }
+  #end-screen .end-head { padding-bottom: 7px; }
+  #end-screen .end-head .kicker { margin-bottom: 4px; }
+  #end-screen h2 { font-size: 22px; margin-bottom: 4px; }
+  #end-screen h2::after { width: 110px; height: 12px; margin-top: 4px; }
+  #end-screen .end-result { font-size: 13.5px; line-height: 1.4; }
+  #end-screen .end-stats { margin-top: 8px; }
+  #end-screen .end-again { min-height: 44px; margin-top: 8px; padding: 8px 16px; font-size: 15px; }
+  #end-screen .end-links { margin-top: 2px; }
+  #end-screen .end-copied { min-height: 0; line-height: 1.3; }
+}
+
 /* Two-player hot seat: mode picker, active player tag, handoff panel, duo result */
 .family-bar.mode-bar { padding: 8px 20px 12px; }
 .turn-tag { background: var(--gold); color: #0B1428; }
@@ -1485,6 +1552,14 @@ html[data-contrast="high"] .howto-title { color: #fff !important; }
 html[data-contrast="high"] .howto-rules li { background: #000 !important; color: #fff !important; border-color: #fff !important; }
 html[data-contrast="high"] .howto-num { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
 html[data-contrast="high"] .howto-close { background: #FFE066 !important; color: #000 !important; border-color: #FFE066 !important; }
+html[data-contrast="high"] #end-screen .end-result { color: #1F2430 !important; }
+html[data-contrast="high"] #end-screen .end-stats div { background: #000 !important; border-color: #fff !important; }
+html[data-contrast="high"] #end-screen .end-stats dt { color: #fff !important; }
+html[data-contrast="high"] #end-screen .end-stats dd { color: #FFE066 !important; }
+html[data-contrast="high"] #end-screen .end-link { color: #0A3D91 !important; }
+html[data-contrast="high"] #end-screen .end-again,
+html[data-contrast="high"] #end-screen .end-copy { background: #FFE066 !important; color: #000 !important; border-color: #FFE066 !important; box-shadow: 3px 3px 0 #000 !important; }
+html[data-contrast="high"] #end-screen .end-copied { color: #1F2430 !important; }
 html[data-contrast="high"] .turn-tag { background: #FFE066 !important; color: #000 !important; }
 html[data-contrast="high"] .handoff-kicker { color: #000 !important; }
 html[data-contrast="high"] .handoff-text { color: #1F2430 !important; }
@@ -2456,6 +2531,25 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         </section>
         <p class="sr-only" id="status-live" role="status" aria-live="polite"></p>
       </div>
+
+      <section class="end-screen" id="end-screen" hidden aria-labelledby="end-title">
+        <div class="result-main end-head">
+          <p class="kicker" id="end-kicker">Demo complete · Solo win</p>
+          <h2 id="end-title" tabindex="-1">You held the line.</h2>
+          <p class="end-result" id="end-result">You won: Harmony reached 70 before Dissonance reached 9.</p>
+        </div>
+        <dl class="end-stats" id="end-stats">
+          <div><dt>Rounds</dt><dd id="end-rounds">7</dd></div>
+          <div><dt>Cards bought</dt><dd id="end-bought">6</dd></div>
+          <div><dt>Harmony reached</dt><dd id="end-harmony">70 / 70</dd></div>
+        </dl>
+        <button class="btn btn-primary end-again" id="end-play-again" type="button">Play again</button>
+        <div class="end-links">
+          <button class="end-link" id="end-howto-btn" type="button" aria-haspopup="dialog" aria-controls="howto-panel">How to play</button>
+          <button class="btn btn-outline end-copy" id="end-copy-link" type="button">Copy link</button>
+        </div>
+        <p class="end-copied" id="end-copy-note" role="status" aria-live="polite"></p>
+      </section>
 
       <section class="result-panel" id="result-panel" hidden aria-labelledby="result-title">
         <div class="result-main">
@@ -3647,6 +3741,8 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function renderAll() {
     $("game-live").hidden = false;
     $("result-panel").hidden = true;
+    var endScreen = $("end-screen");
+    if (endScreen) endScreen.hidden = true;
     renderPhase();
     renderTurnStory();
     $("restart-top").hidden = false;
@@ -5043,148 +5139,55 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       });
     }
     $("game-live").hidden = true;
-    $("result-panel").hidden = false;
+    $("result-panel").hidden = true;
+    renderDailyMission(duo ? null : missionPassed);
     updateFlow();
     updateHUD();
-    $("result-kicker").textContent = lost
+    renderEndScreen(lost, duo, roundsPlayed);
+  }
+
+  // One line that states the result of the run, in plain words.
+  function endResultLine(lost, duo) {
+    if (lost) {
+      return (duo ? "Both players lost: Dissonance reached " : "You lost: Dissonance reached ") + data.limit + " with Harmony at " + state.harmony + ".";
+    }
+    return (duo ? "Both players won: Harmony reached " : "You won: Harmony reached ") + state.harmony + " before Dissonance reached " + data.limit + ".";
+  }
+
+  function scrollEndIntoView() {
+    var panel = $("end-screen");
+    if (!panel) return;
+    var header = document.querySelector(".top");
+    var target = header && window.getComputedStyle(header).display !== "none" ? header.getBoundingClientRect().height : 0;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var delta = panel.getBoundingClientRect().top - target;
+    if (Math.abs(delta) > 0.5) window.scrollBy(0, delta);
+    root.style.scrollBehavior = prev;
+  }
+
+  // The demo end screen is the only end screen: result line, three stats (rounds,
+  // cards bought, Harmony reached), Play again, How to play and Copy link.
+  function renderEndScreen(lost, duo, roundsPlayed) {
+    var end = $("end-screen");
+    if (!end) return;
+    var fam = currentFamily();
+    var line = endResultLine(lost, duo);
+    $("end-kicker").textContent = lost
       ? (duo ? "Demo over · Hot seat loss" : "Demo over · Solo loss")
       : (duo ? "Demo complete · Hot seat win" : "Demo complete · Solo win");
-    $("result-title").textContent = lost ? "The wave hit the ring." : fam.result_title;
-    if (lost) {
-      if (duo) {
-        $("result-lead").innerHTML = "Dissonance reached <strong id=\"res-dissonance-lead\">" + state.dissonance + "</strong> on turn <strong id=\"res-rounds-lead\">" + rounds + "</strong> (round " + roundsPlayed + "), before both players reached " + data.goal + " Harmony. Harmony stays at <strong id=\"res-harmony-lead\">" + state.harmony + "</strong>.";
-      } else {
-        $("result-lead").innerHTML = "Dissonance reached <strong id=\"res-dissonance-lead\">" + state.dissonance + "</strong> on round <strong id=\"res-rounds-lead\">" + rounds + "</strong>, before Harmony reached " + data.goal + ". Harmony stays at <strong id=\"res-harmony-lead\">" + state.harmony + "</strong>.";
-      }
-    } else if (duo) {
-      $("result-lead").innerHTML = "Both players reached <strong id=\"res-harmony-lead\">" + state.harmony + "</strong> Harmony together on turn <strong id=\"res-rounds-lead\">" + rounds + "</strong> (round " + roundsPlayed + "), before Dissonance reached " + data.limit + ". Harmony and Dissonance are shared.";
-    } else {
-      $("result-lead").innerHTML = "Harmony reached <strong id=\"res-harmony-lead\">" + state.harmony + "</strong> on round <strong id=\"res-rounds-lead\">" + rounds + "</strong>, before Dissonance reached " + data.limit + ". In solo mode, " + data.goal + " Harmony wins at once.";
-    }
-    var duoBox = $("duo-result");
-    if (duoBox) duoBox.hidden = !duo;
-    if (duo) {
-      for (var pi = 0; pi < 2; pi++) {
-        var pn = String(pi + 1);
-        var tEl = $("duo-p" + pn + "-turns");
-        if (tEl) tEl.textContent = String(state.playerTurns[pi]);
-        var hEl = $("duo-p" + pn + "-harmony");
-        if (hEl) hEl.textContent = "+" + state.playerHarmony[pi];
-        var cEl = $("duo-p" + pn + "-cards");
-        if (cEl) cEl.textContent = String(state.playerCards[pi]);
-        var bEl = $("duo-p" + pn + "-buys");
-        if (bEl) bEl.textContent = String(state.playerBuys[pi]);
-      }
-    }
-    $("res-score").textContent = String(score);
-    $("res-score-calc").textContent = data.score_base + " − " + state.dissonance + " Dissonance = " + score;
-    $("res-harmony").textContent = state.harmony + " / " + data.goal;
-    $("res-dissonance").textContent = state.dissonance + " / " + data.limit;
-    var disLabel = $("res-dissonance-label");
-    if (disLabel) disLabel.textContent = lost ? "Dissonance" : "Dissonance at win";
-    var roundsLabel = $("res-rounds-label");
-    if (roundsLabel) roundsLabel.textContent = duo ? "Turns" : "Rounds";
-    $("res-rounds").textContent = String(rounds);
-    $("res-buys").textContent = String(state.bought);
-    if (lost) {
-      $("res-final").textContent = duo
-        ? "Dissonance reached " + data.limit + " on turn " + rounds + " (round " + roundsPlayed + "). The wave hit the ring and the watch ended."
-        : "Dissonance reached " + data.limit + " on round " + rounds + ". The wave hit the ring and the watch ended.";
-    } else {
-      $("res-final").textContent = duo
-        ? "Final turn: " + playerName(actor) + " played " + state.events.length + " cards for +" + state.finalTurnHarmony + " Harmony. Both players reached " + state.harmony + " Harmony together and the demo ended at once."
-        : "Final turn: " + state.events.length + " cards played for +" + state.finalTurnHarmony + " Harmony. Harmony reached " + state.harmony + " and the demo ended at once.";
-    }
-    updateResultNote();
-    var dailyResult = $("res-daily");
-    if (dailyResult) {
-      if (!duo && daily && mission) {
-        dailyResult.hidden = false;
-        var ids = daily.STARTER_MISSION_IDS || [];
-        var mIdx = ids.indexOf(mission.id);
-        var mNum = (mIdx >= 0 ? (mIdx + 1) : "") + " of " + (ids.length || 12);
-        dailyResult.textContent = "Daily starter mission " + mNum + " · " + daily.formatDateLabel(state.runDate) + ": " + mission.title + " · " + (missionPassed ? "PASSED" : "NOT PASSED") + (lost ? "" : " · " + daily.streakText(streakAfter, currentDateKey()));
-      } else {
-        dailyResult.hidden = true;
-      }
-    }
-    var bestResult = $("res-best");
-    if (bestResult) {
-      if (!duo && !lost && daily && mission && missionBest) {
-        bestResult.hidden = false;
-        bestResult.textContent = daily.formatMissionBest(missionBest, data.score_base);
-      } else {
-        bestResult.hidden = true;
-      }
-    }
-    var newBest = $("res-newbest");
-    if (newBest) {
-      var better = false, betterLabel = "New best";
-      if (!duo && !lost && daily && mission && missionPassed && missionBest) {
-        if (!bestBefore) { better = true; }
-        else if (score > bestBefore.score) { better = true; betterLabel = "New best score"; }
-        else if (rounds < bestBefore.turns) { better = true; betterLabel = "Fewest turns"; }
-      }
-      newBest.hidden = !better;
-      newBest.textContent = betterLabel;
-    }
-    var scoreHelp = $("res-score-help");
-    if (scoreHelp) {
-      if (lost) {
-        scoreHelp.textContent = duo
-          ? "Score = " + data.score_base + " minus Dissonance. Dissonance reached " + data.limit + " on turn " + rounds + " (round " + roundsPlayed + "), so this run ends at 0/" + data.score_base + ". Reach " + data.goal + " Harmony before Dissonance reaches " + data.limit + " to win."
-          : "Score = " + data.score_base + " minus Dissonance. Dissonance reached " + data.limit + " on round " + rounds + ", so this run ends at 0/" + data.score_base + ". Reach " + data.goal + " Harmony before Dissonance reaches " + data.limit + " to win.";
-      } else {
-        scoreHelp.textContent = duo
-          ? "Score = " + data.score_base + " minus Dissonance at the win. This guided two-player demo runs " + rounds + " turns in " + roundsPlayed + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher."
-          : "Score = " + data.score_base + " minus Dissonance at the win. This guided demo runs " + rounds + " rounds and ends at " + score + "/" + data.score_base + ". In the full game you can win sooner and score higher.";
-      }
-    }
-    var dailyHint = $("res-daily-hint");
-    if (dailyHint) {
-      var hintText = "";
-      if (!lost && !duo && daily && mission) {
-        if (mission.family && mission.family !== familyKey && data.families[mission.family]) {
-          var needFam = data.families[mission.family];
-          hintText = "Today's mission (" + mission.title + ") needs " + needFam.label + ". Use Play as " + needFam.label + " below to pass it.";
-        } else if (!missionPassed && mission.finalAttune) {
-          hintText = "Today's mission (" + mission.title + ") needs Attune " + attuneLabel(mission.finalAttune) + " on the final round.";
-        }
-      }
-      dailyHint.hidden = !hintText;
-      dailyHint.textContent = hintText;
-    }
-    var nextPlayed = $("next-step-played");
-    if (nextPlayed) {
-      nextPlayed.textContent = duo
-        ? "You played " + rounds + " guided turns of the two-player hot seat demo: one crew, shared cards, goal " + data.goal + " Harmony."
-        : "You played " + rounds + " guided rounds of the solo demo: one crew, real cards, goal " + data.goal + " Harmony.";
-    }
-    renderDailyMission(duo ? null : missionPassed);
-    $("share-line").textContent = shareLineText();
-    hideShareFallback();
-    updateBlueskyShareLink();
-    setShareFeedback("Copy the line, share on Bluesky or Discord, or save the 1080 × 1080 PNG. No signup needed.", false);
-    renderShareImage();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { if (state.phase === "result") renderShareImage(); });
-    }
-    if (lost) {
-      if (duo) {
-        announce("You lose together as " + fam.crew_name + " (" + fam.label + "). Dissonance reached " + state.dissonance + ". Harmony " + state.harmony + ". Score 0 of 9. This was " + rounds + " turns in " + roundsPlayed + " rounds.");
-      } else {
-        announce("You lose as " + fam.crew_name + " (" + fam.label + "). Dissonance reached " + state.dissonance + ". Harmony " + state.harmony + ". Score 0 of 9. No personal record was kept." + (daily && mission ? " Daily starter mission " + (missionPassed ? "passed" : "not passed") + "." : ""));
-      }
-    } else if (duo) {
-      announce("You win together as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9. Player 1 added " + state.playerHarmony[0] + " Harmony. Player 2 added " + state.playerHarmony[1] + " Harmony. This was " + rounds + " turns in " + roundsPlayed + " rounds.");
-    } else {
-      announce("You win as " + fam.crew_name + " (" + fam.label + "). Harmony " + state.harmony + ". Dissonance " + state.dissonance + ". Score " + score + " of 9." + (daily && mission ? " Daily starter mission " + (missionPassed ? "passed" : "not passed") + ". Days played in a row: " + streakAfter.current + "." : ""));
-    }
-    syncResultFolds(true);
-    var title = $("result-title");
+    $("end-title").textContent = lost ? "The wave hit the ring." : fam.result_title;
+    $("end-result").textContent = line;
+    $("end-rounds").textContent = String(roundsPlayed);
+    $("end-bought").textContent = String(state.bought);
+    $("end-harmony").textContent = state.harmony + " / " + data.goal;
+    clearEndCopyNote();
+    end.hidden = false;
+    var title = $("end-title");
     if (title) title.focus({ preventScroll: true });
-    scrollResultIntoView();
-    bringNextStepIntoView();
+    scrollEndIntoView();
+    announce(line + " Rounds: " + roundsPlayed + ". Cards bought: " + state.bought + ". Harmony reached: " + state.harmony + " of " + data.goal + ". Press Play again to play once more.");
   }
 
   function resetDemo(opts) {
@@ -5236,6 +5239,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var form = $("demo-signup-form");
     if (form) form.reset();
     resetShareResult();
+    clearEndCopyNote();
     setStartCoach();
     if (state.dailyMode && !isDuo() && daily) {
       var dailyMission = daily.missionForDate(state.runDate);
@@ -5469,6 +5473,48 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       closeHowto();
     }
   });
+  // End screen: Play again restarts with the same crew and player count (solo or duo).
+  // How to play opens the same rules panel. Copy link copies the demo page URL only:
+  // no social login and no posting.
+  var endPlayAgainBtn = $("end-play-again");
+  if (endPlayAgainBtn) endPlayAgainBtn.addEventListener("click", function () {
+    Sound.click();
+    resetDemo({ focus: true, daily: !!state.dailyMode });
+  });
+  var endHowtoBtn = $("end-howto-btn");
+  if (endHowtoBtn) endHowtoBtn.addEventListener("click", function () { openHowto(endHowtoBtn); });
+  var endCopyBtn = $("end-copy-link");
+  var endCopyNote = $("end-copy-note");
+  var endCopyTimer = null;
+  function clearEndCopyNote() {
+    if (endCopyTimer) { clearTimeout(endCopyTimer); endCopyTimer = null; }
+    if (endCopyNote) endCopyNote.textContent = "";
+  }
+  function setEndCopyNote(text, keep) {
+    if (endCopyTimer) { clearTimeout(endCopyTimer); endCopyTimer = null; }
+    if (!endCopyNote) return;
+    endCopyNote.textContent = text;
+    if (keep) {
+      endCopyTimer = setTimeout(function () {
+        if (endCopyNote.textContent === text) endCopyNote.textContent = "";
+        endCopyTimer = null;
+      }, 4000);
+    }
+  }
+  function copyDemoLink() {
+    var url = SHARE_URL;
+    Sound.click();
+    function legacy() {
+      if (legacyCopyText(url)) setEndCopyNote("Copied", true);
+      else setEndCopyNote("Copy failed", false);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { setEndCopyNote("Copied", true); }, legacy);
+    } else {
+      legacy();
+    }
+  }
+  if (endCopyBtn) endCopyBtn.addEventListener("click", copyDemoLink);
   var handoffBtnTop = $("handoff-btn");
   if (handoffBtnTop) handoffBtnTop.addEventListener("click", startHandoffTurn);
   window.addEventListener("resize", function () { syncResultFolds(false); syncInfoFolds(false); });

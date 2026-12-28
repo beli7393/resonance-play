@@ -321,3 +321,58 @@ Test results (28 December 2026):
 Itch demo ZIP v49: `resonance-demo-v49.zip` (959,387 B, SHA-256 `449622322be668e7347013521e6c0e6a2d19779cb0579193cd22468a02f625fb`), 41 files, same names and order as v48; `index.html` 333,094 B (equals `public/play.html`, SHA-256 `8a8f8ea9cbf4a9262d54a941ab09820be2c7ee4db4ba2a24fc0bdafd4fd35700`), `sw.js` 3,127 B (SHA-256 `5bae568d84b043012782883a527e2ff7f00a1a9ed77243c3b44a6518b41c1fa2`, cache `resonance-offline-v48`, `index.html` x4, `play.html` x0), manifest unchanged; only `index.html` and `sw.js` differ from v48. Extracted ZIP: cache `resonance-offline-v48` with 36 entries, panel opens and closes from both places, focus returns to both openers, 0 console errors, and the 7 browser tests pass on the extracted ZIP. `SHA256SUMS` now lists v49. Download: `https://github.com/beli7393/resonance-play/raw/main/docs/launch/itch-store-2026-12-27/resonance-demo-v49.zip`.
 
 - Not tested: the upload inside itch.io itself (Dave: upload v49 as the HTML5 file, tick "This file will be played in the browser", delete the old upload); real phones, Safari or iOS.
+
+## 19. Demo end screen, cache v49 and itch demo ZIP v50 (28 December 2026)
+
+What changed in `play.html` (333,094 B, SHA-256 `8a8f8ea9cbf4a9262d54a941ab09820be2c7ee4db4ba2a24fc0bdafd4fd35700` to 334,322 B, SHA-256 `67c824a521c68cbdcd7133284fcbfca50570b9e761175746711078cfaf0bfb65`):
+
+- **One clear end screen** (`#end-screen`, inside the demo shell, `aria-labelledby="end-title"`), shown when the guided demo mission ends, for a win or a loss, solo or 2 players (hot seat). It keeps the existing look: the same demo card, `result-main` kicker and heading styles, the small wave mark, the same gold primary button and outlined button. The old `#result-panel` markup, share buttons and daily hooks stay in the page for `tools/check_site.py` and old scripts, but the old panel stays hidden, so only one end screen is ever visible. No new image, font, script or dependency. Game rules and balance are unchanged: cards, goals (70 Harmony, 9 Dissonance), turns and scoring are the same.
+- **Result in one line**: a kicker (`Demo complete · Solo win`, `Demo over · Solo loss`, `Demo complete · Hot seat win`, `Demo over · Hot seat loss`), a short heading (win: the family `result_title`, `You held the line.` for CREW or `You read the wave.` for ARCHITECT; loss: `The wave hit the ring.`), and one sentence with the numbers:
+  - solo win: `You won: Harmony reached 70 before Dissonance reached 9.`
+  - solo loss: `You lost: Dissonance reached 9 with Harmony at 31.`
+  - hot seat win: `Both players won: Harmony reached 70 before Dissonance reached 9.`
+  - hot seat loss: `Both players lost: Dissonance reached 9 with Harmony at 31.`
+- **Three short stats** (`<dl id="end-stats">`, three compact cards like the HUD):
+  - `Rounds`: rounds played. Solo is the round number at the finish (a full guided solo win is 7). For 2 players it is the turn count divided by 2 and rounded up, so 7 turns show `4` rounds.
+  - `Cards bought`: cards bought in this run (`state.bought`; the guided win buys one card on rounds 1 to 6, so `6`).
+  - `Harmony reached`: `Harmony / goal`, for example `70 / 70` or `31 / 70`.
+- **Controls**: a gold `Play again` button (`#end-play-again`), a text-style `How to play` link (`#end-howto-btn`, a button styled like a link, `aria-haspopup="dialog"`, `aria-controls="howto-panel"`) that opens the same rules panel added in section 18, and an outlined `Copy link` button (`#end-copy-link`). No other control, link or share target sits on the end screen.
+- **Copy link**: copies `SHARE_URL`, the demo page URL `https://beli7393.github.io/resonance-play/play.html`, with `navigator.clipboard.writeText`. If the clipboard API is missing or blocked, it falls back to a hidden textarea copy (`legacyCopyText`). On success it shows `Copied` in `#end-copy-note` (`role="status"`, `aria-live="polite"`, 18 px reserved so the card does not jump); the note clears after 4 seconds or when the next run starts. If both copy paths fail it shows `Copy failed`. No social login, no share dialog, no posting, no external call.
+- **Play again**: plays the click sound and calls `resetDemo({ focus: true, daily: ... })`. The end screen hides, the Copied note clears, and a fresh run starts at round 1 with Harmony 0 and Dissonance 0. The chosen family and player count stay: solo stays 1 player (round 1, `ROUND`), hot seat stays 2 players (turn 1, `Player 1's turn`, and the pass-device screen still appears after Player 1). Focus lands on `#attune-signal`.
+- **Keyboard and screen reader**:
+  - When the run ends, focus moves to the heading `#end-title` (`<h2 tabindex="-1">`), with scroll set so the end screen top sits under the header (or at the top in a frame).
+  - Tab order: `Play again`, `How to play`, `Copy link`, then the next page control outside the end screen. Focus is not trapped. Enter or Space on each control works.
+  - The live region `#status-live` reads the result, the three stats and `Press Play again to play once more.`
+  - `How to play` opens the panel with focus on `#howto-panel`. `Escape`, the `Close` button or a backdrop click hides it and returns focus to `#end-howto-btn`. The end screen stays behind the panel and the run stats do not change.
+  - `Copy link` shows `Copied` in the polite status note, so a screen reader hears it without moving focus.
+- **Fit and layout** (local Playwright Chromium 161, 28 December 2026, fresh context per size, 0 console errors, no sideways scroll):
+  - 390 x 844 solo win: end screen 65 to 446 (381 tall), Rounds 7, Cards bought 6, Harmony reached 70 / 70, `Play again` 324 x 52 (309 to 361), `How to play` 86 x 44 (369 to 413), `Copy link` 92 x 44 (369 to 413), note 413 to 431, focus `end-title`.
+  - 360 x 640 solo win: end screen 65 to 436 (371 tall, 332 wide), `Play again` 310 x 52 (301 to 353), `How to play` and `Copy link` 361 to 405, note 405 to 423.
+  - 360 x 640 solo loss: end screen 65 to 436, kicker `Demo over · Solo loss`, heading `The wave hit the ring.`, Rounds 5, Cards bought 4, Harmony reached 31 / 70.
+  - 390 x 844 hot seat win: Rounds 4, Cards bought 6, Harmony reached 70 / 70, kicker `Demo complete · Hot seat win`.
+  - 1280 x 720: end screen 73 to 489 (1,176 wide), content column 720 wide centered (280 to 1,000), `Play again` 360 x 54 (337 to 391), `How to play` 89 x 44, `Copy link` 100 x 44, note 447 to 465.
+  - 640 x 360 embed frame: end screen 59 to 336; with the `Copied` note 59 to 353; `Play again` 235 to 279, note 325 to 342. Fits with all controls.
+  - High contrast: stat cards turn black with yellow values; `Play again` and `Copy link` turn yellow with black text; readable at 390 x 844.
+- `sw.js`: cache `resonance-offline-v48` to `resonance-offline-v49` (3,123 B, SHA-256 `1d6ad8d2207d6e520774cf57454b61e73fd5f7f50318ab95c1976a6f989a4284`).
+
+Tests (new, committed: `tools/test_play_end_screen.py`, 7 browser tests, headless Chromium on a local server):
+
+- `test_win_solo_shows_end_screen_and_stats_match_the_run` (390 x 844 touch): guided solo win ends on round 7 with 6 buys and 70 Harmony; the end screen shows the kicker, heading and one-line result; stats equal the HUD round, the clicks counted and the HUD Harmony (`7`, `6`, `70 / 70`); only the three controls are present; no `a` element and no social or share words on the end screen; old share controls stay hidden; focus is on `end-title`; the live region reads the result and stats.
+- `test_loss_solo_shows_end_screen_and_stats_match_the_run` (360 x 640 touch): five wrong Attunes lose on round 5 with 4 buys and 31 Harmony; loss kicker, heading and result line; stats `5`, `4`, `31 / 70`; fits 360 x 640 with no cut-off; focus on `end-title`.
+- `test_play_again_restarts_solo_with_one_player`: Enter on `Play again` hides the end screen, keeps 1 player (`aria-pressed`), resets round to 1 (`ROUND`), Harmony 0, Dissonance 0, keeps the title screen closed, lands focus on `#attune-signal`, and round 1 plays normally.
+- `test_duo_win_end_screen_and_play_again_keeps_two_players` (390 x 844 touch): 7 turns of hot seat play make `Rounds 4`, `Cards bought 6`, `70 / 70`, result `Both players won: ...`; `Play again` keeps 2 players (turn 1, `Player 1's turn`, `TURN`) and the next run still hands off to Player 2.
+- `test_how_to_play_link_opens_panel_and_keyboard_order`: Tab from the heading walks `Play again`, `How to play`, `Copy link`, then leaves the end screen; Enter on `How to play` opens the panel with the four rules word for word and focus on `#howto-panel`; `Escape` and `Close` (after Tab to it) hide it, return focus to `#end-howto-btn`, keep the end screen visible and leave the stats unchanged.
+- `test_copy_link_copies_demo_url_and_shows_copied` (360 x 640 touch, clipboard granted): touch on `How to play` opens the panel and `Close` returns focus to the link; tap `Copy link` puts exactly `https://beli7393.github.io/resonance-play/play.html` on the clipboard and shows `Copied` inside the viewport with the card still fitting; the note clears by itself within 4 seconds; Enter on `Copy link` copies again; with `navigator.clipboard.writeText` forced to reject, the fallback still shows `Copied`.
+- `test_end_screen_fits_in_640x360_embed_frame`: the itch.io style 640 x 360 frame keeps the end screen and the `Copied` note inside the frame.
+
+Test results (28 December 2026):
+
+- `tools/check_site.py`: 2,021 checks, 0 errors.
+- `tools/test_check_site.py`: 43 tests OK.
+- `tools/test_play_end_screen.py`: 7 tests OK (workspace, live-layout tree, and extracted ZIP v50).
+- `tools/test_play_howto_panel.py`: 7 tests OK (workspace, live-layout tree, and extracted ZIP v50).
+- Local Playwright checks also covered the blocked-clipboard fallback, the Tab order after the end screen, 1280 x 720, the 640 x 360 frame with the Copied note, and high contrast. Screenshots in `live/qa/` (workspace, viewed): `end-probe-win-390x844.png`, `end-probe-copied-390x844.png`, `end-probe-loss-360x640.png`, `end-probe-duo-390x844.png`, `end-probe-win-360x640.png`, `end-probe-howto-390x844.png`, `end-probe-desktop-1280x720.png`, `end-probe-highcontrast-390x844.png`, `end-probe-frame-640x360.png`, `end-probe-copied-fallback-390x844.png`, `end-probe-frame-copied-640x360.png`.
+
+Itch demo ZIP v50: `resonance-demo-v50.zip` (959,623 B, SHA-256 `a66707d3b6cb3ad25e61dfd058825a855346919d44afefedc1c7f6f0fdc0c79d`), 41 files, same names and order as v49; `index.html` 334,322 B (equals `public/play.html`, SHA-256 `67c824a521c68cbdcd7133284fcbfca50570b9e761175746711078cfaf0bfb65`), `sw.js` 3,127 B (SHA-256 `42e35d6e1632485a92ae5b1de39e76d7f3097a4fc4ae2be829cb63da44236b88`, cache `resonance-offline-v49`, `index.html` x4, `play.html` x0), manifest unchanged from v49 (`id` and `start_url` are `index.html`); only `index.html` and `sw.js` differ from v49. Extracted ZIP: cache `resonance-offline-v49` with 36 entries, solo win played on `index.html` shows the end screen (`7`, `6`, `70 / 70`, focus `end-title`, 0 console errors), and both browser test files pass (7 + 7 tests) on the extracted ZIP. `SHA256SUMS` now lists v50. Download: `https://github.com/beli7393/resonance-play/raw/main/docs/launch/itch-store-2026-12-27/resonance-demo-v50.zip`.
+
+- Not tested: the upload inside itch.io itself (Dave: upload v50 as the HTML5 file, tick "This file will be played in the browser", delete the old upload); real phones, Safari or iOS; screen reader software (markup, focus and live regions were checked in Chromium only).
