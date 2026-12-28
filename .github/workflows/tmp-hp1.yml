@@ -1,0 +1,47 @@
+name: tmp-howto-panel
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-hp1.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798467038.84047cebc949a01d/wjAS88rfv0cR/hp1.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "ae3b5223ac38f35d8624f1cecb04940724a524fb7623893c5e1055268dcd5f89  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp play.html sw.js "$GITHUB_WORKSPACE/"
+          cp tools/test_play_howto_panel.py "$GITHUB_WORKSPACE/tools/"
+          cp docs/launch/itch-page.md docs/launch/itch-store-2026-12-27.md "$GITHUB_WORKSPACE/docs/launch/"
+          cp docs/launch/itch-store-2026-12-27/SHA256SUMS docs/launch/itch-store-2026-12-27/resonance-demo-v49.zip "$GITHUB_WORKSPACE/docs/launch/itch-store-2026-12-27/"
+      - name: Check site and tests
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Install Playwright
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pw"
+          "$RUNNER_TEMP/pw/bin/pip" install --quiet playwright==1.66.1
+          "$RUNNER_TEMP/pw/bin/playwright" install --with-deps chromium
+      - name: How to play panel browser tests
+        run: "$RUNNER_TEMP/pw/bin/python" tools/test_play_howto_panel.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add play.html sw.js tools/test_play_howto_panel.py docs/launch/itch-page.md docs/launch/itch-store-2026-12-27.md docs/launch/itch-store-2026-12-27/SHA256SUMS docs/launch/itch-store-2026-12-27/resonance-demo-v49.zip
+          git rm -q .github/workflows/tmp-hp1.yml
+          git commit -m "Add demo How to play panel, browser tests, cache v48, and itch demo ZIP v49"
+          git push origin HEAD:main
