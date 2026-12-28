@@ -1,0 +1,37 @@
+name: tmp-first-game-log
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-fg2.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798477104.ca8f53db23523f56/wOA68lES2JH5/fg2.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "13674c1e194fdfa3a58122caaa50d6e5b0a905ee027472ea12dde1d93e2ef6c5  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp HOSTING.md "$GITHUB_WORKSPACE/HOSTING.md"
+      - name: Check site and tests
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add HOSTING.md
+          git rm -q .github/workflows/tmp-fg2.yml
+          git commit -m "Log the guided First game deploy"
+          git push origin HEAD:main
