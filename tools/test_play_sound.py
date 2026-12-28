@@ -1,0 +1,590 @@
+#!/usr/bin/env python3
+"""Browser tests for the demo WebAudio sound layer in play.html.
+
+The sound layer is made in code: oscillators and one short noise buffer, no
+audio files and no network. This test spies on the real AudioContext (wrapping
+its constructor and node methods) to check what the page schedules:
+
+  - a Sound switch sits in the Display settings row next to Reduce motion,
+    starts on, and fits 360 x 640 and 390 x 844
+  - no AudioContext is made before the first tap or key press; the first tap
+    starts it (and a Sound.play call before any tap does nothing)
+  - sounds fire on the right events: Attune card tap and guided buy = card
+    pick, Play hand = card play, a Harmony gain = Harmony chime, a Dissonance
+    rise = threat tick, and the end screen = win or loss
+  - every sound lasts under 150 ms and uses at most 3 oscillators
+  - the toggle mutes all sounds, an off choice survives a reload, and turning
+    it back on brings sounds back
+  - the sound layer costs under 1 ms of JavaScript CPU per sound (measured in
+    the page with performance.now around 40 calls per sound)
+  - no <audio> element is made and no audio file is requested
+
+Run:  python3 tools/test_play_sound.py
+Needs: pip install playwright && python3 -m playwright install chromium
+"""
+from __future__ import annotations
+
+import functools
+import http.server
+import threading
+import unittest
+from pathlib import Path
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError as exc:  # pragma: no cover
+    raise SystemExit(
+        "playwright is not installed. Run: pip install playwright && "
+        "python3 -m playwright install chromium"
+    ) from exc
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+SITE = ROOT / "public" if (ROOT / "public" / "play.html").is_file() else ROOT
+
+SOUND_KEY = "resonance-demo-sound"
+SOUND_NAMES = ("pick", "play", "harmony", "threat", "win", "loss")
+MAX_SOUND_SECONDS = 0.150
+MAX_CPU_MS = 1.0
+
+# Wraps the real AudioContext so the test can read every context, oscillator
+# start/stop time, frequency ramp and noise buffer the page schedules.
+SPY_SCRIPT = r"""
+(() => {
+  window.__audio = { contexts: 0, events: [], oscs: 0, noises: 0, gains: 0, filters: 0, last: null };
+  const Orig = window.AudioContext || window.webkitAudioContext;
+  if (!Orig) return;
+  function trackParam(param, rec, key) {
+    ['setValueAtTime', 'linearRampToValueAtTime', 'exponentialRampToValueAtTime'].forEach((m) => {
+      const orig = param[m].bind(param);
+      param[m] = function (value, time) { rec[key].push([m, value, time]); return orig(value, time); };
+    });
+  }
+  class SpyAudioContext extends Orig {
+    constructor(...args) {
+      super(...args);
+      window.__audio.contexts++;
+      window.__audio.last = this;
+    }
+    createOscillator() {
+      window.__audio.oscs++;
+      const n = super.createOscillator();
+      const rec = { kind: 'osc', type: null, start: null, stop: null, freq: [] };
+      trackParam(n.frequency, rec, 'freq');
+      const s = n.start.bind(n);
+      n.start = function (w) { rec.start = w; rec.type = n.type; window.__audio.events.push(rec); return s(w); };
+      const p = n.stop.bind(n);
+      n.stop = function (w) { rec.stop = w; return p(w); };
+      return n;
+    }
+    createBufferSource() {
+      window.__audio.noises++;
+      const n = super.createBufferSource();
+      const rec = { kind: 'noise', start: null, stop: null, bufferDuration: 0 };
+      const s = n.start.bind(n);
+      n.start = function (w) {
+        rec.start = w;
+        rec.bufferDuration = n.buffer ? n.buffer.duration : 0;
+        window.__audio.events.push(rec);
+        return s(w);
+      };
+      const p = n.stop.bind(n);
+      n.stop = function (w) { rec.stop = w; return p(w); };
+      return n;
+    }
+    createGain() { window.__audio.gains++; return super.createGain(); }
+    createBiquadFilter() { window.__audio.filters++; return super.createBiquadFilter(); }
+  }
+  window.AudioContext = SpyAudioContext;
+  window.webkitAudioContext = SpyAudioContext;
+})();
+"""
+
+LAYOUT_JS = r"""() => {
+  const rc = (e) => { if (!e) return null; const r = e.getBoundingClientRect();
+    return { t: r.top, b: r.bottom, l: r.left, r: r.right, w: r.width, h: r.height }; };
+  const bar = document.querySelector('.a11y-bar');
+  const box = bar ? bar.querySelector('.a11y-switches') : null;
+  const sws = [...document.querySelectorAll('.a11y-switch')].map((b) => ({
+    id: b.id,
+    text: b.innerText.replace(/\s+/g, ' ').trim(),
+    role: b.getAttribute('role'),
+    checked: b.getAttribute('aria-checked'),
+    tag: b.tagName,
+    inBar: !!b.closest('.a11y-bar'),
+    inSwitches: !!box && b.parentElement === box,
+    rect: rc(b)
+  }));
+  const toggle = document.getElementById('sound-toggle');
+  return {
+    vw: innerWidth, vh: innerHeight, scrollY: Math.round(scrollY),
+    scrollW: document.documentElement.scrollWidth,
+    bar: rc(bar), switches: rc(box), sws,
+    toggleCount: document.querySelectorAll('#sound-toggle').length,
+    togglePrev: toggle && toggle.previousElementSibling ? toggle.previousElementSibling.id : null,
+    hudSound: !!document.querySelector('.shell-top #sound-toggle, .shell-mute, #sound-toggle-text'),
+    start: rc(document.getElementById('play-start-btn')),
+    howto: rc(document.getElementById('howto-title-btn')),
+  };
+}"""
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):  # noqa: D401 - keep test output clean
+        pass
+
+
+class SoundLayerTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        handler = functools.partial(QuietHandler, directory=str(SITE))
+        cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        cls.port = cls.server.server_address[1]
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.url = f"http://127.0.0.1:{cls.port}/play.html"
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch(
+            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"]
+        )
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    # ------------------------------------------------------------ helpers
+    def new_page(self, width, height, touch=False):
+        ctx = self.browser.new_context(
+            viewport={"width": width, "height": height},
+            is_mobile=touch,
+            has_touch=touch,
+        )
+        ctx.add_init_script(SPY_SCRIPT)
+        page = ctx.new_page()
+        page.set_default_timeout(20000)
+        errors = []
+        requests = []
+        page.on("console", lambda m: errors.append(m.text[:200]) if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append("PAGEERROR " + str(e)[:200]))
+        page.on("request", lambda r: requests.append(r.url))
+        page.goto(self.url, wait_until="load")
+        page.wait_for_selector('html[data-demo-ready="1"]', timeout=15000)
+        page.evaluate("() => document.fonts.ready")
+        page.wait_for_timeout(700)
+        self.addCleanup(ctx.close)
+        return page, errors, requests
+
+    @staticmethod
+    def reload(page):
+        page.reload(wait_until="load")
+        page.wait_for_selector('html[data-demo-ready="1"]', timeout=15000)
+        page.evaluate("() => document.fonts.ready")
+        page.wait_for_timeout(700)
+
+    @staticmethod
+    def audio(page):
+        return page.evaluate(
+            "() => ({contexts: window.__audio.contexts, events: window.__audio.events.length,"
+            " last: window.__audio.last ? window.__audio.last.state : null})"
+        )
+
+    @staticmethod
+    def sounds(page):
+        """Turn the spied AudioContext calls into a list of named sounds.
+
+        Oscillators and noise sources that stop at the same time belong to one
+        sound (the win chord is three notes with the same stop time).
+        """
+        events = page.evaluate("() => window.__audio.events")
+        for ev in events:
+            if ev["start"] is None or ev["stop"] is None:
+                raise AssertionError("audio node was never started and stopped: %r" % (ev,))
+        events = sorted(events, key=lambda e: (e["stop"], e["start"]))
+        groups = []
+        for ev in events:
+            if groups and abs(ev["stop"] - groups[-1]["stop"]) < 1e-4:
+                groups[-1]["events"].append(ev)
+            else:
+                groups.append({"stop": ev["stop"], "events": [ev]})
+        out = []
+        for grp in groups:
+            evs = grp["events"]
+            start = min(e["start"] for e in evs)
+            stop = max(e["stop"] for e in evs)
+            name = "?"
+            if any(e["kind"] == "noise" for e in evs):
+                name = "play"
+            elif len(evs) == 3 and all(e["kind"] == "osc" and e["type"] == "triangle" for e in evs):
+                name = "win"
+            elif len(evs) == 1 and evs[0]["kind"] == "osc":
+                e = evs[0]
+                f0 = e["freq"][0][1] if e["freq"] else None
+                if e["type"] == "sine":
+                    name = "harmony"
+                elif f0 == 700:
+                    name = "pick"
+                elif f0 == 150:
+                    name = "threat"
+                elif f0 == 392:
+                    name = "loss"
+            out.append({
+                "name": name,
+                "dur": stop - start,
+                "nodes": len(evs),
+                "start": start,
+                "buffer_dur": max(e.get("bufferDuration", 0) for e in evs),
+            })
+        out.sort(key=lambda s: s["start"])
+        return out
+
+    @staticmethod
+    def inside(r, width, height):
+        return (
+            r is not None
+            and r["t"] >= -0.5
+            and r["l"] >= -0.5
+            and r["b"] <= height + 0.5
+            and r["r"] <= width + 0.5
+        )
+
+    @staticmethod
+    def inside_box(inner, outer):
+        return (
+            inner["t"] >= outer["t"] - 0.5
+            and inner["b"] <= outer["b"] + 0.5
+            and inner["l"] >= outer["l"] - 0.5
+            and inner["r"] <= outer["r"] + 0.5
+        )
+
+    @staticmethod
+    def overlap(a, b):
+        return not (a["r"] <= b["l"] + 0.5 or b["r"] <= a["l"] + 0.5 or a["b"] <= b["t"] + 0.5 or b["b"] <= a["t"] + 0.5)
+
+    @staticmethod
+    def toggle_checked(page):
+        return page.get_attribute("#sound-toggle", "aria-checked")
+
+    @staticmethod
+    def saved(page):
+        return page.evaluate("(k) => window.localStorage.getItem(k)", SOUND_KEY)
+
+    # -------------------------------------------------------------- tests
+    def test_switch_sits_next_to_reduce_motion_on_by_default_and_fits(self):
+        for width, height in ((390, 844), (360, 640)):
+            with self.subTest(size=f"{width}x{height}"):
+                page, errors, requests = self.new_page(width, height, touch=True)
+                s = page.evaluate(LAYOUT_JS)
+                self.assertTrue(s["bar"] and self.inside(s["bar"], width, height), "settings bar must show on the title screen")
+                self.assertTrue(s["switches"] and self.inside_box(s["switches"], s["bar"]), "switch row must sit in the bar")
+                self.assertEqual(s["toggleCount"], 1, "expected exactly one sound switch")
+                self.assertFalse(s["hudSound"], "the old HUD sound button and its label must be gone")
+                self.assertEqual([b["id"] for b in s["sws"]], ["motion-toggle", "sound-toggle", "contrast-toggle"])
+                self.assertEqual([b["text"] for b in s["sws"]], ["Reduce motion", "Sound", "High contrast"])
+                self.assertEqual([b["role"] for b in s["sws"]], ["switch", "switch", "switch"])
+                self.assertEqual([b["checked"] for b in s["sws"]], ["false", "true", "false"], "Sound must start on")
+                self.assertEqual(s["togglePrev"], "motion-toggle", "Sound must sit next to Reduce motion")
+                for b in s["sws"]:
+                    self.assertEqual(b["tag"], "BUTTON")
+                    self.assertTrue(b["inBar"] and b["inSwitches"], f"{b['id']} must sit in the Display settings row")
+                    self.assertTrue(self.inside(b["rect"], width, height), f"{b['id']} is cut off: {b['rect']}")
+                    self.assertTrue(self.inside_box(b["rect"], s["switches"]), f"{b['id']} leaves the switch row")
+                    self.assertGreaterEqual(b["rect"]["h"], 44, f"{b['id']} is too small to tap")
+                for i in range(len(s["sws"])):
+                    for j in range(i + 1, len(s["sws"])):
+                        self.assertFalse(
+                            self.overlap(s["sws"][i]["rect"], s["sws"][j]["rect"]),
+                            f"{s['sws'][i]['id']} overlaps {s['sws'][j]['id']}",
+                        )
+                self.assertLessEqual(s["scrollW"], width, "page scrolls sideways")
+                self.assertTrue(self.inside(s["start"], width, height), "Play free demo must stay in view")
+                self.assertTrue(self.inside(s["howto"], width, height), "How to play must stay in view")
+                # On by default: the toggle reads on, nothing is saved yet, and
+                # no AudioContext or sound exists before the first tap.
+                self.assertEqual(self.toggle_checked(page), "true")
+                self.assertIsNone(self.saved(page), "a fresh visit must not save a choice yet")
+                a = self.audio(page)
+                self.assertEqual((a["contexts"], a["events"]), (0, 0), "no audio context or sound before the first tap")
+                self.assertEqual(page.evaluate("() => document.querySelectorAll('audio').length"), 0)
+                bad = [u for u in requests if "/audio/" in u or u.endswith(".mp3") or u.endswith(".ogg")]
+                self.assertEqual(bad, [], "the page must not request audio files")
+                self.assertEqual(errors, [])
+
+    def test_no_audio_context_before_first_tap_then_starts_after_it(self):
+        # Touch: nothing exists on load, a direct play call does nothing, the
+        # first tap makes one context, and Attune then plays its card pick.
+        page, errors, requests = self.new_page(390, 844, touch=True)
+        page.wait_for_timeout(600)
+        a = self.audio(page)
+        self.assertEqual((a["contexts"], a["events"], a["last"]), (0, 0, None), "no context before the first tap")
+        self.assertEqual(page.evaluate("() => typeof window.ResonanceSound"), "object")
+        self.assertTrue(page.evaluate("() => window.ResonanceSound.isOn()"), "sound must start on")
+        page.evaluate("() => window.ResonanceSound.play('pick')")
+        page.wait_for_timeout(150)
+        a = self.audio(page)
+        self.assertEqual((a["contexts"], a["events"]), (0, 0), "a sound before any tap must stay silent")
+        page.tap("#play-start-btn")
+        page.wait_for_timeout(350)
+        a = self.audio(page)
+        self.assertEqual(a["contexts"], 1, "the first tap must start one AudioContext")
+        self.assertEqual(a["events"], 0, "starting the demo itself plays no sound")
+        page.wait_for_function("() => window.__audio.last && window.__audio.last.state === 'running'", timeout=5000)
+        page.tap("#attune-signal")
+        page.wait_for_timeout(220)
+        self.assertEqual([s["name"] for s in self.sounds(page)], ["pick"])
+        self.assertEqual(self.audio(page)["contexts"], 1, "only one AudioContext for the whole run")
+        bad = [u for u in requests if "/audio/" in u or u.endswith(".mp3") or u.endswith(".ogg")]
+        self.assertEqual(bad, [])
+        self.assertEqual(errors, [])
+
+        # Keyboard: Enter on Play is also a first gesture and starts audio.
+        page2, errors2, _ = self.new_page(390, 844, touch=False)
+        self.assertEqual(self.audio(page2)["contexts"], 0, "no context on load (keyboard page)")
+        page2.focus("#play-start-btn")
+        page2.keyboard.press("Enter")
+        page2.wait_for_timeout(800)
+        self.assertTrue(page2.evaluate("() => document.documentElement.classList.contains('demo-started')"))
+        a2 = self.audio(page2)
+        self.assertEqual(a2["contexts"], 1, "a key press on Play must start audio")
+        self.assertEqual(a2["events"], 0)
+        page2.wait_for_function("() => window.__audio.last && window.__audio.last.state === 'running'", timeout=5000)
+        page2.focus("#attune-signal")
+        page2.keyboard.press("Enter")
+        page2.wait_for_timeout(220)
+        self.assertEqual([s["name"] for s in self.sounds(page2)], ["pick"], "Enter on Attune must play the pick sound")
+        self.assertEqual(errors2, [])
+
+    def test_sounds_fire_on_the_right_events_win(self):
+        page, errors, requests = self.new_page(390, 844, touch=True)
+        self.assertEqual(self.audio(page)["contexts"], 0)
+        page.tap("#play-start-btn")
+        page.wait_for_timeout(1300)
+        self.assertEqual(self.audio(page)["contexts"], 1)
+        seen = [0]
+
+        def step(action, wait_ms):
+            action()
+            page.wait_for_timeout(wait_ms)
+            all_s = self.sounds(page)
+            new = all_s[seen[0]:]
+            seen[0] = len(all_s)
+            return new
+
+        plays_with_harmony = 0
+        for rnd in range(1, 8):
+            h_before = int(page.inner_text("#hud-harmony").strip())
+            d_before = int(page.inner_text("#hud-dissonance").strip())
+            self.assertEqual(int(page.inner_text("#hud-round").strip()), rnd)
+            new = step(lambda: page.tap("#attune-harmony" if rnd == 7 else "#attune-signal"), 200)
+            self.assertEqual([x["name"] for x in new], ["pick"], f"round {rnd}: Attune card tap")
+            self.assertAlmostEqual(new[0]["dur"], 0.07, delta=0.005)
+            self.assertEqual(new[0]["nodes"], 1)
+            new = step(lambda: page.tap("#play-btn"), 300)
+            self.assertGreater(int(page.inner_text("#hud-harmony").strip()), h_before, f"round {rnd}: Play hand gains Harmony")
+            plays_with_harmony += 1
+            if page.is_visible("#end-screen"):
+                self.assertEqual([x["name"] for x in new], ["play", "harmony", "win"], "winning Play hand")
+                self.assertEqual(new[0]["nodes"], 1)
+                self.assertEqual(new[1]["nodes"], 1)
+                self.assertEqual(new[2]["nodes"], 3, "win is a three-note chord")
+                break
+            self.assertEqual([x["name"] for x in new], ["play", "harmony"], f"round {rnd}: Play hand")
+            self.assertAlmostEqual(new[0]["dur"], 0.11, delta=0.006)
+            self.assertAlmostEqual(new[1]["dur"], 0.14, delta=0.006)
+            self.assertGreaterEqual(new[0]["buffer_dur"], 0.10, "play uses a short noise buffer")
+            self.assertLessEqual(new[0]["buffer_dur"], MAX_SOUND_SECONDS)
+            new = step(lambda: page.tap("#buy-btn"), 300)
+            self.assertEqual(int(page.inner_text("#hud-dissonance").strip()), d_before + 1, f"round {rnd}: Buy ends the round and Dissonance ticks up")
+            self.assertEqual([x["name"] for x in new], ["pick", "threat"], f"round {rnd}: Buy card and threat tick")
+            self.assertAlmostEqual(new[0]["dur"], 0.07, delta=0.005)
+            self.assertAlmostEqual(new[1]["dur"], 0.135, delta=0.006)
+        page.wait_for_timeout(450)
+        self.assertTrue(page.is_visible("#end-screen"), "the guided line must end on the end screen")
+        self.assertEqual(plays_with_harmony, 7)
+        all_s = self.sounds(page)
+        counts = {k: sum(1 for x in all_s if x["name"] == k) for k in SOUND_NAMES}
+        self.assertEqual(counts, {"pick": 13, "play": 7, "harmony": 7, "threat": 6, "win": 1, "loss": 0})
+        for x in all_s:
+            self.assertIn(x["name"], SOUND_NAMES, f"unknown sound: {x}")
+            self.assertLess(x["dur"], MAX_SOUND_SECONDS, f"{x['name']} ran {x['dur']:.3f} s")
+            self.assertLessEqual(x["nodes"], 3, f"{x['name']} uses too many oscillators: {x['nodes']}")
+        self.assertEqual(self.audio(page)["contexts"], 1)
+        self.assertEqual(page.evaluate("() => document.querySelectorAll('audio').length"), 0, "no <audio> element may be made")
+        bad = [u for u in requests if "/audio/" in u or u.endswith(".mp3") or u.endswith(".ogg")]
+        self.assertEqual(bad, [], "no audio file may be requested")
+        self.assertEqual(errors, [])
+
+    def test_loss_plays_pick_threat_and_loss_not_win(self):
+        page, errors, _ = self.new_page(360, 640, touch=True)
+        page.tap("#play-start-btn")
+        page.wait_for_timeout(1300)
+        seen = [0]
+
+        def step(action, wait_ms):
+            action()
+            page.wait_for_timeout(wait_ms)
+            all_s = self.sounds(page)
+            new = all_s[seen[0]:]
+            seen[0] = len(all_s)
+            return new
+
+        for rnd in range(1, 8):
+            d_before = int(page.inner_text("#hud-dissonance").strip())
+            new = step(lambda: page.tap("#attune-harmony"), 230)  # wrong Attune for CREW
+            names = [x["name"] for x in new]
+            self.assertEqual(int(page.inner_text("#hud-dissonance").strip()), min(9, d_before + 1), f"round {rnd}: wrong Attune raises Dissonance")
+            if "loss" in names:
+                self.assertEqual(names, ["pick", "threat", "loss"], "losing Attune tap")
+                self.assertAlmostEqual(new[2]["dur"], 0.14, delta=0.006)
+                break
+            self.assertEqual(names, ["pick", "threat"], f"round {rnd}: wrong Attune tap")
+            new = step(lambda: page.tap("#attune-signal"), 200)
+            self.assertEqual([x["name"] for x in new], ["pick"], f"round {rnd}: correct Attune tap")
+            h_before = int(page.inner_text("#hud-harmony").strip())
+            new = step(lambda: page.tap("#play-btn"), 300)
+            self.assertEqual([x["name"] for x in new], ["play", "harmony"], f"round {rnd}: Play hand")
+            self.assertGreater(int(page.inner_text("#hud-harmony").strip()), h_before)
+            new = step(lambda: page.tap("#buy-btn"), 300)
+            self.assertEqual([x["name"] for x in new], ["pick", "threat"], f"round {rnd}: Buy ends the round and Dissonance ticks up")
+        page.wait_for_timeout(450)
+        self.assertTrue(page.is_visible("#end-screen"), "the loss must end on the end screen")
+        all_s = self.sounds(page)
+        counts = {k: sum(1 for x in all_s if x["name"] == k) for k in SOUND_NAMES}
+        self.assertEqual(counts, {"pick": 13, "play": 4, "harmony": 4, "threat": 9, "win": 0, "loss": 1})
+        for x in all_s:
+            self.assertLess(x["dur"], MAX_SOUND_SECONDS, f"{x['name']} ran {x['dur']:.3f} s")
+        self.assertEqual(errors, [])
+
+    def test_toggle_mutes_all_sounds_and_off_choice_survives_reload(self):
+        page, errors, _ = self.new_page(390, 844, touch=False)
+        self.assertEqual(self.toggle_checked(page), "true")
+        self.assertIsNone(self.saved(page))
+        self.assertEqual(self.audio(page)["contexts"], 0)
+        # Keyboard: Enter turns Sound off and saves the choice, with no context made.
+        page.focus("#sound-toggle")
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(180)
+        self.assertEqual(self.toggle_checked(page), "false", "Enter on the switch must turn Sound off")
+        self.assertEqual(self.saved(page), "off", "the off choice must be saved")
+        a = self.audio(page)
+        self.assertEqual((a["contexts"], a["events"]), (0, 0), "turning Sound off must not start audio")
+        # Space turns it on (the key press starts one context), Enter turns it off again.
+        page.keyboard.press("Space")
+        page.wait_for_timeout(250)
+        self.assertEqual(self.toggle_checked(page), "true", "Space on the switch must turn Sound on")
+        self.assertEqual(self.saved(page), "on")
+        self.assertEqual(self.audio(page)["contexts"], 1, "turning Sound on must start audio")
+        self.assertEqual(self.audio(page)["events"], 0, "the switch itself plays no sound")
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(180)
+        self.assertEqual(self.toggle_checked(page), "false")
+        self.assertEqual(self.saved(page), "off")
+        # Reload: the saved off choice stays, and a full run stays silent.
+        self.reload(page)
+        self.assertEqual(self.toggle_checked(page), "false", "the off choice must survive a reload")
+        self.assertEqual(self.saved(page), "off")
+        a = self.audio(page)
+        self.assertEqual((a["contexts"], a["events"]), (0, 0), "no context before the first tap after reload")
+        page.click("#play-start-btn")
+        page.wait_for_timeout(1200)
+        for i in range(1, 8):
+            page.click("#attune-harmony" if i == 7 else "#attune-signal")
+            page.wait_for_timeout(150)
+            page.click("#play-btn")
+            page.wait_for_timeout(270)
+            if page.is_visible("#end-screen"):
+                break
+            page.click("#buy-btn")
+            page.wait_for_timeout(270)
+        page.wait_for_timeout(500)
+        self.assertTrue(page.is_visible("#end-screen"), "the muted run must still finish")
+        a = self.audio(page)
+        self.assertEqual(a["contexts"], 0, "no AudioContext may be made while Sound is off")
+        self.assertEqual(self.sounds(page), [], "Sound off must mute every sound in a full run")
+        # Turn Sound on from the end screen: audio starts, and the next run has sound.
+        page.locator("#sound-toggle").scroll_into_view_if_needed()
+        page.wait_for_timeout(200)
+        page.click("#sound-toggle")
+        page.wait_for_timeout(250)
+        self.assertEqual(self.toggle_checked(page), "true")
+        self.assertEqual(self.saved(page), "on")
+        a = self.audio(page)
+        self.assertEqual(a["contexts"], 1, "turning Sound on must start audio")
+        self.assertEqual(a["events"], 0, "the switch itself plays no sound")
+        page.click("#end-play-again")
+        page.wait_for_timeout(900)
+        page.click("#attune-signal")
+        page.wait_for_timeout(220)
+        self.assertEqual([x["name"] for x in self.sounds(page)], ["pick"], "sound must play again after turning Sound on")
+        # Reload with the saved on choice: starts on, still silent until the first tap.
+        self.reload(page)
+        self.assertEqual(self.toggle_checked(page), "true", "the on choice must survive a reload")
+        self.assertEqual(self.saved(page), "on")
+        self.assertEqual(self.audio(page)["contexts"], 0, "no context before the first tap after reload")
+        page.click("#play-start-btn")
+        page.wait_for_timeout(1000)
+        self.assertEqual(self.audio(page)["contexts"], 1)
+        page.click("#attune-signal")
+        page.wait_for_timeout(220)
+        self.assertEqual([x["name"] for x in self.sounds(page)], ["pick"])
+        self.assertEqual(errors, [])
+
+    def test_sound_layer_cpu_and_tiny_node_graph(self):
+        page, errors, _ = self.new_page(390, 844, touch=True)
+        page.tap("#play-start-btn")
+        page.wait_for_timeout(900)
+        nodes = page.evaluate(
+            """() => {
+              const A = window.__audio;
+              const out = {};
+              for (const n of ['pick', 'play', 'harmony', 'threat', 'win', 'loss']) {
+                A.events.length = 0;
+                const b = { o: A.oscs, no: A.noises, g: A.gains, f: A.filters };
+                window.ResonanceSound.play(n);
+                out[n] = { osc: A.oscs - b.o, noise: A.noises - b.no, gain: A.gains - b.g, filter: A.filters - b.f };
+              }
+              return out;
+            }"""
+        )
+        one_osc = {"osc": 1, "noise": 0, "gain": 1, "filter": 0}
+        for name in ("pick", "harmony", "threat", "loss"):
+            self.assertEqual(nodes[name], one_osc, f"{name} must be one oscillator and one gain")
+        self.assertEqual(nodes["play"], {"osc": 0, "noise": 1, "gain": 1, "filter": 1}, "play must be one noise source, one filter and one gain")
+        self.assertEqual(nodes["win"], {"osc": 3, "noise": 0, "gain": 3, "filter": 0}, "win must be three short notes")
+        # JavaScript CPU per sound: warm up, pause, then 40 calls per sound, twice.
+        timing = page.evaluate(
+            """async () => {
+              const names = ['pick', 'play', 'harmony', 'threat', 'win', 'loss'];
+              const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+              const out = {};
+              for (const n of names) {
+                for (let i = 0; i < 8; i++) window.ResonanceSound.play(n);
+                await sleep(220);
+                const runs = [];
+                for (let k = 0; k < 2; k++) {
+                  const t0 = performance.now();
+                  for (let i = 0; i < 40; i++) window.ResonanceSound.play(n);
+                  runs.push((performance.now() - t0) / 40);
+                }
+                out[n] = Math.min(runs[0], runs[1]);
+              }
+              return out;
+            }"""
+        )
+        for name in SOUND_NAMES:
+            self.assertLess(
+                timing[name], MAX_CPU_MS,
+                f"{name} costs {timing[name]:.3f} ms of CPU per sound (must be under {MAX_CPU_MS} ms)",
+            )
+        # Every sound created during the timing loop is still short.
+        all_s = self.sounds(page)
+        self.assertGreater(len(all_s), 0)
+        for x in all_s:
+            self.assertLess(x["dur"], MAX_SOUND_SECONDS, f"{x['name']} ran {x['dur']:.3f} s")
+        self.assertEqual(page.evaluate("() => document.querySelectorAll('audio').length"), 0)
+        self.assertEqual(errors, [])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

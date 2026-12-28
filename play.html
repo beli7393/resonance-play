@@ -143,12 +143,6 @@
 }
 @media (hover: hover) { .shell-restart:hover { background: rgba(255, 255, 255, .14); } }
 .shell-restart:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.shell-mute { display: inline-flex; align-items: center; gap: 6px; }
-.shell-mute .sound-icon { width: 16px; height: 16px; flex: none; }
-.shell-mute .sound-x { display: none; }
-.shell-mute[aria-pressed="false"] { background: rgba(255, 255, 255, .02); color: #C8D3E6; }
-.shell-mute[aria-pressed="false"] .sound-x { display: block; }
-.shell-mute[aria-pressed="false"] .sound-wave { display: none; }
 
 .hud {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .8fr); gap: 18px;
@@ -996,9 +990,6 @@
 }
 .play-footer strong { color: var(--gold); }
 .play-footer a { display: inline-flex; align-items: center; min-height: 44px; }
-.play-footer-credit { margin: 10px 0 0; max-width: 74ch; font-size: 12.5px; line-height: 1.5; color: #C8D3E6; }
-.play-footer-credit a { display: inline; min-height: 0; color: var(--mint); text-decoration: underline; }
-.play-footer-credit a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* How to play in 5 minutes: print-and-play starter block */
 .quick5 {
@@ -1224,7 +1215,6 @@
   .shell-crew { flex-basis: 100%; order: 3; font-size: 12px; }
   .crew-tag { font-size: 10.5px; }
   .shell-restart { margin-left: auto; min-height: 44px; padding: 0 11px; font-size: 12px; }
-  .shell-restart.shell-mute { margin-left: 0; gap: 5px; padding: 0 10px; }
   .hud { padding: 11px 13px 13px; gap: 9px; }
   .hud-label { font-size: 11.5px; letter-spacing: .08em; }
   .hud-label span { font-size: 11.5px; }
@@ -2249,6 +2239,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         <span class="a11y-switch-box" aria-hidden="true"></span>
         <span>Reduce motion</span>
       </button>
+      <button type="button" class="a11y-switch" id="sound-toggle" role="switch" aria-checked="true">
+        <span class="a11y-switch-box" aria-hidden="true"></span>
+        <span>Sound</span>
+      </button>
       <button type="button" class="a11y-switch" id="contrast-toggle" role="switch" aria-checked="false" data-a11y-switch="contrast">
         <span class="a11y-switch-box" aria-hidden="true"></span>
         <span>High contrast</span>
@@ -2303,10 +2297,6 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         <div class="shell-round"><span id="hud-round-label">Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
         <div class="shell-crew"><span class="crew-tag turn-tag" id="active-player" hidden>Player 1's turn</span><span class="crew-tag" id="crew-tag">CREW · Helmsman</span><span id="crew-ability-text"><strong>Afterburner:</strong> once per turn, when you play a Low-band card, gain +1 Signal.</span></div>
         <button class="shell-restart" id="restart-top" type="button">Restart demo</button>
-        <button class="shell-restart shell-mute" id="sound-toggle" type="button" aria-pressed="false">
-          <svg class="sound-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path class="sound-wave" d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path class="sound-wave" d="M18 6.9a7.3 7.3 0 0 1 0 10.2"/><path class="sound-x" d="M16 9.5l5 5m0-5l-5 5"/></svg>
-          <span id="sound-toggle-text">Sound off</span>
-        </button>
       </div>
 
 
@@ -2979,8 +2969,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 <footer class="play-footer">
   <div class="wrap">
     <div><strong>Resonance: Base Game</strong> · digital print-and-play. Solo mode: one crew, 70 Harmony, Attune each turn.<br>
-      Guided browser demo with fixed draws; rules and cards match the base game.
-      <p class="play-footer-credit">Sound effects by <a href="https://vinish.dev/free-sound-effects" rel="noopener">vinish.dev (free-sound-effects)</a>, CC BY 4.0: "Room Tone - Ship Corridor (loop)", "UI Click - Soft Tap" and "Transition - Sub Drop". Files are unedited; this page sets only their volume.</p></div>
+      Guided browser demo with fixed draws; rules and cards match the base game.</div>
     <div><a href="index.html">Main page</a> · <a href="order.html">How to order</a> · <a href="learn.html">Learn to play</a> · <a href="preview.html">Look inside</a> · <a href="index.html#tiers">Packs &amp; buy</a> · <a href="index.html#signup">Launch list</a> · <a href="review.html">Review kit</a> · <a href="terms.html">Terms and refunds</a></div>
   </div>
 </footer>
@@ -3752,6 +3741,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (state.phase !== "attune") return;
     var t = state.turn;
     var btn = choice === "signal" ? $("attune-signal") : $("attune-harmony");
+    Sound.pick();
     if (!t.attune_any && choice !== t.attune) {
       var wrongRaised = false;
       if (!state.attuneWrong) {
@@ -3760,7 +3750,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
         var beforeWrong = state.dissonance;
         state.dissonance = Math.min(data.limit, state.dissonance + 1);
         wrongRaised = state.dissonance > beforeWrong;
-        if (wrongRaised) Sound.lowTone();
+        if (wrongRaised) Sound.threat();
       }
       if (state.dissonance >= data.limit) {
         finishDemo("loss");
@@ -3811,7 +3801,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 
   function playHand() {
     if (state.phase !== "play") return;
-    Sound.click();
+    Sound.play();
     var t = state.turn;
     var fam = currentFamily();
     var hand = state.hand.slice();
@@ -3900,6 +3890,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     state.finalTurnHarmony = turnHar;
     state.hand = hand;
 
+    if (turnHar > 0) Sound.harmony();
     if (win) {
       finishDemo();
       return;
@@ -3947,6 +3938,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (t.buy) {
       var c = card(state.array[t.buy.slot]);
       if (!c || c.cost > state.signal) return;
+      Sound.pick();
       boughtName = c.name;
       spent = c.cost;
       boughtSlot = t.buy.slot;
@@ -3965,7 +3957,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var roundEnds = !duo || actor === 1;
     if (roundEnds) {
       state.dissonance = Math.min(data.limit, state.dissonance + 1);
-      if (state.dissonance > oldD) Sound.lowTone();
+      if (state.dissonance > oldD) Sound.threat();
     }
     if (roundEnds && state.dissonance >= data.limit) {
       // Dissonance reached the limit at the end of the round: the run is a loss.
@@ -4199,7 +4191,6 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     var root = document.documentElement;
     if (!root.classList.contains("demo-started")) {
       root.classList.add("demo-started");
-      if (!silent) Sound.click();
     }
     // A keyboard user can reach Play while the How to play panel is open (Tab is not trapped).
     if (typeof howtoOverlay !== "undefined" && howtoOverlay && !howtoOverlay.hidden) {
@@ -4272,7 +4263,6 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   function startHandoffTurn() {
     if (state.phase !== "handoff") return;
     state.phase = "attune";
-    Sound.click();
     renderAll();
     var p = activePlayer();
     var t = state.turn;
@@ -4881,85 +4871,126 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     try { return window.localStorage; } catch (e) { return null; }
   }
 
-  // Demo sound (24 December 2026): a calm station loop, a soft card click and
-  // a low tone when Dissonance rises. Sound starts off. Nothing loads or plays
-  // until the player presses Sound on: the audio elements are made on that
-  // tap. The choice is remembered in localStorage.
+  // Demo sound (28 December 2026): a small WebAudio layer made in code. Six
+  // short sounds (card pick, card play, Harmony gain, threat tick, win, loss)
+  // use oscillators and one short noise buffer. No audio files and no network.
+  // Nothing is made until the first tap or key press, so browsers allow sound.
+  // The switch sits in the Display settings row next to Reduce motion. It
+  // starts on and remembers an off choice in localStorage.
   var Sound = (function () {
     var KEY = "resonance-demo-sound";
-    var pref = "off";
     var store = safeStorage();
-    var seen = false;
-    var loopEl = null, clickEl = null, lowEl = null;
+    var pref = "on";
     try {
       var saved = store ? store.getItem(KEY) : null;
       if (saved === "off" || saved === "on") pref = saved;
     } catch (e) {}
+    var ctx = null, master = null, noiseBuf = null, unlocked = false;
+    // Short stagger so play, Harmony and win layer instead of stacking.
+    var DELAY = { pick: 0, play: 0, harmony: 0.07, threat: 0.04, win: 0.15, loss: 0.12 };
+
     function on() { return pref !== "off"; }
     function setButton() {
       var btn = $("sound-toggle");
       if (!btn) return;
-      var label = $("sound-toggle-text");
-      btn.setAttribute("aria-pressed", on() ? "true" : "false");
-      if (label) label.textContent = on() ? "Sound on" : "Sound off";
+      btn.setAttribute("aria-checked", on() ? "true" : "false");
     }
-    function makeAudio(name, file, volume, loop) {
-      var a = document.createElement("audio");
-      a.preload = "auto";
-      a.volume = volume;
-      a.loop = !!loop;
-      a.setAttribute("data-demo-sound", name);
-      var ogg = document.createElement("source");
-      ogg.src = "audio/" + file + ".ogg";
-      ogg.type = "audio/ogg";
-      var mp3 = document.createElement("source");
-      mp3.src = "audio/" + file + ".mp3";
-      mp3.type = "audio/mpeg";
-      a.appendChild(ogg);
-      a.appendChild(mp3);
-      document.body.appendChild(a);
-      return a;
-    }
-    function els() {
-      if (loopEl) return;
-      loopEl = makeAudio("station-loop", "station-loop", 0.35, true);
-      clickEl = makeAudio("card-click", "card-click", 0.5, false);
-      lowEl = makeAudio("dissonance-rise", "dissonance-rise", 0.55, false);
-    }
-    function playEl(el) {
-      if (!el) return;
+    function make() {
+      if (ctx) return ctx;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
       try {
-        el.currentTime = 0;
-        var p = el.play();
-        if (p && p.catch) p.catch(function () {});
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = 0.7;
+        master.connect(ctx.destination);
+      } catch (e) { ctx = null; master = null; }
+      return ctx;
+    }
+    function resume() {
+      if (!ctx || !ctx.resume) return;
+      try {
+        if (ctx.state === "suspended") {
+          var p = ctx.resume();
+          if (p && p.catch) p.catch(function () {});
+        }
       } catch (e) {}
     }
-    function startLoop() {
+    function wake() {
+      unlocked = true;
       if (!on()) return;
-      els();
-      if (!loopEl) return;
-      try {
-        var p = loopEl.play();
-        if (p && p.catch) p.catch(function () {});
-      } catch (e) {}
-    }
-    function stopLoop() {
-      if (!loopEl) return;
-      try { loopEl.pause(); } catch (e) {}
+      make();
+      resume();
     }
     function firstGesture(ev) {
-      if (seen) return;
+      if (unlocked) return;
       var t = ev && ev.target;
       if (t && t.closest && t.closest("#sound-toggle")) return;
-      seen = true;
-      startLoop();
+      wake();
     }
     function toggle() {
-      if (!seen) seen = true;
       pref = on() ? "off" : "on";
       try { if (store) store.setItem(KEY, pref); } catch (e) {}
       setButton();
-      if (on()) startLoop(); else stopLoop();
+      if (on()) wake();
+    }
+    function noise() {
+      if (noiseBuf || !ctx) return noiseBuf;
+      var len = Math.max(1, Math.floor(ctx.sampleRate * 0.15));
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      return noiseBuf;
+    }
+    function gainFor(t, peak, attack, dur) {
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(peak, t + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      g.connect(master);
+      return g;
+    }
+    function tone(type, f0, f1, t, dur, peak, attack) {
+      var o = ctx.createOscillator();
+      o.type = type;
+      o.frequency.setValueAtTime(f0, t);
+      if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      o.connect(gainFor(t, peak, attack || 0.008, dur));
+      o.start(t);
+      o.stop(t + dur);
+    }
+    // Each sound ends by 145 ms or less and uses at most 3 oscillators.
+    var SPECS = {
+      pick: function (t) { tone("triangle", 700, 990, t, 0.07, 0.16, 0.006); },
+      play: function (t) {
+        var g = gainFor(t, 0.2, 0.008, 0.11);
+        var f = ctx.createBiquadFilter();
+        f.type = "bandpass";
+        f.frequency.value = 1500;
+        f.Q.value = 1.1;
+        f.connect(g);
+        var s = ctx.createBufferSource();
+        s.buffer = noise();
+        s.connect(f);
+        s.start(t);
+        s.stop(t + 0.11);
+      },
+      harmony: function (t) { tone("sine", 523.25, 783.99, t, 0.14, 0.2, 0.012); },
+      threat: function (t) { tone("triangle", 150, 98, t, 0.135, 0.2, 0.006); },
+      win: function (t) {
+        var notes = [659.25, 783.99, 1046.5];
+        for (var i = 0; i < notes.length; i++) {
+          tone("triangle", notes[i], notes[i], t + i * 0.02, 0.145 - i * 0.02, 0.12, 0.008);
+        }
+      },
+      loss: function (t) { tone("triangle", 392, 196, t, 0.14, 0.18, 0.008); }
+    };
+    function fire(name) {
+      if (!on() || !unlocked || !ctx || !master) return;
+      var fn = SPECS[name];
+      if (!fn) return;
+      resume();
+      try { fn(ctx.currentTime + 0.005 + (DELAY[name] || 0)); } catch (e) {}
     }
     function init() {
       setButton();
@@ -4972,10 +5003,20 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     }
     return {
       init: init,
-      click: function () { if (!on() || !seen) return; els(); playEl(clickEl); },
-      lowTone: function () { if (!on() || !seen) return; els(); playEl(lowEl); }
+      pick: function () { fire("pick"); },
+      play: function () { fire("play"); },
+      harmony: function () { fire("harmony"); },
+      threat: function () { fire("threat"); },
+      win: function () { fire("win"); },
+      loss: function () { fire("loss"); },
+      playSound: fire,
+      isOn: on
     };
   })();
+  window.ResonanceSound = {
+    play: function (name) { Sound.playSound(name); },
+    isOn: Sound.isOn
+  };
 
   function currentDateKey() {
     return daily ? daily.dateKeyFromDate(new Date()) : "";
@@ -5144,6 +5185,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     updateFlow();
     updateHUD();
     renderEndScreen(lost, duo, roundsPlayed);
+    if (lost) Sound.loss(); else Sound.win();
   }
 
   // One line that states the result of the run, in plain words.
@@ -5478,7 +5520,6 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   // no social login and no posting.
   var endPlayAgainBtn = $("end-play-again");
   if (endPlayAgainBtn) endPlayAgainBtn.addEventListener("click", function () {
-    Sound.click();
     resetDemo({ focus: true, daily: !!state.dailyMode });
   });
   var endHowtoBtn = $("end-howto-btn");
@@ -5503,7 +5544,6 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   }
   function copyDemoLink() {
     var url = SHARE_URL;
-    Sound.click();
     function legacy() {
       if (legacyCopyText(url)) setEndCopyNote("Copied", true);
       else setEndCopyNote("Copy failed", false);
