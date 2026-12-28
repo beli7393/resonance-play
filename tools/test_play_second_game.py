@@ -597,6 +597,9 @@ class SecondGameTest(unittest.TestCase):
             page.evaluate("() => !!(document.activeElement && document.activeElement.classList.contains('fg-card'))"),
             "focus lands on the first hand card of Second game",
         )
+        for c in s["hand"]:
+            self.assertGreaterEqual(c["rect"]["t"], 0, "hand card must be in view when Second game opens from the First summary")
+            self.assertLessEqual(c["rect"]["b"], 844 + 0.5, "hand card must be in view when Second game opens from the First summary")
         # Skip Second game: both guided offers are now hidden for good.
         page.tap("#fg-skip")
         page.wait_for_timeout(700)
@@ -654,6 +657,30 @@ class SecondGameTest(unittest.TestCase):
         self.assertFalse(s2["secondOffer"]["vis"], "a fresh visit does not offer Second game")
         self.assertNotIn(FIRST_FLAG, s2["ls"])
         self.assertEqual(errors2, [])
+
+    def test_second_game_opens_at_panel_top_with_hand_in_view(self):
+        for width, height in ((390, 844), (360, 640)):
+            with self.subTest(size=f"{width}x{height}"):
+                page, errors = self.new_page(width, height, touch=True)
+                self.finish_first_game(page, True)
+                page.tap("#fg-next-game")
+                page.wait_for_timeout(800)
+                s = self.state(page)
+                self.assertEqual(s["kicker"], "Second game")
+                self.assertEqual(s["turn"], "Turn 1 of 3")
+                self.assertEqual(s["prompt"]["title"], "Pick a card")
+                self.assertGreaterEqual(s["panel"]["t"], -0.5, "Second game panel must start in view")
+                self.assertLessEqual(
+                    s["panel"]["t"],
+                    20,
+                    f"{width}x{height}: Second game opens at the top of the panel, not under the display bar",
+                )
+                self.assertEqual([c["name"] for c in s["hand"]], ["Pulse", "Tune"])
+                for c in s["hand"]:
+                    self.assertGreaterEqual(c["rect"]["t"], 0, f"{width}x{height}: hand card in view")
+                    self.assertLessEqual(c["rect"]["b"], height + 0.5, f"{width}x{height}: hand card in view")
+                self.assert_no_side_scroll(s, "Second game open from the First summary")
+                self.assertEqual(errors, [])
 
     def test_second_game_never_changes_real_save_or_score(self):
         page, errors = self.new_page(360, 640, touch=True, seed=SEED_SAVE)

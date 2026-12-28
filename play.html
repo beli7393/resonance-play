@@ -5539,6 +5539,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       var root = document.documentElement;
       var prev = root.style.scrollBehavior;
       root.style.scrollBehavior = "auto";
+      void root.offsetHeight;
       window.scrollTo(0, 0);
       root.style.scrollBehavior = prev;
       fgRevealTop();
