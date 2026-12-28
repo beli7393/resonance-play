@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import functools
 import http.server
+import sys
 import threading
 import unittest
 from pathlib import Path
@@ -36,6 +37,9 @@ except ImportError as exc:  # pragma: no cover
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SITE = ROOT / "public" if (ROOT / "public" / "play.html").is_file() else ROOT
+
+sys.path.insert(0, str(HERE))
+import pw_browser  # noqa: E402
 
 DEMO_URL = "https://beli7393.github.io/resonance-play/play.html"
 EXPECTED_RULES = (
@@ -65,9 +69,7 @@ class EndScreenTest(unittest.TestCase):
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.url = f"http://127.0.0.1:{cls.port}/play.html"
         cls.pw = sync_playwright().start()
-        cls.browser = cls.pw.chromium.launch(
-            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"]
-        )
+        cls.browser = pw_browser.launch(cls.pw)
 
     @classmethod
     def tearDownClass(cls):
@@ -77,13 +79,35 @@ class EndScreenTest(unittest.TestCase):
         cls.server.server_close()
 
     # ------------------------------------------------------------ helpers
+    # WebKit in Playwright has no clipboard permission to grant, and it blocks
+    # clipboard reads. There the test records what the page hands to
+    # navigator.clipboard.writeText. Chromium reads the real clipboard.
+    CLIP_SPY = r"""
+    (() => {
+      window.__copiedText = "";
+      try {
+        const orig = navigator.clipboard.writeText.bind(navigator.clipboard);
+        navigator.clipboard.writeText = (t) => { window.__copiedText = String(t); return orig(t); };
+      } catch (e) {}
+    })();
+    """
+
+    @staticmethod
+    def read_clip(page):
+        if pw_browser.engine_name() == "webkit":
+            return page.evaluate("() => window.__copiedText || ''")
+        return page.evaluate("async () => await navigator.clipboard.readText()")
+
     def new_page(self, width, height, touch=False, clipboard=False):
+        webkit = pw_browser.engine_name() == "webkit"
         ctx = self.browser.new_context(
             viewport={"width": width, "height": height},
             is_mobile=touch,
             has_touch=touch,
-            permissions=["clipboard-read", "clipboard-write"] if clipboard else [],
+            permissions=["clipboard-read", "clipboard-write"] if clipboard and not webkit else [],
         )
+        if clipboard and webkit:
+            ctx.add_init_script(self.CLIP_SPY)
         page = ctx.new_page()
         page.set_default_timeout(20000)
         errors = []
@@ -583,7 +607,7 @@ class EndScreenTest(unittest.TestCase):
         self.assertEqual(s["noteText"], "Copied", "Copy link must show the short Copied note")
         self.assertTrue(self.inside(s["note"], 360, 640))
         self.assertGreater(s["note"]["h"], 0, "Copied note must be visible")
-        clip = page.evaluate("async () => await navigator.clipboard.readText()")
+        clip = self.read_clip(page)
         self.assertEqual(clip, DEMO_URL, "Copy link must copy the demo page URL")
         self.assertEqual([(st["label"], st["value"]) for st in s["stats"]], before_stats)
         self.assert_only_end_screen(s, "after copy")
@@ -597,7 +621,7 @@ class EndScreenTest(unittest.TestCase):
         page.keyboard.press("Enter")
         page.wait_for_timeout(350)
         self.assertEqual(self.state(page)["noteText"], "Copied")
-        self.assertEqual(page.evaluate("async () => await navigator.clipboard.readText()"), DEMO_URL)
+        self.assertEqual(self.read_clip(page), DEMO_URL)
         # If the clipboard API is blocked, the fallback copy still works and says Copied.
         page.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('blocked')); }")
         page.tap("#end-copy-link")
@@ -609,7 +633,7 @@ class EndScreenTest(unittest.TestCase):
     def test_end_screen_fits_in_640x360_embed_frame(self):
         ctx = self.browser.new_context(
             viewport={"width": 660, "height": 380},
-            permissions=["clipboard-read", "clipboard-write"],
+            permissions=["clipboard-read", "clipboard-write"] if pw_browser.engine_name() == "chromium" else [],
         )
         page = ctx.new_page()
         page.set_default_timeout(20000)

@@ -39,6 +39,7 @@ REQUIRED = (
     "site.css",
     "sw.js",
     "manifest.webmanifest",
+    "icon-180.png",
     "icon-192.png",
     "icon-512.png",
     "resonance-itch-cover-630x500.jpg",
@@ -159,6 +160,7 @@ MANIFEST_FILE = "manifest.webmanifest"
 MANIFEST_ICONS = {
     "resonance-share-1200x630.jpg": (1200, 630, "image/jpeg"),
     "resonance-itch-cover-630x500.jpg": (630, 500, "image/jpeg"),
+    "icon-180.png": (180, 180, "image/png"),
     "icon-192.png": (192, 192, "image/png"),
     "icon-512.png": (512, 512, "image/png"),
 }
@@ -173,6 +175,7 @@ DEMO_CORE_ALLOWED = (
     "manifest.webmanifest",
     "fonts/unbounded-latin.woff2",
     "fonts/instrument-sans-latin.woff2",
+    "icon-180.png",
     "icon-192.png",
     "icon-512.png",
     "audio/station-loop.ogg",
@@ -212,6 +215,7 @@ SW_CORE_REQUIRED = (
     "payment-config.js",
     "fonts/unbounded-latin.woff2",
     "fonts/instrument-sans-latin.woff2",
+    "icon-180.png",
 )
 SW_PAID_PATH_HINTS = (
     "downloads/", "base_game/", "expansion/", "templates/", "campaign_book/",
@@ -553,6 +557,7 @@ def run_checks(root: Path | str = ROOT) -> dict:
         check(manifest.get("start_url") == "play.html", "PWA", "manifest.webmanifest start_url must be play.html")
         check(manifest.get("scope") == "./", "PWA", "manifest.webmanifest scope must be ./")
         check(manifest.get("display") == "standalone", "PWA", "manifest.webmanifest display must be standalone")
+        check(manifest.get("theme_color") == "#070D1D", "PWA", "manifest.webmanifest theme_color must be #070D1D")
         icons = manifest.get("icons")
         if check(isinstance(icons, list), "PWA", "manifest.webmanifest icons must be a list"):
             by_src = {}
@@ -578,6 +583,63 @@ def run_checks(root: Path | str = ROOT) -> dict:
             "PWA",
             rel + ": missing manifest link",
         )
+
+    # 6c. iPhone and Safari: home-screen tags, 180 icon, safe-area insets and touch rules.
+    ios_head = texts.get("play.html", "")
+    check(
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' in ios_head,
+        "IOS",
+        "play.html viewport must include viewport-fit=cover for the safe-area insets",
+    )
+    for name, content in (
+        ("apple-mobile-web-app-capable", "yes"),
+        ("mobile-web-app-capable", "yes"),
+        ("apple-mobile-web-app-status-bar-style", "black-translucent"),
+        ("apple-mobile-web-app-title", "Resonance"),
+    ):
+        check(
+            '<meta name="' + name + '" content="' + content + '">' in ios_head,
+            "IOS",
+            "play.html is missing its iPhone home-screen tag: " + name + "=" + content,
+        )
+    check(
+        '<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">' in ios_head,
+        "IOS",
+        "play.html must link the 180x180 home-screen icon icon-180.png",
+    )
+    check(
+        '<meta name="theme-color" content="#070D1D">' in ios_head,
+        "IOS",
+        "play.html is missing its theme-color #070D1D",
+    )
+    play_css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", ios_head, re.S | re.I))
+    for side in ("top", "bottom", "left", "right"):
+        check(
+            "env(safe-area-inset-" + side in play_css,
+            "IOS",
+            "play.html styles must read env(safe-area-inset-" + side + ")",
+        )
+    for var in ("--safe-top", "--safe-bottom"):
+        check(
+            "var(" + var in play_css and var + ":" in play_css,
+            "IOS",
+            "play.html styles must define and use " + var,
+        )
+    check(
+        re.search(r"overscroll-behavior:\s*none", play_css) is not None,
+        "IOS",
+        "play.html styles must stop page bounce with overscroll-behavior: none",
+    )
+    check(
+        re.search(r"touch-action:\s*manipulation", play_css) is not None,
+        "IOS",
+        "play.html styles must stop double-tap zoom with touch-action: manipulation",
+    )
+    check(
+        "isDemoPath" in sw and '"icon-180.png"' in sw,
+        "IOS",
+        "sw.js CORE must cache icon-180.png for the home-screen launch",
+    )
 
     # 7. Payment link stays one empty value in one place.
     pay = texts.get("payment-config.js", "")

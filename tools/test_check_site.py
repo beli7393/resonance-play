@@ -60,6 +60,7 @@ MANIFEST_FIXTURE = json.dumps(
         "start_url": "play.html",
         "scope": "./",
         "display": "standalone",
+        "theme_color": "#070D1D",
         "icons": [
             {"src": src, "sizes": "%dx%d" % (w, h), "type": mime, "purpose": "any"}
             for src, (w, h, mime) in C.MANIFEST_ICONS.items()
@@ -318,6 +319,13 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
             )
         head_extra += '</style>'
         if rel == "play.html":
+            head_extra += '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+            head_extra += '<meta name="theme-color" content="#070D1D">'
+            head_extra += '<meta name="apple-mobile-web-app-capable" content="yes">'
+            head_extra += '<meta name="mobile-web-app-capable" content="yes">'
+            head_extra += '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+            head_extra += '<meta name="apple-mobile-web-app-title" content="Resonance">'
+            head_extra += '<link rel="apple-touch-icon" sizes="180x180" href="' + prefix + 'icon-180.png">'
             head_extra += '<script src="' + prefix + 'payment-config.js"></script>'
             head_extra += '<script src="' + prefix + 'daily.js" defer></script>'
         head_extra += '<script src="' + prefix + 'a11y.js"></script>'
@@ -373,7 +381,7 @@ def make_site(root: Path) -> None:
             path.write_text(MANIFEST_FIXTURE, encoding="utf-8")
         elif rel == "resonance-itch-cover-630x500.jpg":
             path.write_bytes(jpeg_stub(630, 500))
-        elif rel in ("icon-192.png", "icon-512.png"):
+        elif rel in ("icon-180.png", "icon-192.png", "icon-512.png"):
             w, h = C.MANIFEST_ICONS[rel][:2]
             path.write_bytes(png_stub(w, h))
         elif rel in C.SHARE_IMAGES or rel in ("preview-cover.jpg",) + C.PAGE_SHARE_IMAGES:
@@ -421,6 +429,12 @@ def make_site(root: Path) -> None:
         if rel == "play.html":
             extra += DAILY_HTML + NEXT_HTML + " demo_start demo_finish daily_band_seen share_clicked "
             extra += 'What the full game has id="fg-full" id="fg-full-link" window.PAYMENT_URL '
+            extra += (
+                '<style>:root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); '
+                '--safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px); } '
+                'html, body { overscroll-behavior: none; touch-action: manipulation; } '
+                '.top { padding-top: var(--safe-top); } .pad { padding-bottom: var(--safe-bottom); }</style>'
+            )
             extra += '<script src="play-order.js" defer></script>'
             extra += (
                 '<script>(function () { var s = document.createElement("script"); '
@@ -474,7 +488,7 @@ def make_site(root: Path) -> None:
     (root / "sw.js").write_text(
         'var CACHE = "resonance-offline-v10";\n'
         'var CORE = ["play.html", "site.css", "daily.js", "a11y.js", "analytics.js", "play-order.js", "payment-config.js", "manifest.webmanifest", '
-        '"fonts/unbounded-latin.woff2", "fonts/instrument-sans-latin.woff2", "icon-192.png", "icon-512.png"];\n'
+        '"fonts/unbounded-latin.woff2", "fonts/instrument-sans-latin.woff2", "icon-180.png", "icon-192.png", "icon-512.png"];\n'
         'function isDemoPath(rel) { return CORE.indexOf(rel) !== -1; }\n'
         'self.addEventListener("install", function (event) { event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(CORE); })); });\n'
         'self.addEventListener("fetch", function (event) {\n'
@@ -906,6 +920,55 @@ class CheckSiteTests(unittest.TestCase):
             with self.subTest(message=message):
                 codes, messages = self.fresh_check(mutate)
                 self.assertIn("PWA", codes)
+                self.assertIn(message, messages)
+
+    def test_ios_checks_detected(self) -> None:
+        def no_viewport_fit(root):
+            play = root / "play.html"
+            text = play.read_text(encoding="utf-8")
+            play.write_text(text.replace(", viewport-fit=cover", ""), encoding="utf-8")
+
+        def no_apple_icon(root):
+            play = root / "play.html"
+            text = play.read_text(encoding="utf-8")
+            play.write_text(text.replace('<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">', ""), encoding="utf-8")
+
+        def no_apple_capable(root):
+            play = root / "play.html"
+            text = play.read_text(encoding="utf-8")
+            play.write_text(text.replace('<meta name="apple-mobile-web-app-capable" content="yes">', ""), encoding="utf-8")
+
+        def no_safe_top(root):
+            play = root / "play.html"
+            text = play.read_text(encoding="utf-8")
+            play.write_text(text.replace("--safe-top: env(safe-area-inset-top, 0px); ", ""), encoding="utf-8")
+
+        def no_overscroll(root):
+            play = root / "play.html"
+            text = play.read_text(encoding="utf-8")
+            play.write_text(text.replace("overscroll-behavior: none; touch-action", "touch-action"), encoding="utf-8")
+
+        def icon_180_wrong_size(root):
+            (root / "icon-180.png").write_bytes(png_stub(192, 192))
+
+        def icon_180_not_cached(root):
+            sw = root / "sw.js"
+            text = sw.read_text(encoding="utf-8")
+            sw.write_text(text.replace('"icon-180.png", ', ""), encoding="utf-8")
+
+        cases = (
+            (no_viewport_fit, "IOS", "play.html viewport must include viewport-fit=cover for the safe-area insets"),
+            (no_apple_icon, "IOS", "play.html must link the 180x180 home-screen icon icon-180.png"),
+            (no_apple_capable, "IOS", "play.html is missing its iPhone home-screen tag: apple-mobile-web-app-capable=yes"),
+            (no_safe_top, "IOS", "play.html styles must read env(safe-area-inset-top)"),
+            (no_overscroll, "IOS", "play.html styles must stop page bounce with overscroll-behavior: none"),
+            (icon_180_wrong_size, "PWA", "manifest icon icon-180.png must be a real 180x180 image"),
+            (icon_180_not_cached, "SW", "sw.js CORE list must include icon-180.png"),
+        )
+        for mutate, code, message in cases:
+            with self.subTest(message=message):
+                codes, messages = self.fresh_check(mutate)
+                self.assertIn(code, codes)
                 self.assertIn(message, messages)
 
     def test_sw_core_entries_detected(self) -> None:

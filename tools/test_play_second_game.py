@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import functools
 import http.server
+import sys
 import threading
 import unittest
 from pathlib import Path
@@ -46,6 +47,9 @@ except ImportError as exc:  # pragma: no cover
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SITE = ROOT / "public" if (ROOT / "public" / "play.html").is_file() else ROOT
+
+sys.path.insert(0, str(HERE))
+import pw_browser  # noqa: E402
 
 FIRST_FLAG = "resonance-demo-first-game"
 SECOND_FLAG = "resonance-demo-second-game"
@@ -161,9 +165,7 @@ class SecondGameTest(unittest.TestCase):
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.url = f"http://127.0.0.1:{cls.port}/play.html"
         cls.pw = sync_playwright().start()
-        cls.browser = cls.pw.chromium.launch(
-            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"]
-        )
+        cls.browser = pw_browser.launch(cls.pw)
 
     @classmethod
     def tearDownClass(cls):

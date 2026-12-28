@@ -4,7 +4,7 @@
    served from the cache. Change CACHE to clear old caches on deploy. */
 "use strict";
 
-var CACHE = "resonance-offline-v52";
+var CACHE = "resonance-offline-v53";
 var CORE = [
   "play.html",
   "site.css",
@@ -16,6 +16,7 @@ var CORE = [
   "manifest.webmanifest",
   "fonts/unbounded-latin.woff2",
   "fonts/instrument-sans-latin.woff2",
+  "icon-180.png",
   "icon-192.png",
   "icon-512.png",
   "art/card-crew-240.webp",

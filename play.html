@@ -7,12 +7,16 @@
 <link rel="preload" href="daily.js" as="script">
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Play the free Resonance demo: 60 seconds, solo or 2 players</title>
 <meta name="description" content="Play the free Resonance browser demo: 7 guided turns with real cards, solo or 2 players on one device. Pick CREW or ARCHITECT. Reach 70 Harmony before Dissonance reaches 9. A wrong Attune raises Dissonance, so you can lose. No signup, share your result.">
 <link rel="canonical" href="https://beli7393.github.io/resonance-play/play.html">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Resonance">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonance">
 <meta property="og:title" content="Play the free Resonance demo: 60 seconds, solo or 2 players">
@@ -172,7 +176,7 @@
 .flow {
   list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;
   margin: 0; padding: 14px 20px 0; background: var(--paper-2);
-  position: sticky; top: 73px; z-index: 20;
+  position: sticky; top: calc(73px + var(--safe-top)); z-index: 20;
 }
 .demo-shell.is-result .flow { position: static; }
 .demo-shell.is-handoff .flow { display: none; }
@@ -526,7 +530,8 @@
 .howto-overlay {
   position: fixed; inset: 0; z-index: 120;
   display: flex; align-items: center; justify-content: center;
-  padding: 14px; background: rgba(7, 13, 29, .76);
+  padding: calc(14px + var(--safe-top)) calc(14px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(14px + var(--safe-left));
+  background: rgba(7, 13, 29, .76);
 }
 .howto-overlay[hidden] { display: none; }
 .howto-panel {
@@ -1228,7 +1233,7 @@
   .pips { gap: 2px; height: 7px; margin-top: 7px; }
   .meter { height: 8px; margin-top: 6px; }
   .play-page .top { position: static; }
-  .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 11px 13px 0; top: 0; }
+  .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 11px 13px 0; top: var(--safe-top); }
   .demo-shell.is-after-round-1:not(.is-result):not(.is-handoff) .flow { position: static; }
   .flow li { padding: 6px 4px; font-size: 12px; gap: 5px; justify-content: flex-start; }
   .flow li span { width: 19px; height: 19px; font-size: 10.5px; }
@@ -1959,6 +1964,27 @@ html[data-contrast="high"] .zone-chip.is-fresh { background: #FFE066 !important;
 html[data-contrast="high"] .hud-stat.is-changed { background: #000 !important; box-shadow: inset 0 0 0 2px #FFE066 !important; }
 html[data-contrast="high"] .hud-delta { background: #FFE066 !important; color: #000 !important; }
 
+/* iPhone and Safari pass (28 December 2026): safe-area insets, no page
+   bounce and no double-tap zoom. --safe-* read the real insets through env();
+   the tests override the four values to act like a notch and a home bar. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+html {
+  scroll-padding-top: calc(var(--safe-top) + 8px);
+  scroll-padding-bottom: calc(var(--safe-bottom) + 8px);
+  overscroll-behavior: none;
+}
+html, body { overscroll-behavior: none; overscroll-behavior-y: none; }
+body.play-page {
+  padding-left: var(--safe-left); padding-right: var(--safe-right); padding-bottom: var(--safe-bottom);
+  background-color: var(--ink);
+}
+.play-page .top { padding-top: var(--safe-top); }
+
 /* Phone and touch pass (24 December 2026). */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { touch-action: manipulation; }
@@ -2013,7 +2039,7 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
   .attune-panel.is-locked .attune-grid { display: none; }
   .zone { margin-top: 10px; }
   .card-key { margin-bottom: 8px; }
-  .howto-overlay { padding: 8px; }
+  .howto-overlay { padding: calc(8px + var(--safe-top)) calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left)); }
   .howto-panel { max-width: 580px; max-height: calc(100vh - 16px); padding: 10px 14px 11px; }
   .howto-kicker { margin-bottom: 4px; padding: 3px 9px; font-size: 10px; }
   .howto-title { margin-bottom: 7px; font-size: 19px; }
@@ -2063,7 +2089,7 @@ html[data-contrast="high"] .play-fan--art .pf-real img { box-shadow: 0 0 0 2px #
 /* Embedded frame (home page box, itch.io): no site chrome, and the demo opens on
    its title screen. Play hides the title screen and shows the game. */
 html.is-framed .play-page .top { display: none; }
-html.is-framed .flow { top: 0; }
+html.is-framed .flow { top: var(--safe-top); }
 html.is-framed .play-page .a11y-bar,
 html.is-framed .play-page .demo-story,
 html.is-framed .play-page .daily-mission,
@@ -2125,9 +2151,9 @@ html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; col
 /* Phone game status: compact HUD pinned under the turn steps on phones tall enough
    to show the feedback strip, the guide and the next control together. */
 @media (max-width: 640px) and (min-height: 700px) {
-  .demo-shell.is-handoff:not(.is-result) .hud { top: 0; }
+  .demo-shell.is-handoff:not(.is-result) .hud { top: var(--safe-top); }
   .demo-shell:not(.is-result) .hud {
-    position: sticky; top: 44px; z-index: 19;
+    position: sticky; top: calc(44px + var(--safe-top)); z-index: 19;
     padding: 8px 13px 9px; gap: 10px;
     border-top: 2px solid var(--ink);
     border-bottom: 2px solid var(--ink);
@@ -2303,6 +2329,26 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   .fg-full-list li { padding: 6px 9px 7px; }
   .fg-stat strong { font-size: 20px; }
   .fg-stat { padding: 7px 10px 8px; }
+}
+/* Short phones (up to 680 px tall): tighten the guided panel a little so the
+   top bar, the prompt and the hand cards all fit inside large safe-area insets.
+   Tap targets keep their 44 px minimum. */
+@media (max-width: 640px) and (max-height: 680px) {
+  .fg-top { padding: 6px 13px 7px; }
+  .fg-goal { margin-top: 3px; font-size: 12.5px; line-height: 1.32; }
+  .fg-body { padding: 8px 12px 10px; }
+  .fg-mission { margin-bottom: 8px; padding: 7px 10px 8px; }
+  .fg-mission-head { margin-bottom: 3px; }
+  .fg-mission-rule { margin-bottom: 2px; }
+  .fg-mission-rule, .fg-mission-obj { font-size: 12px; line-height: 1.34; }
+  .fg-stat { padding: 5px 10px 6px; }
+  .fg-note { margin-top: 5px; font-size: 12px; line-height: 1.32; }
+  .fg-prompt { margin-top: 8px; padding: 8px 11px 9px; }
+  .fg-step { margin-bottom: 2px; }
+  .fg-prompt-title { font-size: 18px; }
+  .fg-prompt-text { font-size: 13px; line-height: 1.38; }
+  .fg-zone { margin-top: 9px; }
+  .fg-card { padding: 8px 9px 9px; }
 }
 html[data-reduce-motion="true"] .fg-card { transition: none !important; }
 html[data-contrast="high"] .first-game { background: #fff !important; border-color: #000 !important; }
@@ -4274,8 +4320,19 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-expanded", phone ? "false" : "true");
   }
 
+  // Safe-area insets (28 December 2026): read the CSS --safe-* values, which
+  // come from env(safe-area-inset-*). They are 0 on browsers without insets.
+  function safeInsetPx(name) {
+    var v = window.getComputedStyle(document.documentElement).getPropertyValue(name);
+    var n = parseFloat(v);
+    return n > 0 ? n : 0;
+  }
+  function safeTop() { return safeInsetPx("--safe-top"); }
+  function safeBottom() { return safeInsetPx("--safe-bottom"); }
+
   // Bottom edge of the bars pinned to the top of the screen: the header, the
-  // turn steps and, on phones, the HUD. They stack in top order.
+  // turn steps and, on phones, the HUD. They stack in top order. Never less
+  // than the top safe-area inset (notch or status bar).
   function stickyBarBottom() {
     var bars = [document.querySelector(".top"), $("turn-steps"), document.querySelector(".demo-shell .hud")];
     var list = [];
@@ -4294,7 +4351,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       if (list[j].top + 1 < bottom) continue;
       bottom = Math.max(bottom, list[j].top + list[j].h);
     }
-    return bottom;
+    return Math.max(bottom, safeTop());
   }
 
   function revealAction(el) {
@@ -4303,7 +4360,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     var barBottom = stickyBarBottom();
     var margin = 14;
     var delta = 0;
-    if (r.bottom > window.innerHeight - margin) delta = r.bottom - window.innerHeight + margin;
+    if (r.bottom > window.innerHeight - safeBottom() - margin) delta = r.bottom - window.innerHeight + safeBottom() + margin;
     else if (r.top < barBottom + margin) delta = r.top - barBottom - margin;
     if (!delta) return;
     var root = document.documentElement;
@@ -4317,7 +4374,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
   // never push the feedback strip or the phase heading under the sticky bar.
   function revealActionOnPhone(el) {
     if (!el || !el.getBoundingClientRect) return;
-    var bottom = window.innerHeight - 16;
+    var bottom = window.innerHeight - safeBottom() - 16;
     var r = el.getBoundingClientRect();
     var guide = $("first-turn-guide");
     function clearCompactGuide() {
@@ -4402,7 +4459,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     var grid = $("attune-grid");
     if (grid) {
       var r = grid.getBoundingClientRect();
-      var over = r.height ? r.bottom + 10 - window.innerHeight : 0;
+      var over = r.height ? r.bottom + 10 - (window.innerHeight - safeBottom()) : 0;
       if (over > 1) window.scrollBy(0, Math.min(over, Math.max(0, r.top - 10)));
     }
     root.style.scrollBehavior = prev;
@@ -4460,7 +4517,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
         var delta = blocks[j + 1].getBoundingClientRect().top;
         if (delta < 2) return;
         var g = grid.getBoundingClientRect();
-        if (g.height && g.bottom - delta + 4 > window.innerHeight) return;
+        if (g.height && g.bottom - delta + 4 > window.innerHeight - safeBottom()) return;
         var root = document.documentElement;
         var prev = root.style.scrollBehavior;
         root.style.scrollBehavior = "auto";
@@ -5133,23 +5190,43 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     function resume() {
       if (!ctx || !ctx.resume) return;
       try {
-        if (ctx.state === "suspended") {
+        if (ctx.state !== "running") {
           var p = ctx.resume();
           if (p && p.catch) p.catch(function () {});
         }
       } catch (e) {}
     }
+    // iOS (28 December 2026): a one-sample silent buffer played inside the
+    // first tap unlocks audio output on older iOS Safari. It makes no sound.
+    var unlockTried = false;
+    function unlockTone() {
+      if (unlockTried || !ctx) return;
+      unlockTried = true;
+      try {
+        var b = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
+        var src = ctx.createBufferSource();
+        src.buffer = b;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) {}
+    }
     function wake() {
       unlocked = true;
       if (!on()) return;
-      make();
+      var fresh = !ctx;
+      if (!make()) return;
       resume();
+      if (fresh) unlockTone();
     }
+    // iOS may ignore a resume() asked from pointerdown or touchstart. Later
+    // events of the same tap (touchend, click) and every later tap retry
+    // resume while the context is not running. Errors never leave Sound.
     function firstGesture(ev) {
-      if (unlocked) return;
       var t = ev && ev.target;
       if (t && t.closest && t.closest("#sound-toggle")) return;
-      wake();
+      if (!on()) { unlocked = true; return; }
+      if (!ctx || !unlocked) { wake(); return; }
+      if (ctx.state !== "running") resume();
     }
     function toggle() {
       pref = on() ? "off" : "on";
@@ -5209,15 +5286,19 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       loss: function (t) { tone("triangle", 392, 196, t, 0.14, 0.18, 0.008); }
     };
     function fire(name) {
-      if (!on() || !unlocked || !ctx || !master) return;
-      var fn = SPECS[name];
-      if (!fn) return;
-      resume();
-      try { fn(ctx.currentTime + 0.005 + (DELAY[name] || 0)); } catch (e) {}
+      // Never let an audio failure break the game: every call is wrapped and
+      // no error is shown or logged by the page.
+      try {
+        if (!on() || !unlocked || !ctx || !master) return;
+        var fn = SPECS[name];
+        if (!fn) return;
+        resume();
+        fn(ctx.currentTime + 0.005 + (DELAY[name] || 0));
+      } catch (e) {}
     }
     function init() {
       setButton();
-      var events = ["pointerdown", "touchstart", "keydown", "click"];
+      var events = ["pointerdown", "touchstart", "touchend", "pointerup", "keydown", "click"];
       for (var i = 0; i < events.length; i++) {
         document.addEventListener(events[i], firstGesture, { capture: true, passive: true });
       }
@@ -5414,11 +5495,36 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     if (Math.abs(delta) > 1) window.scrollBy(0, delta);
     root.style.scrollBehavior = prev;
   }
+  // A button half hidden under the top safe-area inset (notch or status bar)
+  // is hard to tap. Scroll it fully above the edge when the target stays inside.
+  function fgClearInsetButton(target) {
+    var panel = $("first-game");
+    var top = safeTop();
+    if (!panel || !top) return;
+    var tr = target && target.getBoundingClientRect ? target.getBoundingClientRect() : null;
+    var btns = panel.querySelectorAll("button, a[href]");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.disabled || b.hidden) continue;
+      var r = b.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      if (r.top < top - 0.5 && r.bottom > 0.5) {
+        var extra = r.bottom;
+        if (tr && tr.top - extra < top + 8) continue;
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollBy(0, extra);
+        root.style.scrollBehavior = prev;
+        return;
+      }
+    }
+  }
   function fgEnsure(node) {
     if (!node || !node.getBoundingClientRect) return;
     var r = node.getBoundingClientRect();
     var top = stickyBarBottom() + 8;
-    var bottom = window.innerHeight - 12;
+    var bottom = window.innerHeight - safeBottom() - 12;
     var delta = 0;
     if (r.bottom > bottom) delta = r.bottom - bottom;
     else if (r.top < top) delta = r.top - top;
@@ -5428,6 +5534,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     root.style.scrollBehavior = "auto";
     window.scrollBy(0, delta);
     root.style.scrollBehavior = prev;
+    fgClearInsetButton(node);
   }
   function fgRender() {
     if (!fg) return;
@@ -5543,6 +5650,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       window.scrollTo(0, 0);
       root.style.scrollBehavior = prev;
       fgRevealTop();
+      fgEnsure($("fg-hand"));
       var first = document.querySelector("#fg-hand .fg-card");
       if (first && first.focus) first.focus({ preventScroll: true });
     });

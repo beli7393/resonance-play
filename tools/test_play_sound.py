@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import functools
 import http.server
+import sys
 import threading
 import unittest
 from pathlib import Path
@@ -41,6 +42,9 @@ except ImportError as exc:  # pragma: no cover
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SITE = ROOT / "public" if (ROOT / "public" / "play.html").is_file() else ROOT
+
+sys.path.insert(0, str(HERE))
+import pw_browser  # noqa: E402
 
 SOUND_KEY = "resonance-demo-sound"
 SOUND_NAMES = ("pick", "play", "harmony", "threat", "win", "loss")
@@ -143,9 +147,7 @@ class SoundLayerTest(unittest.TestCase):
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.url = f"http://127.0.0.1:{cls.port}/play.html"
         cls.pw = sync_playwright().start()
-        cls.browser = cls.pw.chromium.launch(
-            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"]
-        )
+        cls.browser = pw_browser.launch(cls.pw)
 
     @classmethod
     def tearDownClass(cls):
@@ -185,9 +187,13 @@ class SoundLayerTest(unittest.TestCase):
 
     @staticmethod
     def audio(page):
+        # "events" counts real sounds only. "unlock" counts the one-sample silent
+        # buffer that the first tap plays to unlock iOS audio output.
         return page.evaluate(
-            "() => ({contexts: window.__audio.contexts, events: window.__audio.events.length,"
-            " last: window.__audio.last ? window.__audio.last.state : null})"
+            "() => { const ev = window.__audio.events;"
+            " const unlock = ev.filter((e) => e.kind === 'noise' && e.bufferDuration <= 0.001);"
+            " return {contexts: window.__audio.contexts, events: ev.length - unlock.length,"
+            " unlock: unlock.length, last: window.__audio.last ? window.__audio.last.state : null}; }"
         )
 
     @staticmethod
@@ -198,6 +204,8 @@ class SoundLayerTest(unittest.TestCase):
         sound (the win chord is three notes with the same stop time).
         """
         events = page.evaluate("() => window.__audio.events")
+        # Drop the one-sample silent iOS unlock buffer; it is not a named sound.
+        events = [ev for ev in events if not (ev["kind"] == "noise" and ev["stop"] is None and ev.get("bufferDuration", 1) <= 0.001)]
         for ev in events:
             if ev["start"] is None or ev["stop"] is None:
                 raise AssertionError("audio node was never started and stopped: %r" % (ev,))
@@ -329,6 +337,7 @@ class SoundLayerTest(unittest.TestCase):
         a = self.audio(page)
         self.assertEqual(a["contexts"], 1, "the first tap must start one AudioContext")
         self.assertEqual(a["events"], 0, "starting the demo itself plays no sound")
+        self.assertEqual(a["unlock"], 1, "the first tap must play one silent unlock buffer for iOS")
         page.wait_for_function("() => window.__audio.last && window.__audio.last.state === 'running'", timeout=5000)
         page.tap("#attune-signal")
         page.wait_for_timeout(220)
@@ -348,6 +357,7 @@ class SoundLayerTest(unittest.TestCase):
         a2 = self.audio(page2)
         self.assertEqual(a2["contexts"], 1, "a key press on Play must start audio")
         self.assertEqual(a2["events"], 0)
+        self.assertEqual(a2["unlock"], 1, "a key press must play the silent unlock buffer too")
         page2.wait_for_function("() => window.__audio.last && window.__audio.last.state === 'running'", timeout=5000)
         page2.focus("#attune-signal")
         page2.keyboard.press("Enter")
