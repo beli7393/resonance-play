@@ -79,6 +79,7 @@ STATE_JS = r"""() => {
     ls: ls,
     focusId: active ? (active.id || active.tagName) : null,
     offer: { vis: vis('#first-game-btn'), hidden: q('#first-game-btn').hidden, text: txt('#first-game-btn'), rect: rc(q('#first-game-btn')) },
+    secondOffer: { vis: vis('#second-game-btn'), hidden: q('#second-game-btn').hidden, text: txt('#second-game-btn') },
     play: rc(q('#play-start-btn')), howto: rc(q('#howto-title-btn')),
     actionOrder: [...document.querySelectorAll('.play-hero-actions a, .play-hero-actions button')].map((e) => e.id),
     heroVis: vis(q('.play-hero')),
@@ -264,9 +265,14 @@ class FirstGameTest(unittest.TestCase):
                 self.assertFalse(s["offer"]["hidden"])
                 self.assertEqual(
                     s["actionOrder"],
-                    ["play-start-btn", "first-game-btn", "howto-title-btn"],
+                    ["play-start-btn", "first-game-btn", "second-game-btn", "howto-title-btn"],
                     "First game must sit next to Play, before How to play",
                 )
+                self.assertTrue(
+                    s["secondOffer"]["hidden"],
+                    "Second game must stay locked before First game is done",
+                )
+                self.assertFalse(s["secondOffer"]["vis"])
                 btn, play, howto = s["offer"]["rect"], s["play"], s["howto"]
                 self.assertGreaterEqual(btn["h"], 44, "First game button too small to tap")
                 self.assertEqual(btn["t"], howto["t"], "First game and How to play should share a row")

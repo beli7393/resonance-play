@@ -2239,6 +2239,13 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 .fg-prompt-title { margin: 0 0 3px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.1; letter-spacing: -.025em; color: var(--ink); }
 .fg-prompt-text { margin: 0; font-size: 14.5px; line-height: 1.45; color: #2B3A55; }
 .fg-prompt-text strong { color: var(--ink); }
+.fg-mission { margin: 0 0 11px; padding: 10px 13px 11px; background: linear-gradient(180deg, #F1EBFF 0%, #FAF8FF 100%); border: 2px solid var(--ink); border-left: 6px solid #7350E8; border-radius: 14px; box-shadow: 3px 3px 0 rgba(7, 13, 29, .16); }
+.fg-mission-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; margin-bottom: 5px; }
+.fg-mission-tag { flex: none; padding: 3px 7px; border-radius: 999px; background: var(--ink); color: #FFE066; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.15; }
+.fg-mission-name { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 15px; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+.fg-mission-rule { margin: 0 0 3px; font-size: 13px; line-height: 1.42; color: #3E4A60; }
+.fg-mission-obj { margin: 0; font-size: 13px; line-height: 1.42; color: #2B3A55; }
+.fg-mission-obj strong { color: var(--ink); }
 .fg-coach { margin-top: 10px; }
 .fg-zone { margin-top: 13px; }
 .fg-hand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; max-width: 430px; }
@@ -2272,6 +2279,14 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 .fg-done-actions .btn { flex: 1 1 200px; min-height: 50px; justify-content: center; font-size: 15px; text-align: center; }
 .fg-done-actions .fg-demo-btn { box-shadow: 4px 4px 0 var(--teal); }
 .fg-done-actions .fg-back { min-height: 48px; padding: 10px 18px; box-shadow: 3px 3px 0 var(--gold); }
+.fg-done-actions .fg-demo-alt { min-height: 48px; padding: 10px 18px; box-shadow: 3px 3px 0 var(--gold); }
+.fg-full { margin-top: 15px; padding: 13px 15px 14px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
+.fg-full-title { margin: 0 0 9px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.12; letter-spacing: -.02em; color: var(--ink); }
+.fg-full-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.fg-full-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px; padding: 7px 10px 8px; background: #F7F9FF; border: 1.5px solid rgba(7, 13, 29, .16); border-left: 5px solid var(--gold); border-radius: 11px; }
+.fg-full-list strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 14px; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
+.fg-full-list span { font-size: 12.5px; line-height: 1.35; color: #3E4A60; }
+.fg-full-link { width: 100%; min-height: 50px; margin-top: 11px; justify-content: center; font-size: 15px; text-align: center; box-shadow: 4px 4px 0 var(--teal); }
 @media (max-width: 640px) {
   .fg-top { padding: 10px 13px 11px; border-radius: 18px 18px 0 0; }
   .fg-body { padding: 12px 12px 15px; }
@@ -2282,6 +2297,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   .fg-attune .attune-btn { min-height: 0; }
   .fg-actions .btn-game { flex: 1 1 100%; max-width: none; }
   .fg-done-actions .btn { flex: 1 1 100%; }
+  .fg-mission { padding: 9px 11px 10px; }
+  .fg-mission-rule, .fg-mission-obj { font-size: 12.5px; }
+  .fg-full { padding: 11px 11px 12px; }
+  .fg-full-list li { padding: 6px 9px 7px; }
   .fg-stat strong { font-size: 20px; }
   .fg-stat { padding: 7px 10px 8px; }
 }
@@ -2303,7 +2322,14 @@ html[data-contrast="high"] .fg-card.is-picked { background: #FFF7CC !important; 
 html[data-contrast="high"] .fg-log { background: #fff !important; border-color: #000 !important; }
 html[data-contrast="high"] .fg-done-kicker { background: #000 !important; color: #FFE066 !important; }
 html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-text { color: #000 !important; }
+html[data-contrast="high"] .fg-mission { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .fg-mission-tag { background: #000 !important; color: #FFE066 !important; }
+html[data-contrast="high"] .fg-mission-name, html[data-contrast="high"] .fg-mission-rule, html[data-contrast="high"] .fg-mission-obj, html[data-contrast="high"] .fg-mission-obj strong { color: #000 !important; }
+html[data-contrast="high"] .fg-full { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .fg-full-title, html[data-contrast="high"] .fg-full-list strong, html[data-contrast="high"] .fg-full-list span { color: #000 !important; }
+html[data-contrast="high"] .fg-full-list li { background: #fff !important; border-color: #000 !important; }
 </style>
+<script src="payment-config.js"></script>
 <script src="daily.js" defer></script>
 <script src="a11y.js"></script>
 </head>
@@ -2398,6 +2424,7 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
         </a>
         <div class="play-hero-more">
           <button class="btn btn-ghost play-first" id="first-game-btn" type="button">First game</button>
+          <button class="btn btn-ghost play-first" id="second-game-btn" type="button" hidden>Second game</button>
           <button class="btn btn-ghost play-howto" id="howto-title-btn" type="button" aria-haspopup="dialog" aria-controls="howto-panel">How to play</button>
         </div>
       </div>
@@ -2419,6 +2446,11 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
         <p class="fg-goal" id="fg-goal">Hold Harmony above the threat until the round ends.</p>
       </div>
       <div class="fg-body">
+        <div class="fg-mission" id="fg-mission" hidden>
+          <div class="fg-mission-head"><span class="fg-mission-tag">Mission card</span><strong class="fg-mission-name" id="fg-mission-name">Signal Finish</strong></div>
+          <p class="fg-mission-rule" id="fg-mission-rule">A mission adds one extra goal to the run. Meet it to complete the mission.</p>
+          <p class="fg-mission-obj" id="fg-mission-obj"><strong>Objective:</strong> Choose Attune Signal on the final turn, then hold Harmony above the threat.</p>
+        </div>
         <div class="fg-score" role="group" aria-label="Harmony and Dissonance">
           <div class="fg-stat fg-stat--harmony"><span>Harmony</span><strong id="fg-harmony">0</strong></div>
           <div class="fg-stat fg-stat--threat"><span>Dissonance <em>the threat</em></span><strong id="fg-threat">0</strong></div>
@@ -2461,13 +2493,23 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
           <p class="fg-log-total" id="fg-log-total"></p>
         </div>
         <div class="fg-done" id="fg-done" hidden>
-          <p class="fg-done-kicker">First game complete</p>
+          <p class="fg-done-kicker" id="fg-done-kicker">First game complete</p>
           <h2 class="fg-done-title" id="fg-done-title" tabindex="-1">You held Harmony above the threat.</h2>
           <p class="fg-done-text" id="fg-done-text">Harmony 6, Dissonance 2, after 2 turns.</p>
-          <p class="fg-done-next">Next: the free demo has 7 rounds and 70 Harmony to reach. Signal buys station cards there.</p>
+          <p class="fg-done-next" id="fg-done-next">Next: the Second game has 3 turns and one mission objective.</p>
           <div class="fg-done-actions">
+            <button class="btn btn-primary btn-game fg-demo-btn" id="fg-next-game" type="button" hidden>Play Second game</button>
             <button class="btn btn-primary btn-game fg-demo-btn" id="fg-play-demo" type="button">Play free demo</button>
             <button class="btn btn-outline fg-back" id="fg-back-title" type="button">Back to title</button>
+          </div>
+          <div class="fg-full" id="fg-full" hidden aria-labelledby="fg-full-title">
+            <h3 class="fg-full-title" id="fg-full-title">What the full game has</h3>
+            <ul class="fg-full-list">
+              <li><strong>9 missions</strong><span>6 mission cards and 3 solo missions</span></li>
+              <li><strong>4 player co-op</strong><span>1 to 4 players at one table</span></li>
+              <li><strong>150 card faces</strong><span>90 base, 30 Deep Sky and 30 Aurora Wake</span></li>
+            </ul>
+            <a class="btn btn-primary fg-full-link" id="fg-full-link" target="_blank" rel="noopener" hidden>Get the full game</a>
           </div>
         </div>
         <p class="sr-only" id="fg-live" role="status" aria-live="polite"></p>
@@ -5199,43 +5241,128 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
     isOn: Sound.isOn
   };
 
-  // First game (28 December 2026): a short guided two-turn encounter offered on
-  // the title screen once. It uses the real cards, Attune and Resonance rules,
-  // but keeps its own state in fg. It never touches the demo state, the daily
-  // saves or the score, and saves only the flag resonance-demo-first-game.
+  // Guided games (28 December 2026): First game (two turns) and Second game
+  // (three turns) are short guided encounters offered on the title screen.
+  // First game is offered once. Second game unlocks after First game is done
+  // and is also offered once. They use the real cards, Attune and Resonance
+  // rules, but keep their own state in fg. They never touch the demo state,
+  // the daily saves or the score, and save only the flags
+  // resonance-demo-first-game and resonance-demo-second-game.
   var FG_KEY = "resonance-demo-first-game";
-  var FG_TURNS = [
-    { hand: ["B01", "B02"] },
-    { hand: ["B02", "B02"] }
-  ];
+  var SG_KEY = "resonance-demo-second-game";
   var FG_STEP_NUM = { pick: 1, attune: 2, play: 3, watch: 4 };
-  var FG_STEP_TITLE = { pick: "Pick a card", attune: "Set Harmony", play: "Play a hand", watch: "Watch the threat" };
-  var FG_PROMPT_TEXT = [
-    {
-      pick: "Tap <strong>Tune</strong> to pick it. Both cards in your hand will play, starting with the one you pick.",
-      attune: "Tap <strong>Attune Harmony</strong>. Your first card this turn gives +1 Harmony.",
-      play: "Tap <strong>Play hand</strong>. Tune gives +1 Harmony. Attune Harmony gives your first card +1 more.",
-      watch: "Tap <strong>End round</strong>. Dissonance, the threat, moves up 1. Your Harmony must stay above it."
+  var FG_GAMES = {
+    first: {
+      key: FG_KEY,
+      title: "First game",
+      kicker: "First game complete",
+      mission: null,
+      turns: [
+        {
+          hand: ["B01", "B02"],
+          attune: "harmony",
+          prompts: {
+            pick: "Tap <strong>Tune</strong> to pick it. Both cards in your hand will play, starting with the one you pick.",
+            attune: "Tap <strong>Attune Harmony</strong>. Your first card this turn gives +1 Harmony.",
+            play: "Tap <strong>Play hand</strong>. Tune gives +1 Harmony. Attune Harmony gives your first card +1 more.",
+            watch: "Tap <strong>End round</strong>. Dissonance, the threat, moves up 1. Your Harmony must stay above it."
+          }
+        },
+        {
+          hand: ["B02", "B02"],
+          attune: "harmony",
+          prompts: {
+            pick: "Tap a <strong>Tune</strong> to pick it. This hand has two Tune cards.",
+            attune: "Tap <strong>Attune Harmony</strong> again. Your first card this turn gives +1 Harmony.",
+            play: "Tap <strong>Play hand</strong>. Each Tune gives +1 Harmony. The second Tune shares its band, so Resonance adds +1 more.",
+            watch: "Tap <strong>End round</strong>. The threat moves up 1 again. Keep your Harmony above it."
+          }
+        }
+      ]
     },
-    {
-      pick: "Tap a <strong>Tune</strong> to pick it. This hand has two Tune cards.",
-      attune: "Tap <strong>Attune Harmony</strong> again. Your first card this turn gives +1 Harmony.",
-      play: "Tap <strong>Play hand</strong>. Each Tune gives +1 Harmony. The second Tune shares its band, so Resonance adds +1 more.",
-      watch: "Tap <strong>End round</strong>. The threat moves up 1 again. Keep your Harmony above it."
+    second: {
+      key: SG_KEY,
+      title: "Second game",
+      kicker: "Second game complete",
+      mission: {
+        name: "Signal Finish",
+        rule: "A mission adds one extra goal to the run. Meet it to complete the mission.",
+        objective: "Choose Attune Signal on the final turn, then hold Harmony above the threat.",
+        met: "Mission complete: you chose Attune Signal on the final turn.",
+        missed: "Mission not met: the objective needs Attune Signal on the final turn."
+      },
+      turns: [
+        {
+          hand: ["B01", "B02"],
+          attune: "harmony",
+          prompts: {
+            pick: "Tap <strong>Tune</strong> to pick it. Both cards play, starting with the one you pick. The mission objective is for the final turn.",
+            attune: "Tap <strong>Attune Harmony</strong>. Turns 1 and 2 set Harmony. The mission needs Attune Signal on the final turn.",
+            play: "Tap <strong>Play hand</strong>. Tune gives +1 Harmony. Attune Harmony gives your first card +1 more.",
+            watch: "Tap <strong>End round</strong>. Dissonance moves up 1. Your Harmony must stay above it."
+          }
+        },
+        {
+          hand: ["B01", "B02", "B02"],
+          attune: "harmony",
+          prompts: {
+            pick: "Tap a <strong>Tune</strong> to pick it. This hand has Pulse and two Tune cards.",
+            attune: "Tap <strong>Attune Harmony</strong> again. Keep Harmony above the threat. Turn 3 needs Attune Signal for the mission.",
+            play: "Tap <strong>Play hand</strong>. Each Tune gives +1 Harmony. The second Tune shares its band, so Resonance adds +1 more.",
+            watch: "Tap <strong>End round</strong>. The threat moves up 1 again. Keep your Harmony above it."
+          }
+        },
+        {
+          hand: ["B01", "H2", "B02", "B02"],
+          attune: "signal",
+          prompts: {
+            pick: "Tap any card to pick it. This final hand has four cards: Pulse, Slingshot and two Tune cards.",
+            attune: "Mission objective: choose <strong>Attune Signal</strong> on this final turn. Tap <strong>Attune Signal</strong>. Your first card gives +1 Signal.",
+            play: "Tap <strong>Play hand</strong>. Slingshot and Pulse share the Low band for Resonance. The two Tune cards share the High band. Attune Signal adds +1 Signal to your first card.",
+            watch: "Tap <strong>End round</strong>. Dissonance moves up 1. Then the mission objective is checked."
+          }
+        }
+      ]
     }
-  ];
+  };
   var fg = null;
 
   function fgStrip(html) { return html.replace(/<[^>]+>/g, ""); }
-  function fgFlagDone() {
+  function fgGame() { return FG_GAMES[fg.kind]; }
+  function fgTurn() { return FG_GAMES[fg.kind].turns[fg.turn]; }
+  function fgFlagDoneKey(key) {
     var store = safeStorage();
-    try { return !!(store && store.getItem(FG_KEY) === "done"); } catch (e) { return false; }
+    try { return !!(store && store.getItem(key) === "done"); } catch (e) { return false; }
   }
-  function fgSaveFlag() {
+  function fgFlagDone() { return fgFlagDoneKey(FG_KEY); }
+  function sgFlagDone() { return fgFlagDoneKey(SG_KEY); }
+  function fgRefreshOffers() {
+    var first = $("first-game-btn");
+    var second = $("second-game-btn");
+    if (first) first.hidden = fgFlagDone();
+    if (second) second.hidden = !(fgFlagDone() && !sgFlagDone());
+  }
+  function fgSaveFlag(key) {
     var store = safeStorage();
-    try { if (store) store.setItem(FG_KEY, "done"); } catch (e) {}
-    var offer = $("first-game-btn");
-    if (offer) offer.hidden = true;
+    try { if (store) store.setItem(key, "done"); } catch (e) {}
+    fgRefreshOffers();
+  }
+  function fgPaymentUrl() {
+    return (typeof window.PAYMENT_URL === "string") ? window.PAYMENT_URL.trim() : "";
+  }
+  function fgRenderFullPanel(show) {
+    var panel = $("fg-full");
+    if (panel) panel.hidden = !show;
+    var link = $("fg-full-link");
+    if (!link) return;
+    var url = show ? fgPaymentUrl() : "";
+    if (url) {
+      link.setAttribute("href", url);
+      link.hidden = false;
+    } else {
+      link.removeAttribute("href");
+      link.hidden = true;
+    }
   }
   function fgAnnounce(text) {
     var live = $("fg-live");
@@ -5304,8 +5431,10 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
   }
   function fgRender() {
     if (!fg) return;
+    var game = fgGame();
     var done = fg.step === "done";
-    $("fg-turn").textContent = "Turn " + (fg.turn + 1) + " of " + FG_TURNS.length;
+    $("fg-title").textContent = game.title;
+    $("fg-turn").textContent = "Turn " + (fg.turn + 1) + " of " + game.turns.length;
     $("fg-harmony").textContent = String(fg.harmony);
     $("fg-threat").textContent = String(fg.threat);
     $("fg-note").textContent = fg.note;
@@ -5314,15 +5443,45 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
     $("fg-stage").hidden = done;
     $("fg-done").hidden = !done;
     $("fg-hint").hidden = true;
+    $("fg-mission").hidden = !game.mission || done;
+    fgRenderFullPanel(done && fg.kind === "second");
     if (done) {
       $("fg-log").hidden = true;
-      $("fg-done-text").textContent = "Harmony " + fg.harmony + ", Dissonance " + fg.threat + ", after " + FG_TURNS.length + " turns.";
+      var held = fg.harmony > fg.threat;
+      var missionMet = !game.mission || (fg.attune === "signal" && held);
+      var showNext = fg.kind === "first" && fgFlagDone() && !sgFlagDone();
+      $("fg-done-kicker").textContent = game.kicker;
+      $("fg-done-title").textContent = fg.kind === "second"
+        ? (missionMet ? "You held Harmony and met the mission." : "You held Harmony above the threat.")
+        : "You held Harmony above the threat.";
+      $("fg-done-text").textContent = "Harmony " + fg.harmony + ", Dissonance " + fg.threat + ", after " + game.turns.length + " turns.";
+      if (game.mission) {
+        $("fg-done-next").textContent = missionMet ? game.mission.met : game.mission.missed;
+      } else if (showNext) {
+        $("fg-done-next").textContent = "Next: the Second game has 3 turns and one mission objective.";
+      } else {
+        $("fg-done-next").textContent = "Next: the free demo has 7 rounds and 70 Harmony to reach. Signal buys station cards there.";
+      }
+      $("fg-next-game").hidden = !showNext;
+      var demoBtn = $("fg-play-demo");
+      if (demoBtn) {
+        demoBtn.className = showNext
+          ? "btn btn-outline fg-demo-btn fg-demo-alt"
+          : "btn btn-primary btn-game fg-demo-btn";
+      }
       return;
     }
+    var turn = fgTurn();
+    var titles = {
+      pick: "Pick a card",
+      attune: turn.attune === "signal" ? "Set Signal" : "Set Harmony",
+      play: "Play a hand",
+      watch: "Watch the threat"
+    };
     $("fg-step").textContent = "Step " + FG_STEP_NUM[fg.step] + " of 4";
-    $("fg-prompt-title").textContent = FG_STEP_TITLE[fg.step];
-    $("fg-prompt-text").innerHTML = FG_PROMPT_TEXT[fg.turn][fg.step];
-    var hand = FG_TURNS[fg.turn].hand;
+    $("fg-prompt-title").textContent = titles[fg.step];
+    $("fg-prompt-text").innerHTML = turn.prompts[fg.step];
+    var hand = turn.hand;
     var handWrap = $("fg-hand");
     handWrap.innerHTML = "";
     for (var i = 0; i < hand.length; i++) {
@@ -5337,9 +5496,15 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
     var harBtn = $("fg-attune-harmony");
     sigBtn.disabled = fg.attune !== null;
     harBtn.disabled = fg.attune !== null;
-    sigBtn.classList.remove("is-wrong", "is-chosen");
-    sigBtn.classList.toggle("is-dimmed", fg.attune === "harmony");
-    harBtn.classList.toggle("is-chosen", fg.attune === "harmony");
+    sigBtn.classList.remove("is-wrong", "is-chosen", "is-dimmed");
+    harBtn.classList.remove("is-wrong", "is-chosen", "is-dimmed");
+    if (fg.attune === "signal") {
+      sigBtn.classList.add("is-chosen");
+      harBtn.classList.add("is-dimmed");
+    } else if (fg.attune === "harmony") {
+      harBtn.classList.add("is-chosen");
+      sigBtn.classList.add("is-dimmed");
+    }
     $("fg-play-btn").hidden = fg.step !== "play";
     $("fg-end-btn").hidden = fg.step !== "watch";
     var log = $("fg-log");
@@ -5356,11 +5521,14 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
       $("fg-log-total").textContent = fg.logTotal;
     }
   }
-  function fgOpen() {
-    if (!fg) {
-      fg = { turn: 0, step: "pick", picked: -1, attune: null, harmony: 0, threat: 0, log: [], logTotal: "", note: "Harmony must stay above the threat." };
+  function fgOpen(kind) {
+    kind = kind === "second" ? "second" : "first";
+    if (kind === "second" && !fgFlagDone()) return;
+    var game = FG_GAMES[kind];
+    if (!fg || fg.kind !== kind) {
+      fg = { kind: kind, turn: 0, step: "pick", picked: -1, attune: null, harmony: 0, threat: 0, log: [], logTotal: "", note: "Harmony must stay above the threat." };
     }
-    fgSaveFlag();
+    fgSaveFlag(game.key);
     document.documentElement.classList.add("demo-started", "first-game-open");
     var shell = $("demo-shell");
     if (shell) shell.hidden = true;
@@ -5377,7 +5545,10 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
       var first = document.querySelector("#fg-hand .fg-card");
       if (first && first.focus) first.focus({ preventScroll: true });
     });
-    fgAnnounce("First game. Turn 1 of 2. Pick a card. " + fgStrip(FG_PROMPT_TEXT[0].pick));
+    var openMsg = game.title + ". ";
+    if (game.mission) openMsg += "Mission: " + game.mission.name + ". Objective: " + game.mission.objective + " ";
+    openMsg += "Turn 1 of " + game.turns.length + ". Pick a card. " + fgStrip(game.turns[0].prompts.pick);
+    fgAnnounce(openMsg);
   }
   function fgClose(to) {
     fg = null;
@@ -5401,7 +5572,8 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
   }
   function fgPick(idx) {
     if (!fg || fg.step !== "pick") return;
-    var hand = FG_TURNS[fg.turn].hand;
+    var turn = fgTurn();
+    var hand = turn.hand;
     if (!(idx >= 0 && idx < hand.length)) return;
     fg.picked = idx;
     fg.note = "Picked " + card(hand[idx]).name + ".";
@@ -5409,31 +5581,43 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
     Sound.pick();
     fgSetHint("");
     fgRender();
-    var target = $("fg-attune-harmony");
+    var target = $(turn.attune === "signal" ? "fg-attune-signal" : "fg-attune-harmony");
     if (target) {
       if (target.focus) target.focus({ preventScroll: true });
       fgEnsure(target);
     }
-    fgAnnounce("Picked " + card(hand[idx]).name + ". Set Harmony. " + fgStrip(FG_PROMPT_TEXT[fg.turn].attune));
+    fgAnnounce("Picked " + card(hand[idx]).name + ". " + (turn.attune === "signal" ? "Set Signal" : "Set Harmony") + ". " + fgStrip(turn.prompts.attune));
   }
   function fgAttune(choice) {
     if (!fg || fg.step !== "attune") return;
-    if (choice !== "harmony") {
+    var turn = fgTurn();
+    if (choice !== turn.attune) {
       Sound.pick();
-      var sig = $("fg-attune-signal");
-      if (sig) {
-        sig.classList.remove("is-wrong");
-        void sig.offsetWidth;
-        sig.classList.add("is-wrong");
+      var wrong = $(choice === "signal" ? "fg-attune-signal" : "fg-attune-harmony");
+      if (wrong) {
+        wrong.classList.remove("is-wrong");
+        void wrong.offsetWidth;
+        wrong.classList.add("is-wrong");
       }
-      fgSetHint("This first game sets Harmony so your first card gives +1 Harmony. Tap Attune Harmony.");
-      fgAnnounce("This first game sets Harmony. Tap Attune Harmony.");
-      var hb = $("fg-attune-harmony");
-      if (hb && hb.focus) hb.focus({ preventScroll: true });
+      var hintText;
+      if (turn.attune === "signal") {
+        hintText = "The mission objective needs Attune Signal on this final turn. Tap Attune Signal.";
+      } else if (fg.kind === "second") {
+        hintText = "This mission sets Harmony on turns 1 and 2. Tap Attune Harmony. Turn 3 needs Attune Signal.";
+      } else {
+        hintText = "This first game sets Harmony so your first card gives +1 Harmony. Tap Attune Harmony.";
+      }
+      fgSetHint(hintText);
+      fgAnnounce(hintText);
+      var right = $(turn.attune === "signal" ? "fg-attune-signal" : "fg-attune-harmony");
+      if (right) {
+        if (right.focus) right.focus({ preventScroll: true });
+        fgEnsure(right);
+      }
       return;
     }
-    fg.attune = "harmony";
-    fg.note = "Harmony set: your first card this turn gives +1 Harmony.";
+    fg.attune = choice;
+    fg.note = (choice === "signal" ? "Signal set" : "Harmony set") + ": your first card this turn gives +1 " + (choice === "signal" ? "Signal" : "Harmony") + ".";
     fg.step = "play";
     Sound.pick();
     fgSetHint("");
@@ -5443,11 +5627,11 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
       if (playBtn.focus) playBtn.focus({ preventScroll: true });
       fgEnsure(playBtn);
     }
-    fgAnnounce("Harmony set. Play a hand. " + fgStrip(FG_PROMPT_TEXT[fg.turn].play));
+    fgAnnounce((choice === "signal" ? "Signal set" : "Harmony set") + ". Play a hand. " + fgStrip(turn.prompts.play));
   }
   function fgPlayHand() {
     if (!fg || fg.step !== "play") return;
-    var hand = FG_TURNS[fg.turn].hand;
+    var hand = fgTurn().hand;
     var order = hand.slice();
     if (fg.picked > 0) order.unshift(order.splice(fg.picked, 1)[0]);
     var bands = {};
@@ -5498,10 +5682,11 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
   }
   function fgEndRound() {
     if (!fg || fg.step !== "watch") return;
+    var game = fgGame();
     fg.threat += 1;
     Sound.threat();
     var held = fg.harmony > fg.threat;
-    if (fg.turn + 1 >= FG_TURNS.length) {
+    if (fg.turn + 1 >= game.turns.length) {
       fg.step = "done";
       fg.note = (held ? "Held" : "Missed") + ": Harmony " + fg.harmony + (held ? " is above" : " is not above") + " the threat " + fg.threat + ".";
       fgSetHint("");
@@ -5510,26 +5695,35 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
       var title = $("fg-done-title");
       if (title && title.focus) title.focus({ preventScroll: true });
       fgEnsure($("fg-done"));
-      fgAnnounce("First game complete. You held Harmony above the threat. Harmony " + fg.harmony + ", Dissonance " + fg.threat + ".");
+      var missionMet = !game.mission || (fg.attune === "signal" && held);
+      var doneMsg = game.kicker + ". ";
+      if (game.mission) {
+        doneMsg += (missionMet ? "You held Harmony and met the mission." : "You held Harmony above the threat.") + " " + (missionMet ? game.mission.met : game.mission.missed) + " ";
+      } else {
+        doneMsg += "You held Harmony above the threat. ";
+      }
+      doneMsg += "Harmony " + fg.harmony + ", Dissonance " + fg.threat + ".";
+      fgAnnounce(doneMsg);
       return;
     }
+    var roundNo = fg.turn + 1;
     fg.turn += 1;
     fg.step = "pick";
     fg.picked = -1;
     fg.attune = null;
     fg.log = [];
     fg.logTotal = "";
-    fg.note = "Round 1 held: Harmony " + fg.harmony + " is above the threat " + fg.threat + ".";
+    fg.note = "Round " + roundNo + " held: Harmony " + fg.harmony + " is above the threat " + fg.threat + ".";
     fgSetHint("");
     fgRender();
     var first = document.querySelector("#fg-hand .fg-card");
     if (first && first.focus) first.focus({ preventScroll: true });
     fgEnsure($("fg-hand"));
-    fgAnnounce("Round 1 held. Turn 2 of 2. Pick a card. " + fgStrip(FG_PROMPT_TEXT[1].pick));
+    fgAnnounce("Round " + roundNo + " held. Turn " + (fg.turn + 1) + " of " + game.turns.length + ". Pick a card. " + fgStrip(fgTurn().prompts.pick));
   }
   function fgSkip() {
     if (!fg) return;
-    fgSaveFlag();
+    fgSaveFlag(FG_GAMES[fg.kind].key);
     fgClose("title");
   }
 
@@ -6235,12 +6429,14 @@ html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-t
     });
   }
   var fgBtn = $("first-game-btn");
-  if (fgBtn) {
-    if (fgFlagDone()) fgBtn.hidden = true;
-    fgBtn.addEventListener("click", fgOpen);
-  }
+  if (fgBtn) fgBtn.addEventListener("click", function () { fgOpen("first"); });
+  var sgBtn = $("second-game-btn");
+  if (sgBtn) sgBtn.addEventListener("click", function () { fgOpen("second"); });
+  fgRefreshOffers();
   var fgSkipBtn = $("fg-skip");
   if (fgSkipBtn) fgSkipBtn.addEventListener("click", fgSkip);
+  var fgNextBtn = $("fg-next-game");
+  if (fgNextBtn) fgNextBtn.addEventListener("click", function () { fgOpen("second"); });
   var fgDemoBtn = $("fg-play-demo");
   if (fgDemoBtn) fgDemoBtn.addEventListener("click", function () { fgClose("demo"); });
   var fgBackBtn = $("fg-back-title");

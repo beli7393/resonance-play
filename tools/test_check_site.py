@@ -318,6 +318,7 @@ def page(prefix: str, rel: str, extra: str = "") -> str:
             )
         head_extra += '</style>'
         if rel == "play.html":
+            head_extra += '<script src="' + prefix + 'payment-config.js"></script>'
             head_extra += '<script src="' + prefix + 'daily.js" defer></script>'
         head_extra += '<script src="' + prefix + 'a11y.js"></script>'
     return (
@@ -419,6 +420,7 @@ def make_site(root: Path) -> None:
             )
         if rel == "play.html":
             extra += DAILY_HTML + NEXT_HTML + " demo_start demo_finish daily_band_seen share_clicked "
+            extra += 'What the full game has id="fg-full" id="fg-full-link" window.PAYMENT_URL '
             extra += '<script src="play-order.js" defer></script>'
             extra += (
                 '<script>(function () { var s = document.createElement("script"); '
@@ -471,7 +473,7 @@ def make_site(root: Path) -> None:
     )
     (root / "sw.js").write_text(
         'var CACHE = "resonance-offline-v10";\n'
-        'var CORE = ["play.html", "site.css", "daily.js", "a11y.js", "analytics.js", "play-order.js", "manifest.webmanifest", '
+        'var CORE = ["play.html", "site.css", "daily.js", "a11y.js", "analytics.js", "play-order.js", "payment-config.js", "manifest.webmanifest", '
         '"fonts/unbounded-latin.woff2", "fonts/instrument-sans-latin.woff2", "icon-192.png", "icon-512.png"];\n'
         'function isDemoPath(rel) { return CORE.indexOf(rel) !== -1; }\n'
         'self.addEventListener("install", function (event) { event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(CORE); })); });\n'
@@ -591,6 +593,31 @@ class CheckSiteTests(unittest.TestCase):
         )
         result = self.run_check()
         self.assertIn("PAYMENT", self.codes(result))
+
+    def test_play_payment_config_checked(self) -> None:
+        path = self.root / "play.html"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(
+            text.replace('<script src="payment-config.js"></script>', "", 1), encoding="utf-8"
+        )
+        result = self.run_check()
+        self.assertIn("PAYMENT", self.codes(result))
+        self.assertIn("play.html does not load payment-config.js", self.messages(result))
+
+    def test_play_second_payment_value_detected(self) -> None:
+        path = self.root / "play.html"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(
+            text.replace(
+                "window.PAYMENT_URL",
+                'window.PAYMENT_URL; var PAYMENT_URL = "https://ko-fi.com/shop"; //',
+                1,
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_check()
+        self.assertIn("PAYMENT", self.codes(result))
+        self.assertIn("play.html has a second PAYMENT_URL value", self.messages(result))
 
     def test_payment_options_doc_missing_pick_detected(self) -> None:
         path = self.root / "docs/launch/payment-options.md"

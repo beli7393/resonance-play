@@ -169,6 +169,7 @@ DEMO_CORE_ALLOWED = (
     "a11y.js",
     "analytics.js",
     "play-order.js",
+    "payment-config.js",
     "manifest.webmanifest",
     "fonts/unbounded-latin.woff2",
     "fonts/instrument-sans-latin.woff2",
@@ -208,6 +209,7 @@ SW_CORE_REQUIRED = (
     "daily.js",
     "a11y.js",
     "analytics.js",
+    "payment-config.js",
     "fonts/unbounded-latin.woff2",
     "fonts/instrument-sans-latin.woff2",
 )
@@ -585,6 +587,26 @@ def run_checks(root: Path | str = ROOT) -> dict:
         check(values[0] == "", "PAYMENT", "PAYMENT_URL must stay empty (order-by-email fallback)")
     for page in ("index.html", "order.html"):
         check('src="payment-config.js"' in texts.get(page, ""), "PAYMENT", page + " does not load payment-config.js")
+    play = texts.get("play.html", "")
+    check('src="payment-config.js"' in play, "PAYMENT", "play.html does not load payment-config.js")
+    check(
+        re.search(r"var\s+PAYMENT_URL\s*=\s*[\"']", play) is None,
+        "PAYMENT",
+        "play.html has a second PAYMENT_URL value; keep the one value in payment-config.js",
+    )
+    check("window.PAYMENT_URL" in play, "PAYMENT", "play.html does not read PAYMENT_URL")
+    if 'src="payment-config.js"' in play and "window.PAYMENT_URL" in play:
+        check(
+            play.index('src="payment-config.js"') < play.index("window.PAYMENT_URL"),
+            "PAYMENT",
+            "play.html loads payment-config.js after it reads window.PAYMENT_URL",
+        )
+    for needle, label in (
+        ('id="fg-full"', "full game panel"),
+        ('id="fg-full-link"', "full game link button"),
+        ("What the full game has", "full game panel heading"),
+    ):
+        check(needle in play, "PAYMENT", "play.html is missing its " + label + ": " + needle)
 
     # 8. Order page keeps all three tiers, ZIP names and the order form.
     order = texts.get("order.html", "")
