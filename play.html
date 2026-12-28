@@ -92,7 +92,7 @@
   font-size: clamp(15px, 2.1vw, 24px); line-height: 1.3; letter-spacing: -.015em;
   color: var(--gold); text-shadow: 0 2px 10px rgba(1, 4, 12, .7);
 }
-.play-hero-actions { display: flex; justify-content: center; margin-top: 28px; }
+.play-hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin-top: 28px; }
 .play-hero-actions .btn { min-height: 62px; padding: 12px 30px 12px 24px; font-size: 17px; }
 .play-start { gap: 12px; padding: 12px 30px 12px 24px; text-align: left; }
 .play-start > svg { width: 26px; height: 26px; flex: none; }
@@ -510,6 +510,59 @@
   transform: rotate(-45deg) translateY(-1px);
 }
 .family-btn.is-active .family-picked { display: inline-flex; }
+
+/* How to play: button in the player-count picker, title-screen button, rules panel. */
+.howto-pick-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  font-family: "Instrument Sans", sans-serif; font-weight: 800; font-size: 11px;
+  letter-spacing: .07em; text-transform: uppercase; line-height: 1.1;
+  color: var(--ink); background: #fff; border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--gold); touch-action: manipulation;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+@media (hover: hover) { .howto-pick-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--gold); } }
+.howto-pick-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--gold); }
+.howto-pick-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.play-hero .play-howto { min-height: 52px; padding: 10px 22px; font-size: 15px; box-shadow: none; background: rgba(7, 13, 29, .42); }
+.play-hero .play-howto:focus-visible { outline: 4px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 8px var(--gold); }
+.howto-overlay {
+  position: fixed; inset: 0; z-index: 120;
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px; background: rgba(7, 13, 29, .76);
+}
+.howto-overlay[hidden] { display: none; }
+.howto-panel {
+  width: 100%; max-width: 420px; max-height: calc(100vh - 28px); overflow: auto;
+  padding: 16px 16px 15px; text-align: left;
+  background: var(--paper-2); color: var(--ink);
+  border: 2px solid var(--ink); border-top: 6px solid var(--gold-2); border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink), 0 24px 60px -24px rgba(0, 0, 0, .85);
+}
+.howto-panel:focus { outline: none; }
+.howto-panel:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.howto-kicker {
+  display: inline-flex; align-items: center; gap: 7px; margin: 0 0 8px; padding: 4px 10px;
+  border-radius: 999px; background: var(--ink); color: var(--gold);
+  font-family: "Instrument Sans", sans-serif; font-weight: 800; font-size: 11px;
+  letter-spacing: .09em; text-transform: uppercase; line-height: 1.25;
+}
+.howto-kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+.howto-title { margin: 0 0 11px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 23px; line-height: 1.05; letter-spacing: -.025em; color: var(--ink); }
+.howto-rules { list-style: none; display: grid; gap: 7px; margin: 0 0 13px; padding: 0; }
+.howto-rules li {
+  display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px;
+  background: #fff; border: 1.5px solid var(--ink); border-radius: 12px;
+  font-size: 15px; font-weight: 600; line-height: 1.34; color: var(--ink);
+}
+.howto-num {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 999px;
+  background: var(--gold); color: #0B1428; border: 1.5px solid var(--ink);
+  font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 10.5px; line-height: 1;
+}
+.howto-close { width: 100%; min-height: 48px; padding: 11px 18px; font-size: 15px; }
+.howto-close:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 /* Two-player hot seat: mode picker, active player tag, handoff panel, duo result */
 .family-bar.mode-bar { padding: 8px 20px 12px; }
@@ -1090,8 +1143,9 @@
   .play-hero { padding: 24px 0; min-height: calc(100vh - 134px); min-height: calc(100svh - 134px); }
   .play-hero .eyebrow { font-size: 11.5px; padding: 5px 11px; margin-bottom: 14px; }
   .play-tagline { margin-top: 14px; font-size: clamp(13.5px, 4vw, 17px); }
-  .play-hero-actions { margin-top: 22px; }
+  .play-hero-actions { margin-top: 22px; gap: 9px 12px; }
   .play-hero-actions .btn { width: 100%; max-width: 340px; min-height: 62px; padding: 11px 18px; font-size: 16px; }
+  .play-hero-actions .play-howto { min-height: 48px; padding: 9px 18px; font-size: 14.5px; }
   .play-start { justify-content: center; min-height: 62px; padding: 11px 18px; gap: 11px; }
   .play-cta-copy strong { font-size: 18px; }
   .play-cta-copy small { font-size: 12px; margin-top: 3px; }
@@ -1196,7 +1250,7 @@
   .recap-links { font-size: 12.5px; gap: 0 12px; }
   .play-footer { padding: 22px 0 28px; }
   .family-bar { padding: 10px 13px 0; }
-  .family-bar.mode-bar { padding: 8px 13px 11px; }
+  .family-bar.mode-bar { padding: 7px 13px 10px; gap: 6px 8px; }
   .family-bar-label { font-size: 11px; }
   .handoff-panel { padding: 14px 13px 16px; }
   .handoff-title { font-size: 21px; }
@@ -1238,6 +1292,10 @@
   .result-main h2 { font-size: 25px; }
   .share-box { grid-template-columns: minmax(0, 1fr) 84px; }
   .share-preview { width: 84px; }
+  .howto-pick-btn { padding: 4px 10px; font-size: 10.5px; }
+  .howto-panel { padding: 14px 13px 13px; }
+  .howto-title { font-size: 21px; }
+  .howto-rules li { font-size: 14px; padding: 7px 8px; }
 }
 @media (max-width: 640px) {
   .result-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; row-gap: 0; align-items: start; padding: 14px 13px 16px; }
@@ -1419,6 +1477,14 @@ html[data-contrast="high"] .family-btn.is-active { background: #000 !important; 
 html[data-contrast="high"] .family-btn.is-active .family-name { color: #FFE066 !important; }
 html[data-contrast="high"] .family-btn.is-active .family-sub { color: #fff !important; }
 html[data-contrast="high"] .family-picked { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .howto-pick-btn { background: #000 !important; color: #fff !important; border-color: #fff !important; box-shadow: 2px 2px 0 #FFE066 !important; }
+html[data-contrast="high"] .howto-overlay { background: rgba(0, 0, 0, .9) !important; }
+html[data-contrast="high"] .howto-panel { background: #000 !important; color: #fff !important; border-color: #fff !important; box-shadow: 5px 5px 0 #FFE066 !important; }
+html[data-contrast="high"] .howto-kicker { background: #FFE066 !important; color: #000 !important; }
+html[data-contrast="high"] .howto-title { color: #fff !important; }
+html[data-contrast="high"] .howto-rules li { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html[data-contrast="high"] .howto-num { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; }
+html[data-contrast="high"] .howto-close { background: #FFE066 !important; color: #000 !important; border-color: #FFE066 !important; }
 html[data-contrast="high"] .turn-tag { background: #FFE066 !important; color: #000 !important; }
 html[data-contrast="high"] .handoff-kicker { color: #000 !important; }
 html[data-contrast="high"] .handoff-text { color: #1F2430 !important; }
@@ -1854,8 +1920,9 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
   .play-hero .eyebrow { margin-bottom: 6px; padding: 3px 10px; font-size: 10.5px; }
   .play-hero h1 { font-size: clamp(28px, 11vh, 58px); }
   .play-tagline { margin-top: 6px; font-size: 12.5px; }
-  .play-hero-actions { margin-top: 10px; }
+  .play-hero-actions { margin-top: 10px; gap: 8px 10px; }
   .play-hero-actions .btn { width: auto; min-height: 46px; padding: 6px 18px; font-size: 13.5px; }
+  .play-hero-actions .play-howto { min-height: 46px; padding: 6px 16px; font-size: 13px; }
   .play-start { min-height: 46px; padding: 5px 16px 5px 12px; gap: 8px; }
   .play-start > svg { width: 19px; height: 19px; }
   .play-cta-copy strong { font-size: 14.5px; }
@@ -1876,6 +1943,14 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
   .attune-panel.is-locked .attune-grid { display: none; }
   .zone { margin-top: 10px; }
   .card-key { margin-bottom: 8px; }
+  .howto-overlay { padding: 8px; }
+  .howto-panel { max-width: 580px; max-height: calc(100vh - 16px); padding: 10px 14px 11px; }
+  .howto-kicker { margin-bottom: 4px; padding: 3px 9px; font-size: 10px; }
+  .howto-title { margin-bottom: 7px; font-size: 19px; }
+  .howto-rules { gap: 5px; margin-bottom: 8px; }
+  .howto-rules li { padding: 6px 9px; font-size: 14px; align-items: center; }
+  .howto-num { width: 20px; height: 20px; font-size: 10px; }
+  .howto-close { min-height: 44px; padding: 9px 16px; font-size: 14px; }
 }
 @media (max-height: 500px) and (orientation: landscape) and (min-width: 560px) {
   .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1932,8 +2007,9 @@ html.is-framed .play-hero .wrap { padding-left: 14px; padding-right: 14px; }
 html.is-framed .play-hero .eyebrow { margin-bottom: 10px; padding: 4px 11px; font-size: 11px; }
 html.is-framed .play-hero h1 { font-size: clamp(36px, 11.4vw, 88px); }
 html.is-framed .play-tagline { margin-top: 10px; font-size: clamp(13px, 2.7vw, 20px); }
-html.is-framed .play-hero-actions { margin-top: 14px; }
+html.is-framed .play-hero-actions { margin-top: 14px; gap: 8px 10px; }
 html.is-framed .play-hero-actions .btn { width: auto; max-width: none; min-height: 52px; padding: 8px 26px 8px 20px; font-size: 15px; }
+html.is-framed .play-hero-actions .play-howto { padding: 8px 20px; }
 html.is-framed .play-start { gap: 10px; padding: 8px 26px 8px 20px; }
 html.is-framed .play-start > svg { width: 22px; height: 22px; }
 html.is-framed .play-cta-copy strong { font-size: 16.5px; }
@@ -2137,6 +2213,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
           <span class="play-cta-copy"><strong>Play free demo</strong><small>7 guided turns · about 60 seconds</small></span>
         </a>
+        <button class="btn btn-ghost play-howto" id="howto-title-btn" type="button" aria-haspopup="dialog" aria-controls="howto-panel">How to play</button>
       </div>
     </div>
   </div>
@@ -2223,6 +2300,7 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
 
       <div class="family-bar mode-bar" id="mode-picker" role="group" aria-label="Choose players">
         <span class="family-bar-label">Choose players</span>
+        <button class="howto-pick-btn" id="howto-picker-btn" type="button" aria-haspopup="dialog" aria-controls="howto-panel">How to play</button>
         <div class="family-options">
           <button class="family-btn is-active" id="pick-solo" type="button" data-mode="solo" aria-pressed="true">
             <span class="family-name">1 PLAYER</span>
@@ -2812,6 +2890,20 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     <div><a href="index.html">Main page</a> · <a href="order.html">How to order</a> · <a href="learn.html">Learn to play</a> · <a href="preview.html">Look inside</a> · <a href="index.html#tiers">Packs &amp; buy</a> · <a href="index.html#signup">Launch list</a> · <a href="review.html">Review kit</a> · <a href="terms.html">Terms and refunds</a></div>
   </div>
 </footer>
+
+<div class="howto-overlay" id="howto-overlay" hidden>
+  <section class="howto-panel" id="howto-panel" role="dialog" aria-modal="false" aria-labelledby="howto-title" tabindex="-1">
+    <p class="howto-kicker">Before your first pick</p>
+    <h2 class="howto-title" id="howto-title">How to play</h2>
+    <ol class="howto-rules">
+      <li><span class="howto-num" aria-hidden="true">1</span><span>Spend Signal to buy cards from the Array row.</span></li>
+      <li><span class="howto-num" aria-hidden="true">2</span><span>Cards work better together when you play the same band.</span></li>
+      <li><span class="howto-num" aria-hidden="true">3</span><span>The crew shares one goal.</span></li>
+      <li><span class="howto-num" aria-hidden="true">4</span><span>Win the mission before the threat reaches the end.</span></li>
+    </ol>
+    <button class="btn btn-primary howto-close" id="howto-close" type="button">Close</button>
+  </section>
+</div>
 
 <script id="demo-data" type="application/json">{"goal":70,"limit":9,"score_base":9,"cards":{"A1":{"code":"A1","name":"Star Chart","band":"M","cost":null,"kind":"crew","sig":0,"har":1,"draw":1,"damp":0,"csig":1,"char":0,"cdraw":0,"cdamp":0},"A2":{"code":"A2","name":"Long Gaze","band":"M","cost":null,"kind":"crew","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0},"B01":{"code":"B01","name":"Pulse","band":"L","cost":null,"kind":"basic","sig":1,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"B02":{"code":"B02","name":"Tune","band":"H","cost":null,"kind":"basic","sig":0,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"H1":{"code":"H1","name":"Thruster Burn","band":"L","cost":null,"kind":"crew","sig":2,"har":0,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0},"H2":{"code":"H2","name":"Slingshot","band":"L","cost":null,"kind":"crew","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S03":{"code":"S03","name":"Brass Section","band":"L","cost":2,"kind":"station","sig":1,"har":0,"draw":0,"damp":0,"csig":2,"char":0,"cdraw":0,"cdamp":0},"S05":{"code":"S05","name":"Low Hum","band":"L","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":1,"cdraw":0,"cdamp":0},"S06":{"code":"S06","name":"Pulse Foundry","band":"L","cost":4,"kind":"station","sig":4,"har":0,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S07":{"code":"S07","name":"Low Tide","band":"L","cost":4,"kind":"station","sig":1,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S09":{"code":"S09","name":"Drum Circle","band":"L","cost":5,"kind":"station","sig":2,"har":2,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S11":{"code":"S11","name":"Beacon Array","band":"L","cost":5,"kind":"station","sig":3,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S12":{"code":"S12","name":"Master Clock","band":"L","cost":6,"kind":"station","sig":4,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S13":{"code":"S13","name":"Echo Chamber","band":"M","cost":3,"kind":"station","sig":0,"har":1,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S14":{"code":"S14","name":"Filter Hum","band":"M","cost":3,"kind":"station","sig":0,"har":0,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S15":{"code":"S15","name":"Phase Bridge","band":"M","cost":3,"kind":"station","sig":1,"har":1,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":1,"cdamp":0},"S17":{"code":"S17","name":"Tide Reader","band":"M","cost":4,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S19":{"code":"S19","name":"Calm Waters","band":"M","cost":4,"kind":"station","sig":0,"har":1,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S22":{"code":"S22","name":"Broadcaster","band":"M","cost":5,"kind":"station","sig":0,"har":2,"draw":1,"damp":0,"csig":0,"char":0,"cdraw":1,"cdamp":0},"S32":{"code":"S32","name":"Harmonic Loom","band":"H","cost":5,"kind":"station","sig":1,"har":3,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S33":{"code":"S33","name":"Vault Key","band":"H","cost":5,"kind":"station","sig":0,"har":4,"draw":0,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S34":{"code":"S34","name":"Perfect Chord","band":"H","cost":6,"kind":"station","sig":0,"har":3,"draw":2,"damp":0,"csig":0,"char":0,"cdraw":0,"cdamp":0},"S36":{"code":"S36","name":"Final Note","band":"H","cost":7,"kind":"station","sig":0,"har":6,"draw":0,"damp":0,"csig":0,"char":2,"cdraw":0,"cdamp":0}},"families":{"crew":{"key":"crew","label":"CREW","pack":"CREW Pack","price":"$9","crew":"H","crew_name":"Helmsman","crew_ability_name":"Afterburner","crew_ability":"Once per turn, when you play a Low-band card, gain +1 Signal.","ability_type":"afterburner","ability_band":"L","ability_gain":"Signal","ability_band_word":"Low","result_title":"You held the line.","result_note":"This was a guided CREW example with fixed draws. The full solo mode adds Dampeners, all four crews and 36 station cards, with the same 70 Harmony goal.","array_start":["S19","S12","S07","S36"],"station_refills":["S14","S32","S17","S33","S06","S05"],"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Pulse and Afterburner can make 4 Signal, enough for Calm Waters. Attune Signal.","wrong":"Harmony is useful later. This guided line needs Signal now: two Pulses with Attune and Afterburner make 4 Signal to buy Calm Waters.","hand":["B01","B02","B02","B01"],"draw_queue":[],"play_order":["B01","B02","B02","B01"],"buy":{"slot":0,"card":"S19"},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile and can be drawn in a later round. Then end the round: Dissonance moves up 1."},{"round":2,"attune":"signal","attune_any":false,"tip":"Slingshot with Attune and Afterburner starts you at 3 Signal. The later Pulse makes 4, enough for Low Tide.","wrong":"Harmony would add 1 Harmony, but Low Tide costs 4 Signal. Pick Attune Signal for this guided line.","hand":["H2","B02","B02","B01"],"draw_queue":[],"play_order":["H2","B02","B02","B01"],"buy":{"slot":2,"card":"S07"},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 8 Signal, enough for Final Note (cost 7).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would also afford Final Note, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H2","H1","B01","H1"],"draw_queue":[],"play_order":["H2","H1","H1","B01"],"buy":{"slot":3,"card":"S36"},"buy_hint":"Spend 7 Signal on Final Note. It goes to your discard pile and can be drawn in a later round. Keep 1 unused Signal? It is lost at the end of your turn."},{"round":4,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards. Attune Signal gives 1 Signal on the first card, and Afterburner adds 1 later. You need 4 Signal for Tide Reader.","wrong":"Tide Reader costs 4 Signal. Calm Waters gives 0 Signal, so Attune Signal is needed here.","hand":["S19","B02","S36","B01"],"draw_queue":["B02","B01"],"play_order":["S19","B02","S36","B01","B02","B01"],"buy":{"slot":3,"card":"S17"},"buy_hint":"Spend 4 Signal on Tide Reader. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Pulse and Thruster Burn make 5 Signal with Attune and Afterburner, enough for Vault Key (+4 Harmony).","wrong":"Vault Key costs 5 Signal. Attune Signal this turn so you can buy it.","hand":["B01","H1","B02","B02"],"draw_queue":[],"play_order":["B01","H1","B02","B02"],"buy":{"slot":3,"card":"S33"},"buy_hint":"Spend 5 Signal on Vault Key. It goes to your discard pile and can be drawn in a later round. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Your hand is all Low cards. Attune Signal gives 7 Signal, enough for Master Clock (cost 6).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would still afford Master Clock, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["H1","H2","B01","H2"],"draw_queue":[],"play_order":["H2","H1","B01","H2"],"buy":{"slot":1,"card":"S12"},"buy_hint":"Spend 6 Signal on Master Clock. It goes to your discard pile and can be drawn in a later round. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 44 Harmony. The cards in your hand and deck can finish the job. Attune Harmony to add +1 Harmony to the first card. Attune Signal also works.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["S07","S17","S33","B01"],"draw_queue":["S12","S36","B02","S19","B01","H1"],"play_order":["S07","S17","S12","S19","H1","S33","S36","B01","B02","B01"],"buy":null,"buy_hint":""}]},"architect":{"key":"architect","label":"ARCHITECT","pack":"ARCHITECT Pack","price":"$15","crew":"A","crew_name":"Astronomer","crew_ability_name":"Align","crew_ability":"Once per turn, when you play a Mid-band card, gain +1 Harmony.","ability_type":"align","ability_band":"M","ability_gain":"Harmony","ability_band_word":"Mid","result_title":"You read the wave.","result_note":"This was a guided ARCHITECT path with fixed draws, using real Astronomer cards from the ARCHITECT pack. ARCHITECT adds blank card and tile templates plus the Maker Guide to the full card set. The full solo mode also adds Dampeners and 36 station cards, with the same 70 Harmony goal.","array_start":["S34","S14","S03","S19"],"station_refills":["S09","S07","S11","S22","S13","S15"],"turns":[{"round":1,"attune":"signal","attune_any":false,"tip":"Two Pulses with Attune Signal make 4 Signal, enough for Calm Waters. Star Chart also draws a card and turns on Align.","wrong":"Calm Waters costs 4 Signal. Attune Signal makes 4 Signal; Attune Harmony makes only 3. Pick Attune Signal.","hand":["A2","B01","B01","A1"],"draw_queue":["B02"],"play_order":["B01","B01","A2","A1","B02"],"buy":{"slot":3,"card":"S19","cost":4},"buy_hint":"Spend 4 Signal on Calm Waters. It goes to your discard pile and draws 2 cards when you play it later. Then end the round."},{"round":2,"attune":"signal","attune_any":false,"tip":"Attune Signal gives 2 Signal from Pulse. Star Chart draws Long Gaze and turns on Align; Brass Section costs 2.","wrong":"Brass Section costs 2 Signal. Attune Signal makes 2 Signal; Attune Harmony makes only 1. Pick Attune Signal.","hand":["A1","B01","B02","B02"],"draw_queue":["A2"],"play_order":["B01","B02","B02","A1","A2"],"buy":{"slot":2,"card":"S03","cost":2},"buy_hint":"Spend 2 Signal on Brass Section. It goes to your discard pile and can be drawn in a later round. It gains +2 Signal when you already played a Low card this turn. Then end the round."},{"round":3,"attune":"signal","attune_any":false,"tip":"Brass Section adds +2 Signal on a Chain. With Attune Signal, this hand makes 6 Signal, enough for Perfect Chord.","wrong":"Perfect Chord costs 6 Signal. Attune Signal makes 6 Signal; Attune Harmony makes only 5. Pick Attune Signal.","hand":["B02","B01","B01","S03"],"draw_queue":[],"play_order":["B01","S03","B02","B01"],"buy":{"slot":0,"card":"S34","cost":6},"buy_hint":"Spend 6 Signal on Perfect Chord. It goes to your discard pile and draws 2 cards when you play it later. Then end the round."},{"round":4,"attune":"signal","attune_any":false,"tip":"Star Chart adds +1 Signal on a Chain. With Attune Signal, this hand makes 4 Signal, enough for Low Tide.","wrong":"Low Tide costs 4 Signal. Attune Signal makes 4 Signal; Attune Harmony makes only 3. Pick Attune Signal.","hand":["A1","B01","B01","A1"],"draw_queue":["B02","B02"],"play_order":["B01","B01","A1","A1","B02","B02"],"buy":{"slot":2,"card":"S07","cost":4},"buy_hint":"Spend 4 Signal on Low Tide. It goes to your discard pile and draws a card when you play it later. Then end the round."},{"round":5,"attune":"signal","attune_any":false,"tip":"Calm Waters draws 2 cards and adds +1 Signal with Attune. This hand makes 3 Signal, enough for Filter Hum.","wrong":"Filter Hum costs 3 Signal. Attune Signal makes 3 Signal; Attune Harmony makes only 2. Pick Attune Signal.","hand":["A2","S19","B02","A2"],"draw_queue":["B01","A1","B02"],"play_order":["S19","A2","A2","A1","B02","B01","B02"],"buy":{"slot":1,"card":"S14","cost":3},"buy_hint":"Spend 3 Signal on Filter Hum. It goes to your discard pile and draws 2 cards when you play it later. Then end the round."},{"round":6,"attune":"signal","attune_any":false,"tip":"Attune Signal on Tune gives 1 Signal. This hand makes 7 Signal, enough for Beacon Array (cost 5).","wrong":"This guided demo follows one fixed Signal line. Attune Harmony is legal here and would still afford Beacon Array, but this demo will not advance on it. Pick Attune Signal to continue.","hand":["A1","B02","B02","B01"],"draw_queue":["S34","B01","S07","S03"],"play_order":["B02","B02","B01","A1","S34","S07","S03","B01"],"buy":{"slot":0,"card":"S11","cost":5},"buy_hint":"Spend 5 Signal on Beacon Array. It goes to your discard pile and draws a card when you play it later. Then end the round: Dissonance moves up to 6."},{"round":7,"attune":"harmony","attune_any":true,"tip":"You are at 51 Harmony. Calm Waters, Beacon Array and Perfect Chord draw through the deck to the finish. Attune Harmony adds +1 Harmony to the first card; Attune Signal also wins.","wrong":"Both Attune choices win from here. Pick the one you want to try.","hand":["B01","S19","S11","A2"],"draw_queue":["B01","B02","S34","S14","B02","A1","A1","A2","B02"],"play_order":["S19","S11","S34","S14","A2","A1","A1","A2","B01","B01","B02","B02","B02"],"buy":null,"buy_hint":""}]}}}</script>
 <script>
@@ -4012,6 +4104,11 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     if (!root.classList.contains("demo-started")) {
       root.classList.add("demo-started");
       if (!silent) Sound.click();
+    }
+    // A keyboard user can reach Play while the How to play panel is open (Tab is not trapped).
+    if (typeof howtoOverlay !== "undefined" && howtoOverlay && !howtoOverlay.hidden) {
+      howtoOverlay.hidden = true;
+      howtoOpener = null;
     }
     requestAnimationFrame(function () {
       var prev = root.style.scrollBehavior;
@@ -5333,6 +5430,45 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       other.click();
     });
   }
+  // How to play panel: opens from the title screen and the player-count picker.
+  // It is not modal and traps nothing: Tab moves freely, Escape or Close shuts it,
+  // and focus goes back to the button that opened it.
+  var howtoOverlay = $("howto-overlay");
+  var howtoPanel = $("howto-panel");
+  var howtoCloseBtn = $("howto-close");
+  var howtoOpener = null;
+  function openHowto(opener) {
+    if (!howtoOverlay || !howtoPanel) return;
+    howtoOpener = opener || document.activeElement;
+    howtoOverlay.hidden = false;
+    howtoPanel.focus({ preventScroll: true });
+  }
+  function closeHowto() {
+    if (!howtoOverlay || howtoOverlay.hidden) return;
+    howtoOverlay.hidden = true;
+    var back = howtoOpener;
+    howtoOpener = null;
+    if (back && back.focus && document.contains(back)) {
+      back.focus({ preventScroll: true });
+      // If the opener is now hidden (for example after Play), land on a visible control.
+      if (document.activeElement !== back) {
+        var fallback = $(isDuo() ? "pick-duo" : "pick-solo") || $("howto-picker-btn");
+        if (fallback && fallback.focus) fallback.focus({ preventScroll: true });
+      }
+    }
+  }
+  var howtoTitleBtn = $("howto-title-btn");
+  if (howtoTitleBtn) howtoTitleBtn.addEventListener("click", function () { openHowto(howtoTitleBtn); });
+  var howtoPickerBtn = $("howto-picker-btn");
+  if (howtoPickerBtn) howtoPickerBtn.addEventListener("click", function () { openHowto(howtoPickerBtn); });
+  if (howtoCloseBtn) howtoCloseBtn.addEventListener("click", closeHowto);
+  if (howtoOverlay) howtoOverlay.addEventListener("click", function (ev) { if (ev.target === howtoOverlay) closeHowto(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && howtoOverlay && !howtoOverlay.hidden) {
+      ev.preventDefault();
+      closeHowto();
+    }
+  });
   var handoffBtnTop = $("handoff-btn");
   if (handoffBtnTop) handoffBtnTop.addEventListener("click", startHandoffTurn);
   window.addEventListener("resize", function () { syncResultFolds(false); syncInfoFolds(false); });
