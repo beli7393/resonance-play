@@ -313,39 +313,41 @@ class IosSupportTest(unittest.TestCase):
         self.assertEqual(errors, [])
 
     def test_safe_area_vars_header_padding_and_title_buttons(self):
-        page, errors = self.new_page(390, 844)
-        self.set_insets(page)
-        info = page.evaluate(
-            """() => {
-              const rc = (e) => { const r = e.getBoundingClientRect(); return {t: r.top, b: r.bottom, l: r.left, r: r.right}; };
-              const cs = getComputedStyle(document.documentElement);
-              const top = document.querySelector('.top');
-              const body = getComputedStyle(document.body);
-              return {
-                safeTop: cs.getPropertyValue('--safe-top').trim(),
-                safeBottom: cs.getPropertyValue('--safe-bottom').trim(),
-                padTop: cs.scrollPaddingTop, padBottom: cs.scrollPaddingBottom,
-                topPad: getComputedStyle(top).paddingTop,
-                topRect: rc(top), brand: rc(document.querySelector('.top .brand')),
-                bodyPadBottom: body.paddingBottom,
-                play: rc(document.getElementById('play-start-btn')),
-                howto: rc(document.getElementById('howto-title-btn'))
-              };
-            }"""
-        )
-        self.assertEqual(info["safeTop"], "%dpx" % SAFE_TOP)
-        self.assertEqual(info["safeBottom"], "%dpx" % SAFE_BOTTOM)
-        self.assertEqual(info["padTop"], "%dpx" % (SAFE_TOP + 8), "scroll-padding-top must keep focused items below the notch")
-        self.assertEqual(info["padBottom"], "%dpx" % (SAFE_BOTTOM + 8), "scroll-padding-bottom must keep focused items above the home bar")
-        self.assertEqual(info["topPad"], "%dpx" % SAFE_TOP, "the header must pad itself by the top inset")
-        self.assertEqual(info["bodyPadBottom"], "%dpx" % SAFE_BOTTOM, "the page bottom must clear the home bar")
-        self.assertLessEqual(info["topRect"]["t"], 0.5, "the dark header must reach the top edge")
-        self.assertGreaterEqual(info["brand"]["t"], SAFE_TOP - 0.5, "the brand must sit below the notch")
-        for name in ("play", "howto"):
-            r = info[name]
-            self.assertGreaterEqual(r["t"], SAFE_TOP - 0.5, f"title {name} button under the notch")
-            self.assertLessEqual(r["b"], 844 - SAFE_BOTTOM + 0.5, f"title {name} button under the home bar")
-        self.assertEqual(errors, [])
+        for width, height in ((390, 844), (360, 640)):
+            with self.subTest(size=f"{width}x{height}"):
+                page, errors = self.new_page(width, height)
+                self.set_insets(page)
+                info = page.evaluate(
+                    """() => {
+                      const rc = (e) => { const r = e.getBoundingClientRect(); return {t: r.top, b: r.bottom, l: r.left, r: r.right}; };
+                      const cs = getComputedStyle(document.documentElement);
+                      const top = document.querySelector('.top');
+                      const body = getComputedStyle(document.body);
+                      return {
+                        safeTop: cs.getPropertyValue('--safe-top').trim(),
+                        safeBottom: cs.getPropertyValue('--safe-bottom').trim(),
+                        padTop: cs.scrollPaddingTop, padBottom: cs.scrollPaddingBottom,
+                        topPad: getComputedStyle(top).paddingTop,
+                        topRect: rc(top), brand: rc(document.querySelector('.top .brand')),
+                        bodyPadBottom: body.paddingBottom,
+                        play: rc(document.getElementById('play-start-btn')),
+                        howto: rc(document.getElementById('howto-title-btn'))
+                      };
+                    }"""
+                )
+                self.assertEqual(info["safeTop"], "%dpx" % SAFE_TOP)
+                self.assertEqual(info["safeBottom"], "%dpx" % SAFE_BOTTOM)
+                self.assertEqual(info["padTop"], "%dpx" % (SAFE_TOP + 8), "scroll-padding-top must keep focused items below the notch")
+                self.assertEqual(info["padBottom"], "%dpx" % (SAFE_BOTTOM + 8), "scroll-padding-bottom must keep focused items above the home bar")
+                self.assertEqual(info["topPad"], "%dpx" % SAFE_TOP, "the header must pad itself by the top inset")
+                self.assertEqual(info["bodyPadBottom"], "%dpx" % SAFE_BOTTOM, "the page bottom must clear the home bar")
+                self.assertLessEqual(info["topRect"]["t"], 0.5, "the dark header must reach the top edge")
+                self.assertGreaterEqual(info["brand"]["t"], SAFE_TOP - 0.5, "the brand must sit below the notch")
+                for name in ("play", "howto"):
+                    r = info[name]
+                    self.assertGreaterEqual(r["t"], SAFE_TOP - 0.5, f"title {name} button under the notch at {width}x{height}")
+                    self.assertLessEqual(r["b"], height - SAFE_BOTTOM + 0.5, f"title {name} button under the home bar at {width}x{height}")
+                self.assertEqual(errors, [])
 
     def _check_hand_pick(self, s, where, cards):
         self.assert_clear(s, where)

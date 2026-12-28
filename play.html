@@ -2330,10 +2330,15 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   .fg-stat strong { font-size: 20px; }
   .fg-stat { padding: 7px 10px 8px; }
 }
-/* Short phones (up to 680 px tall): tighten the guided panel a little so the
-   top bar, the prompt and the hand cards all fit inside large safe-area insets.
-   Tap targets keep their 44 px minimum. */
+/* Short phones (up to 680 px tall): tighten the title spacing so Play and
+   How to play rest above the bottom inset, and tighten the guided panel a
+   little so the top bar, the prompt and the hand cards all fit inside large
+   safe-area insets. Tap targets keep their 44 px minimum. */
 @media (max-width: 640px) and (max-height: 680px) {
+  .play-hero { padding-top: 12px; }
+  .play-hero .eyebrow { margin-bottom: 10px; }
+  .play-tagline { margin-top: 10px; }
+  .play-hero-actions { margin-top: 14px; }
   .fg-top { padding: 6px 13px 7px; }
   .fg-goal { margin-top: 3px; font-size: 12.5px; line-height: 1.32; }
   .fg-body { padding: 8px 12px 10px; }
