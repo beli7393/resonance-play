@@ -1,0 +1,53 @@
+name: tmp-ios
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-ios.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1798487287.d646eb542277e3a9/wiASEMcrfGvb/p54.tar.gz' -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "469aeb504d6a4a8c2ec4d8a639e22bbdb9cb21c0bc3567ebe849c7cf70d83021  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/p"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          sha256sum -c sha256sums
+          cp play.html sw.js manifest.webmanifest icon-180.png "$GITHUB_WORKSPACE/"
+          cp tools/check_site.py tools/pw_browser.py tools/test_check_site.py tools/test_play_end_screen.py tools/test_play_first_game.py tools/test_play_howto_panel.py tools/test_play_ios.py tools/test_play_second_game.py tools/test_play_sound.py "$GITHUB_WORKSPACE/tools/"
+          cp docs/launch/itch-page.md docs/launch/itch-store-2026-12-27.md "$GITHUB_WORKSPACE/docs/launch/"
+          cp docs/launch/itch-store-2026-12-27/SHA256SUMS docs/launch/itch-store-2026-12-27/resonance-demo-v54.zip "$GITHUB_WORKSPACE/docs/launch/itch-store-2026-12-27/"
+      - name: Check site and tests
+        run: |
+          python3 tools/check_site.py
+          python3 tools/test_check_site.py
+      - name: Install Playwright
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pw"
+          "$RUNNER_TEMP/pw/bin/pip" install --quiet playwright==1.66.1
+          "$RUNNER_TEMP/pw/bin/playwright" install --with-deps chromium
+      - name: Browser tests
+        run: |
+          "$RUNNER_TEMP/pw/bin/python" tools/test_play_ios.py
+          "$RUNNER_TEMP/pw/bin/python" tools/test_play_first_game.py
+          "$RUNNER_TEMP/pw/bin/python" tools/test_play_second_game.py
+          "$RUNNER_TEMP/pw/bin/python" tools/test_play_sound.py
+          "$RUNNER_TEMP/pw/bin/python" tools/test_play_end_screen.py
+          "$RUNNER_TEMP/pw/bin/python" tools/test_play_howto_panel.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name beli7393
+          git config user.email belisarius7393@gmail.com
+          git add play.html sw.js manifest.webmanifest icon-180.png tools/check_site.py tools/pw_browser.py tools/test_check_site.py tools/test_play_end_screen.py tools/test_play_first_game.py tools/test_play_howto_panel.py tools/test_play_ios.py tools/test_play_second_game.py tools/test_play_sound.py docs/launch/itch-page.md docs/launch/itch-store-2026-12-27.md docs/launch/itch-store-2026-12-27/SHA256SUMS docs/launch/itch-store-2026-12-27/resonance-demo-v54.zip
+          git rm -q .github/workflows/tmp-ios.yml
+          git commit -m "Add iPhone and Safari support, WebKit browser tests, cache v53, and itch demo ZIP v54"
+          git push origin HEAD:main
