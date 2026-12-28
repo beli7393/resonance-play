@@ -518,8 +518,11 @@
 @media (hover: hover) { .howto-pick-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--gold); } }
 .howto-pick-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--gold); }
 .howto-pick-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.play-hero-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
 .play-hero .play-howto { min-height: 52px; padding: 10px 22px; font-size: 15px; box-shadow: none; background: rgba(7, 13, 29, .42); }
-.play-hero .play-howto:focus-visible { outline: 4px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 8px var(--gold); }
+.play-hero .play-first { min-height: 52px; padding: 10px 22px; font-size: 15px; box-shadow: none; background: rgba(242, 184, 75, .16); border-color: rgba(242, 184, 75, .9); color: #FFE066; }
+@media (hover: hover) { .play-hero .play-first:hover { background: rgba(242, 184, 75, .26); border-color: var(--gold); } }
+.play-hero .play-howto:focus-visible, .play-hero .play-first:focus-visible { outline: 4px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 8px var(--gold); }
 .howto-overlay {
   position: fixed; inset: 0; z-index: 120;
   display: flex; align-items: center; justify-content: center;
@@ -1203,7 +1206,8 @@
   .play-tagline { margin-top: 14px; font-size: clamp(13.5px, 4vw, 17px); }
   .play-hero-actions { margin-top: 22px; gap: 9px 12px; }
   .play-hero-actions .btn { width: 100%; max-width: 340px; min-height: 62px; padding: 11px 18px; font-size: 16px; }
-  .play-hero-actions .play-howto { min-height: 48px; padding: 9px 18px; font-size: 14.5px; }
+  .play-hero-more { width: 100%; max-width: 340px; gap: 9px 12px; }
+  .play-hero-actions .play-hero-more .btn { flex: 1 1 0; width: auto; min-height: 48px; padding: 9px 12px; font-size: 14.5px; }
   .play-start { justify-content: center; min-height: 62px; padding: 11px 18px; gap: 11px; }
   .play-cta-copy strong { font-size: 18px; }
   .play-cta-copy small { font-size: 12px; margin-top: 3px; }
@@ -1986,8 +1990,9 @@ a, button, summary, [role="button"], .card, .attune-btn, .family-btn, .bundle-ch
   .play-hero h1 { font-size: clamp(28px, 11vh, 58px); }
   .play-tagline { margin-top: 6px; font-size: 12.5px; }
   .play-hero-actions { margin-top: 10px; gap: 8px 10px; }
-  .play-hero-actions .btn { width: auto; min-height: 46px; padding: 6px 18px; font-size: 13.5px; }
-  .play-hero-actions .play-howto { min-height: 46px; padding: 6px 16px; font-size: 13px; }
+  .play-hero-actions .btn, .play-hero-actions .play-hero-more .btn { width: auto; min-height: 46px; padding: 6px 18px; font-size: 13.5px; }
+  .play-hero-actions .play-hero-more .btn { padding: 6px 16px; font-size: 13px; }
+  .play-hero-more { width: auto; max-width: none; }
   .play-start { min-height: 46px; padding: 5px 16px 5px 12px; gap: 8px; }
   .play-start > svg { width: 19px; height: 19px; }
   .play-cta-copy strong { font-size: 14.5px; }
@@ -2189,6 +2194,115 @@ html[data-reduce-motion="true"] .play-fan--art .pf-real,
 html[data-reduce-motion="true"] .cards--hand .card { animation: none !important; }
 html[data-reduce-motion="true"] .daily-play-btn,
 html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
+
+/* First game: a short guided two-turn encounter that teaches pick, Attune, play hand and the threat. */
+.first-game { overflow: visible; }
+.fg-top {
+  position: relative; padding: 11px 18px 12px; color: #fff; border-radius: 22px 22px 0 0;
+  background:
+    radial-gradient(80% 180% at 100% 0%, rgba(242, 184, 75, .22), transparent 62%),
+    radial-gradient(60% 160% at 0% 100%, rgba(99, 230, 210, .18), transparent 65%),
+    #0B1428;
+}
+.fg-top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--mint), var(--gold)); }
+.fg-top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.fg-kicker {
+  flex: none; padding: 4px 8px; border-radius: 999px; background: var(--mint); color: var(--ink);
+  font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.1;
+}
+.fg-turn { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); line-height: 1.2; }
+.fg-skip {
+  flex: none; margin-left: auto; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .34); background: rgba(255, 255, 255, .06); color: #fff;
+  font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+@media (hover: hover) { .fg-skip:hover { background: rgba(255, 255, 255, .14); } }
+.fg-skip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.fg-goal { margin: 6px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.4; color: #E7EDF8; }
+.fg-body { max-width: 760px; margin: 0 auto; padding: 14px 20px 20px; }
+.fg-score { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.fg-stat { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 9px; background: #fff; border: 2px solid var(--ink); border-radius: 13px; }
+.fg-stat span { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #536176; line-height: 1.25; }
+.fg-stat span em { display: block; font-style: normal; font-weight: 700; letter-spacing: .02em; text-transform: none; color: #5A677C; font-size: 11.5px; }
+.fg-stat strong { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
+.fg-stat--harmony { border-left: 6px solid var(--gold); }
+.fg-stat--threat { border-left: 6px solid var(--magenta); }
+.fg-stat--harmony strong { color: #7A4E00; }
+.fg-stat--threat strong { color: #9A2C6E; }
+.fg-note { margin: 7px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: #3E4A60; }
+.fg-prompt {
+  margin-top: 11px; padding: 11px 14px 12px;
+  background: linear-gradient(180deg, #FFF6DA 0%, #FFFCF3 100%);
+  border: 2px solid var(--ink); border-left: 6px solid var(--gold-2); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink);
+}
+.fg-step { display: inline-block; margin-bottom: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #7A4E00; line-height: 1.2; }
+.fg-prompt-title { margin: 0 0 3px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.1; letter-spacing: -.025em; color: var(--ink); }
+.fg-prompt-text { margin: 0; font-size: 14.5px; line-height: 1.45; color: #2B3A55; }
+.fg-prompt-text strong { color: var(--ink); }
+.fg-coach { margin-top: 10px; }
+.fg-zone { margin-top: 13px; }
+.fg-hand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; max-width: 430px; }
+.fg-card {
+  -webkit-appearance: none; appearance: none; width: 100%; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, opacity .16s ease;
+}
+.fg-card .card-name { display: block; margin: 0 0 4px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 13px; line-height: 1.18; letter-spacing: -.02em; color: var(--ink); overflow-wrap: anywhere; }
+.fg-card .card-eff { display: block; }
+.fg-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (hover: hover) { .fg-card:not(:disabled):hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--gold-2); } }
+.fg-card:disabled { cursor: default; opacity: .5; }
+.fg-card.is-picked, .fg-card.is-picked:disabled { opacity: 1; background: linear-gradient(180deg, #FFFCF3 0%, #FFF6DA 100%); outline: 4px solid var(--gold); outline-offset: 1px; box-shadow: 4px 4px 0 var(--ink); }
+.fg-attune .attune-btn { min-height: 84px; }
+.fg-actions { margin-top: 4px; }
+.fg-actions .btn-game { flex: 1 1 200px; max-width: 340px; }
+.fg-log { margin-top: 13px; padding: 11px 13px 12px; background: #fff; border: 1.5px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 rgba(7, 13, 29, .14); }
+.fg-log-title { margin: 0 0 6px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 13px; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
+.fg-log-list { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; }
+.fg-log-list li { font-size: 13px; line-height: 1.42; color: #3E4A60; }
+.fg-log-list strong { color: var(--ink); }
+.fg-log-total { margin: 7px 0 0; padding-top: 7px; border-top: 1.5px dashed rgba(7, 13, 29, .22); font-size: 13px; font-weight: 700; line-height: 1.42; color: var(--ink); }
+.fg-done { padding-top: 4px; }
+.fg-done-kicker { display: inline-block; margin: 0 0 7px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; line-height: 1.25; }
+.fg-done-title { margin: 0 0 7px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(23px, 3vw, 32px); line-height: 1.06; letter-spacing: -.025em; color: var(--ink); }
+.fg-done-title:focus { outline: none; }
+.fg-done-title:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.fg-done-text { margin: 0 0 7px; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+.fg-done-next { margin: 0; font-size: 13.5px; line-height: 1.5; color: #3E4A60; }
+.fg-done-actions { display: flex; flex-wrap: wrap; gap: 9px 12px; margin-top: 13px; }
+.fg-done-actions .btn { flex: 1 1 200px; min-height: 50px; justify-content: center; font-size: 15px; text-align: center; }
+.fg-done-actions .fg-demo-btn { box-shadow: 4px 4px 0 var(--teal); }
+.fg-done-actions .fg-back { min-height: 48px; padding: 10px 18px; box-shadow: 3px 3px 0 var(--gold); }
+@media (max-width: 640px) {
+  .fg-top { padding: 10px 13px 11px; border-radius: 18px 18px 0 0; }
+  .fg-body { padding: 12px 12px 15px; }
+  .fg-prompt { padding: 10px 12px 11px; }
+  .fg-prompt-text { font-size: 14px; }
+  .fg-goal { font-size: 13px; }
+  .fg-card { padding: 9px 9px 10px; }
+  .fg-attune .attune-btn { min-height: 0; }
+  .fg-actions .btn-game { flex: 1 1 100%; max-width: none; }
+  .fg-done-actions .btn { flex: 1 1 100%; }
+  .fg-stat strong { font-size: 20px; }
+  .fg-stat { padding: 7px 10px 8px; }
+}
+html[data-reduce-motion="true"] .fg-card { transition: none !important; }
+html[data-contrast="high"] .first-game { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .fg-top { background: #000 !important; border-bottom: 2px solid #fff; }
+html[data-contrast="high"] .fg-top::before { background: #FFE066 !important; }
+html[data-contrast="high"] .fg-kicker { background: #FFE066 !important; color: #000 !important; }
+html[data-contrast="high"] .fg-turn { color: #FFE066 !important; }
+html[data-contrast="high"] .fg-skip { border-color: #fff !important; background: #000 !important; color: #fff !important; }
+html[data-contrast="high"] .fg-goal { color: #fff !important; }
+html[data-contrast="high"] .fg-stat { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .fg-stat span, html[data-contrast="high"] .fg-stat--harmony strong, html[data-contrast="high"] .fg-stat--threat strong { color: #000 !important; }
+html[data-contrast="high"] .fg-prompt { background: #FFE066 !important; border-color: #000 !important; }
+html[data-contrast="high"] .fg-prompt-title, html[data-contrast="high"] .fg-prompt-text, html[data-contrast="high"] .fg-prompt-text strong, html[data-contrast="high"] .fg-step { color: #000 !important; }
+html[data-contrast="high"] .fg-card { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .fg-card .card-name, html[data-contrast="high"] .fg-card .card-eff { color: #000 !important; }
+html[data-contrast="high"] .fg-card.is-picked { background: #FFF7CC !important; outline-color: #000 !important; }
+html[data-contrast="high"] .fg-log { background: #fff !important; border-color: #000 !important; }
+html[data-contrast="high"] .fg-done-kicker { background: #000 !important; color: #FFE066 !important; }
+html[data-contrast="high"] .fg-done-title, html[data-contrast="high"] .fg-done-text { color: #000 !important; }
 </style>
 <script src="daily.js" defer></script>
 <script src="a11y.js"></script>
@@ -2282,7 +2396,10 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
           <span class="play-cta-copy"><strong>Play free demo</strong><small>7 guided turns · about 60 seconds</small></span>
         </a>
-        <button class="btn btn-ghost play-howto" id="howto-title-btn" type="button" aria-haspopup="dialog" aria-controls="howto-panel">How to play</button>
+        <div class="play-hero-more">
+          <button class="btn btn-ghost play-first" id="first-game-btn" type="button">First game</button>
+          <button class="btn btn-ghost play-howto" id="howto-title-btn" type="button" aria-haspopup="dialog" aria-controls="howto-panel">How to play</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2292,6 +2409,70 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
   <span class="signal-rail" aria-hidden="true"></span>
   <img class="board-backdrop" src="art/web-03-crew-deck-960.webp" width="960" height="518" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async">
   <div class="wrap">
+    <section class="demo-shell first-game" id="first-game" hidden aria-labelledby="fg-title">
+      <div class="fg-top">
+        <div class="fg-top-row">
+          <span class="fg-kicker" id="fg-title">First game</span>
+          <span class="fg-turn" id="fg-turn">Turn 1 of 2</span>
+          <button class="fg-skip" id="fg-skip" type="button">Skip</button>
+        </div>
+        <p class="fg-goal" id="fg-goal">Hold Harmony above the threat until the round ends.</p>
+      </div>
+      <div class="fg-body">
+        <div class="fg-score" role="group" aria-label="Harmony and Dissonance">
+          <div class="fg-stat fg-stat--harmony"><span>Harmony</span><strong id="fg-harmony">0</strong></div>
+          <div class="fg-stat fg-stat--threat"><span>Dissonance <em>the threat</em></span><strong id="fg-threat">0</strong></div>
+        </div>
+        <p class="fg-note" id="fg-note">Harmony must stay above the threat.</p>
+        <div class="fg-prompt" id="fg-prompt">
+          <span class="fg-step" id="fg-step">Step 1 of 4</span>
+          <h2 class="fg-prompt-title" id="fg-prompt-title">Pick a card</h2>
+          <p class="fg-prompt-text" id="fg-prompt-text"></p>
+        </div>
+        <p class="coach fg-coach" id="fg-hint" hidden></p>
+        <div class="fg-stage" id="fg-stage">
+          <div class="fg-zone">
+            <div class="zone-head"><h3>Your hand</h3><span class="zone-chip" id="fg-hand-chip">Pick one</span></div>
+            <div class="fg-hand" id="fg-hand"></div>
+          </div>
+          <div class="fg-zone fg-attune" id="fg-attune" hidden>
+            <div class="zone-head"><h3>Attune</h3><span class="zone-chip">Pick one</span></div>
+            <div class="attune-grid" id="fg-attune-grid">
+              <button class="attune-btn attune-btn--signal" id="fg-attune-signal" type="button">
+                <span class="attune-title">Attune Signal</span>
+                <span class="attune-gain">+1 Signal</span>
+                <span class="attune-desc">Your first card gives +1 Signal.</span>
+              </button>
+              <button class="attune-btn attune-btn--harmony" id="fg-attune-harmony" type="button">
+                <span class="attune-title">Attune Harmony</span>
+                <span class="attune-gain">+1 Harmony</span>
+                <span class="attune-desc">Your first card gives +1 Harmony.</span>
+              </button>
+            </div>
+          </div>
+          <div class="zone-action fg-actions">
+            <button class="btn btn-primary btn-game" id="fg-play-btn" type="button" hidden>Play hand</button>
+            <button class="btn btn-primary btn-game" id="fg-end-btn" type="button" hidden>End round</button>
+          </div>
+        </div>
+        <div class="fg-log" id="fg-log" hidden aria-labelledby="fg-log-title">
+          <h3 class="fg-log-title" id="fg-log-title">This hand</h3>
+          <ol class="fg-log-list" id="fg-log-list"></ol>
+          <p class="fg-log-total" id="fg-log-total"></p>
+        </div>
+        <div class="fg-done" id="fg-done" hidden>
+          <p class="fg-done-kicker">First game complete</p>
+          <h2 class="fg-done-title" id="fg-done-title" tabindex="-1">You held Harmony above the threat.</h2>
+          <p class="fg-done-text" id="fg-done-text">Harmony 6, Dissonance 2, after 2 turns.</p>
+          <p class="fg-done-next">Next: the free demo has 7 rounds and 70 Harmony to reach. Signal buys station cards there.</p>
+          <div class="fg-done-actions">
+            <button class="btn btn-primary btn-game fg-demo-btn" id="fg-play-demo" type="button">Play free demo</button>
+            <button class="btn btn-outline fg-back" id="fg-back-title" type="button">Back to title</button>
+          </div>
+        </div>
+        <p class="sr-only" id="fg-live" role="status" aria-live="polite"></p>
+      </div>
+    </section>
     <div class="demo-shell" id="demo-shell">
       <div class="shell-top">
         <div class="shell-round"><span id="hud-round-label">Round</span><strong id="hud-round">1</strong><span>/ 7</span></div>
@@ -5018,6 +5199,340 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
     isOn: Sound.isOn
   };
 
+  // First game (28 December 2026): a short guided two-turn encounter offered on
+  // the title screen once. It uses the real cards, Attune and Resonance rules,
+  // but keeps its own state in fg. It never touches the demo state, the daily
+  // saves or the score, and saves only the flag resonance-demo-first-game.
+  var FG_KEY = "resonance-demo-first-game";
+  var FG_TURNS = [
+    { hand: ["B01", "B02"] },
+    { hand: ["B02", "B02"] }
+  ];
+  var FG_STEP_NUM = { pick: 1, attune: 2, play: 3, watch: 4 };
+  var FG_STEP_TITLE = { pick: "Pick a card", attune: "Set Harmony", play: "Play a hand", watch: "Watch the threat" };
+  var FG_PROMPT_TEXT = [
+    {
+      pick: "Tap <strong>Tune</strong> to pick it. Both cards in your hand will play, starting with the one you pick.",
+      attune: "Tap <strong>Attune Harmony</strong>. Your first card this turn gives +1 Harmony.",
+      play: "Tap <strong>Play hand</strong>. Tune gives +1 Harmony. Attune Harmony gives your first card +1 more.",
+      watch: "Tap <strong>End round</strong>. Dissonance, the threat, moves up 1. Your Harmony must stay above it."
+    },
+    {
+      pick: "Tap a <strong>Tune</strong> to pick it. This hand has two Tune cards.",
+      attune: "Tap <strong>Attune Harmony</strong> again. Your first card this turn gives +1 Harmony.",
+      play: "Tap <strong>Play hand</strong>. Each Tune gives +1 Harmony. The second Tune shares its band, so Resonance adds +1 more.",
+      watch: "Tap <strong>End round</strong>. The threat moves up 1 again. Keep your Harmony above it."
+    }
+  ];
+  var fg = null;
+
+  function fgStrip(html) { return html.replace(/<[^>]+>/g, ""); }
+  function fgFlagDone() {
+    var store = safeStorage();
+    try { return !!(store && store.getItem(FG_KEY) === "done"); } catch (e) { return false; }
+  }
+  function fgSaveFlag() {
+    var store = safeStorage();
+    try { if (store) store.setItem(FG_KEY, "done"); } catch (e) {}
+    var offer = $("first-game-btn");
+    if (offer) offer.hidden = true;
+  }
+  function fgAnnounce(text) {
+    var live = $("fg-live");
+    if (live) live.textContent = text;
+  }
+  function fgSetHint(text) {
+    var hint = $("fg-hint");
+    if (!hint) return;
+    if (!text) {
+      hint.hidden = true;
+      hint.textContent = "";
+      hint.className = "coach fg-coach";
+      return;
+    }
+    hint.hidden = false;
+    hint.textContent = text;
+    hint.className = "coach fg-coach is-warn";
+  }
+  function fgCardButton(code, idx) {
+    var c = card(code);
+    var btn = el("button", "fg-card card card--" + c.band.toLowerCase());
+    btn.type = "button";
+    btn.setAttribute("data-idx", String(idx));
+    var head = el("span", "card-head");
+    var id = el("span", "card-id");
+    var suit = el("span", "card-suit");
+    suit.setAttribute("aria-hidden", "true");
+    suit.innerHTML = BAND_SUIT[c.band] || "";
+    id.appendChild(suit);
+    id.appendChild(el("span", "card-band", BAND[c.band]));
+    head.appendChild(id);
+    var cost = el("span", "card-cost is-free", "FREE");
+    cost.appendChild(el("span", "sr-only", " no Signal cost"));
+    head.appendChild(cost);
+    btn.appendChild(head);
+    btn.appendChild(el("span", "card-name", c.name));
+    var eff = el("span", "card-eff");
+    eff.innerHTML = effectHTML(c);
+    btn.appendChild(eff);
+    return btn;
+  }
+  function fgRevealTop() {
+    var panel = $("first-game");
+    if (!panel) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var delta = panel.getBoundingClientRect().top - (stickyBarBottom() + 10);
+    if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    root.style.scrollBehavior = prev;
+  }
+  function fgEnsure(node) {
+    if (!node || !node.getBoundingClientRect) return;
+    var r = node.getBoundingClientRect();
+    var top = stickyBarBottom() + 8;
+    var bottom = window.innerHeight - 12;
+    var delta = 0;
+    if (r.bottom > bottom) delta = r.bottom - bottom;
+    else if (r.top < top) delta = r.top - top;
+    if (!delta) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollBy(0, delta);
+    root.style.scrollBehavior = prev;
+  }
+  function fgRender() {
+    if (!fg) return;
+    var done = fg.step === "done";
+    $("fg-turn").textContent = "Turn " + (fg.turn + 1) + " of " + FG_TURNS.length;
+    $("fg-harmony").textContent = String(fg.harmony);
+    $("fg-threat").textContent = String(fg.threat);
+    $("fg-note").textContent = fg.note;
+    $("fg-skip").hidden = done;
+    $("fg-prompt").hidden = done;
+    $("fg-stage").hidden = done;
+    $("fg-done").hidden = !done;
+    $("fg-hint").hidden = true;
+    if (done) {
+      $("fg-log").hidden = true;
+      $("fg-done-text").textContent = "Harmony " + fg.harmony + ", Dissonance " + fg.threat + ", after " + FG_TURNS.length + " turns.";
+      return;
+    }
+    $("fg-step").textContent = "Step " + FG_STEP_NUM[fg.step] + " of 4";
+    $("fg-prompt-title").textContent = FG_STEP_TITLE[fg.step];
+    $("fg-prompt-text").innerHTML = FG_PROMPT_TEXT[fg.turn][fg.step];
+    var hand = FG_TURNS[fg.turn].hand;
+    var handWrap = $("fg-hand");
+    handWrap.innerHTML = "";
+    for (var i = 0; i < hand.length; i++) {
+      var b = fgCardButton(hand[i], i);
+      if (fg.picked === i) b.classList.add("is-picked");
+      if (fg.step !== "pick") b.disabled = true;
+      handWrap.appendChild(b);
+    }
+    $("fg-hand-chip").textContent = fg.picked >= 0 ? "Picked: " + card(hand[fg.picked]).name : "Pick one";
+    $("fg-attune").hidden = fg.step !== "attune";
+    var sigBtn = $("fg-attune-signal");
+    var harBtn = $("fg-attune-harmony");
+    sigBtn.disabled = fg.attune !== null;
+    harBtn.disabled = fg.attune !== null;
+    sigBtn.classList.remove("is-wrong", "is-chosen");
+    sigBtn.classList.toggle("is-dimmed", fg.attune === "harmony");
+    harBtn.classList.toggle("is-chosen", fg.attune === "harmony");
+    $("fg-play-btn").hidden = fg.step !== "play";
+    $("fg-end-btn").hidden = fg.step !== "watch";
+    var log = $("fg-log");
+    log.hidden = !fg.log.length;
+    if (fg.log.length) {
+      var list = $("fg-log-list");
+      list.innerHTML = "";
+      for (var j = 0; j < fg.log.length; j++) {
+        var li = el("li");
+        li.appendChild(el("strong", "", fg.log[j].name));
+        li.appendChild(document.createTextNode(": " + fg.log[j].reasons.join(" · ")));
+        list.appendChild(li);
+      }
+      $("fg-log-total").textContent = fg.logTotal;
+    }
+  }
+  function fgOpen() {
+    if (!fg) {
+      fg = { turn: 0, step: "pick", picked: -1, attune: null, harmony: 0, threat: 0, log: [], logTotal: "", note: "Harmony must stay above the threat." };
+    }
+    fgSaveFlag();
+    document.documentElement.classList.add("demo-started", "first-game-open");
+    var shell = $("demo-shell");
+    if (shell) shell.hidden = true;
+    $("first-game").hidden = false;
+    fgSetHint("");
+    fgRender();
+    requestAnimationFrame(function () {
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = prev;
+      fgRevealTop();
+      var first = document.querySelector("#fg-hand .fg-card");
+      if (first && first.focus) first.focus({ preventScroll: true });
+    });
+    fgAnnounce("First game. Turn 1 of 2. Pick a card. " + fgStrip(FG_PROMPT_TEXT[0].pick));
+  }
+  function fgClose(to) {
+    fg = null;
+    document.documentElement.classList.remove("first-game-open");
+    var panel = $("first-game");
+    if (panel) panel.hidden = true;
+    var shell = $("demo-shell");
+    if (shell) shell.hidden = false;
+    if (to === "demo") {
+      startDemo(false);
+      return;
+    }
+    document.documentElement.classList.remove("demo-started");
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+    var back = $("play-start-btn");
+    if (back && back.focus) back.focus({ preventScroll: true });
+  }
+  function fgPick(idx) {
+    if (!fg || fg.step !== "pick") return;
+    var hand = FG_TURNS[fg.turn].hand;
+    if (!(idx >= 0 && idx < hand.length)) return;
+    fg.picked = idx;
+    fg.note = "Picked " + card(hand[idx]).name + ".";
+    fg.step = "attune";
+    Sound.pick();
+    fgSetHint("");
+    fgRender();
+    var target = $("fg-attune-harmony");
+    if (target) {
+      if (target.focus) target.focus({ preventScroll: true });
+      fgEnsure(target);
+    }
+    fgAnnounce("Picked " + card(hand[idx]).name + ". Set Harmony. " + fgStrip(FG_PROMPT_TEXT[fg.turn].attune));
+  }
+  function fgAttune(choice) {
+    if (!fg || fg.step !== "attune") return;
+    if (choice !== "harmony") {
+      Sound.pick();
+      var sig = $("fg-attune-signal");
+      if (sig) {
+        sig.classList.remove("is-wrong");
+        void sig.offsetWidth;
+        sig.classList.add("is-wrong");
+      }
+      fgSetHint("This first game sets Harmony so your first card gives +1 Harmony. Tap Attune Harmony.");
+      fgAnnounce("This first game sets Harmony. Tap Attune Harmony.");
+      var hb = $("fg-attune-harmony");
+      if (hb && hb.focus) hb.focus({ preventScroll: true });
+      return;
+    }
+    fg.attune = "harmony";
+    fg.note = "Harmony set: your first card this turn gives +1 Harmony.";
+    fg.step = "play";
+    Sound.pick();
+    fgSetHint("");
+    fgRender();
+    var playBtn = $("fg-play-btn");
+    if (playBtn) {
+      if (playBtn.focus) playBtn.focus({ preventScroll: true });
+      fgEnsure(playBtn);
+    }
+    fgAnnounce("Harmony set. Play a hand. " + fgStrip(FG_PROMPT_TEXT[fg.turn].play));
+  }
+  function fgPlayHand() {
+    if (!fg || fg.step !== "play") return;
+    var hand = FG_TURNS[fg.turn].hand;
+    var order = hand.slice();
+    if (fg.picked > 0) order.unshift(order.splice(fg.picked, 1)[0]);
+    var bands = {};
+    var first = true;
+    var abilityUsed = false;
+    var har = 0, sig = 0;
+    var lines = [];
+    for (var i = 0; i < order.length; i++) {
+      var c = card(order[i]);
+      var chained = (bands[c.band] || 0) > 0;
+      var h = c.har + (chained ? c.char : 0);
+      var s = c.sig + (chained ? c.csig : 0);
+      var reasons = [];
+      if (c.sig) reasons.push("Base +" + c.sig + " Signal");
+      if (c.har) reasons.push("Base +" + c.har + " Harmony");
+      if (first) {
+        first = false;
+        if (fg.attune === "harmony") { h += 1; reasons.push("Attune +1 Harmony"); }
+        else { s += 1; reasons.push("Attune +1 Signal"); }
+      }
+      if (chained) { h += 1; reasons.push("Resonance +1 Harmony"); }
+      if (c.band === "L" && !abilityUsed) {
+        abilityUsed = true;
+        s += 1;
+        reasons.push("Afterburner +1 Signal");
+      }
+      bands[c.band] = (bands[c.band] || 0) + 1;
+      har += h;
+      sig += s;
+      lines.push({ name: c.name, reasons: reasons });
+    }
+    Sound.play();
+    if (har > 0) Sound.harmony();
+    fg.harmony += har;
+    fg.log = lines;
+    fg.note = "This hand: +" + har + " Harmony" + (sig ? ", +" + sig + " Signal" : "") + ".";
+    fg.logTotal = "Hand total: +" + har + " Harmony" + (sig ? ", +" + sig + " Signal" : "") + "."
+      + (sig ? " Signal buys station cards in the free demo." : "");
+    fg.step = "watch";
+    fgSetHint("");
+    fgRender();
+    var endBtn = $("fg-end-btn");
+    if (endBtn) {
+      if (endBtn.focus) endBtn.focus({ preventScroll: true });
+      fgEnsure(endBtn);
+    }
+    fgAnnounce("Hand played: +" + har + " Harmony" + (sig ? ", +" + sig + " Signal" : "") + ". Watch the threat: tap End round.");
+  }
+  function fgEndRound() {
+    if (!fg || fg.step !== "watch") return;
+    fg.threat += 1;
+    Sound.threat();
+    var held = fg.harmony > fg.threat;
+    if (fg.turn + 1 >= FG_TURNS.length) {
+      fg.step = "done";
+      fg.note = (held ? "Held" : "Missed") + ": Harmony " + fg.harmony + (held ? " is above" : " is not above") + " the threat " + fg.threat + ".";
+      fgSetHint("");
+      fgRender();
+      Sound.win();
+      var title = $("fg-done-title");
+      if (title && title.focus) title.focus({ preventScroll: true });
+      fgEnsure($("fg-done"));
+      fgAnnounce("First game complete. You held Harmony above the threat. Harmony " + fg.harmony + ", Dissonance " + fg.threat + ".");
+      return;
+    }
+    fg.turn += 1;
+    fg.step = "pick";
+    fg.picked = -1;
+    fg.attune = null;
+    fg.log = [];
+    fg.logTotal = "";
+    fg.note = "Round 1 held: Harmony " + fg.harmony + " is above the threat " + fg.threat + ".";
+    fgSetHint("");
+    fgRender();
+    var first = document.querySelector("#fg-hand .fg-card");
+    if (first && first.focus) first.focus({ preventScroll: true });
+    fgEnsure($("fg-hand"));
+    fgAnnounce("Round 1 held. Turn 2 of 2. Pick a card. " + fgStrip(FG_PROMPT_TEXT[1].pick));
+  }
+  function fgSkip() {
+    if (!fg) return;
+    fgSaveFlag();
+    fgClose("title");
+  }
+
   function currentDateKey() {
     return daily ? daily.dateKeyFromDate(new Date()) : "";
   }
@@ -5719,6 +6234,34 @@ html[data-reduce-motion="true"] .coach-pick { transition: none !important; }
       startDemo(false);
     });
   }
+  var fgBtn = $("first-game-btn");
+  if (fgBtn) {
+    if (fgFlagDone()) fgBtn.hidden = true;
+    fgBtn.addEventListener("click", fgOpen);
+  }
+  var fgSkipBtn = $("fg-skip");
+  if (fgSkipBtn) fgSkipBtn.addEventListener("click", fgSkip);
+  var fgDemoBtn = $("fg-play-demo");
+  if (fgDemoBtn) fgDemoBtn.addEventListener("click", function () { fgClose("demo"); });
+  var fgBackBtn = $("fg-back-title");
+  if (fgBackBtn) fgBackBtn.addEventListener("click", function () { fgClose("title"); });
+  var fgHandWrap = $("fg-hand");
+  if (fgHandWrap) {
+    fgHandWrap.addEventListener("click", function (ev) {
+      var node = ev.target;
+      while (node && node !== fgHandWrap && !(node.classList && node.classList.contains("fg-card"))) node = node.parentNode;
+      if (!node || node === fgHandWrap) return;
+      fgPick(parseInt(node.getAttribute("data-idx"), 10));
+    });
+  }
+  var fgSigBtn = $("fg-attune-signal");
+  if (fgSigBtn) fgSigBtn.addEventListener("click", function () { fgAttune("signal"); });
+  var fgHarBtn = $("fg-attune-harmony");
+  if (fgHarBtn) fgHarBtn.addEventListener("click", function () { fgAttune("harmony"); });
+  var fgPlayBtn = $("fg-play-btn");
+  if (fgPlayBtn) fgPlayBtn.addEventListener("click", fgPlayHand);
+  var fgEndBtn = $("fg-end-btn");
+  if (fgEndBtn) fgEndBtn.addEventListener("click", fgEndRound);
   if (location.hash === "#game") {
     document.documentElement.classList.add("demo-started");
     if (document.readyState === "complete") startDemo(true);
