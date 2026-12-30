@@ -4,6 +4,33 @@ Date: 2026-12-22. Scope: paid print-and-play PDFs, the free 5-page demo, the
 free Book Two preview, the free demo page (`play.html`), and the home hero at
 phone widths 360, 390 and 640 px.
 
+## Update, 30 December 2026 (free First Signal A4 PDF rebuilt)
+
+- Scope: the free 5-page First Signal demo, A4 (`Resonance_First_Signal_Starter_Pack.pdf`).
+  The US Letter companion was not rebuilt and stays at 6 pages, 171,602 B.
+- Built from the current `pack/build_pack.py` and `pack/fonts/` in a scratch copy
+  outside the repo, with the 23 December free-demo print fixes applied: 1.0 mm
+  card bleed on paper, header band and strip, 3.6 mm gutter, rounded rules band
+  with inset stars and wave, sheet header, footer and accent rule inside the
+  5 mm margin, dark 0.55 pt crop marks with a 1.5 pt white halo, tile sheet
+  inside the margin and the footer text `US LETTER: USE THE LETTER FILE`.
+- Result: 5 pages A4 (210 x 297 mm), 169,811 B, SHA-256
+  `b01f4023403e6bd126510fd040831aebeb159c951bb03dc4b969fae17a129173`.
+  At 100 dpi all 5 rendered pages match the 23 December live copy with 0
+  differing pixels, and every text span sits at the same place.
+- Card text check (scratch copy of the checker, not in the repo): 27 cards on
+  pages 2 to 4. Every text span is inside its card trim rect (63 x 88 mm); no
+  cut or missing spans. Header names stop before the BASIC pill or the cost
+  circle; effects sit inside the 22 to 42.5 mm zone; flavour text sits between
+  the divider and the footer; crew card steps end above the goal box and the
+  goal box text is inside the box. Each card sheet has 9 paper rects of
+  65 x 90 mm (1 mm bleed). On page 5, 58 text spans are inside the 2 vault
+  tiles. All 6 used fonts are embedded; every text span is at least 5.0 mm
+  from the page edge.
+- Rendered pages 2, 3 and 4 were viewed at 130 dpi: card names, effects,
+  flavour lines and footers are inside the cards; nothing is cut off.
+- Not checked: nothing was printed on paper and no physical printer was used.
+
 ## Update, 23 December 2026 (Aurora Wake and paid print-quality audit)
 
 - Aurora Wake mini expansion added to BROADCAST at no price change: 4 new PDFs

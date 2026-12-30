@@ -1,5 +1,7 @@
 # Resonance: itch.io page sheet and asset pack
 
+*Update (30 December 2026, devlog 24, page text for the free demo only, First Signal A4 PDF rebuilt):* new `docs/devlog-24.md` for the live v55 build: the phone display switches moved behind one `Display` chip so the title screen starts 121 px higher (186 to 65 px at 390x844), and a quiet 8 s music bed made in code plays under the six short sounds, started on the first tap and muted by the same Sound switch. Title `a higher title screen and a quiet music bed`, body 204 words. Draft only: Dave posts it from the mizeandmagic account. The Short description and the Full description below are rewritten to name only what a player can do today: the browser demo in a phone browser and the First Signal print-and-play demo. They drop the prices, the three packs, the order path, the full game, dates, the campaign line and the extra PDFs and ZIP. The live itch page keeps its current text until Dave pastes the two fields. `Resonance_First_Signal_Starter_Pack.pdf` (A4) is rebuilt from the current `pack/build_pack.py` and fonts with the 23 December print fixes: 5 pages A4, 169,811 B, SHA-256 `b01f4023403e6bd126510fd040831aebeb159c951bb03dc4b969fae17a129173`; all 27 cards checked with no cut text; renders match the earlier live copy. The US Letter file is unchanged (6 pages). Devlog note and upload size updated below. No game code, `sw.js`, cache, store page, store price, Slide City or itch.io change.
+
 *Update (30 December 2026, phone Display chip, music bed, cache v55, demo ZIP v55 ready):* the free demo now has one small `Display` chip in the phone header instead of the 121 px Display bar, so the title hero starts at the header edge (65 px at 390x844 instead of 186 px) and fills the first phone screen; the chip opens the same Reduce motion, Sound and High contrast switches. A quiet 8 s music loop made in code now plays under the six cues, at low volume, starting only after the first tap and muted by the same Sound switch. It also carries the 30 December fixes: end screens no longer open under the pinned step row and HUD, a wrong Attune scrolls its coach into view on phones, and the phone first turn drops the Card key until round 2. `sw.js` cache is `resonance-offline-v55`. Tests: `tools/check_site.py` 2,050 checks, 0 errors; `tools/test_check_site.py` 46 tests OK; 6 browser test files, 38 tests OK in Chromium (WebKit not installed here). Dave: upload `dist/resonance-demo-v55.zip` (629,652 B, SHA-256 `be6deba101a09249cd604d50d0a8f4cb8f1132feada0f7735f07225482a6ad98`) as the HTML5 file, tick "This file will be played in the browser", delete the old upload, save. Details: `docs/launch/itch-store-2026-12-27.md`, section 24, and `live/review-2026-12-30/review.md`.
 
 *Update (28 December 2026, iPhone and Safari support, cache v53, demo ZIP v54 ready):* the free demo now works on iPhone and Safari, not only Chrome. Head tags add `viewport-fit=cover`, the Apple home-screen tags and a 180 x 180 `icon-180.png` apple-touch-icon, and the manifest lists that icon next to the existing name, short name, standalone display, theme colour and black background. The play page uses the top and bottom safe-area insets for the header, the game panel, sticky bars, buttons and the How to play panel, turns off page bounce (`overscroll-behavior: none`) and keeps `touch-action: manipulation` so a tap does not start a double-tap zoom. Sound starts on the first tap: the audio context resumes and plays one tiny silent unlock buffer, later taps retry resume, and every audio call is wrapped so audio failure never breaks the demo and shows no error. A short-phone layout keeps the title buttons, hand cards and Skip above the bottom inset on 360 x 640. All browser tests now run in Chromium and WebKit (the Safari engine Playwright ships) at 390 x 844 and 360 x 640: First game 5, Second game 6, sound 6, end screen 7, How to play 7 and the new iPhone test 6 all pass in both engines. `tools/check_site.py` passes 2,050 checks with 0 errors and `tools/test_check_site.py` passes 46 tests; both cover the new iOS tags, insets, icon and cache. The site is at cache `resonance-offline-v53` (32 cached files, adds `icon-180.png`). Dave: upload `resonance-demo-v54.zip` (627,030 B, SHA-256 `a88bf04bfbff93fa7114f019ec83077588ce0633ae8c9f6c8fd0cae979f6031a`) from `docs/launch/itch-store-2026-12-27/` as the HTML5 file, tick "This file will be played in the browser", delete the old upload, save. Only a real iPhone can confirm the true full-screen home-screen launch, the real notch and home-bar margins, audible first-tap sound and Safari's double-tap feel. Details: `docs/launch/itch-store-2026-12-27.md`, section 23.
@@ -73,46 +75,36 @@
 
 ### Short description
 
-`Tune Vesper Station. Build Harmony. Seal the vault before the wave hits. Free 60-second browser demo and free print-and-play PDFs.`
+`Free demo of a co-op sci-fi deck-builder: print and play at home, or play in a phone browser.`
 
 ### Full description (lowercase voice)
 
 ```text
-resonance is a cooperative sci-fi deck-builder for 1 to 4 players. you print the cards, boards and rulebook at home. there is no box and no shipping.
+resonance is a cooperative sci-fi deck-builder for 1 to 4 players. you print the cards, tiles and rules at home, or you play the demo in a phone browser.
 
-players tune vesper station, build harmony and seal the vault before the dissonance wave hits. the game comes as print-and-play pdfs in a4 and us letter, in colour and low-ink. cards are 63 x 88 mm with crop marks.
+players tune vesper station, build harmony and seal the vault before the dissonance wave hits. you all win or lose together.
 
-play free first
-- 60-second browser demo: 7 guided turns with real cards, solo or 2 players on one device (hot seat). pick crew or architect. reach 70 harmony before dissonance reaches 9. no signup to play, and you get a win or loss result to copy or share: https://beli7393.github.io/resonance-play/play.html
-- first signal print-and-play demo: 5 pages on a4 (6 on us letter), one page of rules, 27 cards with crop marks and one tile sheet. 1 to 4 players, 10 to 15 minutes.
-- deep sky demo, the quiet drift: 6 pages on a4, one page of rules, 2 crew starter sheets, 9 deep sky station cards and 2 tile sheets.
-- also free: first 10 minutes teach-along for the first signal demo (a4 and us letter), one-page 3-card sampler, quick-start sheet for the full game, one-page how-to-play sheet, one-page two-player teach sheet, one-page game night kit (4-player setup, what to print, table layout), the first light starter pack and a 2-page campaign book two preview.
-- starter pack zip: 15 free pdfs in one download (first signal, first 10 minutes teach-along, first light, deep sky demo, sampler, quick-start for the full game, how-to-play, teach sheet, game night kit) plus a start-here sheet: https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip
+play the free browser demo
+- 7 guided turns, about 60 seconds. solo or 2 players on one device (hot seat). pick crew or architect.
+- each turn starts with one attune pick: +1 signal or +1 harmony on your first card. a wrong attune raises dissonance.
+- play cards from your hand. when a card matches a band already played this turn (low, mid or high), add +1 harmony. that is resonance.
+- spend signal to buy face-up station cards from the array. bought cards go to your discard pile.
+- end your turn: discard your hand and played cards, then draw 4. after every player has had one turn, dissonance goes up 1.
+- reach 70 harmony before dissonance reaches 9. if dissonance reaches 9, the run ends on a loss screen.
+- first game: a guided two-turn run, one tap at a time. second game: a guided three-turn run with a mission card, unlocked after first game.
+- how to play button: four one-line rules before your first pick.
+- the end screen shows your result, with play again and a copy link button.
+- display settings sit behind one small chip in the phone header: reduce motion, sound and high contrast. sound starts on your first tap, with short card sounds and a quiet music bed. sound off mutes both, and your choice is remembered.
+- no signup: https://beli7393.github.io/resonance-play/play.html
 
-how to play in 60 seconds
-- the goal: reach the crew goal in harmony before dissonance reaches its limit. you all win or lose together.
-- your turn in four steps: 1 play any number of cards from your hand, one at a time. 2 when a card matches a band already played this turn (low, mid or high), add +1 harmony. that is resonance. 3 spend signal to buy face-up station cards from the array. bought cards enter your deck at your next shuffle, and unspent signal is lost. 4 put your hand and played cards in your discard pile, then draw 4. after every player has had one turn, dissonance goes up 1.
-- in the free browser demo you play solo or 2 players on one device (hot seat). each turn starts with one attune pick (+1 signal or +1 harmony on your first card), then the same four steps. a wrong attune raises dissonance by 1, so you can lose: if dissonance reaches 9, the run ends on a loss screen. 7 guided turns, about 60 seconds.
-
-the three packs (usd)
-- crew, $9: the complete base game. 28 pdfs. 90 card faces, 4 crew boards, 17-page rulebook on a4 (18 on us letter), 4 tile sheets, tokens, quick reference and one-crew solo mode. personal print licence.
-- architect, $15: everything in crew, plus 24 blank card frames, 3 tile template sheets, 6 editable svg frames, 1 png card background, the 8-page maker guide on a4 (9 on us letter) and campaign book two: the long echo (12 pages, 3 solo missions). 51 files: 44 pdfs, 6 svg, 1 png. it adds design tools, not new printed cards.
-- broadcast, $25: everything in architect, plus the deep sky expansion (2 crews, 18 station cards, 3 scenarios, 12-page rulebook), the aurora wake mini expansion (24 new station cards and 6 mission cards, included at no extra cost), the 5-page designer's notes and a group print licence for up to 12 players and free library sessions. 79 files: 72 pdfs, 6 svg, 1 png. the full set is 72 pdfs and 410 pages.
-
-every paid pdf comes in a4 and us letter, and in colour and low-ink.
-
-how to order
-the order page uses an email order form: https://beli7393.github.io/resonance-play/order.html. send your tier, name and email to mizeandmagic@outlook.com. you get a reply with your total and a payment link. there is no automatic checkout on the site. a gamefound campaign is planned and not open yet.
-
-honest notes
-balance numbers come from a computer simulation, not a large human playtest. art is simple vector line work made in code. the deep sky scenarios are first drafts and have not been playtested at a table.
+print and play at home
+- first signal print-and-play demo: 5 pages on a4 (6 on us letter). one page of rules, 18 crew cards, 9 station cards and one sheet with 2 vault tiles.
+- 1 to 4 players, 10 to 15 minutes. cards are 63 x 88 mm with crop marks. reach 58 harmony with 1 or 2 players, 87 with 3, 116 with 4, before dissonance reaches 7.
+- print at 100% (actual size). a4 pdf: https://beli7393.github.io/resonance-play/Resonance_First_Signal_Starter_Pack.pdf
+- us letter pdf: https://beli7393.github.io/resonance-play/Resonance_First_Signal_Starter_Pack_Letter.pdf
 
 more links
-home and free pdfs: https://beli7393.github.io/resonance-play/
-free solo demo: https://beli7393.github.io/resonance-play/play.html
-starter pack zip (15 free pdfs): https://beli7393.github.io/resonance-play/resonance-free-starter-pack.zip
-press kit: https://beli7393.github.io/resonance-play/docs/launch/press-kit.md
-reviewers page (fact sheet, free demo, free first signal, starter pack, review copy request and 3 press images): https://beli7393.github.io/resonance-play/press/reviewers.html
+home: https://beli7393.github.io/resonance-play/
 contact: mizeandmagic@outlook.com
 ```
 
@@ -169,7 +161,7 @@ Keep the page free until Dave approves. On free demo uploads, tick the itch.io b
 
 | File | Exact size (bytes) | Price | Notes |
 | --- | --- | --- | --- |
-| `Resonance_First_Signal_Starter_Pack.pdf` | 169,273 | $0 | First Signal demo, A4, live at repository root |
+| `Resonance_First_Signal_Starter_Pack.pdf` | 169,811 | $0 | First Signal demo, A4, live at repository root. Rebuilt 30 December 2026 from the current builder sources with the 23 December print fixes: same 5 pages, same look |
 | `Resonance_First_Signal_Starter_Pack_Letter.pdf` | 171,602 | $0 | First Signal demo, US Letter, live at repository root |
 | `Resonance_DeepSky_Starter_Pack.pdf` | 169,159 | $0 | Deep Sky demo, The Quiet Drift, A4, live at repository root |
 | `resonance-starter-pack.pdf` | 142,077 | $0 | Starter Pack: First Light, A4, live at repository root |
@@ -214,6 +206,7 @@ These are already live free files. Link them with the site home page, or upload 
 | 3. A loss screen, phone fixes and a comic shop line | 27 December 2026 | https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919045/a-loss-screen-phone-fixes-and-a-comic-shop-line | `docs/launch/devlog-3-2026-12-27.md`. Posted by Dave with the title and body as written, no image. Live, HTTP 200 checked 27 December 2026; listed first in the itch devlog index and RSS feed. |
 | 4. Print first signal free: the starter pack, the teach-along and the print link | 27 December 2026 | https://mizeandmagic.itch.io/resonance-free-demo/devlog/1919995/print-first-signal-free-the-starter-pack-the-teach-along-and-the-print-link | `docs/launch/devlog-4-2026-12-27.md`. Posted by Dave with the title and body as written; body text only, the lead image did not attach. Live, HTTP 200 checked 27 December 2026; listed first in the itch devlog index. |
 
+- Draft, not posted: `docs/devlog-24.md` (30 December 2026, v55: higher phone title screen and quiet music bed), title `a higher title screen and a quiet music bed`, body 204 words. Add the post URL and the posting date here after Dave posts it.
 - Devlog index: https://mizeandmagic.itch.io/resonance-free-demo/devlog (HTTP 200, lists posts newest first).
 - Optional: add `devlogs: https://mizeandmagic.itch.io/resonance-free-demo/devlog` under `more links` in the itch description. The live description (checked 27 December 2026) has no devlog link.
 
