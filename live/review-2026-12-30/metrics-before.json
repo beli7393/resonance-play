@@ -1,0 +1,3155 @@
+{
+ "base": "https://beli7393.github.io/resonance-play/",
+ "label": "before",
+ "metrics": {
+  "390-home": {
+   "state": {
+    "scrollY": 0,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 22969,
+    "docW": 390,
+    "active": "BODY",
+    "title": "Resonance: a cooperative sci-fi deck-builder, print-and-play",
+    "url": "https://beli7393.github.io/resonance-play/?cb=before390"
+   },
+   "header": {
+    "top": 0,
+    "bottom": 65,
+    "left": 0,
+    "right": 390,
+    "w": 390,
+    "h": 65,
+    "pos": "sticky"
+   },
+   "a11y": {
+    "top": 65,
+    "bottom": 134,
+    "left": 0,
+    "right": 390,
+    "w": 390,
+    "h": 69,
+    "pos": "relative"
+   },
+   "pill": {
+    "top": 154,
+    "bottom": 201,
+    "h": 46
+   },
+   "h1": {
+    "top": 213,
+    "bottom": 264,
+    "left": 43,
+    "right": 372,
+    "w": 329,
+    "h": 51,
+    "pos": "static"
+   },
+   "hero_cta": {
+    "top": 433,
+    "bottom": 506,
+    "text": "Play the free demo60 seconds in your browser \u00b7 7 guided turns \u00b7 solo or 2 player",
+    "href": "play.html"
+   },
+   "load": {
+    "docBytes": 34750,
+    "docDecoded": 157793,
+    "resources": [
+     {
+      "name": "resonance-play/fonts/unbounded-latin.woff2",
+      "bytes": 30144,
+      "decoded": 29844
+     },
+     {
+      "name": "resonance-play/fonts/instrument-sans-latin.woff2",
+      "bytes": 21740,
+      "decoded": 21440
+     },
+     {
+      "name": "resonance-play/site.css",
+      "bytes": 14505,
+      "decoded": 74978
+     },
+     {
+      "name": "resonance-play/a11y.js",
+      "bytes": 1394,
+      "decoded": 3244
+     },
+     {
+      "name": "resonance-play/art/card-crew-320.webp",
+      "bytes": 17544,
+      "decoded": 17244
+     },
+     {
+      "name": "resonance-play/art/card-signal-drum-320.webp",
+      "bytes": 8604,
+      "decoded": 8304
+     },
+     {
+      "name": "resonance-play/analytics.js",
+      "bytes": 1788,
+      "decoded": 3584
+     },
+     {
+      "name": "resonance-play/art/web-01-first-signal.jpg",
+      "bytes": 176952,
+      "decoded": 176652
+     },
+     {
+      "name": "resonance-play/art/card-echo-chamber-320.webp",
+      "bytes": 6956,
+      "decoded": 6656
+     },
+     {
+      "name": "resonance-play/art/card-phase-tuner-320.webp",
+      "bytes": 7918,
+      "decoded": 7618
+     },
+     {
+      "name": "resonance-play/payment-config.js",
+      "bytes": 734,
+      "decoded": 770
+     },
+     {
+      "name": "resonance-play/art/web-02-deep-sky.jpg",
+      "bytes": 134169,
+      "decoded": 133869
+     },
+     {
+      "name": "resonance-play/art/web-04-ring-damage.jpg",
+      "bytes": 195683,
+      "decoded": 195383
+     },
+     {
+      "name": "resonance-play/art/web-03-crew-deck.jpg",
+      "bytes": 198405,
+      "decoded": 198105
+     }
+    ],
+    "totalTransfer": 851286,
+    "elementCount": 902,
+    "imgCount": 28
+   }
+  },
+  "390-title-play": {
+   "header": {
+    "top": 0,
+    "bottom": 65,
+    "left": 0,
+    "right": 390,
+    "w": 390,
+    "h": 65,
+    "pos": "static"
+   },
+   "a11y": {
+    "top": 65,
+    "bottom": 186,
+    "left": 0,
+    "right": 390,
+    "w": 390,
+    "h": 121,
+    "pos": "relative"
+   },
+   "hero": {
+    "top": 186,
+    "bottom": 896,
+    "left": 0,
+    "right": 390,
+    "w": 390,
+    "h": 710,
+    "pos": "relative"
+   },
+   "hero_pill": {
+    "top": 412,
+    "bottom": 442,
+    "left": 123,
+    "right": 268,
+    "w": 145,
+    "h": 30,
+    "pos": "static"
+   },
+   "hero_title": {
+    "top": 456,
+    "bottom": 494,
+    "left": 18,
+    "right": 372,
+    "w": 354,
+    "h": 39,
+    "pos": "static"
+   },
+   "hero_tagline": {
+    "top": 508,
+    "bottom": 528,
+    "left": 18,
+    "right": 372,
+    "w": 354,
+    "h": 20,
+    "pos": "static"
+   },
+   "cta": {
+    "top": 550,
+    "bottom": 614,
+    "left": 25,
+    "right": 365,
+    "w": 340,
+    "h": 63,
+    "pos": "static"
+   },
+   "first_game_btn": {
+    "top": 623,
+    "bottom": 671,
+    "left": 25,
+    "right": 189,
+    "w": 164,
+    "h": 48,
+    "pos": "static"
+   },
+   "howto_btn": {
+    "top": 623,
+    "bottom": 671,
+    "left": 201,
+    "right": 365,
+    "w": 164,
+    "h": 48,
+    "pos": "static"
+   },
+   "docH": 3851,
+   "load": {
+    "docBytes": 81602,
+    "docDecoded": 380406,
+    "resources": [
+     {
+      "name": "resonance-play/site.css",
+      "bytes": 0,
+      "decoded": 74978
+     },
+     {
+      "name": "resonance-play/a11y.js",
+      "bytes": 0,
+      "decoded": 3244
+     },
+     {
+      "name": "resonance-play/daily.js",
+      "bytes": 6461,
+      "decoded": 23785
+     },
+     {
+      "name": "resonance-play/fonts/unbounded-latin.woff2",
+      "bytes": 0,
+      "decoded": 29844
+     },
+     {
+      "name": "resonance-play/fonts/instrument-sans-latin.woff2",
+      "bytes": 0,
+      "decoded": 21440
+     },
+     {
+      "name": "resonance-play/payment-config.js",
+      "bytes": 0,
+      "decoded": 770
+     },
+     {
+      "name": "resonance-play/art/panel-vesper-exterior.svg",
+      "bytes": 1903,
+      "decoded": 6511
+     },
+     {
+      "name": "resonance-play/play-order.js",
+      "bytes": 1167,
+      "decoded": 2597
+     },
+     {
+      "name": "resonance-play/art/web-03-crew-deck-960.webp",
+      "bytes": 48758,
+      "decoded": 48458
+     },
+     {
+      "name": "resonance-play/art/panel-crew-silhouette.svg",
+      "bytes": 1879,
+      "decoded": 5326
+     },
+     {
+      "name": "resonance-play/art/panel-empty-sky.svg",
+      "bytes": 1545,
+      "decoded": 4041
+     },
+     {
+      "name": "resonance-play/art/panel-first-signal.svg",
+      "bytes": 1726,
+      "decoded": 4821
+     },
+     {
+      "name": "resonance-play/art/panel-dissonance-wave.svg",
+      "bytes": 1799,
+      "decoded": 4862
+     },
+     {
+      "name": "resonance-play/analytics.js",
+      "bytes": 0,
+      "decoded": 3584
+     }
+    ],
+    "totalTransfer": 146840,
+    "elementCount": 940,
+    "imgCount": 11
+   }
+  },
+  "390-howto": {
+   "panel": {
+    "top": 219,
+    "bottom": 625,
+    "left": 14,
+    "right": 376,
+    "w": 362,
+    "h": 405,
+    "pos": "static"
+   },
+   "state": {
+    "scrollY": 0,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 3851,
+    "docW": 390,
+    "active": "howto-panel",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   }
+  },
+  "390-tutorial-pick": {
+   "state": {
+    "scrollY": 192,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 1498,
+    "docW": 390,
+    "active": "BUTTON",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   },
+   "#fg-play-btn": null,
+   "#fg-goal": {
+    "top": 72,
+    "bottom": 90,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 18,
+    "pos": "static"
+   },
+   ".hud": null,
+   "#turn-steps": null,
+   "#first-turn-guide": null,
+   "#turn-feedback": null,
+   "#card-key": null,
+   ".phase-head": null,
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": {
+    "top": 12,
+    "bottom": 101,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 89,
+    "pos": "relative"
+   },
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": null,
+   "#hand-zone": null,
+   "flowPos": [
+    "sticky",
+    0,
+    0
+   ],
+   "hudPos": [
+    "sticky",
+    0,
+    0
+   ],
+   "flowTop": [
+    "sticky",
+    0,
+    0
+   ],
+   "hudTop": [
+    "sticky",
+    0,
+    0
+   ],
+   "phase_title": "Round 1: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell"
+  },
+  "390-tutorial-log": {
+   "state": {
+    "scrollY": 192,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 1696,
+    "docW": 390,
+    "active": "fg-end-btn",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   },
+   "#fg-play-btn": null,
+   "#fg-end-btn": {
+    "top": 438,
+    "bottom": 484,
+    "left": 32,
+    "right": 358,
+    "w": 326,
+    "h": 46,
+    "pos": "static"
+   },
+   ".hud": null,
+   "#turn-steps": null,
+   "#first-turn-guide": null,
+   "#turn-feedback": null,
+   "#card-key": null,
+   ".phase-head": null,
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": {
+    "top": 12,
+    "bottom": 101,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 89,
+    "pos": "relative"
+   },
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": null,
+   "#hand-zone": null,
+   "flowPos": [
+    "sticky",
+    0,
+    0
+   ],
+   "hudPos": [
+    "sticky",
+    0,
+    0
+   ],
+   "flowTop": [
+    "sticky",
+    0,
+    0
+   ],
+   "hudTop": [
+    "sticky",
+    0,
+    0
+   ],
+   "phase_title": "Round 1: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell"
+  },
+  "390-tutorial-done": {
+   "state": {
+    "scrollY": 192,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 1559,
+    "docW": 390,
+    "active": "fg-done-title",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   },
+   "done": {
+    "top": 160,
+    "bottom": 499,
+    "left": 32,
+    "right": 358,
+    "w": 326,
+    "h": 339,
+    "pos": "static"
+   },
+   "title": {
+    "top": 197,
+    "bottom": 246,
+    "left": 32,
+    "right": 358,
+    "w": 326,
+    "h": 49,
+    "pos": "static"
+   },
+   "share": {
+    "top": 542,
+    "bottom": 753,
+    "left": 0,
+    "right": 390,
+    "w": 390,
+    "h": 210,
+    "pos": "relative"
+   },
+   "active": "fg-done-title"
+  },
+  "390-demo-r1-attune": {
+   "state": {
+    "scrollY": 890,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 3141,
+    "docW": 390,
+    "active": "pick-crew",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   },
+   "#attune-harmony": {
+    "top": 693,
+    "bottom": 824,
+    "left": 199,
+    "right": 357,
+    "w": 158,
+    "h": 131,
+    "pos": "relative"
+   },
+   "#attune-signal": {
+    "top": 693,
+    "bottom": 824,
+    "left": 33,
+    "right": 191,
+    "w": 158,
+    "h": 131,
+    "pos": "relative"
+   },
+   "#play-btn": {
+    "top": 1090,
+    "bottom": 1136,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 46,
+    "pos": "static"
+   },
+   "#buy-btn": null,
+   ".hud": {
+    "top": 214,
+    "bottom": 281,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 66,
+    "pos": "sticky"
+   },
+   "#turn-steps": {
+    "top": 281,
+    "bottom": 325,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 44,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 505,
+    "bottom": 681,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 176,
+    "pos": "relative"
+   },
+   "#turn-feedback": null,
+   "#card-key": {
+    "top": 337,
+    "bottom": 420,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 83,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 430,
+    "bottom": 495,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 65,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": {
+    "top": 693,
+    "bottom": 824,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 131,
+    "pos": "static"
+   },
+   "#hand-zone": {
+    "top": 838,
+    "bottom": 1136,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 298,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    281,
+    325
+   ],
+   "hudPos": [
+    "sticky",
+    214,
+    281
+   ],
+   "flowTop": [
+    "sticky",
+    281,
+    325
+   ],
+   "hudTop": [
+    "sticky",
+    214,
+    281
+   ],
+   "phase_title": "Round 1: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell"
+  },
+  "390-demo-r1-play": {
+   "state": {
+    "scrollY": 1200,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 3140,
+    "docW": 390,
+    "active": "play-btn",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   },
+   "#play-btn": {
+    "top": 779,
+    "bottom": 825,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 46,
+    "pos": "static"
+   },
+   "#buy-btn": null,
+   "#attune-harmony": null,
+   "#attune-signal": null,
+   ".hud": {
+    "top": 44,
+    "bottom": 110,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 66,
+    "pos": "sticky"
+   },
+   "#turn-steps": {
+    "top": 0,
+    "bottom": 44,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 44,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 337,
+    "bottom": 513,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 176,
+    "pos": "relative"
+   },
+   "#turn-feedback": {
+    "top": 232,
+    "bottom": 327,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 95,
+    "pos": "static"
+   },
+   "#card-key": {
+    "top": 27,
+    "bottom": 110,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 83,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 120,
+    "bottom": 222,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 102,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": null,
+   "#hand-zone": {
+    "top": 527,
+    "bottom": 825,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 298,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    0,
+    44
+   ],
+   "hudPos": [
+    "sticky",
+    44,
+    110
+   ],
+   "flowTop": [
+    "sticky",
+    0,
+    44
+   ],
+   "hudTop": [
+    "sticky",
+    44,
+    110
+   ],
+   "phase_title": "Play your hand",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell"
+  },
+  "390-demo-r1-shop": {
+   "state": {
+    "scrollY": 1293,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 3394,
+    "docW": 390,
+    "active": "buy-btn",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   },
+   "#buy-btn": {
+    "top": 764,
+    "bottom": 819,
+    "left": 44,
+    "right": 346,
+    "w": 302,
+    "h": 56,
+    "pos": "static"
+   },
+   "#play-btn": null,
+   ".hud": {
+    "top": 44,
+    "bottom": 110,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 66,
+    "pos": "sticky"
+   },
+   "#turn-steps": {
+    "top": 0,
+    "bottom": 44,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 44,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 226,
+    "bottom": 278,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 52,
+    "pos": "relative"
+   },
+   "#turn-feedback": {
+    "top": 120,
+    "bottom": 216,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 95,
+    "pos": "static"
+   },
+   "#card-key": {
+    "top": -66,
+    "bottom": 17,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 83,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 27,
+    "bottom": 110,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 83,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": null,
+   "#hand-zone": {
+    "top": 292,
+    "bottom": 418,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 127,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    0,
+    44
+   ],
+   "hudPos": [
+    "sticky",
+    44,
+    110
+   ],
+   "flowTop": [
+    "sticky",
+    0,
+    44
+   ],
+   "hudTop": [
+    "sticky",
+    44,
+    110
+   ],
+   "phase_title": "Buy, then end the round",
+   "guide_hidden": false,
+   "guide_compact_title": "Place a Signal",
+   "demo_shell_class": "demo-shell"
+  },
+  "390-demo-r2-attune": {
+   "state": {
+    "scrollY": 1200,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 3146,
+    "docW": 390,
+    "active": "attune-signal",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   },
+   "#attune-harmony": {
+    "top": 404,
+    "bottom": 536,
+    "left": 199,
+    "right": 357,
+    "w": 158,
+    "h": 131,
+    "pos": "relative"
+   },
+   "#attune-signal": {
+    "top": 404,
+    "bottom": 536,
+    "left": 33,
+    "right": 191,
+    "w": 158,
+    "h": 131,
+    "pos": "relative"
+   },
+   "#play-btn": {
+    "top": 802,
+    "bottom": 848,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 46,
+    "pos": "static"
+   },
+   "#buy-btn": null,
+   ".hud": {
+    "top": 44,
+    "bottom": 110,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 66,
+    "pos": "sticky"
+   },
+   "#turn-steps": {
+    "top": 0,
+    "bottom": 44,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 44,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 342,
+    "bottom": 394,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 52,
+    "pos": "relative"
+   },
+   "#turn-feedback": {
+    "top": 213,
+    "bottom": 332,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 119,
+    "pos": "static"
+   },
+   "#card-key": {
+    "top": 27,
+    "bottom": 110,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 83,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 120,
+    "bottom": 203,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 83,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": {
+    "top": 404,
+    "bottom": 536,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 131,
+    "pos": "static"
+   },
+   "#hand-zone": {
+    "top": 550,
+    "bottom": 848,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 298,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    0,
+    44
+   ],
+   "hudPos": [
+    "sticky",
+    44,
+    110
+   ],
+   "flowTop": [
+    "sticky",
+    0,
+    44
+   ],
+   "hudTop": [
+    "sticky",
+    44,
+    110
+   ],
+   "phase_title": "Round 2: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Watch the station answer",
+   "demo_shell_class": "demo-shell"
+  },
+  "390-demo-r3-attune": {
+   "state": {
+    "scrollY": 1200,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 3303,
+    "docW": 390,
+    "active": "attune-signal",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   },
+   "#attune-harmony": {
+    "top": 528,
+    "bottom": 660,
+    "left": 199,
+    "right": 357,
+    "w": 158,
+    "h": 131,
+    "pos": "relative"
+   },
+   "#attune-signal": {
+    "top": 528,
+    "bottom": 660,
+    "left": 33,
+    "right": 191,
+    "w": 158,
+    "h": 131,
+    "pos": "relative"
+   },
+   "#play-btn": {
+    "top": 959,
+    "bottom": 1005,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 46,
+    "pos": "static"
+   },
+   ".hud": {
+    "top": 44,
+    "bottom": 110,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 66,
+    "pos": "sticky"
+   },
+   "#turn-steps": {
+    "top": 0,
+    "bottom": 44,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 44,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 323,
+    "bottom": 375,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 52,
+    "pos": "relative"
+   },
+   "#turn-feedback": {
+    "top": 195,
+    "bottom": 313,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 119,
+    "pos": "static"
+   },
+   "#card-key": {
+    "top": 27,
+    "bottom": 110,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 83,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 120,
+    "bottom": 185,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 65,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": {
+    "top": 528,
+    "bottom": 660,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 131,
+    "pos": "static"
+   },
+   "#hand-zone": {
+    "top": 674,
+    "bottom": 1005,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 331,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    0,
+    44
+   ],
+   "hudPos": [
+    "sticky",
+    44,
+    110
+   ],
+   "flowTop": [
+    "sticky",
+    0,
+    44
+   ],
+   "hudTop": [
+    "sticky",
+    44,
+    110
+   ],
+   "phase_title": "Round 3: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "End your turn",
+   "demo_shell_class": "demo-shell"
+  },
+  "390-demo-win-end": {
+   "state": {
+    "scrollY": 1129,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 2218,
+    "docW": 390,
+    "active": "end-title",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390"
+   },
+   "#end-play-again": {
+    "top": 309,
+    "bottom": 361,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 52,
+    "pos": "static"
+   },
+   "#buy-btn": null,
+   ".hud": {
+    "top": 44,
+    "bottom": 110,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 66,
+    "pos": "sticky"
+   },
+   "#turn-steps": {
+    "top": 21,
+    "bottom": 65,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 44,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": null,
+   "#turn-feedback": null,
+   "#card-key": null,
+   ".phase-head": null,
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": {
+    "top": 65,
+    "bottom": 446,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 381,
+    "pos": "static"
+   },
+   "#end-kicker": {
+    "top": 83,
+    "bottom": 106,
+    "left": 33,
+    "right": 284,
+    "w": 251,
+    "h": 23,
+    "pos": "static"
+   },
+   "#end-title": {
+    "top": 112,
+    "bottom": 160,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 48,
+    "pos": "static"
+   },
+   "#end-result": {
+    "top": 170,
+    "bottom": 211,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 41,
+    "pos": "static"
+   },
+   "#attune-grid": null,
+   "#hand-zone": null,
+   "flowPos": [
+    "sticky",
+    21,
+    65
+   ],
+   "hudPos": [
+    "sticky",
+    44,
+    110
+   ],
+   "flowTop": [
+    "sticky",
+    21,
+    65
+   ],
+   "hudTop": [
+    "sticky",
+    44,
+    110
+   ],
+   "phase_title": "Play your hand",
+   "guide_hidden": false,
+   "guide_compact_title": "End your turn",
+   "demo_shell_class": "demo-shell",
+   "kicker": "Demo complete \u00b7 Solo win",
+   "title": "You held the line.",
+   "result": "You won: Harmony reached 70 before Dissonance reached 9."
+  },
+  "390-loss-r1-wrong": {
+   "state": {
+    "scrollY": 890,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 3270,
+    "docW": 390,
+    "active": "attune-harmony",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390loss"
+   },
+   "#coach": {
+    "top": 832,
+    "bottom": 953,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 121,
+    "pos": "static"
+   },
+   "#coach-pick": {
+    "top": 901,
+    "bottom": 945,
+    "left": 119,
+    "right": 294,
+    "w": 175,
+    "h": 44,
+    "pos": "static"
+   },
+   "#attune-harmony": {
+    "top": 693,
+    "bottom": 824,
+    "left": 199,
+    "right": 357,
+    "w": 158,
+    "h": 131,
+    "pos": "relative"
+   },
+   "#attune-signal": {
+    "top": 693,
+    "bottom": 824,
+    "left": 33,
+    "right": 191,
+    "w": 158,
+    "h": 131,
+    "pos": "relative"
+   },
+   ".hud": {
+    "top": 214,
+    "bottom": 281,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 66,
+    "pos": "sticky"
+   },
+   "#turn-steps": {
+    "top": 281,
+    "bottom": 325,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 44,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 505,
+    "bottom": 681,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 176,
+    "pos": "relative"
+   },
+   "#turn-feedback": null,
+   "#card-key": {
+    "top": 337,
+    "bottom": 420,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 83,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 430,
+    "bottom": 495,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 65,
+    "pos": "static"
+   },
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": {
+    "top": 693,
+    "bottom": 824,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 131,
+    "pos": "static"
+   },
+   "#hand-zone": {
+    "top": 967,
+    "bottom": 1266,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 298,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    281,
+    325
+   ],
+   "hudPos": [
+    "sticky",
+    214,
+    281
+   ],
+   "flowTop": [
+    "sticky",
+    281,
+    325
+   ],
+   "hudTop": [
+    "sticky",
+    214,
+    281
+   ],
+   "phase_title": "Round 1: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell",
+   "coach_text": "Harmony is useful later. This guided line needs Signal now: two Pulses with Attune and Afterburner make 4 Signal to buy Calm Waters. Dissonance rises to 1 / 9.Choose Attune Signal",
+   "dissonance": "1"
+  },
+  "390-loss-end": {
+   "state": {
+    "scrollY": 1150,
+    "innerH": 844,
+    "innerW": 390,
+    "docH": 2244,
+    "docW": 390,
+    "active": "end-title",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before390loss"
+   },
+   "#end-play-again": {
+    "top": 315,
+    "bottom": 367,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 52,
+    "pos": "static"
+   },
+   ".hud": {
+    "top": 44,
+    "bottom": 110,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 66,
+    "pos": "sticky"
+   },
+   "#turn-steps": {
+    "top": 21,
+    "bottom": 65,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 44,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": null,
+   "#turn-feedback": null,
+   "#card-key": null,
+   ".phase-head": null,
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": {
+    "top": 65,
+    "bottom": 452,
+    "left": 20,
+    "right": 370,
+    "w": 350,
+    "h": 387,
+    "pos": "static"
+   },
+   "#end-kicker": {
+    "top": 83,
+    "bottom": 106,
+    "left": 33,
+    "right": 252,
+    "w": 219,
+    "h": 23,
+    "pos": "static"
+   },
+   "#end-title": {
+    "top": 112,
+    "bottom": 186,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 74,
+    "pos": "static"
+   },
+   "#end-result": {
+    "top": 196,
+    "bottom": 216,
+    "left": 33,
+    "right": 357,
+    "w": 324,
+    "h": 20,
+    "pos": "static"
+   },
+   "#attune-grid": null,
+   "#hand-zone": null,
+   "flowPos": [
+    "sticky",
+    21,
+    65
+   ],
+   "hudPos": [
+    "sticky",
+    44,
+    110
+   ],
+   "flowTop": [
+    "sticky",
+    21,
+    65
+   ],
+   "hudTop": [
+    "sticky",
+    44,
+    110
+   ],
+   "phase_title": "Round 5: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "End your turn",
+   "demo_shell_class": "demo-shell",
+   "kicker": "Demo over \u00b7 Solo loss",
+   "title": "The wave hit the ring.",
+   "result": "You lost: Dissonance reached 9 with Harmony at 31.",
+   "round": 5
+  },
+  "1920-home": {
+   "state": {
+    "scrollY": 0,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 14538,
+    "docW": 1920,
+    "active": "BODY",
+    "title": "Resonance: a cooperative sci-fi deck-builder, print-and-play",
+    "url": "https://beli7393.github.io/resonance-play/?cb=before1920"
+   },
+   "header": {
+    "top": 0,
+    "bottom": 73,
+    "left": 0,
+    "right": 1920,
+    "w": 1920,
+    "h": 73,
+    "pos": "sticky"
+   },
+   "a11y": {
+    "top": 73,
+    "bottom": 118,
+    "left": 0,
+    "right": 1920,
+    "w": 1920,
+    "h": 45,
+    "pos": "relative"
+   },
+   "pill": {
+    "top": 166,
+    "bottom": 206,
+    "h": 40
+   },
+   "h1": {
+    "top": 228,
+    "bottom": 418,
+    "left": 370,
+    "right": 1249,
+    "w": 879,
+    "h": 190,
+    "pos": "static"
+   },
+   "hero_cta": {
+    "top": 620,
+    "bottom": 685,
+    "text": "Play the free demo60 seconds in your browser \u00b7 7 guided turns \u00b7 solo or 2 player",
+    "href": "play.html"
+   },
+   "load": {
+    "docBytes": 34750,
+    "docDecoded": 157793,
+    "resources": [
+     {
+      "name": "resonance-play/fonts/unbounded-latin.woff2",
+      "bytes": 30144,
+      "decoded": 29844
+     },
+     {
+      "name": "resonance-play/fonts/instrument-sans-latin.woff2",
+      "bytes": 21740,
+      "decoded": 21440
+     },
+     {
+      "name": "resonance-play/site.css",
+      "bytes": 14505,
+      "decoded": 74978
+     },
+     {
+      "name": "resonance-play/a11y.js",
+      "bytes": 1394,
+      "decoded": 3244
+     },
+     {
+      "name": "resonance-play/art/web-01-first-signal.jpg",
+      "bytes": 176952,
+      "decoded": 176652
+     },
+     {
+      "name": "resonance-play/analytics.js",
+      "bytes": 1788,
+      "decoded": 3584
+     },
+     {
+      "name": "resonance-play/art/card-crew-320.webp",
+      "bytes": 17544,
+      "decoded": 17244
+     },
+     {
+      "name": "resonance-play/art/card-signal-drum-320.webp",
+      "bytes": 8604,
+      "decoded": 8304
+     },
+     {
+      "name": "resonance-play/art/card-phase-tuner-320.webp",
+      "bytes": 7918,
+      "decoded": 7618
+     },
+     {
+      "name": "resonance-play/art/card-echo-chamber-320.webp",
+      "bytes": 6956,
+      "decoded": 6656
+     },
+     {
+      "name": "resonance-play/payment-config.js",
+      "bytes": 734,
+      "decoded": 770
+     },
+     {
+      "name": "resonance-play/art/card-pulse-180.webp",
+      "bytes": 3332,
+      "decoded": 3032
+     },
+     {
+      "name": "resonance-play/art/card-tune-180.webp",
+      "bytes": 3498,
+      "decoded": 3198
+     },
+     {
+      "name": "resonance-play/art/card-echo-chamber-180.webp",
+      "bytes": 3668,
+      "decoded": 3368
+     },
+     {
+      "name": "resonance-play/art/web-03-crew-deck.jpg",
+      "bytes": 198405,
+      "decoded": 198105
+     },
+     {
+      "name": "resonance-play/art/web-04-ring-damage.jpg",
+      "bytes": 195683,
+      "decoded": 195383
+     },
+     {
+      "name": "resonance-play/art/web-02-deep-sky.jpg",
+      "bytes": 134169,
+      "decoded": 133869
+     },
+     {
+      "name": "resonance-play/art/card-signal-drum-100.webp",
+      "bytes": 2166,
+      "decoded": 1866
+     },
+     {
+      "name": "resonance-play/art/card-echo-chamber-100.webp",
+      "bytes": 1862,
+      "decoded": 1562
+     },
+     {
+      "name": "resonance-play/art/card-phase-tuner-100.webp",
+      "bytes": 2064,
+      "decoded": 1764
+     }
+    ],
+    "totalTransfer": 867876,
+    "elementCount": 902,
+    "imgCount": 28
+   }
+  },
+  "1920-title-play": {
+   "header": {
+    "top": 0,
+    "bottom": 73,
+    "left": 0,
+    "right": 1920,
+    "w": 1920,
+    "h": 73,
+    "pos": "sticky"
+   },
+   "a11y": {
+    "top": 73,
+    "bottom": 118,
+    "left": 0,
+    "right": 1920,
+    "w": 1920,
+    "h": 45,
+    "pos": "relative"
+   },
+   "hero": {
+    "top": 118,
+    "bottom": 1080,
+    "left": 0,
+    "right": 1920,
+    "w": 1920,
+    "h": 962,
+    "pos": "relative"
+   },
+   "hero_pill": {
+    "top": 448,
+    "bottom": 484,
+    "left": 880,
+    "right": 1040,
+    "w": 160,
+    "h": 35,
+    "pos": "static"
+   },
+   "hero_title": {
+    "top": 502,
+    "bottom": 602,
+    "left": 528,
+    "right": 1392,
+    "w": 865,
+    "h": 101,
+    "pos": "static"
+   },
+   "hero_tagline": {
+    "top": 622,
+    "bottom": 654,
+    "left": 528,
+    "right": 1392,
+    "w": 865,
+    "h": 31,
+    "pos": "static"
+   },
+   "cta": {
+    "top": 682,
+    "bottom": 750,
+    "left": 673,
+    "right": 964,
+    "w": 291,
+    "h": 68,
+    "pos": "static"
+   },
+   "first_game_btn": {
+    "top": 690,
+    "bottom": 742,
+    "left": 978,
+    "right": 1103,
+    "w": 125,
+    "h": 52,
+    "pos": "static"
+   },
+   "howto_btn": {
+    "top": 690,
+    "bottom": 742,
+    "left": 1117,
+    "right": 1248,
+    "w": 131,
+    "h": 52,
+    "pos": "static"
+   },
+   "docH": 7376,
+   "load": {
+    "docBytes": 81602,
+    "docDecoded": 380406,
+    "resources": [
+     {
+      "name": "resonance-play/site.css",
+      "bytes": 0,
+      "decoded": 74978
+     },
+     {
+      "name": "resonance-play/a11y.js",
+      "bytes": 0,
+      "decoded": 3244
+     },
+     {
+      "name": "resonance-play/daily.js",
+      "bytes": 6461,
+      "decoded": 23785
+     },
+     {
+      "name": "resonance-play/fonts/unbounded-latin.woff2",
+      "bytes": 0,
+      "decoded": 29844
+     },
+     {
+      "name": "resonance-play/fonts/instrument-sans-latin.woff2",
+      "bytes": 0,
+      "decoded": 21440
+     },
+     {
+      "name": "resonance-play/payment-config.js",
+      "bytes": 0,
+      "decoded": 770
+     },
+     {
+      "name": "resonance-play/art/panel-vesper-exterior.svg",
+      "bytes": 1903,
+      "decoded": 6511
+     },
+     {
+      "name": "resonance-play/play-order.js",
+      "bytes": 1167,
+      "decoded": 2597
+     },
+     {
+      "name": "resonance-play/art/web-03-crew-deck-960.webp",
+      "bytes": 48758,
+      "decoded": 48458
+     },
+     {
+      "name": "resonance-play/art/panel-empty-sky.svg",
+      "bytes": 1545,
+      "decoded": 4041
+     },
+     {
+      "name": "resonance-play/art/panel-first-signal.svg",
+      "bytes": 1726,
+      "decoded": 4821
+     },
+     {
+      "name": "resonance-play/art/panel-station-table.svg",
+      "bytes": 1946,
+      "decoded": 6777
+     },
+     {
+      "name": "resonance-play/art/panel-dissonance-wave.svg",
+      "bytes": 1799,
+      "decoded": 4862
+     },
+     {
+      "name": "resonance-play/art/panel-crew-silhouette.svg",
+      "bytes": 1879,
+      "decoded": 5326
+     },
+     {
+      "name": "resonance-play/art/panel-harmony-moment.svg",
+      "bytes": 1633,
+      "decoded": 4730
+     },
+     {
+      "name": "resonance-play/analytics.js",
+      "bytes": 0,
+      "decoded": 3584
+     }
+    ],
+    "totalTransfer": 150419,
+    "elementCount": 940,
+    "imgCount": 11
+   }
+  },
+  "1920-howto": {
+   "panel": {
+    "top": 347,
+    "bottom": 733,
+    "left": 750,
+    "right": 1170,
+    "w": 420,
+    "h": 387,
+    "pos": "static"
+   },
+   "state": {
+    "scrollY": 0,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 7376,
+    "docW": 1920,
+    "active": "howto-panel",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   }
+  },
+  "1920-tutorial-pick": {
+   "state": {
+    "scrollY": 61,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 5239,
+    "docW": 1920,
+    "active": "BUTTON",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   },
+   "#fg-play-btn": null,
+   "#fg-goal": {
+    "top": 146,
+    "bottom": 165,
+    "left": 390,
+    "right": 1530,
+    "w": 1140,
+    "h": 19,
+    "pos": "static"
+   },
+   ".hud": null,
+   "#turn-steps": null,
+   "#first-turn-guide": null,
+   "#turn-feedback": null,
+   "#card-key": null,
+   ".phase-head": null,
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": {
+    "top": 85,
+    "bottom": 177,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 92,
+    "pos": "relative"
+   },
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": null,
+   "#hand-zone": null,
+   "flowPos": [
+    "sticky",
+    0,
+    0
+   ],
+   "hudPos": [
+    "static",
+    0,
+    0
+   ],
+   "flowTop": [
+    "sticky",
+    0,
+    0
+   ],
+   "hudTop": [
+    "static",
+    0,
+    0
+   ],
+   "phase_title": "Round 1: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell"
+  },
+  "1920-tutorial-log": {
+   "state": {
+    "scrollY": 61,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 5419,
+    "docW": 1920,
+    "active": "fg-end-btn",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   },
+   "#fg-play-btn": null,
+   "#fg-end-btn": {
+    "top": 512,
+    "bottom": 558,
+    "left": 598,
+    "right": 938,
+    "w": 340,
+    "h": 46,
+    "pos": "static"
+   },
+   ".hud": null,
+   "#turn-steps": null,
+   "#first-turn-guide": null,
+   "#turn-feedback": null,
+   "#card-key": null,
+   ".phase-head": null,
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": {
+    "top": 85,
+    "bottom": 177,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 92,
+    "pos": "relative"
+   },
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": null,
+   "#hand-zone": null,
+   "flowPos": [
+    "sticky",
+    0,
+    0
+   ],
+   "hudPos": [
+    "static",
+    0,
+    0
+   ],
+   "flowTop": [
+    "sticky",
+    0,
+    0
+   ],
+   "hudTop": [
+    "static",
+    0,
+    0
+   ],
+   "phase_title": "Round 1: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell"
+  },
+  "1920-tutorial-done": {
+   "state": {
+    "scrollY": 61,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 5154,
+    "docW": 1920,
+    "active": "fg-done-title",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   },
+   "done": {
+    "top": 240,
+    "bottom": 430,
+    "left": 600,
+    "right": 1320,
+    "w": 720,
+    "h": 190,
+    "pos": "static"
+   },
+   "title": {
+    "top": 277,
+    "bottom": 311,
+    "left": 600,
+    "right": 1320,
+    "w": 720,
+    "h": 34,
+    "pos": "static"
+   },
+   "share": {
+    "top": 492,
+    "bottom": 651,
+    "left": 0,
+    "right": 1920,
+    "w": 1920,
+    "h": 159,
+    "pos": "relative"
+   },
+   "active": "fg-done-title"
+  },
+  "1920-demo-r1-attune": {
+   "state": {
+    "scrollY": 676,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 6414,
+    "docW": 1920,
+    "active": "pick-crew",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   },
+   "#attune-harmony": {
+    "top": 650,
+    "bottom": 755,
+    "left": 965,
+    "right": 1528,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   "#attune-signal": {
+    "top": 650,
+    "bottom": 755,
+    "left": 392,
+    "right": 955,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   "#play-btn": {
+    "top": 897,
+    "bottom": 943,
+    "left": 1414,
+    "right": 1528,
+    "w": 114,
+    "h": 46,
+    "pos": "static"
+   },
+   "#buy-btn": null,
+   ".hud": {
+    "top": 217,
+    "bottom": 312,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 95,
+    "pos": "static"
+   },
+   "#turn-steps": {
+    "top": 312,
+    "bottom": 362,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 50,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 490,
+    "bottom": 638,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 148,
+    "pos": "relative"
+   },
+   "#turn-feedback": null,
+   "#card-key": {
+    "top": 376,
+    "bottom": 411,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 36,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 423,
+    "bottom": 478,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 55,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": {
+    "top": 650,
+    "bottom": 755,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 105,
+    "pos": "static"
+   },
+   "#hand-zone": {
+    "top": 769,
+    "bottom": 943,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 174,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    312,
+    362
+   ],
+   "hudPos": [
+    "static",
+    217,
+    312
+   ],
+   "flowTop": [
+    "sticky",
+    312,
+    362
+   ],
+   "hudTop": [
+    "static",
+    217,
+    312
+   ],
+   "phase_title": "Round 1: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell"
+  },
+  "1920-demo-r1-play": {
+   "state": {
+    "scrollY": 676,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 6490,
+    "docW": 1920,
+    "active": "play-btn",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   },
+   "#play-btn": {
+    "top": 973,
+    "bottom": 1019,
+    "left": 1414,
+    "right": 1528,
+    "w": 114,
+    "h": 46,
+    "pos": "static"
+   },
+   "#buy-btn": null,
+   "#attune-harmony": {
+    "top": 726,
+    "bottom": 831,
+    "left": 965,
+    "right": 1528,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   "#attune-signal": {
+    "top": 726,
+    "bottom": 831,
+    "left": 392,
+    "right": 955,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   ".hud": {
+    "top": 217,
+    "bottom": 312,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 95,
+    "pos": "static"
+   },
+   "#turn-steps": {
+    "top": 312,
+    "bottom": 362,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 50,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 566,
+    "bottom": 714,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 148,
+    "pos": "relative"
+   },
+   "#turn-feedback": {
+    "top": 490,
+    "bottom": 554,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 64,
+    "pos": "static"
+   },
+   "#card-key": {
+    "top": 376,
+    "bottom": 411,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 36,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 423,
+    "bottom": 478,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 55,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": {
+    "top": 726,
+    "bottom": 831,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 105,
+    "pos": "static"
+   },
+   "#hand-zone": {
+    "top": 845,
+    "bottom": 1019,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 174,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    312,
+    362
+   ],
+   "hudPos": [
+    "static",
+    217,
+    312
+   ],
+   "flowTop": [
+    "sticky",
+    312,
+    362
+   ],
+   "hudTop": [
+    "static",
+    217,
+    312
+   ],
+   "phase_title": "Play your hand",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell"
+  },
+  "1920-demo-r1-shop": {
+   "state": {
+    "scrollY": 676,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 6685,
+    "docW": 1920,
+    "active": "buy-btn",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   },
+   "#buy-btn": {
+    "top": 971,
+    "bottom": 1017,
+    "left": 1182,
+    "right": 1513,
+    "w": 331,
+    "h": 46,
+    "pos": "static"
+   },
+   "#play-btn": null,
+   ".hud": {
+    "top": 217,
+    "bottom": 313,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 97,
+    "pos": "static"
+   },
+   "#turn-steps": {
+    "top": 313,
+    "bottom": 363,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 50,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 567,
+    "bottom": 715,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 148,
+    "pos": "relative"
+   },
+   "#turn-feedback": {
+    "top": 491,
+    "bottom": 555,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 64,
+    "pos": "static"
+   },
+   "#card-key": {
+    "top": 377,
+    "bottom": 413,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 36,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 425,
+    "bottom": 479,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 55,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": null,
+   "#hand-zone": {
+    "top": 729,
+    "bottom": 820,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 91,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    313,
+    363
+   ],
+   "hudPos": [
+    "static",
+    217,
+    313
+   ],
+   "flowTop": [
+    "sticky",
+    313,
+    363
+   ],
+   "hudTop": [
+    "static",
+    217,
+    313
+   ],
+   "phase_title": "Buy, then end the round",
+   "guide_hidden": false,
+   "guide_compact_title": "Place a Signal",
+   "demo_shell_class": "demo-shell"
+  },
+  "1920-demo-r2-attune": {
+   "state": {
+    "scrollY": 676,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 6393,
+    "docW": 1920,
+    "active": "attune-signal",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   },
+   "#attune-harmony": {
+    "top": 629,
+    "bottom": 734,
+    "left": 965,
+    "right": 1528,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   "#attune-signal": {
+    "top": 629,
+    "bottom": 734,
+    "left": 392,
+    "right": 955,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   "#play-btn": {
+    "top": 876,
+    "bottom": 922,
+    "left": 1414,
+    "right": 1528,
+    "w": 114,
+    "h": 46,
+    "pos": "static"
+   },
+   "#buy-btn": null,
+   ".hud": {
+    "top": 217,
+    "bottom": 313,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 97,
+    "pos": "static"
+   },
+   "#turn-steps": {
+    "top": 313,
+    "bottom": 363,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 50,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 567,
+    "bottom": 619,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 52,
+    "pos": "relative"
+   },
+   "#turn-feedback": {
+    "top": 491,
+    "bottom": 555,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 64,
+    "pos": "static"
+   },
+   "#card-key": {
+    "top": 377,
+    "bottom": 413,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 36,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 425,
+    "bottom": 479,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 55,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": {
+    "top": 629,
+    "bottom": 734,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 105,
+    "pos": "static"
+   },
+   "#hand-zone": {
+    "top": 748,
+    "bottom": 922,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 174,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    313,
+    363
+   ],
+   "hudPos": [
+    "static",
+    217,
+    313
+   ],
+   "flowTop": [
+    "sticky",
+    313,
+    363
+   ],
+   "hudTop": [
+    "static",
+    217,
+    313
+   ],
+   "phase_title": "Round 2: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Watch the station answer",
+   "demo_shell_class": "demo-shell"
+  },
+  "1920-demo-r3-attune": {
+   "state": {
+    "scrollY": 676,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 6725,
+    "docW": 1920,
+    "active": "attune-signal",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   },
+   "#attune-harmony": {
+    "top": 960,
+    "bottom": 1066,
+    "left": 965,
+    "right": 1528,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   "#attune-signal": {
+    "top": 960,
+    "bottom": 1066,
+    "left": 392,
+    "right": 955,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   "#play-btn": {
+    "top": 1207,
+    "bottom": 1253,
+    "left": 1414,
+    "right": 1528,
+    "w": 114,
+    "h": 46,
+    "pos": "static"
+   },
+   ".hud": {
+    "top": 217,
+    "bottom": 313,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 97,
+    "pos": "static"
+   },
+   "#turn-steps": {
+    "top": 313,
+    "bottom": 363,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 50,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 567,
+    "bottom": 619,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 52,
+    "pos": "relative"
+   },
+   "#turn-feedback": {
+    "top": 491,
+    "bottom": 555,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 64,
+    "pos": "static"
+   },
+   "#card-key": {
+    "top": 377,
+    "bottom": 413,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 36,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 425,
+    "bottom": 479,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 55,
+    "pos": "static"
+   },
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": {
+    "top": 960,
+    "bottom": 1066,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 105,
+    "pos": "static"
+   },
+   "#hand-zone": {
+    "top": 1080,
+    "bottom": 1253,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 174,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    313,
+    363
+   ],
+   "hudPos": [
+    "static",
+    217,
+    313
+   ],
+   "flowTop": [
+    "sticky",
+    313,
+    363
+   ],
+   "hudTop": [
+    "static",
+    217,
+    313
+   ],
+   "phase_title": "Round 3: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "End your turn",
+   "demo_shell_class": "demo-shell"
+  },
+  "1920-demo-win-end": {
+   "state": {
+    "scrollY": 966,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 5940,
+    "docW": 1920,
+    "active": "end-title",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920"
+   },
+   "#end-play-again": {
+    "top": 337,
+    "bottom": 391,
+    "left": 780,
+    "right": 1140,
+    "w": 360,
+    "h": 54,
+    "pos": "static"
+   },
+   "#buy-btn": null,
+   ".hud": {
+    "top": -73,
+    "bottom": 23,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 97,
+    "pos": "static"
+   },
+   "#turn-steps": {
+    "top": 73,
+    "bottom": 123,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 50,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": null,
+   "#turn-feedback": null,
+   "#card-key": null,
+   ".phase-head": null,
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": {
+    "top": 73,
+    "bottom": 489,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 416,
+    "pos": "static"
+   },
+   "#end-kicker": {
+    "top": 99,
+    "bottom": 123,
+    "left": 600,
+    "right": 863,
+    "w": 263,
+    "h": 24,
+    "pos": "static"
+   },
+   "#end-title": {
+    "top": 131,
+    "bottom": 205,
+    "left": 600,
+    "right": 1320,
+    "w": 720,
+    "h": 74,
+    "pos": "static"
+   },
+   "#end-result": {
+    "top": 215,
+    "bottom": 239,
+    "left": 600,
+    "right": 1320,
+    "w": 720,
+    "h": 24,
+    "pos": "static"
+   },
+   "#attune-grid": null,
+   "#hand-zone": null,
+   "flowPos": [
+    "sticky",
+    73,
+    123
+   ],
+   "hudPos": [
+    "static",
+    -73,
+    23
+   ],
+   "flowTop": [
+    "sticky",
+    73,
+    123
+   ],
+   "hudTop": [
+    "static",
+    -73,
+    23
+   ],
+   "phase_title": "Play your hand",
+   "guide_hidden": false,
+   "guide_compact_title": "End your turn",
+   "demo_shell_class": "demo-shell",
+   "kicker": "Demo complete \u00b7 Solo win",
+   "title": "You held the line.",
+   "result": "You won: Harmony reached 70 before Dissonance reached 9."
+  },
+  "1920-loss-r1-wrong": {
+   "state": {
+    "scrollY": 676,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 6512,
+    "docW": 1920,
+    "active": "attune-harmony",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920loss"
+   },
+   "#coach": {
+    "top": 765,
+    "bottom": 853,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 88,
+    "pos": "static"
+   },
+   "#coach-pick": {
+    "top": 800,
+    "bottom": 844,
+    "left": 408,
+    "right": 583,
+    "w": 175,
+    "h": 44,
+    "pos": "static"
+   },
+   "#attune-harmony": {
+    "top": 648,
+    "bottom": 753,
+    "left": 963,
+    "right": 1526,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   "#attune-signal": {
+    "top": 650,
+    "bottom": 755,
+    "left": 392,
+    "right": 955,
+    "w": 563,
+    "h": 105,
+    "pos": "relative"
+   },
+   ".hud": {
+    "top": 217,
+    "bottom": 312,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 95,
+    "pos": "static"
+   },
+   "#turn-steps": {
+    "top": 312,
+    "bottom": 362,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 50,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": {
+    "top": 490,
+    "bottom": 638,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 148,
+    "pos": "relative"
+   },
+   "#turn-feedback": null,
+   "#card-key": {
+    "top": 376,
+    "bottom": 411,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 36,
+    "pos": "static"
+   },
+   ".phase-head": {
+    "top": 423,
+    "bottom": 478,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 55,
+    "pos": "static"
+   },
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": null,
+   "#end-kicker": null,
+   "#end-title": null,
+   "#end-result": null,
+   "#end-play-again": null,
+   "#attune-grid": {
+    "top": 650,
+    "bottom": 755,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 105,
+    "pos": "static"
+   },
+   "#hand-zone": {
+    "top": 867,
+    "bottom": 1040,
+    "left": 392,
+    "right": 1528,
+    "w": 1136,
+    "h": 174,
+    "pos": "static"
+   },
+   "flowPos": [
+    "sticky",
+    312,
+    362
+   ],
+   "hudPos": [
+    "static",
+    217,
+    312
+   ],
+   "flowTop": [
+    "sticky",
+    312,
+    362
+   ],
+   "hudTop": [
+    "static",
+    217,
+    312
+   ],
+   "phase_title": "Round 1: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "Play a card",
+   "demo_shell_class": "demo-shell",
+   "coach_text": "Harmony is useful later. This guided line needs Signal now: two Pulses with Attune and Afterburner make 4 Signal to buy Calm Waters. Dissonance rises to 1 / 9.Choose Attune Signal",
+   "dissonance": "1"
+  },
+  "1920-loss-end": {
+   "state": {
+    "scrollY": 966,
+    "innerH": 1080,
+    "innerW": 1920,
+    "docH": 5940,
+    "docW": 1920,
+    "active": "end-title",
+    "title": "Play the free Resonance demo: 60 seconds, solo or 2 players",
+    "url": "https://beli7393.github.io/resonance-play/play.html?cb=before1920loss"
+   },
+   "#end-play-again": {
+    "top": 337,
+    "bottom": 391,
+    "left": 780,
+    "right": 1140,
+    "w": 360,
+    "h": 54,
+    "pos": "static"
+   },
+   ".hud": {
+    "top": -73,
+    "bottom": 23,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 97,
+    "pos": "static"
+   },
+   "#turn-steps": {
+    "top": 73,
+    "bottom": 123,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 50,
+    "pos": "sticky"
+   },
+   "#first-turn-guide": null,
+   "#turn-feedback": null,
+   "#card-key": null,
+   ".phase-head": null,
+   "#coach": null,
+   "#coach-pick": null,
+   ".fg-top": null,
+   "#fg-done": null,
+   "#fg-done-title": null,
+   "#end-screen": {
+    "top": 73,
+    "bottom": 489,
+    "left": 372,
+    "right": 1548,
+    "w": 1176,
+    "h": 416,
+    "pos": "static"
+   },
+   "#end-kicker": {
+    "top": 99,
+    "bottom": 123,
+    "left": 600,
+    "right": 826,
+    "w": 226,
+    "h": 24,
+    "pos": "static"
+   },
+   "#end-title": {
+    "top": 131,
+    "bottom": 205,
+    "left": 600,
+    "right": 1320,
+    "w": 720,
+    "h": 74,
+    "pos": "static"
+   },
+   "#end-result": {
+    "top": 215,
+    "bottom": 239,
+    "left": 600,
+    "right": 1320,
+    "w": 720,
+    "h": 24,
+    "pos": "static"
+   },
+   "#attune-grid": null,
+   "#hand-zone": null,
+   "flowPos": [
+    "sticky",
+    73,
+    123
+   ],
+   "hudPos": [
+    "static",
+    -73,
+    23
+   ],
+   "flowTop": [
+    "sticky",
+    73,
+    123
+   ],
+   "hudTop": [
+    "static",
+    -73,
+    23
+   ],
+   "phase_title": "Round 5: Attune",
+   "guide_hidden": false,
+   "guide_compact_title": "End your turn",
+   "demo_shell_class": "demo-shell",
+   "kicker": "Demo over \u00b7 Solo loss",
+   "title": "The wave hit the ring.",
+   "result": "You lost: Dissonance reached 9 with Harmony at 31.",
+   "round": 5
+  }
+ },
+ "logs": []
+}

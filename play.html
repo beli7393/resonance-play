@@ -1238,6 +1238,9 @@
   .flow li { padding: 6px 4px; font-size: 12px; gap: 5px; justify-content: flex-start; }
   .flow li span { width: 19px; height: 19px; font-size: 10.5px; }
   .card-key { margin-bottom: 10px; padding: 7px 9px; font-size: 12px; line-height: 1.4; }
+  /* Round 1 on a phone: the first-turn guide already explains the move, so the
+     reference card key waits until round 2 and the Attune cards move up. */
+  .demo-shell:not(.is-after-round-1) .card-key { display: none; }
   .turn-area { padding: 12px 13px 15px; }
   .phase-head { gap: 8px; margin-bottom: 10px; }
   .phase-num { width: 26px; height: 26px; font-size: 12px; }
@@ -2152,8 +2155,11 @@ html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; col
    to show the feedback strip, the guide and the next control together. */
 @media (max-width: 640px) and (min-height: 700px) {
   .demo-shell.is-handoff:not(.is-result) .hud { top: var(--safe-top); }
+  /* The HUD comes before the turn steps in the page, so on a phone the HUD
+     pins first at the top and the steps pin right under it during round 1.
+     The other order lets the pinned HUD cover the steps mid-scroll. */
   .demo-shell:not(.is-result) .hud {
-    position: sticky; top: calc(44px + var(--safe-top)); z-index: 19;
+    position: sticky; top: var(--safe-top); z-index: 19;
     padding: 8px 13px 9px; gap: 10px;
     border-top: 2px solid var(--ink);
     border-bottom: 2px solid var(--ink);
@@ -2168,6 +2174,7 @@ html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; col
   .demo-shell:not(.is-result) .hud .meter,
   .demo-shell:not(.is-result) .hud .pips { height: 6px; margin-top: 4px; }
   .demo-shell.is-after-round-1:not(.is-result) .hud { top: 0; }
+  .demo-shell:not(.is-handoff):not(.is-after-round-1):not(.is-result) .flow { top: calc(66px + var(--safe-top)); }
 }
 .demo-shell.is-result .hud { position: static; }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -2185,6 +2192,7 @@ html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; col
 @media (hover: hover) { .coach-pick:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--teal-d); } }
 .coach-pick:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--teal-d); }
 .coach-pick:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 640px) { .coach-pick { display: flex; width: fit-content; max-width: 100%; } }
 html[data-contrast="high"] .coach-pick { background: #FFE066 !important; color: #000 !important; border-color: #000 !important; box-shadow: none !important; }
 
 /* Hand cards: a small deal-in when the cards appear */
@@ -3547,7 +3555,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     var logPanel = $("log-panel");
     var turnArea = document.querySelector("#game-live .turn-area");
     var handoff = $("handoff-panel");
-    var shell = document.querySelector(".demo-shell");
+    var shell = $("demo-shell");
     if (shell) {
       shell.classList.toggle("is-handoff", phase === "handoff");
       shell.classList.toggle("is-after-round-1", state.round > 0);
@@ -3763,7 +3771,13 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     var box = $("first-turn-guide");
     if (!box) return;
     var compactRow = $("guide-compact");
-    if (state.guideDismissed || state.phase === "result") {
+    // The guide teaches round 1 and folds to one tip for round 2, matched to
+    // the phase on screen. From round 3 on it retires, so a stale "End your
+    // turn" tip no longer sits above Attune and Play.
+    var round = state.round || 0;
+    var compact = !!state.guideCompact;
+    var retire = round >= 2 || (compact && round === 1 && state.phase === "play");
+    if (state.guideDismissed || state.phase === "result" || retire) {
       box.hidden = true;
       box.classList.remove("is-compact");
       if (compactRow) compactRow.hidden = true;
@@ -3771,6 +3785,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     }
     var total = GUIDE_STEPS.length;
     var idx = Math.max(0, Math.min(total - 1, state.guideStep || 0));
+    if (compact && round === 1) idx = state.phase === "buy" ? 3 : 2;
     var step = GUIDE_STEPS[idx];
     $("guide-num").textContent = String(idx + 1);
     $("guide-title").textContent = step.title;
@@ -3785,7 +3800,6 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     if (back) { back.hidden = idx === 0; back.disabled = idx === 0; }
     var next = $("guide-next");
     if (next) next.textContent = idx === total - 1 ? "Done" : "Next";
-    var compact = !!state.guideCompact;
     box.classList.toggle("is-compact", compact);
     if (compactRow) compactRow.hidden = !compact;
     var cTitle = $("guide-compact-title");
@@ -4049,6 +4063,10 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
         updateHUD();
         flashStat("dissonance", 1);
       }
+      // Bring the coach and its Pick button on screen. On a phone the coach sits
+      // below the Attune cards, under the fold, so the player must be shown why
+      // the tap missed and how to continue.
+      revealAction(pick);
       announce(wrongText + " Press Choose Attune " + attuneLabel(t.attune) + " to continue.");
       return;
     }
@@ -5923,7 +5941,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     state.feedback = null;
     clearHudFlash();
     renderFeedback();
-    var shell = document.querySelector(".demo-shell");
+    var shell = $("demo-shell");
     if (shell) shell.classList.add("is-result");
     var shareInvite = $("share-invite");
     if (shareInvite) shareInvite.hidden = true;
@@ -6023,7 +6041,11 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     var panel = $("end-screen");
     if (!panel) return;
     var header = document.querySelector(".top");
-    var target = header && window.getComputedStyle(header).display !== "none" ? header.getBoundingClientRect().height : 0;
+    var hcs = header ? window.getComputedStyle(header) : null;
+    // Only a pinned header covers the top of the screen. On phones the site
+    // header scrolls away, so the end screen can sit at the very top.
+    var pinned = !!header && hcs.display !== "none" && (hcs.position === "sticky" || hcs.position === "fixed");
+    var target = pinned ? header.getBoundingClientRect().height : 0;
     var root = document.documentElement;
     var prev = root.style.scrollBehavior;
     root.style.scrollBehavior = "auto";
@@ -6057,7 +6079,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
 
   function resetDemo(opts) {
     opts = opts || {};
-    var shell = document.querySelector(".demo-shell");
+    var shell = $("demo-shell");
     if (shell) shell.classList.remove("is-result", "is-after-round-1");
     var shareInvite = $("share-invite");
     if (shareInvite) shareInvite.hidden = false;

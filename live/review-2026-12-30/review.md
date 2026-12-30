@@ -1,0 +1,183 @@
+# Resonance demo: graphics and mechanics review, and first fix pass
+
+Date: 30 December 2026
+Live build reviewed: https://beli7393.github.io/resonance-play/ and /play.html
+Base commit: `55c38a1` (28 December 2026, "Log the iPhone and Safari support deploy")
+Files in this folder: before and after screenshots at 390x844 and 1920x1080, two metrics files, and `capture.py` (the script that made them).
+
+## What I did
+
+1. Played the live build in headless Chromium 161 at 390x844 (phone, touch on, iPhone user agent, 2x pixel density) and 1920x1080.
+   - Every tap and click was a real browser tap or click, so focus rings and scroll positions match what a player sees.
+   - Screens captured per size: home, play title, How to play, tutorial (pick, play, card log, done), a full solo CREW run to a win (rounds 1 to 7, both shop visits, round 2 and 3 starts, win screen) and a full run to a loss (round 1 wrong Attune, loss screen).
+   - 48 screens per state (before and after). 16 screens per size and state are kept here.
+   - 0 console errors and 0 failed requests before and after.
+2. Scored the demo against what a 2026 phone game player expects.
+3. Fixed the top three problems in `play.html`, with no new art, fonts or downloads.
+4. Replayed the same script against the fixed build and ran the repo checks.
+
+Screenshots: `before-390-*.png`, `after-390-*.png` (780x1688 PNG), `before-1920-*.jpg`, `after-1920-*.jpg` (1920x1080 JPG). The capture script saves PNG at 2x; the 1920 files here were resized to 1920x1080 and saved as JPG to keep this folder light.
+Numbers in this file come from `before/metrics-before.json` and `after/metrics-after.json` (here: `metrics-before.json`, `metrics-after.json`). All y values are CSS pixels from the top of the screen.
+
+## Scorecard (10 = best phone games of 2026)
+
+| Area | Before | After | One line |
+| --- | --- | --- | --- |
+| First five seconds | 6.0 | 7.5 | Home is loud and clear. The play title holds up. The first demo screen on a phone was a rules page before the first tap. |
+| Clarity of the goal | 8.0 | 8.0 | "Hold Harmony above the threat until the round ends" is plain, and the HUD shows 70 and 9 all game. |
+| Feel of the core loop | 7.0 | 7.5 | Attune, play, buy is quick and tactile. The guided picks remove dead ends. |
+| Feedback on every action | 6.0 | 8.0 | The why line and the chips are strong. A wrong Attune on a phone gave a red number and no words. The win and loss screens were covered by the HUD. |
+| Readability of the HUD | 6.0 | 8.0 | Clean navy strip with clear colours. On phones it pinned 110 px of chrome all game, covered the end screen, and hid the coach. |
+| Colour and type | 8.0 | 8.0 | Unbounded plus Instrument Sans, cream paper, navy HUD, gold, teal and pink accents. A real look, not a template. |
+| Sound | 6.0 | 6.0 | Six short cues made in code, on by default, one switch. No music or room tone. |
+| Reason to stay past the first minute | 7.0 | 8.0 | The 60 second promise is true, the shop choice starts in round 2, and two families plus a daily mission give a reason to replay. |
+| **Overall** | **6.5** | **7.6** | |
+
+## Screen by screen
+
+### Home page, 390x844
+Strong first screen. Header, a 121 px DISPLAY bar, the pill, the gold and white headline "SEAL THE VAULT. SURVIVE THE WAVE.", the pitch, and the gold "Play the free demo" button at 433-506. Below the fold the price chips (CREW $9, ARCHITECT $15, BROADCAST $25) and the table mock keep selling.
+Score 8/10. It looks designed and it sells. One cost: the DISPLAY bar (Reduce motion, High contrast) sits above the offer and eats 14% of the first phone screen.
+
+### Home page, 1920x1080
+The best screen in the product. Nav, huge headline, the card fan and Vault Core panel on the right, price chips, link row, ticker strip. Score 9/10. No change needed.
+
+### Play title (play.html hero), 390x844
+The screen a cold visitor sees when they tap "Play free demo" on the home page, so it has to sell in one glance. It mostly does: dark station rings, "Free browser demo" pill at 412, the RESONANCE wordmark, the gold line "A 1-4 player co-op deck-builder", the gold "Play free demo" button at 550-614 and "First game" plus "How to play" at 623-671.
+Score 7/10. Three costs:
+- Header (65) plus DISPLAY bar (121) take 186 px before the hero. The top of the station art is hidden behind the switches.
+- The hero runs to 896, so the bottom quarter of the first screen is empty dark art. The first screen ends in nothing.
+- Three switches (Reduce motion, Sound, High contrast) take the same space as the main button.
+
+### Play title, 1920x1080
+Polished. The hero fills the screen, the buttons sit in a clear order, and the display switches sit in one row on the right. Score 8.5/10.
+
+### How to play (overlay)
+Cream panel on a dark scrim. Short sections, clear headings, scrolls inside the panel, closes with the X or Escape, returns focus. Score 8/10. No problem found.
+
+### Tutorial: First game (both sizes)
+A cream panel under a dark "FIRST GAME / TURN 1 OF 2 / Skip" header, one goal line, the Harmony and Dissonance numbers, one prompt, the two cards, one gold button. Two turns, then a done state with a gold "Play the demo" button. Score 8/10, the best teaching screen in the demo.
+Small nits, not fixed: the cream panel is a hard cut from the dark hero, and "SHARE THE FREE DEMO" sits directly under the done state and competes with the "Play the demo" button.
+
+### Demo, round 1, first view on a phone (before)
+After tapping "Play free demo" the page lands at scrollY 890. From the top of the screen down:
+- Choose family (CREW / ARCHITECT), Choose players (1 / 2) with the HOW TO PLAY pill sitting in the row gap (12-214).
+- HUD (214-281), three-step row (281-325).
+- "Card key" box (337-420, 83 px, 4 lines of rules text about bands, Signal cost, Resonance and Chain).
+- "Round 1: Attune" heading and the first-turn guide (411-587 after the fix; 505-681 before).
+- The two Attune cards at 693-824, 20 px above the bottom edge. The hand starts at 838, under the fold.
+
+Score 4/10 for the first five seconds of the game. The gold GUIDED PICK badge helps, but a new player must pass a rules box to reach the first tap.
+After the fix: the Card key waits until round 2 on phones. The Attune cards sit at 599-731, the "Your hand, 4 cards" header and the top of the first card row show at the bottom (hand zone starts at 745), and the full guide stays. Before, the hand zone started at 838, so only the top of its header showed.
+
+### Core loop, rounds 1 to 7
+- Attune: two cards, gold guided pick, one-line tip of what the turn needs.
+- Play: a feedback card with chips ("+4 Harmony", "+4 Signal", "4 cards played") and a plain "Why:" line, then the card-by-card log.
+- Buy: four Array cards, the target in gold, the other three dimmed, a "Guided buy" chip, and a gold button that names the card and the cost ("Buy Calm Waters for 4 Signal, end round").
+
+Score 8/10. It is quick, readable and tactile, and every gain has a reason on screen.
+
+### HUD and pinned chrome on phones (before)
+The HUD itself is good: navy strip, gold Harmony, pink Dissonance, teal Signal, big numbers, small pips. The problems were in what pinned to the top of the screen:
+- Round 1 pinned 110 px: the step row at 0-44 and the HUD at 44-110.
+- The "after round 1" class was written to the hidden tutorial panel, not to the demo. So from round 2 to round 7 the step row stayed pinned too: 110 px of chrome on every screen, in every phase.
+- After: the HUD pins at 0-66 and the steps under it at 66-110 in round 1 (the HUD comes first in the page). From round 2 on the steps scroll away and only the 66 px HUD pins. Round 2's Attune cards move up from 404-536 to 360-492.
+
+### First-turn guide (before and after)
+Before, on a phone the guide folded to one line after Play hand, then never left:
+- Round 2 Attune: "Tip 3 of 4, Watch the station answer". Fair at the start of round 2, stale an action later.
+- Round 2 Buy: still tip 3.
+- Round 3 to round 7, in Attune and in Play: "Tip 4 of 4, End your turn" sat over screens where the player was not ending a turn.
+
+After: round 2 Attune shows tip 3, round 2 Play hides the bar, round 2 Buy shows tip 4, and the guide retires from round 3. The full guide in round 1 is unchanged, and "Show tip" still opens it.
+
+### Shop (the Array buy phase)
+This is the demo's shop and upgrade screen. Four station cards with cost badges; the guided target is in gold, the rest are dimmed; the gold button names the card and the cost. On desktop the whole loop (feedback, hand played, Array, buy button) fits in one screen. Score 8/10.
+One nit, still open: on phones the header above the played hand still reads "Your hand, 4 cards" while the box right below says "Hand played: 4 cards played."
+
+### Win screen
+Before:
+- 390x844: the end screen starts at 65. "DEMO COMPLETE, SOLO WIN" sits at 83-106 and the title at 112-160. The pinned step row (21-65) and HUD (44-110) are painted over them. The kicker is gone and the HUD cuts the top of "You held the line."
+- 1920x1080: the end screen starts at 73. The pinned step row (73-123) covers the kicker at 99-123.
+
+Score 3/10 before, because the payoff screen is broken at both sizes and this is the screen that asks for the sale.
+After: the end screen starts at the top on the phone (kicker 18-41, title 47-95) and at 73 on desktop, right under the header (kicker 99-123, title 131-205). The HUD and the steps scroll away. Score 8/10: big title, one plain result line, three stats (Rounds 7, Cards bought 6, Harmony reached 70/70), gold "Play again", How to play, Copy link.
+
+### Loss
+- Wrong Attune, round 1, on a phone (before): tapping "Attune Harmony" flashes Dissonance 1/9 and shakes the card, but the coach lands at 832-953 and its "Choose Attune Signal" button at 901-945, under the 844 px fold. The player gets a red number and no words, and must scroll to find out what happened. Score 3/10.
+  After: the tap scrolls 40 px. The coach sits at 699-838 with the "Choose Attune Signal" button on its own line at 786-830, fully on screen, and both Attune cards are still in view (559-691). Score 8/10.
+- Desktop wrong Attune: the coach and its button were already on screen before and after (coach 765-853, button 800-844). The scroll call does nothing there, and the button-on-its-own-line rule applies to phones only.
+- Loss end screen: same overlap as the win screen before (end screen at 65 with the HUD over the kicker and title at 390; step row over the kicker at 1920). After: clean at both sizes (0-387 on the phone). "The wave hit the ring." plus "You lost: Dissonance reached 9 before Harmony reached 70." and three stats. Clear and fair. Score 8/10.
+
+### Colour and type
+8/10. Unbounded for display and Instrument Sans for body, on cream paper with a navy HUD and gold, teal and pink accents. Bands use colour, shape and a word (LOW, MID, HIGH), so colour is never the only signal. The look is consistent across home, demo, tutorial and end screens. It is dense on a phone (body 12 to 15 px, labels 10.5 to 11.5 px), but legible at 390.
+
+### Sound
+6/10. Six short Web Audio cues made in code: card pick, card play, Harmony gain, threat tick, win, loss. On by default, one switch in the DISPLAY bar, saved with the local save. No audio files are downloaded, so the first load stays small. What is missing: music or a quiet station hum. Between taps the demo is silent. A short looping bed would make it feel like a 2026 product, but it needs an audio decision from Dave, not a quick fix.
+
+### Why a new player stays past the first minute
+The demo is honest about its length: 7 guided rounds, about 60 seconds, and the guided picks mean nobody gets stuck. The shop opens a real choice at round 2. Two families and a daily mission give a reason to replay, and the end screen offers "Play again", "How to play" and the full game.
+Before this pass, three things broke that promise on a phone: the first 30 seconds were a reading list, a wrong tap gave silent punishment, and the win screen was covered by the HUD. This pass removes those three.
+
+## The three problems fixed
+
+### 1. The HUD and step row covered the end screen, and the step row never left the phone
+What I saw: the win and loss screens opened under the pinned HUD and step row at 390 and under the pinned step row at 1920. On phones the step row stayed pinned in every round, 110 px of chrome instead of 66 px from round 2.
+Cause: `renderPhase`, `finishDemo` and `resetDemo` wrote the state classes (`is-after-round-1`, `is-result`, `is-handoff`) to `document.querySelector(".demo-shell")`. That is `#first-game`, the hidden tutorial panel, which comes first in the page. `#demo-shell` never got the classes. A second, older issue: on phones the HUD and the steps pinned in the opposite order to the page, so the HUD could cover the steps mid scroll.
+Fix in `play.html`:
+- The three functions now use `$("demo-shell")`.
+- `scrollEndIntoView` offsets the end screen only for a pinned header. On phones the site header scrolls away, so the end screen now sits at the top of the screen.
+- On phones 700 px tall or more, the HUD pins at the top (0-66) and the steps pin under it (66-110) in round 1. From round 2 the steps are static and only the 66 px HUD pins.
+Proof: win end screen at 390: kicker 83-106, title 112-160 with HUD 44-110 and steps 21-65 on top (before) becomes kicker 18-41, title 47-95 with HUD and steps static above the screen (after). At 1920 the step row 73-123 no longer covers the kicker. Round 2 start at 390: steps static, HUD 0-66, Attune cards 360-492 (before 404-536).
+
+### 2. A wrong Attune on a phone hid its own explanation
+What I saw: after a wrong Attune tap in round 1, the coach text and the "Choose Attune Signal" button were under the fold (button at 901-945 on an 844 screen). The Dissonance number rose and flashed, but the words were invisible.
+Cause: the wrong branch of `chooseAttune` built the coach and the button but never scrolled to them.
+Fix in `play.html`: after the coach button is added, `revealAction(pick)` brings it on screen. On phones the button also sits on its own line under the coach text.
+Proof: at 390 the coach button moves from 901-945 (off screen) to 786-830 (on screen) with the Attune cards still visible at 559-691. At 1920 the button stays on screen and reads as a separate action.
+
+### 3. The first demo screen was a reading list, and the guide never retired
+What I saw:
+- Round 1 on a phone showed the 83 px Card key box above the phase heading, so the Attune cards sat at 693-824 with the hand off screen.
+- The compact guide stayed on screen after round 1. It showed "Tip 4 of 4, End your turn" over Attune and Play from round 2 to round 7, and tip 3 during round 2 Play and Buy.
+Fix in `play.html`:
+- On phones 640 px wide or less, the Card key is hidden in round 1 and shown from round 2, when cards with Signal costs and Chain effects arrive.
+- The compact guide follows the phase in round 2: tip 3 at Attune, hidden at Play, tip 4 at Buy. From round 3 it is hidden. Round 1 keeps the full guide, and "Show tip" still opens it.
+Proof: round 1 first view at 390: Card key hidden, Attune cards 599-731, hand zone starts at 745 (header and top of the first card row visible); before: Card key 337-420, Attune cards 693-824, hand zone at 838 (only the top of its header shows). Round 3 Attune: guide hidden (before: "End your turn" bar at 323-375). Round 2 Attune: guide compact at 298-350 with the HUD at 0-66. Phase check in round 2: Attune shows tip 3, Play hides the bar, Buy shows tip 4.
+
+### Files changed for the fixes
+- `play.html`: 380,406 to 381,896 bytes (+1,490 B, +0.39%). Gzip -9: 78,995 to 79,574 bytes (+579 B). No new request, no new file in the demo load path.
+- `sw.js`: cache `resonance-offline-v53` to `resonance-offline-v54`, same 32 files, so returning players get the new page.
+- `tools/check_site.py`: the UNUSED asset check now skips `live/`, because dated review proof under `live/` is not linked from pages (same reason it already skipped `docs/` and `tools/`).
+
+## Still open (not fixed in this pass)
+
+1. Phone DISPLAY bar: three switches take 121 px at the top of the home and play title screens. A one-tap "Display" chip that opens the switches would give the hero that space back. It changes an accessibility path, so it needs a deliberate design and test pass.
+2. Buy phase hand header: "Your hand, 4 cards" sits above "Hand played: 4 cards played." on phones. Rename or hide the header in the buy phase.
+3. No music or room tone. Six short cues only.
+4. "How to play" pill sits in the gap between the Choose family and Choose players rows. It works but looks parked in the wrong row.
+5. The share block follows the tutorial done state directly and competes with "Play the demo".
+6. Short phones (360x640): the pickers scroll off the top when the demo starts, and the HUD is not in compact mode there. The browser tests cover this size, but a dedicated pass would help.
+7. itch: the itch demo ZIP is at v54 and embeds the 28 December `play.html` (380,406 B). It needs a new build (v55) from the new `play.html` and a fresh upload. I did not build or upload it. The itch page needs this update to get the three fixes.
+
+## Checks run (30 December 2026, after the fixes)
+
+- `python3 tools/check_site.py`: 2,050 checks, 0 errors.
+- `python3 tools/test_check_site.py`: 46 tests, OK.
+- Browser tests (Playwright Chromium 161, headless):
+  - `tools/test_play_end_screen.py`: 7 tests, OK
+  - `tools/test_play_first_game.py`: 5 tests, OK
+  - `tools/test_play_howto_panel.py`: 7 tests, OK
+  - `tools/test_play_second_game.py`: 6 tests, OK
+  - `tools/test_play_sound.py`: 6 tests, OK
+  - `tools/test_play_ios.py`: 6 tests, OK
+  - 37 browser tests in total, all OK.
+- Capture runs: 48 screens per state, 0 console errors, 0 failed requests.
+- Not checked: the live GitHub Pages copy after the push (check the commit and the deployed page), the WebKit engine, and the itch build.
+
+## First-load size
+
+- Live `play.html` before, from the GitHub Pages response: 81,602 bytes compressed, 380,406 bytes decoded.
+- After: `play.html` 381,896 bytes raw, 79,574 bytes with gzip -9 (before: 78,995). The delta is under 1 KB compressed.
+- No new images, fonts, scripts or audio in the demo. The screenshots in this folder are not loaded by any page.
+- The home page (`index.html`, about 851 KB first load) was not changed.
