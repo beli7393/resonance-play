@@ -1206,7 +1206,7 @@
   .next-step { grid-template-columns: 1fr; gap: 10px; }
 }
 @media (max-width: 640px) {
-  .play-hero { padding: 24px 0; min-height: calc(100vh - 134px); min-height: calc(100svh - 134px); }
+  .play-hero { padding: 24px 0; min-height: calc(100vh - 65px - var(--safe-top)); min-height: calc(100svh - 65px - var(--safe-top)); }
   .play-hero .eyebrow { font-size: 11.5px; padding: 5px 11px; margin-bottom: 14px; }
   .play-tagline { margin-top: 14px; font-size: clamp(13.5px, 4vw, 17px); }
   .play-hero-actions { margin-top: 22px; gap: 9px 12px; }
@@ -1638,6 +1638,9 @@ html[data-contrast="high"] .play-footer a,
 html[data-contrast="high"] .play-footer p { color: #fff !important; }
 html[data-contrast="high"] .play-footer strong { color: #FFE066 !important; }
 html[data-contrast="high"] .play-hero .btn-ghost { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html[data-contrast="high"] .a11y-chip { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html[data-contrast="high"] .a11y-chip:hover { border-color: #FFE066 !important; }
+html[data-contrast="high"] .a11y-switches { background: #000 !important; border-color: #fff !important; }
 html[data-contrast="high"] .share-invite-panel .btn-primary,
 html[data-contrast="high"] .demo-share--result .btn-primary,
 html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !important; color: #000 !important; border-color: #FFE066 !important; }
@@ -1988,6 +1991,47 @@ body.play-page {
 }
 .play-page .top { padding-top: var(--safe-top); }
 
+/* Phone Display chip (30 December 2026): on a phone the Display bar is one
+   small chip in the header that opens the same three switches in a panel
+   under the header. The bar takes no height, so the hero starts at the
+   header edge instead of 121 px lower. Desktop keeps the full bar. */
+.a11y-chip { display: none; }
+@media (max-width: 640px) {
+  .play-page .top .wrap { gap: 8px; }
+  .play-page .a11y-chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    flex: none; margin-left: auto; min-height: 44px; padding: 0 10px; border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, .66); background: #0B1428; color: #fff;
+    font-family: "Instrument Sans", sans-serif; font-size: 11.5px; font-weight: 700; line-height: 1.2;
+    white-space: nowrap; cursor: pointer;
+  }
+  .play-page .a11y-chip:hover { border-color: #fff; background: #15213F; }
+  .play-page .a11y-chip::after {
+    content: ""; width: 6px; height: 6px; flex: none;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .play-page .a11y-chip[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+  .play-page .a11y-chip-icon { display: none; width: 16px; height: 16px; flex: none; }
+  .play-page .a11y-bar { position: relative; height: 0; z-index: 46; background: none; border: 0; }
+  .play-page .a11y-bar-inner { display: block; padding: 0; }
+  .play-page .a11y-bar-label { display: none; }
+  .play-page .a11y-switches {
+    display: none; position: absolute; top: 6px;
+    left: calc(12px + var(--safe-left)); right: calc(12px + var(--safe-right));
+    width: auto; flex-direction: column; gap: 8px; padding: 10px;
+    border-radius: 16px; border: 2px solid rgba(255, 255, 255, .22);
+    background: #0B1428; box-shadow: 0 22px 50px rgba(0, 0, 0, .6);
+  }
+  .play-page .a11y-bar.is-open .a11y-switches { display: flex; }
+  .play-page .a11y-switch { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 359px) {
+  .play-page .a11y-chip { width: 44px; padding: 0; }
+  .play-page .a11y-chip-text { display: none; }
+  .play-page .a11y-chip-icon { display: block; }
+}
+
 /* Phone and touch pass (24 December 2026). */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { touch-action: manipulation; }
@@ -2091,6 +2135,9 @@ html[data-contrast="high"] .play-fan--art .pf-real img { box-shadow: 0 0 0 2px #
 
 /* Embedded frame (home page box, itch.io): no site chrome, and the demo opens on
    its title screen. Play hides the title screen and shows the game. */
+@media (max-width: 640px) and (max-height: 500px) and (orientation: landscape) {
+  .play-hero { min-height: calc(100vh - 65px - var(--safe-top)); min-height: calc(100svh - 65px - var(--safe-top)); }
+}
 html.is-framed .play-page .top { display: none; }
 html.is-framed .flow { top: var(--safe-top); }
 html.is-framed .play-page .a11y-bar,
@@ -2407,6 +2454,10 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       </svg>
       <span class="brand-text">RESONANCE<small>Solo or 2 players</small></span>
     </a>
+    <button type="button" class="a11y-chip" id="display-chip" aria-label="Display settings" aria-expanded="false" aria-controls="display-options">
+      <svg class="a11y-chip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/><circle cx="7" cy="6" r="2" fill="currentColor"/><circle cx="13" cy="10" r="2" fill="currentColor"/><circle cx="8" cy="14" r="2" fill="currentColor"/></svg>
+      <span class="a11y-chip-text">Display</span>
+    </button>
     <nav aria-label="Site">
       <a class="nav-link" href="index.html">Main page</a>
       <a class="nav-link" href="learn.html">Learn to play</a>
@@ -2433,7 +2484,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
 <div class="a11y-bar" role="region" aria-label="Display settings">
   <div class="wrap a11y-bar-inner">
     <span class="a11y-bar-label">Display</span>
-    <div class="a11y-switches">
+    <div class="a11y-switches" id="display-options">
       <button type="button" class="a11y-switch" id="motion-toggle" role="switch" aria-checked="false" data-a11y-switch="motion">
         <span class="a11y-switch-box" aria-hidden="true"></span>
         <span>Reduce motion</span>
@@ -5189,6 +5240,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       if (saved === "off" || saved === "on") pref = saved;
     } catch (e) {}
     var ctx = null, master = null, noiseBuf = null, unlocked = false;
+    var musicBuf = null, musicGain = null, musicSrc = null, MUSIC_LEVEL = 0.11;
     // Short stagger so play, Harmony and win layer instead of stacking.
     var DELAY = { pick: 0, play: 0, harmony: 0.07, threat: 0.04, win: 0.15, loss: 0.12 };
 
@@ -5240,13 +5292,15 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       if (!make()) return;
       resume();
       if (fresh) unlockTone();
+      startMusic();
+      musicSet();
     }
     // iOS may ignore a resume() asked from pointerdown or touchstart. Later
     // events of the same tap (touchend, click) and every later tap retry
     // resume while the context is not running. Errors never leave Sound.
     function firstGesture(ev) {
       var t = ev && ev.target;
-      if (t && t.closest && t.closest("#sound-toggle")) return;
+      if (t && t.closest && t.closest("#sound-toggle, #display-chip, .a11y-bar")) return;
       if (!on()) { unlocked = true; return; }
       if (!ctx || !unlocked) { wake(); return; }
       if (ctx.state !== "running") resume();
@@ -5255,7 +5309,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       pref = on() ? "off" : "on";
       try { if (store) store.setItem(KEY, pref); } catch (e) {}
       setButton();
-      if (on()) wake();
+      if (on()) wake(); else musicSet();
     }
     function noise() {
       if (noiseBuf || !ctx) return noiseBuf;
@@ -5264,6 +5318,71 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       var d = noiseBuf.getChannelData(0);
       for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       return noiseBuf;
+    }
+    // Music bed (30 December 2026): one quiet 8 s loop made in code. A slow
+    // four-bar pad (C, Am, F, G) with one soft bell note per bar plays low
+    // under the six cues. It starts only after the first tap or key press and
+    // stops when the Sound switch is off. No audio file and no network.
+    function makeMusic() {
+      // 8 kHz is plenty for these low tones and keeps the buffer small and quick.
+      var sr = 8000, barLen = 2 * sr, buf = ctx.createBuffer(1, 8 * sr, sr);
+      var data = buf.getChannelData(0), env = new Float32Array(barLen);
+      for (var e = 0; e < barLen; e++) {
+        var u = e / sr, a = Math.min(1, u / 0.6, (2 - u) / 0.8);
+        env[e] = a * a * (3 - 2 * a);
+      }
+      var bars = [
+        [130.81, 196.00, 329.63, 0.42, 0.28, 0.20, 392.00], // C
+        [110.00, 164.81, 261.63, 0.42, 0.28, 0.20, 329.63], // A minor
+        [87.31, 130.81, 220.00, 0.34, 0.28, 0.22, 440.00],  // F
+        [98.00, 146.83, 246.94, 0.38, 0.28, 0.22, 392.00]   // G
+      ];
+      for (var k = 0; k < 4; k++) {
+        var c = bars[k], off = k * barLen;
+        // Pad: three soft sines with a smooth rise and fall. Every bar starts
+        // and ends at silence, so the loop joins with no click.
+        for (var n = 0; n < 3; n++) {
+          var amp = c[3 + n] * 0.5, w = 2 * Math.PI * c[n] / sr;
+          for (var i = 0; i < barLen; i++) data[off + i] += amp * env[i] * Math.sin(w * i);
+        }
+        // Bell: one soft note at 0.25 s with a second partial, gone by 1.65 s.
+        var start = off + (sr >> 2), blen = Math.floor(sr * 1.4), bw = 2 * Math.PI * c[6] / sr;
+        var dec = Math.exp(-1 / (sr * 0.42)), level = 0.14;
+        for (var j = 0; j < blen; j++) {
+          var v = j / sr;
+          data[start + j] += level * Math.min(1, v / 0.02, (1.4 - v) / 0.2) * (Math.sin(bw * j) + 0.22 * Math.sin(2 * bw * j));
+          level *= dec;
+        }
+      }
+      return buf;
+    }
+    function startMusic() {
+      if (musicSrc || !on() || !ctx || !master) return;
+      try {
+        if (!musicBuf) musicBuf = makeMusic();
+        musicGain = ctx.createGain();
+        musicGain.gain.setValueAtTime(0, ctx.currentTime);
+        musicGain.gain.linearRampToValueAtTime(MUSIC_LEVEL, ctx.currentTime + 1.2);
+        musicGain.connect(master);
+        musicSrc = ctx.createBufferSource();
+        musicSrc.buffer = musicBuf;
+        musicSrc.loop = true;
+        musicSrc.connect(musicGain);
+        musicSrc.start(0);
+      } catch (e) {
+        if (musicSrc) { try { musicSrc.stop(); } catch (e2) {} }
+        if (musicGain) { try { musicGain.disconnect(); } catch (e2) {} }
+        musicSrc = null; musicGain = null;
+      }
+    }
+    function musicSet() {
+      if (!musicGain || !ctx) return;
+      try {
+        var now = ctx.currentTime;
+        musicGain.gain.cancelScheduledValues(now);
+        musicGain.gain.setValueAtTime(musicGain.gain.value, now);
+        musicGain.gain.linearRampToValueAtTime(on() ? MUSIC_LEVEL : 0, now + (on() ? 0.6 : 0.08));
+      } catch (e) {}
     }
     function gainFor(t, peak, attack, dur) {
       var g = ctx.createGain();
@@ -6549,6 +6668,31 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     dailyTick();
     if (state && state.runDate) renderDailyMission(null);
   }
+  // Phone Display chip (30 December 2026): on a phone the Display bar is one
+  // small chip in the header. The chip opens and closes the same three
+  // switches in a panel under the header. Taps on the chip and the panel do
+  // not start audio. On desktop the chip is hidden and the bar stays open.
+  (function () {
+    var chip = $("display-chip"), bar = document.querySelector(".a11y-bar");
+    if (!chip || !bar) return;
+    function setOpen(open) {
+      bar.classList.toggle("is-open", open);
+      chip.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    chip.addEventListener("click", function () { setOpen(!bar.classList.contains("is-open")); });
+    document.addEventListener("pointerdown", function (ev) {
+      var t = ev.target;
+      if (!bar.classList.contains("is-open")) return;
+      if (t && t.closest && (t.closest(".a11y-bar") || t.closest("#display-chip"))) return;
+      setOpen(false);
+    }, true);
+    document.addEventListener("keydown", function (ev) {
+      if ((ev.key === "Escape" || ev.key === "Esc") && bar.classList.contains("is-open")) {
+        setOpen(false);
+        chip.focus();
+      }
+    });
+  })();
   Sound.init();
   routeFramedLinks();
   applyFamilyCopy();

@@ -181,3 +181,27 @@ Proof: round 1 first view at 390: Card key hidden, Attune cards 599-731, hand zo
 - After: `play.html` 381,896 bytes raw, 79,574 bytes with gzip -9 (before: 78,995). The delta is under 1 KB compressed.
 - No new images, fonts, scripts or audio in the demo. The screenshots in this folder are not loaded by any page.
 - The home page (`index.html`, about 851 KB first load) was not changed.
+
+## Second pass (30 December 2026): phone Display chip, music bed, itch ZIP v55
+
+Closed here: open items 1 (Display bar), 3 (music) and 7 (itch ZIP ready).
+
+### Phone Display chip
+- Before (`before-390-hero.png`, 390x844, DPR 1): header 0-65, Display bar 65-186 (121 px), hero 186-896. Pill 412-442, title 456-494, tagline 508-528, Play 550-614, First game and How to play 623-671. The hero bottom sat 52 px below the screen.
+- After (`after-390-hero.png`, 390x844, DPR 1): header 0-65 with a 76 x 44 px Display chip at x 204-280, Display bar height 0, hero 65-844 (779 px, fills the screen). Pill 325-355, title 369-407, tagline 421-442, Play 464-527, First game and How to play 536-584. **Hero top: 186 to 65, up 121 px.**
+- The chip opens a 366 x 172 px panel at 71-243 (`after-390-hero-display-open.png`) with the same three 44 px switches: Reduce motion 83-127, Sound 135-179, High contrast 187-231. A second tap, Escape (focus returns to the chip) or a tap outside closes it. Taps on the chip and its switches do not start audio.
+- 360x640: chip 76 x 44 at x 180-256, hero 65-640, panel 71-243, no sideways scroll. 320x700: icon-only chip 44 x 44 at x 180-224, no sideways scroll. 640x900: same chip. 768x1024 and 1280x720: chip hidden, 45 px bar, hero 118 (unchanged). With 47/34 px safe-area insets at 390 and 360: chip 57-101, hero starts at 112 (header bottom), panel 118-290, buttons stay above the home bar. Framed 640x360: unchanged, hero 0-360, no chip or bar.
+
+### Music bed
+- One 8 s loop made in code at 8 kHz: four 2 s bars (C, A minor, F, G), a three-note soft pad per bar and one bell note (G4, E4, A4, G4) at 0.25 s. Buffer peak 0.502, RMS 0.143; first and last samples are 0, so the loop joins with no click. Gain 0.11 under the 0.7 master. One looping AudioBufferSourceNode with no stop time; about 17 ms to build on the first tap.
+- Starts only in the first tap or key press after audio unlock; no AudioContext, buffer or loop exists before that. The existing Sound switch mutes cues and music together (music gain to 0 in 0.08 s; back to 0.11 in 0.6 s on Sound on), and the off choice survives reload.
+- Added bytes: music code 3,038 B raw, 1,277 B gzip -9. Whole `play.html` change (Display chip, hero, music): +7,676 B raw, +2,043 B gzip -9 (79,490 to 81,533), well under the 20 KB gzip limit. No new file or request.
+
+### Itch demo ZIP v55
+- `dist/resonance-demo-v55.zip`, 629,652 B, SHA-256 `be6deba101a09249cd604d50d0a8f4cb8f1132feada0f7735f07225482a6ad98`, 37 files, same names and order as v54. `index.html` 389,572 B equals live `play.html` (SHA-256 `054b3d6e629da08f2001c5c02acd2be0f9fb9a20e593810d9292d99253552025`); `sw.js` 2,998 B (SHA-256 `dca2e0f24edc26458346ba7e8eaaadb70d0aa6f44db7a2c502c0dc90b2576c3f`, cache `resonance-offline-v55`, `index.html` x4, `play.html` x0); all other 35 entries equal the repo files; only `index.html` and `sw.js` differ from v54. Not uploaded: Dave uploads it as the HTML5 file, ticks "This file will be played in the browser", removes the old upload, saves.
+
+### Checks (30 December 2026, second pass)
+- `tools/check_site.py`: 2,050 checks, 0 errors (with `dist/` skipped in UNUSED).
+- `tools/test_check_site.py`: 46 tests OK.
+- Browser tests (Playwright Chromium 161, headless): first game 5, second game 6, end screen 7, How to play 7, sound 7 (adds the music bed test and the phone chip layout), iOS 6 = 38 tests OK. Extracted ZIP v55: sound 7 and iOS 6 OK.
+- Not checked: real phones, real speakers, WebKit/Safari (the Playwright WebKit browser is not installed in this VM), the upload inside itch.io itself.

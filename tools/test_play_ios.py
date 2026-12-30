@@ -14,7 +14,8 @@ What this file checks:
     header keeps its padding, and every hand card, button and link that is
     on screen during the First and Second game sits inside the safe area
   - audio unlock: the first tap starts one AudioContext, plays one silent
-    one-sample unlock buffer, and the next taps play the named sounds
+    one-sample unlock buffer, starts one quiet music loop, and the next taps
+    play the named sounds
   - audio failure: if AudioContext throws, resume() rejects or AudioContext
     is missing, the demo still runs to the summary with no console error and
     no error text on screen
@@ -87,11 +88,12 @@ SPY_SCRIPT = r"""
     }
     createBufferSource() {
       const n = super.createBufferSource();
-      const rec = { kind: 'noise', start: null, stop: null, bufferDuration: 0 };
+      const rec = { kind: 'noise', start: null, stop: null, bufferDuration: 0, loop: false };
       const s = n.start.bind(n);
       n.start = function (w) {
         rec.start = w;
         rec.bufferDuration = n.buffer ? n.buffer.duration : 0;
+        rec.loop = !!n.loop;
         window.__audio.events.push(rec);
         return s(w);
       };
@@ -214,14 +216,18 @@ class IosSupportTest(unittest.TestCase):
         return page.evaluate(
             """() => {
               const a = window.__audio;
-              const unlockEv = a.events.filter((e) => e.kind === 'noise' && e.stop === null && e.bufferDuration <= 0.001);
+              const isUnlock = (e) => !e.loop && e.kind === 'noise' && e.stop === null && e.bufferDuration <= 0.001;
+              const unlockEv = a.events.filter(isUnlock);
+              const musicEv = a.events.filter((e) => e.loop);
+              const cueEv = a.events.filter((e) => !e.loop && !isUnlock(e));
               return {
                 contexts: a.contexts,
                 state: a.last ? a.last.state : null,
                 unlock: unlockEv.length,
                 unlockDur: unlockEv.map((e) => e.bufferDuration),
-                sounds: a.events.length - unlockEv.length,
-                picks: a.events.filter((e) => e.kind === 'osc' && e.f0 === 700).length
+                music: musicEv.length,
+                sounds: cueEv.length,
+                picks: cueEv.filter((e) => e.kind === 'osc' && e.f0 === 700).length
               };
             }"""
         )
@@ -453,7 +459,7 @@ class IosSupportTest(unittest.TestCase):
     def test_audio_unlocks_on_first_tap_and_plays_sounds(self):
         page, errors = self.new_page(390, 844, seed={FIRST_FLAG: "done"}, scripts=[SPY_SCRIPT])
         a = self.audio_state(page)
-        self.assertEqual((a["contexts"], a["sounds"], a["unlock"]), (0, 0, 0), "no audio before the first tap")
+        self.assertEqual((a["contexts"], a["sounds"], a["unlock"], a["music"]), (0, 0, 0, 0), "no audio before the first tap")
         # The first tap anywhere (here Second game) starts audio for iOS.
         self.tap(page, "#second-game-btn", 350)
         page.wait_for_function("() => window.__audio.last && window.__audio.last.state === 'running'", timeout=5000)
@@ -461,6 +467,7 @@ class IosSupportTest(unittest.TestCase):
         self.assertEqual(a["contexts"], 1, "the first tap must start one AudioContext")
         self.assertEqual(a["unlock"], 1, "the first tap must play one silent unlock buffer")
         self.assertEqual(a["sounds"], 0, "opening the game plays no named sound")
+        self.assertEqual(a["music"], 1, "the first tap must start one music loop")
         self.assertTrue(all(d <= 0.001 for d in a["unlockDur"]), "the unlock buffer must be one silent sample")
         self.assertEqual(a["state"], "running")
         # The next tap plays the card pick sound.
@@ -482,13 +489,17 @@ class IosSupportTest(unittest.TestCase):
         )
         self.tap(page2, "#second-game-btn", 400)
         a = self.audio_state(page2)
-        self.assertEqual((a["contexts"], a["unlock"], a["sounds"]), (0, 0, 0), "Sound off must not start audio")
+        self.assertEqual((a["contexts"], a["unlock"], a["sounds"], a["music"]), (0, 0, 0, 0), "Sound off must not start audio")
+        page2.locator("#display-chip").scroll_into_view_if_needed()
+        page2.wait_for_timeout(150)
+        self.tap(page2, "#display-chip", 300)
         page2.locator("#sound-toggle").scroll_into_view_if_needed()
         page2.wait_for_timeout(150)
         self.tap(page2, "#sound-toggle", 350)
         page2.wait_for_function("() => window.__audio.last && window.__audio.last.state === 'running'", timeout=5000)
         a = self.audio_state(page2)
         self.assertEqual((a["contexts"], a["unlock"], a["sounds"]), (1, 1, 0), "turning Sound on must start and unlock audio")
+        self.assertEqual(a["music"], 1, "turning Sound on must start the music loop")
         self.tap(page2, "#fg-hand .fg-card", 260)
         self.assertEqual(self.audio_state(page2)["picks"], 1, "sound must play after turning Sound on")
         self.assertEqual(errors2, [])

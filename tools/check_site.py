@@ -784,8 +784,9 @@ def run_checks(root: Path | str = ROOT) -> dict:
             continue
         rel = path.relative_to(root).as_posix()
         # tools/ and docs/ are build and review material. live/ holds dated
-        # review and QA proof (screenshots, notes): it is not linked from pages.
-        if rel.startswith((".git/", "tools/", "docs/", "live/")):
+        # review and QA proof (screenshots, notes) and dist/ holds the itch
+        # demo ZIP: neither is linked from pages.
+        if rel.startswith((".git/", "tools/", "docs/", "live/", "dist/")):
             continue
         if path.suffix.lower() not in ASSET_SUFFIXES:
             continue
