@@ -13,6 +13,12 @@
 3. Tutorial done: when First game ends, the done heading, its buttons and the
    whole Share the free demo block show on screen together at 360 x 640,
    375 x 667 and 390 x 844. The share block sits below the tutorial panel.
+4. Short window (900 x 700): nothing in the first view sits under the sticky
+   header. The guide starts folded to its one-line bar on short screens, so
+   the two pickers, the HUD, the guide and both Attune cards fit without
+   scrolling a picker under the header. Play hand, the buy phase header, the
+   Buy button, round 2 and Show tip stay clear of the header and the pinned
+   bars.
 
 Run:  python3 tools/test_play_layout_fixes.py
 Needs: pip install playwright && python3 -m playwright install chromium
@@ -84,6 +90,9 @@ STATE_JS = r"""
     help: rc('.picker-help'), pill: rc('#howto-picker-btn'), pillText: txt('#howto-picker-btn'), badges: badges,
     mode: rc('#mode-picker'), modeLabel: rc('#mode-picker .family-bar-label'), modeOpts: rc('#mode-picker .family-options'),
     hud: rc('.hud'), flow: rc('#turn-steps'), grid: rc('#attune-grid'),
+    top: rc('.top'), cardKey: rc('.card-key'), phase: rc('.phase-head'),
+    guide: rc('#first-turn-guide'), guideCompact: rc('#guide-compact'), guideOpenBtn: rc('#guide-open'),
+    guideCompactTitle: txt('#guide-compact-title'), guideOpenText: txt('#guide-open'),
     picked: { fam: q('#pick-crew').getAttribute('aria-pressed'), mode: q('#pick-solo').getAttribute('aria-pressed'),
               round: txt('#hud-round'), harmony: txt('#hud-harmony'), dis: txt('#hud-dissonance') },
     overlayHidden: q('#howto-overlay').hidden, focusId: document.activeElement ? (document.activeElement.id || document.activeElement.tagName) : null,
@@ -354,6 +363,83 @@ class LayoutFixesTest(unittest.TestCase):
                     f"{where}: Copy demo invite gave no response",
                 )
                 self.assertEqual(errors, [], f"{where}: console or page errors")
+
+    def test_short_window_900x700_keeps_clear_of_the_header(self):
+        width, height = 900, 700
+        where = "900x700"
+        page, errors = self.new_page(width, height, touch=False)
+        s = self.start(page, touch=False)
+        self.assert_no_side_scroll(s, width, where)
+        # The sticky header is in place on a 900 px wide window.
+        self.assertIsNotNone(s["top"], f"{where}: header is not shown")
+        head_b = s["top"]["b"]
+        self.assertGreaterEqual(head_b, 70, f"{where}: sticky header must be about 73 px")
+        # Nothing in the first view sits under the header, and nothing is below the fold.
+        for key in ("family", "familyLabel", "familyOpts", "help", "pill", "mode", "modeLabel", "modeOpts",
+                    "hud", "flow", "cardKey", "phase", "guide", "guideCompact"):
+            self.assertIsNotNone(s[key], f"{where}: {key} is not shown")
+            self.assertGreaterEqual(
+                s[key]["t"], head_b - 0.5,
+                f"{where}: {key} sits under the header ({s[key]['t']:.1f} < {head_b:.1f})",
+            )
+            self.assertLessEqual(s[key]["t"], height, f"{where}: {key} is below the fold")
+        # Side by side, the pill between the pickers, the family picker 12 px under the header.
+        self.assertLessEqual(s["family"]["r"], s["pill"]["l"] + 0.5, f"{where}: pill overlaps the family picker")
+        self.assertLessEqual(s["pill"]["r"], s["mode"]["l"] + 0.5, f"{where}: pill overlaps the players picker")
+        self.assertGreaterEqual(s["family"]["t"], head_b + 11, f"{where}: family picker must start 12 px under the header")
+        self.assertGreaterEqual(s["mode"]["t"], head_b, f"{where}: players picker sits under the header")
+        self.assertGreaterEqual(s["hud"]["t"], s["mode"]["b"] - 0.5, f"{where}: HUD overlaps the pickers")
+        self.assertGreaterEqual(s["hud"]["t"], s["family"]["b"] - 0.5, f"{where}: HUD overlaps the family picker")
+        self.assertGreaterEqual(s["flow"]["t"], s["hud"]["b"] - 0.5, f"{where}: turn steps overlap the HUD")
+        self.assertGreaterEqual(s["phase"]["t"], s["cardKey"]["b"] - 0.5, f"{where}: phase heading overlaps the card key")
+        self.assertGreaterEqual(s["guide"]["t"], s["phase"]["b"] - 0.5, f"{where}: guide overlaps the phase heading")
+        # The guide starts as the one-line bar on a short window; Show tip is there.
+        self.assertIsNotNone(s["guideCompact"], f"{where}: the one-line guide must show on a short window")
+        self.assertLessEqual(s["guide"]["h"], 60, f"{where}: guide must start folded ({s['guide']['h']:.1f} px)")
+        self.assertEqual(s["guideCompactTitle"], "Play a card")
+        self.assertEqual(s["guideOpenText"], "Show tip")
+        self.assertGreaterEqual(s["guideOpenBtn"]["h"], 34, f"{where}: Show tip is too small to click")
+        # Both Attune cards fit whole with the 10 px bottom margin, and the hand header shows.
+        self.assertGreaterEqual(s["grid"]["t"], s["guide"]["b"] - 0.5, f"{where}: Attune cards overlap the guide")
+        self.assert_inside(s["grid"], width, height, where, "Attune cards")
+        self.assertLessEqual(s["grid"]["b"], height - 10 + 0.5, f"{where}: Attune cards are cut at the bottom")
+        self.assert_inside(s["handHead"], width, height, where, "hand header")
+        self.assertGreaterEqual(s["handHead"]["t"], s["grid"]["b"] + 8, f"{where}: hand header overlaps the Attune cards")
+        # After Attune Signal: Play hand and the hand cards show whole, clear of the pinned bars.
+        self.press(page, "#attune-signal", False, 500)
+        s = self.state(page)
+        self.assertIsNotNone(s["playBtn"], f"{where}: Play hand must show after Attune")
+        self.assertGreaterEqual(s["phase"]["t"], s["flow"]["b"] - 0.5, f"{where}: phase heading sits under the pinned bars")
+        self.assertGreaterEqual(s["phase"]["t"], head_b - 0.5, f"{where}: phase heading sits under the header")
+        self.assertGreaterEqual(s["playBtn"]["t"], head_b - 0.5, f"{where}: Play hand sits under the header")
+        self.assert_inside(s["playBtn"], width, height, where, "Play hand")
+        self.assert_inside(s["handHead"], width, height, where, "hand header after Attune")
+        # After Play hand: the buy phase header and the Buy button stay clear too.
+        self.press(page, "#play-btn", False, 650)
+        s = self.state(page)
+        self.assertEqual(s["handTitleText"], "Played this turn")
+        self.assertEqual(s["handChipText"], "4 cards")
+        self.assertGreaterEqual(s["handHead"]["t"], max(head_b, s["flow"]["b"]) - 0.5, f"{where}: buy hand header sits under a pinned bar")
+        self.assert_inside(s["handHead"], width, height, where, "buy hand header")
+        self.assert_inside(s["buyBtn"], width, height, where, "Buy button")
+        self.assertGreaterEqual(s["arrayZone"]["t"], s["handDone"]["b"] - 0.5, f"{where}: Array overlaps the Hand played box")
+        # Round 2 keeps the one-line guide; Show tip opens the full guide below the header and
+        # the Attune cards still fit whole.
+        self.press(page, "#buy-btn", False, 650)
+        s = self.state(page)
+        self.assertEqual(s["handTitleText"], "Your hand", f"{where}: round 2 must reset the header")
+        self.assertIsNotNone(s["guideCompact"], f"{where}: round 2 must keep the one-line guide")
+        self.assertGreaterEqual(s["guide"]["t"], max(head_b, s["flow"]["b"]) - 0.5, f"{where}: round 2 guide sits under a pinned bar")
+        self.assert_inside(s["grid"], width, height, where, "round 2 Attune cards")
+        self.press(page, "#guide-open", False, 400)
+        s = self.state(page)
+        self.assertIsNone(s["guideCompact"], f"{where}: Show tip must open the full guide")
+        self.assertGreater(s["guide"]["h"], 80, f"{where}: Show tip must open the full guide")
+        self.assertGreaterEqual(s["guide"]["t"], max(head_b, s["flow"]["b"]) - 0.5, f"{where}: opened guide sits under a pinned bar")
+        self.assert_inside(s["guide"], width, height, where, "opened guide")
+        self.assertLessEqual(s["grid"]["b"], height - 10 + 0.5, f"{where}: Attune cards cut off with the guide open")
+        self.assertLessEqual(s["grid"]["b"], height + 0.5, f"{where}: Attune cards off screen with the guide open")
+        self.assertEqual(errors, [], f"{where}: console or page errors")
 
 
 if __name__ == "__main__":
