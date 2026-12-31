@@ -205,3 +205,13 @@ Closed here: open items 1 (Display bar), 3 (music) and 7 (itch ZIP ready).
 - `tools/test_check_site.py`: 46 tests OK.
 - Browser tests (Playwright Chromium 161, headless): first game 5, second game 6, end screen 7, How to play 7, sound 7 (adds the music bed test and the phone chip layout), iOS 6 = 38 tests OK. Extracted ZIP v55: sound 7 and iOS 6 OK.
 - Not checked: real phones, real speakers, WebKit/Safari (the Playwright WebKit browser is not installed in this VM), the upload inside itch.io itself.
+
+## Third pass (31 December 2026): short-phone compact HUD
+
+Closed here: open item 6 (short phones).
+
+- Cause: the compact HUD rules lived inside `@media (max-width: 640px) and (min-height: 700px)` together with the pinned rules, so phones under 700 px tall kept the full 127 px HUD (labels with hint words, the note line, 20 px numbers).
+- Fix in `play.html`: the compact HUD look now sits in `@media (max-width: 640px)`; only the sticky and top rules stay in the 700 px query. No HTML, JavaScript, copy or rules change.
+- 360 x 640 first view: picker label top -18 to 12 (whole), HUD 127 to 66 px (static, note line hidden), Attune cards 501 to 630 to 471 to 600 (whole), hand header 644 (off screen) to 614 (on screen). Play hand 472 to 518 after Attune, Buy 543 to 598 after Play hand. 375 x 667: Attune cards 472 to 601, hand header 615. 390 x 844: every value unchanged (HUD 214 to 281 sticky, Attune cards 599 to 731, hand header 745). Framed 640 x 360: compact HUD 0 to 66 static, Attune cards 231 to 339 whole. Safe insets 47/34 at 360 x 640: Attune cards 467 to 596, Play hand 519 to 565, Buy 535 to 590, all above the 606 home-bar line. 320 x 568: compact HUD 66 px, Attune cards whole, pickers still mostly above the top edge as before.
+- `sw.js` cache `resonance-offline-v56`; new `tools/test_play_short_phone.py` (6 tests); ZIP v56 ready in `dist/resonance-demo-v56.zip` (629,736 B, SHA-256 `fdf11f21ee2fa5d749e08a5214e07ad6059ea19dac2ee9a4dd2578c2eb7c2dd7`). Report and before/after shots: `live/qa/short-phone-2026-12-31/`.
+- Still open from the list above: items 2 (buy phase hand header), 4 (How to play pill between the pickers) and 5 (share block below the tutorial done state). The v56 ZIP needs Dave to upload it to itch; the live itch embed stays on v55 until then.

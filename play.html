@@ -2198,15 +2198,12 @@ html.demo-started .play-hero { display: none; }
 }
 html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; color: #000 !important; border-color: #fff !important; box-shadow: none !important; }
 
-/* Phone game status: compact HUD pinned under the turn steps on phones tall enough
-   to show the feedback strip, the guide and the next control together. */
-@media (max-width: 640px) and (min-height: 700px) {
-  .demo-shell.is-handoff:not(.is-result) .hud { top: var(--safe-top); }
-  /* The HUD comes before the turn steps in the page, so on a phone the HUD
-     pins first at the top and the steps pin right under it during round 1.
-     The other order lets the pinned HUD cover the steps mid-scroll. */
+/* Phone game status: a compact HUD on every phone width, so the pickers, the
+   first Attune cards and the hand header fit the first screen at 360 x 640 as
+   well as at 390 x 844. On phones tall enough to show the feedback strip, the
+   guide and the next control together it also pins under the top edge. */
+@media (max-width: 640px) {
   .demo-shell:not(.is-result) .hud {
-    position: sticky; top: var(--safe-top); z-index: 19;
     padding: 8px 13px 9px; gap: 10px;
     border-top: 2px solid var(--ink);
     border-bottom: 2px solid var(--ink);
@@ -2220,6 +2217,13 @@ html[data-contrast="high"] .daily-play-btn { background: #FFE066 !important; col
   .demo-shell:not(.is-result) .hud .hud-note { display: none; }
   .demo-shell:not(.is-result) .hud .meter,
   .demo-shell:not(.is-result) .hud .pips { height: 6px; margin-top: 4px; }
+}
+@media (max-width: 640px) and (min-height: 700px) {
+  .demo-shell.is-handoff:not(.is-result) .hud { top: var(--safe-top); }
+  /* The HUD comes before the turn steps in the page, so on a phone the HUD
+     pins first at the top and the steps pin right under it during round 1.
+     The other order lets the pinned HUD cover the steps mid-scroll. */
+  .demo-shell:not(.is-result) .hud { position: sticky; top: var(--safe-top); z-index: 19; }
   .demo-shell.is-after-round-1:not(.is-result) .hud { top: 0; }
   .demo-shell:not(.is-handoff):not(.is-after-round-1):not(.is-result) .flow { top: calc(66px + var(--safe-top)); }
 }
