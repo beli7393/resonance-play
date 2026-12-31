@@ -522,6 +522,18 @@
 @media (hover: hover) { .howto-pick-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--gold); } }
 .howto-pick-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--gold); }
 .howto-pick-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+/* How to play: a centered pill on a dashed rule between the two pickers, so it
+   reads as a helper for the whole choice and not as part of either picker row.
+   Wide screens put the two pickers side by side with the pill between them
+   (see the 900 px rule below the picker styles). */
+.picker-help {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 20px 6px;
+}
+.picker-help::before, .picker-help::after {
+  content: ""; flex: 1 1 0; height: 0;
+  border-top: 2px dashed rgba(7, 13, 29, .18);
+}
 .play-hero-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
 .play-hero .play-howto { min-height: 52px; padding: 10px 22px; font-size: 15px; box-shadow: none; background: rgba(7, 13, 29, .42); }
 .play-hero .play-first { min-height: 52px; padding: 10px 22px; font-size: 15px; box-shadow: none; background: rgba(242, 184, 75, .16); border-color: rgba(242, 184, 75, .9); color: #FFE066; }
@@ -635,6 +647,23 @@
 
 /* Two-player hot seat: mode picker, active player tag, handoff panel, duo result */
 .family-bar.mode-bar { padding: 8px 20px 12px; }
+/* Wide screens: the two pickers sit side by side and the How to play pill sits
+   between them, centered on the row. This keeps the picker block shorter than
+   the old stacked rows, so the first view still fits at 1280 x 720 and up. */
+@media (min-width: 900px) {
+  .picker-setup {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center; column-gap: 14px;
+    padding: 12px 20px 0;
+  }
+  .picker-setup .family-bar {
+    flex-direction: column; align-items: stretch; gap: 6px;
+    padding: 0; background: none;
+  }
+  .picker-setup .family-options { flex: none; }
+  .picker-setup .picker-help { padding: 0; }
+  .picker-setup .picker-help::before, .picker-setup .picker-help::after { display: none; }
+}
 .turn-tag { background: var(--gold); color: #0B1428; }
 .turn-tag[hidden] { display: none; }
 .turn-area[hidden], .handoff-panel[hidden] { display: none; }
@@ -1318,8 +1347,9 @@
   .recap-foot p { font-size: 12px; }
   .recap-links { font-size: 12.5px; gap: 0 12px; }
   .play-footer { padding: 22px 0 28px; }
-  .family-bar { padding: 10px 13px 0; }
-  .family-bar.mode-bar { padding: 7px 13px 10px; gap: 6px 8px; }
+  .family-bar { padding: 8px 13px 0; row-gap: 6px; }
+  .family-bar.mode-bar { padding: 4px 13px 8px; gap: 6px 8px; }
+  .picker-help { padding: 4px 13px 0; gap: 8px; }
   .family-bar-label { font-size: 11px; }
   .handoff-panel { padding: 14px 13px 16px; }
   .handoff-title { font-size: 21px; }
@@ -2684,36 +2714,41 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
         </div>
       </section>
 
-      <div class="family-bar" id="family-picker" role="group" aria-label="Choose family">
-        <span class="family-bar-label">Choose family</span>
-        <div class="family-options">
-          <button class="family-btn is-active" id="pick-crew" type="button" data-family="crew" aria-pressed="true">
-            <span class="family-name">CREW</span>
-            <span class="family-sub">Helmsman · Afterburner</span>
-            <span class="family-picked" aria-hidden="true">Selected</span>
-          </button>
-          <button class="family-btn" id="pick-architect" type="button" data-family="architect" aria-pressed="false">
-            <span class="family-name">ARCHITECT</span>
-            <span class="family-sub">Astronomer · Align</span>
-            <span class="family-picked" aria-hidden="true">Selected</span>
-          </button>
+      <div class="picker-setup">
+        <div class="family-bar" id="family-picker" role="group" aria-label="Choose family">
+          <span class="family-bar-label">Choose family</span>
+          <div class="family-options">
+            <button class="family-btn is-active" id="pick-crew" type="button" data-family="crew" aria-pressed="true">
+              <span class="family-name">CREW</span>
+              <span class="family-sub">Helmsman · Afterburner</span>
+              <span class="family-picked" aria-hidden="true">Selected</span>
+            </button>
+            <button class="family-btn" id="pick-architect" type="button" data-family="architect" aria-pressed="false">
+              <span class="family-name">ARCHITECT</span>
+              <span class="family-sub">Astronomer · Align</span>
+              <span class="family-picked" aria-hidden="true">Selected</span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div class="family-bar mode-bar" id="mode-picker" role="group" aria-label="Choose players">
-        <span class="family-bar-label">Choose players</span>
-        <button class="howto-pick-btn" id="howto-picker-btn" type="button" aria-haspopup="dialog" aria-controls="howto-panel">How to play</button>
-        <div class="family-options">
-          <button class="family-btn is-active" id="pick-solo" type="button" data-mode="solo" aria-pressed="true">
-            <span class="family-name">1 PLAYER</span>
-            <span class="family-sub">Solo · you run the crew</span>
-            <span class="family-picked" aria-hidden="true">Selected</span>
-          </button>
-          <button class="family-btn" id="pick-duo" type="button" data-mode="duo" aria-pressed="false">
-            <span class="family-name">2 PLAYERS</span>
-            <span class="family-sub">Hot seat · one device, shared Harmony</span>
-            <span class="family-picked" aria-hidden="true">Selected</span>
-          </button>
+        <div class="picker-help">
+          <button class="howto-pick-btn" id="howto-picker-btn" type="button" aria-haspopup="dialog" aria-controls="howto-panel">How to play</button>
+        </div>
+
+        <div class="family-bar mode-bar" id="mode-picker" role="group" aria-label="Choose players">
+          <span class="family-bar-label">Choose players</span>
+          <div class="family-options">
+            <button class="family-btn is-active" id="pick-solo" type="button" data-mode="solo" aria-pressed="true">
+              <span class="family-name">1 PLAYER</span>
+              <span class="family-sub">Solo · you run the crew</span>
+              <span class="family-picked" aria-hidden="true">Selected</span>
+            </button>
+            <button class="family-btn" id="pick-duo" type="button" data-mode="duo" aria-pressed="false">
+              <span class="family-name">2 PLAYERS</span>
+              <span class="family-sub">Hot seat · one device, shared Harmony</span>
+              <span class="family-picked" aria-hidden="true">Selected</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -3674,6 +3709,10 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       playArea.hidden = true;
       buyArea.hidden = false;
       logPanel.hidden = false;
+      // The hand cards are gone in the buy phase: the zone now shows what the
+      // hand played, so its header says so instead of "Your hand, 4 cards".
+      $("hand-title").textContent = "Played this turn";
+      $("hand-count").textContent = state.events.length + (state.events.length === 1 ? " card" : " cards");
       renderHandDone();
       renderBuy();
       renderLog();
@@ -5682,6 +5721,27 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
     root.style.scrollBehavior = prev;
     fgClearInsetButton(node);
   }
+  // The tutorial done panel sits right above the demo share block. On short
+  // phones the share block starts below the fold, so bring the done heading to
+  // the top edge: the done summary, its buttons and the whole share block then
+  // show together. Never scroll further than that, so the heading stays on screen.
+  function fgRevealShare() {
+    var share = $("share-invite");
+    if (!share || share.hidden) return;
+    var panel = share.querySelector(".share-invite-panel") || share;
+    var pr = panel.getBoundingClientRect();
+    if (!pr.height) return;
+    var bottom = window.innerHeight - safeBottom() - 12;
+    if (pr.bottom <= bottom + 0.5) return;
+    var kicker = $("fg-done-kicker");
+    var delta = kicker ? kicker.getBoundingClientRect().top - safeTop() - 10 : pr.bottom - bottom;
+    if (delta <= 0.5) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollBy(0, delta);
+    root.style.scrollBehavior = prev;
+  }
   function fgRender() {
     if (!fg) return;
     var game = fgGame();
@@ -5950,6 +6010,7 @@ html[data-contrast="high"] .fg-full-list li { background: #fff !important; borde
       var title = $("fg-done-title");
       if (title && title.focus) title.focus({ preventScroll: true });
       fgEnsure($("fg-done"));
+      fgRevealShare();
       var missionMet = !game.mission || (fg.attune === "signal" && held);
       var doneMsg = game.kicker + ". ";
       if (game.mission) {
