@@ -1,0 +1,1516 @@
+{
+  "360x640": {
+    "first_done": {
+      "vw": 360,
+      "vh": 640,
+      "sw": 360,
+      "sy": 205,
+      "rootClass": "demo-started first-game-open",
+      "fgKicker": {
+        "t": 10.5,
+        "b": 31.6,
+        "l": 26,
+        "r": 189,
+        "w": 163,
+        "h": 21.1
+      },
+      "fgTitle": {
+        "t": 38.6,
+        "b": 87.3,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 48.8
+      },
+      "fgText": {
+        "t": 94.3,
+        "b": 116.1,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 21.8
+      },
+      "fgNext": {
+        "t": 123.1,
+        "b": 163.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 40.5
+      },
+      "fgActions": {
+        "t": 176.6,
+        "b": 340.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 164
+      },
+      "nextGame": {
+        "t": 176.6,
+        "b": 226.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 50
+      },
+      "playDemo": {
+        "t": 235.6,
+        "b": 283.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 48
+      },
+      "backTitle": {
+        "t": 292.6,
+        "b": 340.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 48
+      },
+      "fgPanel": {
+        "t": 1.5,
+        "b": 340.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 339.1
+      },
+      "doneTitle": "You held Harmony above the threat.",
+      "doneNext": "Next: the Second game has 3 turns and one mission objective.",
+      "nextGameText": "Play Second game",
+      "playDemoText": "Play free demo",
+      "shareHidden": false,
+      "shareSection": {
+        "t": 378.6,
+        "b": 611.5,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 232.9
+      },
+      "sharePanel": {
+        "t": 390.6,
+        "b": 607.5,
+        "l": 18,
+        "r": 342,
+        "w": 324,
+        "h": 216.9
+      },
+      "shareKicker": {
+        "t": 410.6,
+        "b": 435.6,
+        "l": 34,
+        "r": 266.1,
+        "w": 232.1,
+        "h": 25
+      },
+      "shareLine": {
+        "t": 443.6,
+        "b": 533.5,
+        "l": 34,
+        "r": 326,
+        "w": 292,
+        "h": 89.9
+      },
+      "shareBtn": {
+        "t": 544.5,
+        "b": 590.5,
+        "l": 34,
+        "r": 326,
+        "w": 292,
+        "h": 46
+      },
+      "shareFeedback": "",
+      "shareText": "Try the Resonance free solo demo in your browser: 7 guided turns, about 60 seconds, no signup to play.\nhttps://beli7393.github.io/resonance-play/play.html",
+      "shareKickerText": "Share the free demo",
+      "shareLineText": "Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.",
+      "shareBtnText": "Copy demo invite",
+      "css": {
+        "nextGame": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "playDemo": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "backTitle": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "shareBtn": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px, rgba(242, 184, 75, 0.22) 0px 0px 22px 0px",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "46px"
+        },
+        "sharePanel": {
+          "backgroundColor": "rgb(11, 20, 40)",
+          "backgroundImage": "radial-gradient(55% 120% at 100% 0%, rgba(242, 184, 75, 0.28), rgba(0, 0, 0, 0) 64%), radial-gradient(46% 100% at 0% 100%, rgba(99, 230, 210, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), radial-gradient(circle at 74% 70%, rgba(99, 230, 210, 0.55) 0px, rgba(99, 230, 210, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), none",
+          "boxShadow": "rgb(242, 184, 75) 6px 6px 0px 0px, rgba(7, 13, 29, 0.5) 0px 20px 40px -22px",
+          "paddingTop": "15px",
+          "paddingBottom": "15px",
+          "paddingLeft": "14px",
+          "borderRadius": "22px",
+          "borderTopWidth": "2px",
+          "borderTopColor": "rgb(7, 13, 29)"
+        },
+        "shareKicker": {
+          "fontSize": "12px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "backgroundColor": "rgba(99, 230, 210, 0.12)",
+          "borderTopColor": "rgba(99, 230, 210, 0.32)",
+          "color": "rgb(191, 233, 226)"
+        },
+        "shareLine": {
+          "fontSize": "15.5px",
+          "fontWeight": "700",
+          "lineHeight": "22.475px",
+          "color": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "errors": [],
+    "second_done": {
+      "vw": 360,
+      "vh": 640,
+      "sw": 360,
+      "sy": 205,
+      "rootClass": "demo-started first-game-open",
+      "fgKicker": {
+        "t": 10.5,
+        "b": 31.6,
+        "l": 26,
+        "r": 205.9,
+        "w": 179.9,
+        "h": 21.1
+      },
+      "fgTitle": {
+        "t": 38.6,
+        "b": 87.3,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 48.8
+      },
+      "fgText": {
+        "t": 94.3,
+        "b": 116.1,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 21.8
+      },
+      "fgNext": {
+        "t": 123.1,
+        "b": 163.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 40.5
+      },
+      "fgActions": {
+        "t": 176.6,
+        "b": 283.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 107
+      },
+      "nextGame": null,
+      "playDemo": {
+        "t": 176.6,
+        "b": 226.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 50
+      },
+      "backTitle": {
+        "t": 235.6,
+        "b": 283.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 48
+      },
+      "fgPanel": {
+        "t": 1.5,
+        "b": 519.6,
+        "l": 26,
+        "r": 334,
+        "w": 308,
+        "h": 518.2
+      },
+      "doneTitle": "You held Harmony and met the mission.",
+      "doneNext": "Mission complete: you chose Attune Signal on the final turn.",
+      "nextGameText": "Play Second game",
+      "playDemoText": "Play free demo",
+      "shareHidden": false,
+      "shareSection": {
+        "t": 557.6,
+        "b": 790.5,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 232.9
+      },
+      "sharePanel": {
+        "t": 569.6,
+        "b": 786.5,
+        "l": 18,
+        "r": 342,
+        "w": 324,
+        "h": 216.9
+      },
+      "shareKicker": {
+        "t": 589.6,
+        "b": 614.6,
+        "l": 34,
+        "r": 266.1,
+        "w": 232.1,
+        "h": 25
+      },
+      "shareLine": {
+        "t": 622.6,
+        "b": 712.5,
+        "l": 34,
+        "r": 326,
+        "w": 292,
+        "h": 89.9
+      },
+      "shareBtn": {
+        "t": 723.5,
+        "b": 769.5,
+        "l": 34,
+        "r": 326,
+        "w": 292,
+        "h": 46
+      },
+      "shareFeedback": "",
+      "shareText": "Try the Resonance free solo demo in your browser: 7 guided turns, about 60 seconds, no signup to play.\nhttps://beli7393.github.io/resonance-play/play.html",
+      "shareKickerText": "Share the free demo",
+      "shareLineText": "Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.",
+      "shareBtnText": "Copy demo invite",
+      "css": {
+        "nextGame": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "playDemo": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "backTitle": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "shareBtn": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px, rgba(242, 184, 75, 0.22) 0px 0px 22px 0px",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "46px"
+        },
+        "sharePanel": {
+          "backgroundColor": "rgb(11, 20, 40)",
+          "backgroundImage": "radial-gradient(55% 120% at 100% 0%, rgba(242, 184, 75, 0.28), rgba(0, 0, 0, 0) 64%), radial-gradient(46% 100% at 0% 100%, rgba(99, 230, 210, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), radial-gradient(circle at 74% 70%, rgba(99, 230, 210, 0.55) 0px, rgba(99, 230, 210, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), none",
+          "boxShadow": "rgb(242, 184, 75) 6px 6px 0px 0px, rgba(7, 13, 29, 0.5) 0px 20px 40px -22px",
+          "paddingTop": "15px",
+          "paddingBottom": "15px",
+          "paddingLeft": "14px",
+          "borderRadius": "22px",
+          "borderTopWidth": "2px",
+          "borderTopColor": "rgb(7, 13, 29)"
+        },
+        "shareKicker": {
+          "fontSize": "12px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "backgroundColor": "rgba(99, 230, 210, 0.12)",
+          "borderTopColor": "rgba(99, 230, 210, 0.32)",
+          "color": "rgb(191, 233, 226)"
+        },
+        "shareLine": {
+          "fontSize": "15.5px",
+          "fontWeight": "700",
+          "lineHeight": "22.475px",
+          "color": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "after_back": {
+      "vw": 360,
+      "vh": 640,
+      "sw": 360,
+      "sy": 0,
+      "rootClass": "",
+      "fgKicker": null,
+      "fgTitle": null,
+      "fgText": null,
+      "fgNext": null,
+      "fgActions": null,
+      "nextGame": null,
+      "playDemo": null,
+      "backTitle": null,
+      "fgPanel": null,
+      "doneTitle": "You held Harmony and met the mission.",
+      "doneNext": "Mission complete: you chose Attune Signal on the final turn.",
+      "nextGameText": "Play Second game",
+      "playDemoText": "Play free demo",
+      "shareHidden": false,
+      "shareSection": {
+        "t": 2543.4,
+        "b": 2776.3,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 232.9
+      },
+      "sharePanel": {
+        "t": 2555.4,
+        "b": 2772.3,
+        "l": 18,
+        "r": 342,
+        "w": 324,
+        "h": 216.9
+      },
+      "shareKicker": {
+        "t": 2575.4,
+        "b": 2600.4,
+        "l": 34,
+        "r": 266.1,
+        "w": 232.1,
+        "h": 25
+      },
+      "shareLine": {
+        "t": 2608.4,
+        "b": 2698.3,
+        "l": 34,
+        "r": 326,
+        "w": 292,
+        "h": 89.9
+      },
+      "shareBtn": {
+        "t": 2709.3,
+        "b": 2755.3,
+        "l": 34,
+        "r": 326,
+        "w": 292,
+        "h": 46
+      },
+      "shareFeedback": "",
+      "shareText": "Try the Resonance free solo demo in your browser: 7 guided turns, about 60 seconds, no signup to play.\nhttps://beli7393.github.io/resonance-play/play.html",
+      "shareKickerText": "Share the free demo",
+      "shareLineText": "Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.",
+      "shareBtnText": "Copy demo invite",
+      "css": {
+        "nextGame": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "playDemo": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "backTitle": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "shareBtn": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px, rgba(242, 184, 75, 0.22) 0px 0px 22px 0px",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "46px"
+        },
+        "sharePanel": {
+          "backgroundColor": "rgb(11, 20, 40)",
+          "backgroundImage": "radial-gradient(55% 120% at 100% 0%, rgba(242, 184, 75, 0.28), rgba(0, 0, 0, 0) 64%), radial-gradient(46% 100% at 0% 100%, rgba(99, 230, 210, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), radial-gradient(circle at 74% 70%, rgba(99, 230, 210, 0.55) 0px, rgba(99, 230, 210, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), none",
+          "boxShadow": "rgb(242, 184, 75) 6px 6px 0px 0px, rgba(7, 13, 29, 0.5) 0px 20px 40px -22px",
+          "paddingTop": "15px",
+          "paddingBottom": "15px",
+          "paddingLeft": "14px",
+          "borderRadius": "22px",
+          "borderTopWidth": "2px",
+          "borderTopColor": "rgb(7, 13, 29)"
+        },
+        "shareKicker": {
+          "fontSize": "12px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "backgroundColor": "rgba(99, 230, 210, 0.12)",
+          "borderTopColor": "rgba(99, 230, 210, 0.32)",
+          "color": "rgb(191, 233, 226)"
+        },
+        "shareLine": {
+          "fontSize": "15.5px",
+          "fontWeight": "700",
+          "lineHeight": "22.475px",
+          "color": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "after_back_scrolled": {
+      "vw": 360,
+      "vh": 640,
+      "sw": 360,
+      "sy": 2340,
+      "rootClass": "",
+      "fgKicker": null,
+      "fgTitle": null,
+      "fgText": null,
+      "fgNext": null,
+      "fgActions": null,
+      "nextGame": null,
+      "playDemo": null,
+      "backTitle": null,
+      "fgPanel": null,
+      "doneTitle": "You held Harmony and met the mission.",
+      "doneNext": "Mission complete: you chose Attune Signal on the final turn.",
+      "nextGameText": "Play Second game",
+      "playDemoText": "Play free demo",
+      "shareHidden": false,
+      "shareSection": {
+        "t": 203.4,
+        "b": 436.3,
+        "l": 0,
+        "r": 360,
+        "w": 360,
+        "h": 232.9
+      },
+      "sharePanel": {
+        "t": 215.4,
+        "b": 432.3,
+        "l": 18,
+        "r": 342,
+        "w": 324,
+        "h": 216.9
+      },
+      "shareKicker": {
+        "t": 235.4,
+        "b": 260.4,
+        "l": 34,
+        "r": 266.1,
+        "w": 232.1,
+        "h": 25
+      },
+      "shareLine": {
+        "t": 268.4,
+        "b": 358.3,
+        "l": 34,
+        "r": 326,
+        "w": 292,
+        "h": 89.9
+      },
+      "shareBtn": {
+        "t": 369.3,
+        "b": 415.3,
+        "l": 34,
+        "r": 326,
+        "w": 292,
+        "h": 46
+      },
+      "shareFeedback": "",
+      "shareText": "Try the Resonance free solo demo in your browser: 7 guided turns, about 60 seconds, no signup to play.\nhttps://beli7393.github.io/resonance-play/play.html",
+      "shareKickerText": "Share the free demo",
+      "shareLineText": "Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.",
+      "shareBtnText": "Copy demo invite",
+      "css": {
+        "nextGame": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "playDemo": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "backTitle": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "shareBtn": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px, rgba(242, 184, 75, 0.22) 0px 0px 22px 0px",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "46px"
+        },
+        "sharePanel": {
+          "backgroundColor": "rgb(11, 20, 40)",
+          "backgroundImage": "radial-gradient(55% 120% at 100% 0%, rgba(242, 184, 75, 0.28), rgba(0, 0, 0, 0) 64%), radial-gradient(46% 100% at 0% 100%, rgba(99, 230, 210, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), radial-gradient(circle at 74% 70%, rgba(99, 230, 210, 0.55) 0px, rgba(99, 230, 210, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), none",
+          "boxShadow": "rgb(242, 184, 75) 6px 6px 0px 0px, rgba(7, 13, 29, 0.5) 0px 20px 40px -22px",
+          "paddingTop": "15px",
+          "paddingBottom": "15px",
+          "paddingLeft": "14px",
+          "borderRadius": "22px",
+          "borderTopWidth": "2px",
+          "borderTopColor": "rgb(7, 13, 29)"
+        },
+        "shareKicker": {
+          "fontSize": "12px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "backgroundColor": "rgba(99, 230, 210, 0.12)",
+          "borderTopColor": "rgba(99, 230, 210, 0.32)",
+          "color": "rgb(191, 233, 226)"
+        },
+        "shareLine": {
+          "fontSize": "15.5px",
+          "fontWeight": "700",
+          "lineHeight": "22.475px",
+          "color": "rgb(255, 255, 255)"
+        }
+      }
+    }
+  },
+  "375x667": {
+    "first_done": {
+      "vw": 375,
+      "vh": 667,
+      "sw": 375,
+      "sy": 205,
+      "rootClass": "demo-started first-game-open",
+      "fgKicker": {
+        "t": 10.5,
+        "b": 31.6,
+        "l": 26,
+        "r": 189,
+        "w": 163,
+        "h": 21.1
+      },
+      "fgTitle": {
+        "t": 38.6,
+        "b": 87.3,
+        "l": 26,
+        "r": 349,
+        "w": 323,
+        "h": 48.8
+      },
+      "fgText": {
+        "t": 94.3,
+        "b": 116.1,
+        "l": 26,
+        "r": 349,
+        "w": 323,
+        "h": 21.8
+      },
+      "fgNext": {
+        "t": 123.1,
+        "b": 163.6,
+        "l": 26,
+        "r": 349,
+        "w": 323,
+        "h": 40.5
+      },
+      "fgActions": {
+        "t": 176.6,
+        "b": 340.6,
+        "l": 26,
+        "r": 349,
+        "w": 323,
+        "h": 164
+      },
+      "nextGame": {
+        "t": 176.6,
+        "b": 226.6,
+        "l": 26,
+        "r": 349,
+        "w": 323,
+        "h": 50
+      },
+      "playDemo": {
+        "t": 235.6,
+        "b": 283.6,
+        "l": 26,
+        "r": 349,
+        "w": 323,
+        "h": 48
+      },
+      "backTitle": {
+        "t": 292.6,
+        "b": 340.6,
+        "l": 26,
+        "r": 349,
+        "w": 323,
+        "h": 48
+      },
+      "fgPanel": {
+        "t": 1.5,
+        "b": 340.6,
+        "l": 26,
+        "r": 349,
+        "w": 323,
+        "h": 339.1
+      },
+      "doneTitle": "You held Harmony above the threat.",
+      "doneNext": "Next: the Second game has 3 turns and one mission objective.",
+      "nextGameText": "Play Second game",
+      "playDemoText": "Play free demo",
+      "shareHidden": false,
+      "shareSection": {
+        "t": 378.6,
+        "b": 589,
+        "l": 0,
+        "r": 375,
+        "w": 375,
+        "h": 210.4
+      },
+      "sharePanel": {
+        "t": 390.6,
+        "b": 585,
+        "l": 18,
+        "r": 357,
+        "w": 339,
+        "h": 194.4
+      },
+      "shareKicker": {
+        "t": 410.6,
+        "b": 435.6,
+        "l": 34,
+        "r": 266.1,
+        "w": 232.1,
+        "h": 25
+      },
+      "shareLine": {
+        "t": 443.6,
+        "b": 511,
+        "l": 34,
+        "r": 341,
+        "w": 307,
+        "h": 67.4
+      },
+      "shareBtn": {
+        "t": 522,
+        "b": 568,
+        "l": 34,
+        "r": 341,
+        "w": 307,
+        "h": 46
+      },
+      "shareFeedback": "",
+      "shareText": "Try the Resonance free solo demo in your browser: 7 guided turns, about 60 seconds, no signup to play.\nhttps://beli7393.github.io/resonance-play/play.html",
+      "shareKickerText": "Share the free demo",
+      "shareLineText": "Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.",
+      "shareBtnText": "Copy demo invite",
+      "css": {
+        "nextGame": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "playDemo": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "backTitle": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "shareBtn": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px, rgba(242, 184, 75, 0.22) 0px 0px 22px 0px",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "46px"
+        },
+        "sharePanel": {
+          "backgroundColor": "rgb(11, 20, 40)",
+          "backgroundImage": "radial-gradient(55% 120% at 100% 0%, rgba(242, 184, 75, 0.28), rgba(0, 0, 0, 0) 64%), radial-gradient(46% 100% at 0% 100%, rgba(99, 230, 210, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), radial-gradient(circle at 74% 70%, rgba(99, 230, 210, 0.55) 0px, rgba(99, 230, 210, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), none",
+          "boxShadow": "rgb(242, 184, 75) 6px 6px 0px 0px, rgba(7, 13, 29, 0.5) 0px 20px 40px -22px",
+          "paddingTop": "15px",
+          "paddingBottom": "15px",
+          "paddingLeft": "14px",
+          "borderRadius": "22px",
+          "borderTopWidth": "2px",
+          "borderTopColor": "rgb(7, 13, 29)"
+        },
+        "shareKicker": {
+          "fontSize": "12px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "backgroundColor": "rgba(99, 230, 210, 0.12)",
+          "borderTopColor": "rgba(99, 230, 210, 0.32)",
+          "color": "rgb(191, 233, 226)"
+        },
+        "shareLine": {
+          "fontSize": "15.5px",
+          "fontWeight": "700",
+          "lineHeight": "22.475px",
+          "color": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "errors": []
+  },
+  "390x844": {
+    "first_done": {
+      "vw": 390,
+      "vh": 844,
+      "sw": 390,
+      "sy": 71,
+      "rootClass": "demo-started first-game-open",
+      "fgKicker": {
+        "t": 168.8,
+        "b": 189.9,
+        "l": 32,
+        "r": 195,
+        "w": 163,
+        "h": 21.1
+      },
+      "fgTitle": {
+        "t": 196.9,
+        "b": 245.7,
+        "l": 32,
+        "r": 358,
+        "w": 326,
+        "h": 48.8
+      },
+      "fgText": {
+        "t": 252.7,
+        "b": 274.4,
+        "l": 32,
+        "r": 358,
+        "w": 326,
+        "h": 21.8
+      },
+      "fgNext": {
+        "t": 281.4,
+        "b": 321.9,
+        "l": 32,
+        "r": 358,
+        "w": 326,
+        "h": 40.5
+      },
+      "fgActions": {
+        "t": 334.9,
+        "b": 498.9,
+        "l": 32,
+        "r": 358,
+        "w": 326,
+        "h": 164
+      },
+      "nextGame": {
+        "t": 334.9,
+        "b": 384.9,
+        "l": 32,
+        "r": 358,
+        "w": 326,
+        "h": 50
+      },
+      "playDemo": {
+        "t": 393.9,
+        "b": 441.9,
+        "l": 32,
+        "r": 358,
+        "w": 326,
+        "h": 48
+      },
+      "backTitle": {
+        "t": 450.9,
+        "b": 498.9,
+        "l": 32,
+        "r": 358,
+        "w": 326,
+        "h": 48
+      },
+      "fgPanel": {
+        "t": 159.8,
+        "b": 498.9,
+        "l": 32,
+        "r": 358,
+        "w": 326,
+        "h": 339.1
+      },
+      "doneTitle": "You held Harmony above the threat.",
+      "doneNext": "Next: the Second game has 3 turns and one mission objective.",
+      "nextGameText": "Play Second game",
+      "playDemoText": "Play free demo",
+      "shareHidden": false,
+      "shareSection": {
+        "t": 541.9,
+        "b": 752.3,
+        "l": 0,
+        "r": 390,
+        "w": 390,
+        "h": 210.4
+      },
+      "sharePanel": {
+        "t": 553.9,
+        "b": 748.3,
+        "l": 18,
+        "r": 372,
+        "w": 354,
+        "h": 194.4
+      },
+      "shareKicker": {
+        "t": 573.9,
+        "b": 598.9,
+        "l": 34,
+        "r": 266.1,
+        "w": 232.1,
+        "h": 25
+      },
+      "shareLine": {
+        "t": 606.9,
+        "b": 674.3,
+        "l": 34,
+        "r": 356,
+        "w": 322,
+        "h": 67.4
+      },
+      "shareBtn": {
+        "t": 685.3,
+        "b": 731.3,
+        "l": 34,
+        "r": 356,
+        "w": 322,
+        "h": 46
+      },
+      "shareFeedback": "",
+      "shareText": "Try the Resonance free solo demo in your browser: 7 guided turns, about 60 seconds, no signup to play.\nhttps://beli7393.github.io/resonance-play/play.html",
+      "shareKickerText": "Share the free demo",
+      "shareLineText": "Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.",
+      "shareBtnText": "Copy demo invite",
+      "css": {
+        "nextGame": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "playDemo": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "backTitle": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "shareBtn": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px, rgba(242, 184, 75, 0.22) 0px 0px 22px 0px",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "46px"
+        },
+        "sharePanel": {
+          "backgroundColor": "rgb(11, 20, 40)",
+          "backgroundImage": "radial-gradient(55% 120% at 100% 0%, rgba(242, 184, 75, 0.28), rgba(0, 0, 0, 0) 64%), radial-gradient(46% 100% at 0% 100%, rgba(99, 230, 210, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), radial-gradient(circle at 74% 70%, rgba(99, 230, 210, 0.55) 0px, rgba(99, 230, 210, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), none",
+          "boxShadow": "rgb(242, 184, 75) 6px 6px 0px 0px, rgba(7, 13, 29, 0.5) 0px 20px 40px -22px",
+          "paddingTop": "15px",
+          "paddingBottom": "15px",
+          "paddingLeft": "14px",
+          "borderRadius": "22px",
+          "borderTopWidth": "2px",
+          "borderTopColor": "rgb(7, 13, 29)"
+        },
+        "shareKicker": {
+          "fontSize": "12px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "backgroundColor": "rgba(99, 230, 210, 0.12)",
+          "borderTopColor": "rgba(99, 230, 210, 0.32)",
+          "color": "rgb(191, 233, 226)"
+        },
+        "shareLine": {
+          "fontSize": "15.5px",
+          "fontWeight": "700",
+          "lineHeight": "22.475px",
+          "color": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "errors": []
+  },
+  "900x700": {
+    "first_done": {
+      "vw": 900,
+      "vh": 700,
+      "sw": 900,
+      "sy": 61,
+      "rootClass": "demo-started first-game-open",
+      "fgKicker": {
+        "t": 248.5,
+        "b": 269.6,
+        "l": 90,
+        "r": 253,
+        "w": 163,
+        "h": 21.1
+      },
+      "fgTitle": {
+        "t": 276.6,
+        "b": 305.3,
+        "l": 90,
+        "r": 810,
+        "w": 720,
+        "h": 28.6
+      },
+      "fgText": {
+        "t": 312.3,
+        "b": 334,
+        "l": 90,
+        "r": 810,
+        "w": 720,
+        "h": 21.8
+      },
+      "fgNext": {
+        "t": 341,
+        "b": 361.3,
+        "l": 90,
+        "r": 810,
+        "w": 720,
+        "h": 20.3
+      },
+      "fgActions": {
+        "t": 374.3,
+        "b": 424.3,
+        "l": 90,
+        "r": 810,
+        "w": 720,
+        "h": 50
+      },
+      "nextGame": {
+        "t": 374.3,
+        "b": 424.3,
+        "l": 90,
+        "r": 322,
+        "w": 232,
+        "h": 50
+      },
+      "playDemo": {
+        "t": 374.3,
+        "b": 424.3,
+        "l": 334,
+        "r": 566,
+        "w": 232,
+        "h": 50
+      },
+      "backTitle": {
+        "t": 374.3,
+        "b": 424.3,
+        "l": 578,
+        "r": 810,
+        "w": 232,
+        "h": 50
+      },
+      "fgPanel": {
+        "t": 239.5,
+        "b": 424.3,
+        "l": 90,
+        "r": 810,
+        "w": 720,
+        "h": 184.7
+      },
+      "doneTitle": "You held Harmony above the threat.",
+      "doneNext": "Next: the Second game has 3 turns and one mission objective.",
+      "nextGameText": "Play Second game",
+      "playDemoText": "Play free demo",
+      "shareHidden": false,
+      "shareSection": {
+        "t": 486.3,
+        "b": 635.2,
+        "l": 0,
+        "r": 900,
+        "w": 900,
+        "h": 148.9
+      },
+      "sharePanel": {
+        "t": 506.3,
+        "b": 627.2,
+        "l": 24,
+        "r": 876,
+        "w": 852,
+        "h": 120.9
+      },
+      "shareKicker": {
+        "t": 529.3,
+        "b": 554.3,
+        "l": 48,
+        "r": 280.1,
+        "w": 232.1,
+        "h": 25
+      },
+      "shareLine": {
+        "t": 562.3,
+        "b": 607.2,
+        "l": 48,
+        "r": 671,
+        "w": 623,
+        "h": 44.9
+      },
+      "shareBtn": {
+        "t": 543.7,
+        "b": 589.7,
+        "l": 693,
+        "r": 852,
+        "w": 159,
+        "h": 46
+      },
+      "shareFeedback": "",
+      "shareText": "Try the Resonance free solo demo in your browser: 7 guided turns, about 60 seconds, no signup to play.\nhttps://beli7393.github.io/resonance-play/play.html",
+      "shareKickerText": "Share the free demo",
+      "shareLineText": "Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.",
+      "shareBtnText": "Copy demo invite",
+      "css": {
+        "nextGame": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "playDemo": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "backTitle": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "shareBtn": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px, rgba(242, 184, 75, 0.22) 0px 0px 22px 0px",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "46px"
+        },
+        "sharePanel": {
+          "backgroundColor": "rgb(11, 20, 40)",
+          "backgroundImage": "radial-gradient(55% 120% at 100% 0%, rgba(242, 184, 75, 0.28), rgba(0, 0, 0, 0) 64%), radial-gradient(46% 100% at 0% 100%, rgba(99, 230, 210, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), radial-gradient(circle at 74% 70%, rgba(99, 230, 210, 0.55) 0px, rgba(99, 230, 210, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), none",
+          "boxShadow": "rgb(242, 184, 75) 6px 6px 0px 0px, rgba(7, 13, 29, 0.5) 0px 20px 40px -22px",
+          "paddingTop": "18px",
+          "paddingBottom": "18px",
+          "paddingLeft": "22px",
+          "borderRadius": "22px",
+          "borderTopWidth": "2px",
+          "borderTopColor": "rgb(7, 13, 29)"
+        },
+        "shareKicker": {
+          "fontSize": "12px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "backgroundColor": "rgba(99, 230, 210, 0.12)",
+          "borderTopColor": "rgba(99, 230, 210, 0.32)",
+          "color": "rgb(191, 233, 226)"
+        },
+        "shareLine": {
+          "fontSize": "15.5px",
+          "fontWeight": "700",
+          "lineHeight": "22.475px",
+          "color": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "errors": []
+  },
+  "1280x720": {
+    "first_done": {
+      "vw": 1280,
+      "vh": 720,
+      "sw": 1280,
+      "sy": 61,
+      "rootClass": "demo-started first-game-open",
+      "fgKicker": {
+        "t": 248.5,
+        "b": 269.6,
+        "l": 280,
+        "r": 443,
+        "w": 163,
+        "h": 21.1
+      },
+      "fgTitle": {
+        "t": 276.6,
+        "b": 310.5,
+        "l": 280,
+        "r": 1000,
+        "w": 720,
+        "h": 33.9
+      },
+      "fgText": {
+        "t": 317.5,
+        "b": 339.3,
+        "l": 280,
+        "r": 1000,
+        "w": 720,
+        "h": 21.8
+      },
+      "fgNext": {
+        "t": 346.3,
+        "b": 366.5,
+        "l": 280,
+        "r": 1000,
+        "w": 720,
+        "h": 20.3
+      },
+      "fgActions": {
+        "t": 379.5,
+        "b": 429.5,
+        "l": 280,
+        "r": 1000,
+        "w": 720,
+        "h": 50
+      },
+      "nextGame": {
+        "t": 379.5,
+        "b": 429.5,
+        "l": 280,
+        "r": 512,
+        "w": 232,
+        "h": 50
+      },
+      "playDemo": {
+        "t": 379.5,
+        "b": 429.5,
+        "l": 524,
+        "r": 756,
+        "w": 232,
+        "h": 50
+      },
+      "backTitle": {
+        "t": 379.5,
+        "b": 429.5,
+        "l": 768,
+        "r": 1000,
+        "w": 232,
+        "h": 50
+      },
+      "fgPanel": {
+        "t": 239.5,
+        "b": 429.5,
+        "l": 280,
+        "r": 1000,
+        "w": 720,
+        "h": 190
+      },
+      "doneTitle": "You held Harmony above the threat.",
+      "doneNext": "Next: the Second game has 3 turns and one mission objective.",
+      "nextGameText": "Play Second game",
+      "playDemoText": "Play free demo",
+      "shareHidden": false,
+      "shareSection": {
+        "t": 491.5,
+        "b": 650.6,
+        "l": 0,
+        "r": 1280,
+        "w": 1280,
+        "h": 159.1
+      },
+      "sharePanel": {
+        "t": 511.5,
+        "b": 642.6,
+        "l": 50,
+        "r": 1230,
+        "w": 1180,
+        "h": 131.1
+      },
+      "shareKicker": {
+        "t": 534.5,
+        "b": 559.5,
+        "l": 74,
+        "r": 306.1,
+        "w": 232.1,
+        "h": 25
+      },
+      "shareLine": {
+        "t": 567.5,
+        "b": 622.6,
+        "l": 74,
+        "r": 734,
+        "w": 660,
+        "h": 55.1
+      },
+      "shareBtn": {
+        "t": 554.1,
+        "b": 600.1,
+        "l": 1047,
+        "r": 1206,
+        "w": 159,
+        "h": 46
+      },
+      "shareFeedback": "",
+      "shareText": "Try the Resonance free solo demo in your browser: 7 guided turns, about 60 seconds, no signup to play.\nhttps://beli7393.github.io/resonance-play/play.html",
+      "shareKickerText": "Share the free demo",
+      "shareLineText": "Send it to someone who likes co-op games. The demo is free, takes about 60 seconds and needs no signup to play.",
+      "shareBtnText": "Copy demo invite",
+      "css": {
+        "nextGame": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "50px"
+        },
+        "playDemo": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "backTitle": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(7, 13, 29)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(242, 184, 75) 3px 3px 0px 0px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "48px"
+        },
+        "shareBtn": {
+          "backgroundColor": "rgb(242, 184, 75)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 13, 29)",
+          "borderTopColor": "rgb(242, 184, 75)",
+          "borderTopWidth": "2px",
+          "boxShadow": "rgb(14, 142, 130) 4px 4px 0px 0px, rgba(242, 184, 75, 0.22) 0px 0px 22px 0px",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "borderRadius": "999px",
+          "minHeight": "46px"
+        },
+        "sharePanel": {
+          "backgroundColor": "rgb(11, 20, 40)",
+          "backgroundImage": "radial-gradient(55% 120% at 100% 0%, rgba(242, 184, 75, 0.28), rgba(0, 0, 0, 0) 64%), radial-gradient(46% 100% at 0% 100%, rgba(99, 230, 210, 0.22), rgba(0, 0, 0, 0) 66%), radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), radial-gradient(circle at 74% 70%, rgba(99, 230, 210, 0.55) 0px, rgba(99, 230, 210, 0.55) 1px, rgba(0, 0, 0, 0) 1.5px), none",
+          "boxShadow": "rgb(242, 184, 75) 6px 6px 0px 0px, rgba(7, 13, 29, 0.5) 0px 20px 40px -22px",
+          "paddingTop": "18px",
+          "paddingBottom": "18px",
+          "paddingLeft": "22px",
+          "borderRadius": "22px",
+          "borderTopWidth": "2px",
+          "borderTopColor": "rgb(7, 13, 29)"
+        },
+        "shareKicker": {
+          "fontSize": "12px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "backgroundColor": "rgba(99, 230, 210, 0.12)",
+          "borderTopColor": "rgba(99, 230, 210, 0.32)",
+          "color": "rgb(191, 233, 226)"
+        },
+        "shareLine": {
+          "fontSize": "19px",
+          "fontWeight": "700",
+          "lineHeight": "27.55px",
+          "color": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "errors": []
+  }
+}

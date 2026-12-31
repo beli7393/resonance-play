@@ -780,6 +780,36 @@
   .share-fallback-text { min-height: 110px; }
   .share-invite .demo-share-feedback, .demo-share--result .demo-share-feedback { text-align: left; }
 }
+/* While a guided game is open, the share block under it is a quiet strip so it
+   does not compete with the done buttons (Play Second game, Play free demo). */
+html.first-game-open .share-invite { padding: 10px 0 4px; }
+html.first-game-open .share-invite-panel {
+  grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center;
+  padding: 10px 14px 11px; border-radius: 15px;
+  background: #0B1428;
+  box-shadow: 3px 3px 0 rgba(242, 184, 75, .5);
+}
+html.first-game-open .share-invite-panel::before { height: 3px; opacity: .7; }
+html.first-game-open .share-invite .kicker {
+  margin: 0 0 4px; padding: 2px 8px; font-size: 10.5px;
+  background: transparent; border: 1px solid rgba(99, 230, 210, .3); color: #BFE9E2;
+}
+html.first-game-open .share-invite .demo-share-line {
+  font-size: 13px; font-weight: 600; line-height: 1.4; color: #C9D6EC;
+}
+html.first-game-open .share-invite .demo-share-btn {
+  min-height: 44px; padding: 9px 14px;
+  background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .55);
+  box-shadow: none; font-size: 13.5px; font-weight: 700;
+}
+html.first-game-open .share-invite .demo-share-btn:hover,
+html.first-game-open .share-invite .demo-share-btn:active {
+  background: rgba(255, 255, 255, .1); color: #fff; border-color: #fff;
+  box-shadow: none; transform: none;
+}
+@media (max-width: 760px) {
+  html.first-game-open .share-invite-panel { grid-template-columns: 1fr; gap: 7px; padding: 10px 12px 11px; }
+}
 
 /* Rules recap */
 .rules-recap { padding: 16px 0 48px; background: var(--paper); }
@@ -1674,6 +1704,7 @@ html[data-contrast="high"] .a11y-switches { background: #000 !important; border-
 html[data-contrast="high"] .share-invite-panel .btn-primary,
 html[data-contrast="high"] .demo-share--result .btn-primary,
 html[data-contrast="high"] .quick5-panel .btn-primary { background: #FFE066 !important; color: #000 !important; border-color: #FFE066 !important; }
+html[data-contrast="high"].first-game-open .share-invite-panel .btn-primary { background: #000 !important; color: #fff !important; border-color: #fff !important; }
 
 /* ---------- Daily starter mission ---------- */
 .daily-mission {

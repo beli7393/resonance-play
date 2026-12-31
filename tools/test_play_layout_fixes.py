@@ -19,6 +19,12 @@
    scrolling a picker under the header. Play hand, the buy phase header, the
    Buy button, round 2 and Show tip stay clear of the header and the pinned
    bars.
+5. Tutorial share block: while a guided game is open (First game or Second
+   game), the share block under the tutorial is a quiet strip. Its button is
+   not gold, has no glow and reads as secondary next to the gold Play Second
+   game button, while keeping a 44 px tap target and readable text (contrast
+   7:1 or better). Back on the title screen the share block is the normal dark
+   panel with the gold Copy demo invite button again.
 
 Run:  python3 tools/test_play_layout_fixes.py
 Needs: pip install playwright && python3 -m playwright install chromium
@@ -109,9 +115,39 @@ STATE_JS = r"""
     shareLine: rc('#share-invite-title'), shareBtn: rc('#share-invite-btn'), shareBtnText: txt('#share-invite-btn'),
     shareFeedback: txt('#share-invite-feedback'), shareFallbackVis: vis('#share-invite-fallback'),
     shareText: q('#share-invite-text') ? q('#share-invite-text').value : '',
+    rootClass: document.documentElement.className,
+    css: {
+      shareBtn: q('#share-invite-btn') ? (() => { const c = getComputedStyle(q('#share-invite-btn')); return {
+        bg: c.backgroundColor, color: c.color, shadow: c.boxShadow, border: c.borderTopColor,
+        borderW: c.borderTopWidth, fontSize: parseFloat(c.fontSize), fontWeight: c.fontWeight,
+        radius: c.borderTopLeftRadius, width: parseFloat(c.width), height: parseFloat(c.height) }; })() : null,
+      sharePanel: q('.share-invite-panel') ? (() => { const c = getComputedStyle(q('.share-invite-panel')); return {
+        bg: c.backgroundColor, image: c.backgroundImage, shadow: c.boxShadow, padding: c.padding,
+        radius: c.borderTopLeftRadius }; })() : null,
+      shareLine: q('#share-invite-title') ? (() => { const c = getComputedStyle(q('#share-invite-title')); return {
+        color: c.color, fontSize: parseFloat(c.fontSize), fontWeight: c.fontWeight }; })() : null,
+      nextGame: q('#fg-next-game') ? (() => { const c = getComputedStyle(q('#fg-next-game')); return {
+        bg: c.backgroundColor, color: c.color, shadow: c.boxShadow, fontSize: parseFloat(c.fontSize) }; })() : null,
+      playDemo: q('#fg-play-demo') ? (() => { const c = getComputedStyle(q('#fg-play-demo')); return {
+        bg: c.backgroundColor, color: c.color, shadow: c.boxShadow }; })() : null,
+    },
   };
 }
 """
+
+GOLD = "rgb(242, 184, 75)"
+
+
+def _lum(rgb):
+    """WCAG relative luminance of an 'rgb(r, g, b)' colour string."""
+    vals = [float(v) / 255 for v in rgb[rgb.index("(") + 1:rgb.index(")")].split(",")[:3]]
+    lin = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in vals]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def _contrast(fg, bg):
+    a, b = sorted((_lum(fg), _lum(bg)), reverse=True)
+    return (a + 0.05) / (b + 0.05)
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -172,15 +208,33 @@ class LayoutFixesTest(unittest.TestCase):
         self.assertTrue(s["started"], "Play must start the demo")
         return s
 
-    def play_tutorial(self, page):
+    def play_tutorial(self, page, touch=True):
         """Play the two-turn guided First game to its done state."""
-        self.press(page, "#first-game-btn", True, 800)
+        self.press(page, "#first-game-btn", touch, 800)
         for pick in ("1", "0"):
-            self.press(page, '#fg-hand .fg-card[data-idx="%s"]' % pick, True, 320)
-            self.press(page, "#fg-attune-harmony", True, 320)
-            self.press(page, "#fg-play-btn", True, 420)
-            self.press(page, "#fg-end-btn", True, 560)
+            if touch:
+                page.tap('#fg-hand .fg-card[data-idx="%s"]' % pick)
+                page.wait_for_timeout(320)
+            else:
+                self.press(page, '#fg-hand .fg-card[data-idx="%s"]' % pick, False, 320)
+            self.press(page, "#fg-attune-harmony", touch, 320)
+            self.press(page, "#fg-play-btn", touch, 420)
+            self.press(page, "#fg-end-btn", touch, 560)
         page.wait_for_timeout(350)
+
+    def play_second_game(self, page, touch=True):
+        """From the First game done state, play the three-turn Second game to its done state."""
+        self.press(page, "#fg-next-game", touch, 800)
+        for turn in range(3):
+            if touch:
+                page.tap('#fg-hand .fg-card[data-idx="1"]')
+                page.wait_for_timeout(320)
+            else:
+                self.press(page, '#fg-hand .fg-card[data-idx="1"]', False, 320)
+            self.press(page, "#fg-attune-harmony" if turn < 2 else "#fg-attune-signal", touch, 320)
+            self.press(page, "#fg-play-btn", touch, 450)
+            self.press(page, "#fg-end-btn", touch, 620)
+        page.wait_for_timeout(600)
 
     def assert_no_side_scroll(self, s, width, where):
         self.assertLessEqual(s["sw"], width, f"{where}: page scrolls sideways ({s['sw']} > {width})")
@@ -363,6 +417,60 @@ class LayoutFixesTest(unittest.TestCase):
                     f"{where}: Copy demo invite gave no response",
                 )
                 self.assertEqual(errors, [], f"{where}: console or page errors")
+
+    def test_tutorial_share_block_stays_quiet_under_the_done_buttons(self):
+        for width, height in PHONES + ((1280, 720), (900, 700)):
+            touch = width <= 640
+            with self.subTest(size=f"{width}x{height}"):
+                page, errors = self.new_page(width, height, touch=touch)
+                where = f"{width}x{height}"
+                self.play_tutorial(page, touch)
+                s = self.state(page)
+                # A guided game is open, so the share block under it is the quiet strip.
+                self.assertIn("first-game-open", s["rootClass"].split(), f"{where}: tutorial state class missing")
+                self.assertEqual(s["css"]["nextGame"]["bg"], GOLD, f"{where}: Play Second game must stay the gold primary")
+                btn, panel, line = s["css"]["shareBtn"], s["css"]["sharePanel"], s["css"]["shareLine"]
+                self.assertNotEqual(btn["bg"], GOLD, f"{where}: share button still has the primary gold fill")
+                self.assertEqual(btn["bg"], "rgba(0, 0, 0, 0)", f"{where}: quiet share button must be unfilled")
+                self.assertEqual(btn["color"], "rgb(255, 255, 255)", f"{where}: quiet share button text")
+                self.assertEqual(btn["shadow"], "none", f"{where}: quiet share button keeps its glow")
+                self.assertLess(
+                    btn["fontSize"], s["css"]["nextGame"]["fontSize"],
+                    f"{where}: quiet share button text is as large as the primary button",
+                )
+                self.assertGreaterEqual(int(btn["fontWeight"]), 600, f"{where}: quiet share button must stay bold")
+                self.assertNotEqual(s["css"]["playDemo"]["bg"], GOLD, f"{where}: Play free demo must stay the outline button")
+                # Still a real tap target, and the quiet line stays readable on the flat navy strip.
+                self.assertGreaterEqual(btn["height"], 44, f"{where}: quiet share button is too small to tap")
+                self.assertEqual(panel["image"], "none", f"{where}: quiet share panel keeps its gradient")
+                self.assertIn("rgb(11, 20, 40)", panel["bg"], f"{where}: quiet share panel background")
+                self.assertGreaterEqual(_contrast(line["color"], panel["bg"]), 7.0, f"{where}: share line contrast")
+                self.assertGreaterEqual(_contrast(btn["color"], panel["bg"]), 7.0, f"{where}: share button contrast")
+                self.assertLessEqual(line["fontSize"], 13.5, f"{where}: quiet share line must be smaller")
+                # The quiet strip still shows whole on screen with the done panel.
+                self.assert_inside(s["sharePanel"], width, height, where, "quiet share panel")
+                self.assert_inside(s["shareBtn"], width, height, where, "quiet share button")
+                self.assertGreaterEqual(s["sharePanel"]["t"], s["fgActions"]["b"] + 8)
+                # Back on the title screen the share block is the normal gold panel again.
+                self.press(page, "#fg-back-title", touch, 700)
+                s = self.state(page)
+                self.assertNotIn("first-game-open", s["rootClass"].split(), f"{where}: tutorial state class not cleared")
+                self.assertEqual(s["css"]["shareBtn"]["bg"], GOLD, f"{where}: share button must be gold again on the title screen")
+                self.assertNotEqual(s["css"]["shareBtn"]["shadow"], "none", f"{where}: share button glow must return on the title screen")
+                self.assertNotEqual(s["css"]["sharePanel"]["image"], "none", f"{where}: share panel gradient must return on the title screen")
+                self.assertEqual(errors, [], f"{where}: console or page errors")
+
+        # Second game done at 360 x 640: the share block stays quiet under the full game panel too.
+        with self.subTest(size="360x640 second game"):
+            page, errors = self.new_page(360, 640)
+            self.play_tutorial(page)
+            self.play_second_game(page)
+            s = self.state(page)
+            self.assertIn("first-game-open", s["rootClass"].split(), "second game: tutorial state class missing")
+            self.assertEqual(s["css"]["shareBtn"]["bg"], "rgba(0, 0, 0, 0)", "second game: share button must stay unfilled")
+            self.assertEqual(s["css"]["shareBtn"]["shadow"], "none", "second game: share button must stay quiet")
+            self.assertTrue(s["shareHidden"] is False, "second game: share block must stay on the page")
+            self.assertEqual(errors, [], "second game: console or page errors")
 
     def test_short_window_900x700_keeps_clear_of_the_header(self):
         width, height = 900, 700
